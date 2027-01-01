@@ -9,13 +9,14 @@
 template hkFreeList::Element ** hkAllocateStack<hkFreeList::Element *>(int, char const *);
 template void hkDeallocateStack<hkFreeList::Element *>(hkFreeList::Element **, int);
 template void hkAlgorithm::quickSort<hkFreeList::Element *, hkBool (*)(hkFreeList::Element const *, hkFreeList::Element const *)>(hkFreeList::Element **, int, hkBool (*)(hkFreeList::Element const *, hkFreeList::Element const *));
+template void hkAlgorithm::quickSortRecursive<hkFreeList::Element *, hkBool (*)(hkFreeList::Element const *, hkFreeList::Element const *)>(hkFreeList::Element **, int, int, hkBool (*)(hkFreeList::Element const *, hkFreeList::Element const *));
 template hkFreeList::Block * hkAlgorithm::sortList<hkFreeList::Block>(hkFreeList::Block *);
 template hkFreeList::Element * hkAlgorithm::sortList<hkFreeList::Element>(hkFreeList::Element *);
 template hkEnum<hkMemorySnapshot::StatusBits, signed char>::hkEnum(hkMemorySnapshot::StatusBits);
-template hkFixedArray<hkFreeList::Element *>::hkFixedArray<hkFreeList::Element *>();
+template hkFixedArray<hkFreeList::Element *>::hkFixedArray();
 template hkLocalBuffer<hkFreeList::Element *>::hkLocalBuffer(int, char const *);
-template hkPadSpu<hkFreeList::Element **>::hkPadSpu<hkFreeList::Element **>();
-template hkLocalBuffer<hkFreeList::Element *>::~hkLocalBuffer<hkFreeList::Element *>();
+template hkPadSpu<hkFreeList::Element **>::hkPadSpu();
+template hkLocalBuffer<hkFreeList::Element *>::~hkLocalBuffer();
 template void hkPadSpu<hkFreeList::Element **>::operator=(hkFreeList::Element **);
 template hkBool hkEnum<hkMemorySnapshot::StatusBits, signed char>::operator==(hkMemorySnapshot::StatusBits) const;
 template hkFreeList::Element *& hkFixedArray<hkFreeList::Element *>::operator[](int);

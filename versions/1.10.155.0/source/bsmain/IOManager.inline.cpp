@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for IOManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BSTaskManagerTaskCycleComleteEvent;
+class __declspec(dllexport) IOManager;
 class __declspec(dllexport) IOTask;
 class __declspec(dllexport) BSTaskThread;
 
@@ -25,30 +27,30 @@ template bool IsInArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTA
 template bool IsInArray<BSTEventSink<BSTaskManagerWaitAction> *, ArrayEqualFunctor<BSTEventSink<BSTaskManagerWaitAction> *, BSTEventSink<BSTaskManagerWaitAction> *>, BSTArrayHeapAllocator, BSTEventSink<BSTaskManagerWaitAction> *>(BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTaskManagerWaitAction> *const &, ArrayEqualFunctor<BSTEventSink<BSTaskManagerWaitAction> *, BSTEventSink<BSTaskManagerWaitAction> *> const &);
 template bool IsInArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator, BSTEventSink<BSTaskManagerWaitAction> *>(BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTaskManagerWaitAction> *const &);
 template IOTask *&& std::move<IOTask *&>(IOTask *&);
-template BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>();
-template BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>::BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::BSTArrayConstIterator(BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<BSTaskManagerWaitAction> *>::BSTArrayConstIterator(BSTEventSink<BSTaskManagerWaitAction> *const *);
 template BSTArrayConstIterator<IOManager::DBEntry>::BSTArrayConstIterator(IOManager::DBEntry const *);
 template BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::BSTArrayIterator(BSTEventSink<BSTaskManagerTaskCycleComleteEvent> **);
 template BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>::BSTArrayIterator(BSTEventSink<BSTaskManagerWaitAction> **);
 template BSTArrayIterator<IOManager::DBEntry>::BSTArrayIterator(IOManager::DBEntry *);
-template BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::BSTEventSource<BSTaskManagerTaskCycleComleteEvent>();
-template BSTEventSource<BSTaskManagerWaitAction>::BSTEventSource<BSTaskManagerWaitAction>();
+template BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::BSTEventSource();
+template BSTEventSource<BSTaskManagerWaitAction>::BSTEventSource();
 template NiPointer<IOTask>::NiPointer(NiPointer<IOTask> const &);
 template NiPointer<IOTask>::NiPointer(IOTask *);
-template BSTLocklessQueue::PtrMultiProdCons<IOTask, 512, 1>::PtrMultiProdCons<IOTask, 512, 1>();
-template BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::~BSTArrayConstIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>();
-template BSTArrayConstIterator<BSTEventSink<BSTaskManagerWaitAction> *>::~BSTArrayConstIterator<BSTEventSink<BSTaskManagerWaitAction> *>();
-template BSTArrayConstIterator<IOManager::DBEntry>::~BSTArrayConstIterator<IOManager::DBEntry>();
-template BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::~BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>();
-template BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>::~BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>();
-template BSTArrayIterator<IOManager::DBEntry>::~BSTArrayIterator<IOManager::DBEntry>();
-template BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::~BSTEventSource<BSTaskManagerTaskCycleComleteEvent>();
-template BSTEventSource<BSTaskManagerWaitAction>::~BSTEventSource<BSTaskManagerWaitAction>();
+template BSTLocklessQueue::PtrMultiProdCons<IOTask, 512, 1>::PtrMultiProdCons();
+template BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<BSTaskManagerWaitAction> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<IOManager::DBEntry>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>::~BSTArrayIterator();
+template BSTArrayIterator<IOManager::DBEntry>::~BSTArrayIterator();
+template BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::~BSTEventSource();
+template BSTEventSource<BSTaskManagerWaitAction>::~BSTEventSource();
 template NiPointer<IOTask> & NiPointer<IOTask>::operator=(IOTask *);
 template bool NiPointer<IOTask>::operator==(NiPointer<IOTask> const &) const;
 template bool NiPointer<IOTask>::operator==(IOTask *) const;
@@ -57,13 +59,6 @@ template bool BSTArrayConstIterator<BSTEventSink<BSTaskManagerWaitAction> *>::op
 template bool BSTArrayConstIterator<IOManager::DBEntry>::operator!=(BSTArrayConstIterator<IOManager::DBEntry> const &) const;
 template BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const & BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTaskManagerWaitAction> *const & BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template IOManager::DBEntry * BSTArrayIterator<IOManager::DBEntry>::operator->() const;
-template BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *& BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::operator*() const;
-template BSTEventSink<BSTaskManagerWaitAction> *& BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>::operator*() const;
-template IOManager::DBEntry & BSTArrayIterator<IOManager::DBEntry>::operator*() const;
-template BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *> & BSTArrayIterator<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::operator++();
-template BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *> & BSTArrayIterator<BSTEventSink<BSTaskManagerWaitAction> *>::operator++();
-template BSTArrayIterator<IOManager::DBEntry> & BSTArrayIterator<IOManager::DBEntry>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *>::operator()(BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const &, BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTaskManagerWaitAction> *, BSTEventSink<BSTaskManagerWaitAction> *>::operator()(BSTEventSink<BSTaskManagerWaitAction> *const &, BSTEventSink<BSTaskManagerWaitAction> *const &) const;
 template IOTask * NiPointer<IOTask>::Acquire(IOTask *);

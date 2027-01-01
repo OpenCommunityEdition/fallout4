@@ -6,4 +6,4 @@ class __declspec(dllexport) BSTreadTransfInterpolator;
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template NiPointer<NiFloatData>::NiPointer<NiFloatData>();
+template NiPointer<NiFloatData>::NiPointer();

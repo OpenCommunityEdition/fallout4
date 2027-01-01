@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkPackfileData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkPackfileData;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
@@ -9,6 +11,7 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
 #include "havok/source/common/serialize/packfile/hkpackfiledata.h"
 #include "havok/source/common/serialize/resource/hkresource.h"
 
@@ -19,20 +22,20 @@ template void hkArrayUtil::constructWithArray<hkResource::Import>(hkResource::Im
 template void hkArrayUtil::destruct<hkResource::Export>(hkResource::Export *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkResource::Import>(hkResource::Import *, int, hkTrait::TraitBool<0>);
 template void hkDeallocate<void>(void *);
-template hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>::hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>();
-template hkArray<hkResource::Export, hkContainerHeapAllocator>::hkArray<hkResource::Export, hkContainerHeapAllocator>();
-template hkArray<hkResource::Import, hkContainerHeapAllocator>::hkArray<hkResource::Import, hkContainerHeapAllocator>();
-template hkArrayBase<hkPackfileData::Chunk>::hkArrayBase<hkPackfileData::Chunk>();
-template hkArrayBase<hkResource::Export>::hkArrayBase<hkResource::Export>();
-template hkArrayBase<hkResource::Import>::hkArrayBase<hkResource::Import>();
-template hkPointerMap<void *, char const *, hkContainerHeapAllocator>::hkPointerMap<void *, char const *, hkContainerHeapAllocator>();
-template hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>::~hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>();
-template hkArray<hkResource::Export, hkContainerHeapAllocator>::~hkArray<hkResource::Export, hkContainerHeapAllocator>();
-template hkArray<hkResource::Import, hkContainerHeapAllocator>::~hkArray<hkResource::Import, hkContainerHeapAllocator>();
-template hkArrayBase<hkPackfileData::Chunk>::~hkArrayBase<hkPackfileData::Chunk>();
-template hkArrayBase<hkResource::Export>::~hkArrayBase<hkResource::Export>();
-template hkArrayBase<hkResource::Import>::~hkArrayBase<hkResource::Import>();
-template hkPointerMap<void *, char const *, hkContainerHeapAllocator>::~hkPointerMap<void *, char const *, hkContainerHeapAllocator>();
+template hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkResource::Export, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkResource::Import, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkPackfileData::Chunk>::hkArrayBase();
+template hkArrayBase<hkResource::Export>::hkArrayBase();
+template hkArrayBase<hkResource::Import>::hkArrayBase();
+template hkPointerMap<void *, char const *, hkContainerHeapAllocator>::hkPointerMap();
+template hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkResource::Export, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkResource::Import, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkPackfileData::Chunk>::~hkArrayBase();
+template hkArrayBase<hkResource::Export>::~hkArrayBase();
+template hkArrayBase<hkResource::Import>::~hkArrayBase();
+template hkPointerMap<void *, char const *, hkContainerHeapAllocator>::~hkPointerMap();
 template hkArray<hkResource::Export, hkContainerHeapAllocator> & hkArray<hkResource::Export, hkContainerHeapAllocator>::operator=(hkArray<hkResource::Export, hkContainerHeapAllocator> const &);
 template hkArray<hkResource::Import, hkContainerHeapAllocator> & hkArray<hkResource::Import, hkContainerHeapAllocator>::operator=(hkArray<hkResource::Import, hkContainerHeapAllocator> const &);
 template hkPackfileData::Chunk & hkArrayBase<hkPackfileData::Chunk>::operator[](int);

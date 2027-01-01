@@ -21,6 +21,13 @@
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkArray<hkVector4d, hkContainerHeapAllocator>::append<hkVector4d>(hkArrayBase<hkVector4d> const &);
 template void hkArrayUtil::construct<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkVector4d>(hkVector4d *, int, hkTrait::TraitBool<1>);
@@ -38,49 +45,49 @@ template hkcdPlanarGeometryPredicates::Orientation * hkAllocateStack<hkcdPlanarG
 template void hkDeallocateStack<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *, int);
 template void hkDeallocateStack<hkcdPlanarGeometryPredicates::Orientation>(hkcdPlanarGeometryPredicates::Orientation *, int);
 template hkArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, hkContainerHeapAllocator>::hkArray(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *, int, int);
-template hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>();
-template hkArray<hkIntVector, hkContainerHeapAllocator>::hkArray<hkIntVector, hkContainerHeapAllocator>();
-template hkArray<hkVector4d, hkContainerHeapAllocator>::hkArray<hkVector4d, hkContainerHeapAllocator>();
+template hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkIntVector, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkVector4d, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdPlanarGeometryPredicates::Orientation, hkContainerHeapAllocator>::hkArray(hkcdPlanarGeometryPredicates::Orientation *, int, int);
 template hkArrayBase<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::hkArrayBase(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *, int, int);
-template hkArrayBase<hkFindUniquePositionsUtil::Entry>::hkArrayBase<hkFindUniquePositionsUtil::Entry>();
-template hkArrayBase<hkIntVector>::hkArrayBase<hkIntVector>();
-template hkArrayBase<hkVector4d>::hkArrayBase<hkVector4d>();
+template hkArrayBase<hkFindUniquePositionsUtil::Entry>::hkArrayBase();
+template hkArrayBase<hkIntVector>::hkArrayBase();
+template hkArrayBase<hkVector4d>::hkArrayBase();
 template hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::hkArrayBase(hkcdPlanarGeometryPredicates::Orientation *, int, int);
-template hkFixedArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::hkFixedArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>();
-template hkFixedArray<hkcdPlanarGeometryPredicates::Orientation>::hkFixedArray<hkcdPlanarGeometryPredicates::Orientation>();
+template hkFixedArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::hkFixedArray();
+template hkFixedArray<hkcdPlanarGeometryPredicates::Orientation>::hkFixedArray();
 template hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::hkHandle(int);
 template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::hkHandle(int);
-template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>();
+template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::hkHandle();
 template hkInplaceArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<hkcdPlanarGeometryPredicates::Orientation, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkLocalBuffer<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::hkLocalBuffer(int, char const *);
 template hkLocalBuffer<hkcdPlanarGeometryPredicates::Orientation>::hkLocalBuffer(int, char const *);
-template hkPadSpu<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *>::hkPadSpu<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *>();
-template hkPadSpu<hkcdPlanarGeometryPredicates::Orientation *>::hkPadSpu<hkcdPlanarGeometryPredicates::Orientation *>();
-template hkPointerMap<unsigned int, int, hkContainerHeapAllocator>::hkPointerMap<unsigned int, int, hkContainerHeapAllocator>();
+template hkPadSpu<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *>::hkPadSpu();
+template hkPadSpu<hkcdPlanarGeometryPredicates::Orientation *>::hkPadSpu();
+template hkPointerMap<unsigned int, int, hkContainerHeapAllocator>::hkPointerMap();
 template hkRefPtr<hkcdPlanarGeometry::VertexStorage>::hkRefPtr(hkcdPlanarGeometry::VertexStorage *);
-template hkRefPtr<hkcdPlanarGeometry::VertexStorage>::hkRefPtr<hkcdPlanarGeometry::VertexStorage>();
+template hkRefPtr<hkcdPlanarGeometry::VertexStorage>::hkRefPtr();
 template hkRefPtr<hkcdPlanarEntityDebugger>::hkRefPtr(hkRefPtr<hkcdPlanarEntityDebugger> const &);
 template hkRefPtr<hkcdPlanarEntityDebugger>::hkRefPtr(hkcdPlanarEntityDebugger *);
 template hkRefPtr<hkcdPlanarGeometryPolygonCollection>::hkRefPtr(hkcdPlanarGeometryPolygonCollection *);
 template hkRefPtr<hkcdPlanarGeometryPolygonCollection>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, hkContainerHeapAllocator>::~hkArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, hkContainerHeapAllocator>();
-template hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::~hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>();
-template hkArray<hkIntVector, hkContainerHeapAllocator>::~hkArray<hkIntVector, hkContainerHeapAllocator>();
-template hkArray<hkVector4d, hkContainerHeapAllocator>::~hkArray<hkVector4d, hkContainerHeapAllocator>();
-template hkArray<hkcdPlanarGeometryPredicates::Orientation, hkContainerHeapAllocator>::~hkArray<hkcdPlanarGeometryPredicates::Orientation, hkContainerHeapAllocator>();
-template hkArrayBase<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::~hkArrayBase<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>();
-template hkArrayBase<hkFindUniquePositionsUtil::Entry>::~hkArrayBase<hkFindUniquePositionsUtil::Entry>();
-template hkArrayBase<hkIntVector>::~hkArrayBase<hkIntVector>();
-template hkArrayBase<hkVector4d>::~hkArrayBase<hkVector4d>();
-template hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::~hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>();
-template hkInplaceArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, 128, hkContainerHeapAllocator>::~hkInplaceArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, 128, hkContainerHeapAllocator>();
-template hkInplaceArray<hkcdPlanarGeometryPredicates::Orientation, 128, hkContainerHeapAllocator>::~hkInplaceArray<hkcdPlanarGeometryPredicates::Orientation, 128, hkContainerHeapAllocator>();
-template hkLocalBuffer<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::~hkLocalBuffer<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>();
-template hkLocalBuffer<hkcdPlanarGeometryPredicates::Orientation>::~hkLocalBuffer<hkcdPlanarGeometryPredicates::Orientation>();
-template hkPointerMap<unsigned int, int, hkContainerHeapAllocator>::~hkPointerMap<unsigned int, int, hkContainerHeapAllocator>();
-template hkRefPtr<hkcdPlanarGeometry::VertexStorage>::~hkRefPtr<hkcdPlanarGeometry::VertexStorage>();
+template hkArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkIntVector, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkVector4d, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkcdPlanarGeometryPredicates::Orientation, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::~hkArrayBase();
+template hkArrayBase<hkFindUniquePositionsUtil::Entry>::~hkArrayBase();
+template hkArrayBase<hkIntVector>::~hkArrayBase();
+template hkArrayBase<hkVector4d>::~hkArrayBase();
+template hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::~hkArrayBase();
+template hkInplaceArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, 128, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkInplaceArray<hkcdPlanarGeometryPredicates::Orientation, 128, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkLocalBuffer<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::~hkLocalBuffer();
+template hkLocalBuffer<hkcdPlanarGeometryPredicates::Orientation>::~hkLocalBuffer();
+template hkPointerMap<unsigned int, int, hkContainerHeapAllocator>::~hkPointerMap();
+template hkRefPtr<hkcdPlanarGeometry::VertexStorage>::~hkRefPtr();
 template void * hkcdPlanarGeometryPredicates::OrientationCacheBase<12>::operator new(unsigned __int64);
 template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> & hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::operator=(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>);
 template void hkPadSpu<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *>::operator=(hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *);
@@ -96,7 +103,6 @@ template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::
 template hkcdPlanarGeometryPredicates::Orientation & hkFixedArray<hkcdPlanarGeometryPredicates::Orientation>::operator[](int);
 template hkPadSpu<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *>::operator hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> *() const;
 template hkPadSpu<hkcdPlanarGeometryPredicates::Orientation *>::operator hkcdPlanarGeometryPredicates::Orientation *() const;
-template hkcdPlanarGeometry::VertexStorage * hkRefPtr<hkcdPlanarGeometry::VertexStorage>::operator->() const;
 template bool hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::operator>(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
 template void hkArrayBase<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkFindUniquePositionsUtil::Entry>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -133,6 +139,7 @@ template int hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::getCapacity() con
 template int hkArrayBase<hkIntVector>::getCapacity() const;
 template int hkArrayBase<hkVector4d>::getCapacity() const;
 template int hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::getCapacity() const;
+template struct Emit<unsigned int (hkcdPlanarGeometryPolygonCollection::Polygon::*)() const, &hkcdPlanarGeometryPolygonCollection::Polygon::getMaterialId>;
 template int hkArrayBase<hkVector4d>::getSize() const;
 template hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::invalid();
 template hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::invalid();
@@ -141,6 +148,7 @@ template bool hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollect
 template void hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::pushBack(hkcdPlanarGeometryPrimitives::Plane const &);
 template hkResult hkArray<hkVector4d, hkContainerHeapAllocator>::reserve(int);
 template void hkRefPtr<hkcdPlanarGeometry::VertexStorage>::setAndDontIncrementRefCount(hkcdPlanarGeometry::VertexStorage *);
+template struct Emit<void (hkcdPlanarGeometryPolygonCollection::Polygon::*)(int), &hkcdPlanarGeometryPolygonCollection::Polygon::setMaterialId>;
 template void hkArray<hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkIntVector, hkContainerHeapAllocator>::setSize(int, hkIntVector const &);
 template void hkArray<hkVector4d, hkContainerHeapAllocator>::setSize(int);

@@ -7,7 +7,6 @@ namespace BSScript { class __declspec(dllexport) MemoryPage; }
 #include "bssystem/bstsmartpointer.h"
 
 template BSTSmartPointer<BSScript::MemoryPage, BSTSmartPointerAutoPtr> const & BSTSmartPointer<BSScript::MemoryPage, BSTSmartPointerAutoPtr>::operator=(BSScript::MemoryPage *);
-template bool BSTSmartPointer<BSScript::MemoryPage, BSTSmartPointerAutoPtr>::operator!() const;
 template bool BSTSmartPointer<BSScript::MemoryPage, BSTSmartPointerAutoPtr>::operator==(BSScript::MemoryPage const *) const;
 template bool BSTSmartPointer<BSScript::MemoryPage, BSTSmartPointerAutoPtr>::operator!=(BSScript::MemoryPage const *) const;
 template BSScript::MemoryPage * BSTSmartPointerAutoPtr<BSScript::MemoryPage>::Acquire(BSScript::MemoryPage *&);

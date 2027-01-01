@@ -11,6 +11,6 @@ class __declspec(dllexport) hkbVariableBindingSet;
 
 template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkbVariableBindingSet::Binding::BindingType, signed char>::hkEnum<hkbVariableBindingSet::Binding::BindingType, signed char>();
-template hkEnum<hkClassMember::Type, unsigned char>::hkEnum<hkClassMember::Type, unsigned char>();
-template hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char>::hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char>();
+template hkEnum<hkbVariableBindingSet::Binding::BindingType, signed char>::hkEnum();
+template hkEnum<hkClassMember::Type, unsigned char>::hkEnum();
+template hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char>::hkFlags();

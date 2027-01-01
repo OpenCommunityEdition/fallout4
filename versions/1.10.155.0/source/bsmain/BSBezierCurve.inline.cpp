@@ -7,7 +7,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif
 
-template BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>();
+template BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::BSTArray();
 template BSBezierCurve::Sample & BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSBezierCurve::Sample const & BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator>::AddUninitialized();

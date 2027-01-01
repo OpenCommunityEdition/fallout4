@@ -182,28 +182,5 @@
 "TESRegion_UsesWeather": "?UsesWeather@TESRegion@@QEBA_NPEAVTESWeather@@@Z",
 "TESWeatherList_GetWeatherOfType": "?GetWeatherOfType@TESWeatherList@@QEBAPEAVTESWeather@@I@Z",
 "TESWeatherList_UsesWeather": "?UsesWeather@TESWeatherList@@QEBA_NPEAVTESWeather@@@Z"
-},
-"5": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?TESDataHandler_GetRegionDataManager@f4m_14028c1d0@@YAPEAXPEAUObj@1@@Z": "?GetRegionDataManager@TESDataHandler@@QEAAPEAVTESRegionDataManager@@XZ",
-"BSSimpleList_IsEmpty": "?IsEmpty@?$BSSimpleList@PEAVTESRegionPointList@@@@QEBA_NXZ",
-"BSSimpleList_RemoveHead": "?RemoveHead@?$BSSimpleList@PEAVTESRegionPointList@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
-"BSSimpleList_dtor": "??1?$BSSimpleList@PEAVTESRegionPointList@@@@QEAA@XZ",
-"DAT_142c4b1f4": "__real@ff7fffff",
-"DAT_1436df5a8": "??_R0?AVTESRegionData@@@8",
-"DAT_1436df5d0": "??_R0?AVTESRegionDataWeather@@@8",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"RTDynamicCast": "__RTDynamicCast",
-"TESRegionDataList_Find": "?Find@TESRegionDataList@@QEAAPEAVTESRegionData@@W4REGION_DATA_ID@@@Z",
-"TESRegionPointList_GetMaxY": "?GetMaxY@TESRegionPointList@@QEBAMXZ",
-"TESRegion_GetRegionMaxY": "?GetRegionMaxY@TESRegion@@QEAAMXZ",
-"TESRegion_GetWeatherOfType": "?GetWeatherOfType@TESRegion@@QEBAPEAVTESWeather@@I@Z",
-"TESRegion_UsesWeather": "?UsesWeather@TESRegion@@QEBA_NPEAVTESWeather@@@Z",
-"TESWeatherList_GetWeatherOfType": "?GetWeatherOfType@TESWeatherList@@QEBAPEAVTESWeather@@I@Z",
-"TESWeatherList_UsesWeather": "?UsesWeather@TESWeatherList@@QEBA_NPEAVTESWeather@@@Z"
 }
 }

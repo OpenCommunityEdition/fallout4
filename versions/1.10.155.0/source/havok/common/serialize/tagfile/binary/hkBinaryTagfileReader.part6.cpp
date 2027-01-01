@@ -540,45 +540,6 @@ void Reader_ForwardReferences_op_delete(int64_t argument1)
 }
 }   // namespace f4m_1417e4190
 
-// @f4 0x1417e41c0
-// hkBinaryTagfileReader::operator delete   hkbinarytagfilereader.h:18
-namespace f4m_1417e41d0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-struct hkReferencedObject {
-    uint8_t pad00[0x0a];
-    uint16_t m_memSizeAndFlags;
-};
-
-class hkBinaryTagfileReader {
-public:
-    static void operator delete(void* p, unsigned __int64 nbytes);
-};
-
-// src: PC_PDB_2019 0x1417e41d0
-void hkBinaryTagfileReader::operator delete(void* p, unsigned __int64 nbytes) {
-    hkReferencedObject* obj = static_cast<hkReferencedObject*>(p);
-    if (obj->m_memSizeAndFlags != 0xffff) {
-        nbytes = obj->m_memSizeAndFlags;
-    }
-    hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    router->m_heap->blockFree(p, static_cast<int>(nbytes));
-}
-}   // namespace f4m_1417e41d0
-
 // @f4 0x1417e4390
 // `anonymous namespace'::Reader::ForwardReferences::`scalar deleting destructor'
 namespace f4m_1417e43a0 {
@@ -622,42 +583,6 @@ void* Reader_ForwardReferences_scalar_deleting_destructor(void* object, uint32_t
     return object;
 }
 }   // namespace f4m_1417e43a0
-
-// @f4 0x1417e43e0
-// hkBinaryTagfileReader::`scalar deleting destructor'
-namespace f4m_1417e43f0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1417e43f0(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1417e43f0
 
 // @f4 0x1417e4620
 // `anonymous namespace'::IntReader::_fillBuffer   hkbinarytagfilereader.cpp:63

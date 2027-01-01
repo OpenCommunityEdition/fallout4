@@ -48,7 +48,6 @@
 "21": {
 "??$getIndexOfMaxComponent@$02@hkInt64Vector4@f4m_141fdacb0@@QEBAHXZ": "??$getIndexOfMaxComponent@$02@hkInt64Vector4@@QEBAHXZ",
 "??$horizontalMax@$02@hkInt64Vector4@f4m_141fdacb0@@QEBA_JXZ": "??$horizontalMax@$02@hkInt64Vector4@@QEBA_JXZ",
-"??$quickSortRecursive@VhkIntVector@f4m_141fdae40@@P6AIAEBV12@0@Z@hkAlgorithm@f4m_141fdae40@@YAXPEAVhkIntVector@1@HHP6AIAEBV21@1@Z@Z": "??$quickSortRecursive@VhkIntVector@@P6AIAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HHP6AIAEBV1@1@Z@Z",
 "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb4f0@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb4f0@@@3@V23@@f4m_141fdb4f0@@QEAA@PEAVhkcdConvexCellsCollection@1@PEAVhkcdPlanarGeometry@1@@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@@Z",
 "??_7?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb4f0@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb4f0@@@3@V23@@f4m_141fdb4f0@@6B@": "??_7?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@6B@",
 "??_7hkcdPlanarEntity@f4m_141fdb4f0@@6B@": "??_7hkcdPlanarEntity@@6B@",

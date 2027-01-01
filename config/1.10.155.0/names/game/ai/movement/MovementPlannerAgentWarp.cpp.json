@@ -266,24 +266,5 @@
 "IMovementSetWarp_TypeString": "?TypeString@IMovementSetWarp@@2VBSFixedString@@B",
 "MovementPlannerAgentWarp_dtor": "??1MovementPlannerAgentWarp@@UEAA@XZ",
 "MovementPlannerAgent_dtor": "??1MovementPlannerAgent@@UEAA@XZ"
-},
-"3": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure@Object_140f3edb0@f4m_140f3edb0@@QEBAIXZ": "?QAllowWarpOnConsecutiveFailure@BSPathingActorAttributes@@QEBA_NXZ",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"BSActorPathingMessageQueue_scalar_deleting_destructor": "??_GBSActorPathingMessageQueue@@QEAAPEAXI@Z",
-"BSPathingLocation_dtor": "??1BSPathingLocation@@QEAA@XZ",
-"BSResource_EntryDB_Force": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"DAT_142d48888": "??_7IMovementSetWarp@@6B@",
-"DAT_142d488c8": "??_7MovementPlannerAgentWarp@@6BMovementAgent@@@",
-"DAT_142d48940": "??_7MovementPlannerAgentWarp@@6BIMovementPlannerAgent@@@",
-"DAT_142d48968": "??_7MovementPlannerAgentWarp@@6B@",
-"DAT_143799ed0": "?fWarpRequestActorRadiusSC@?A0x4c790ed2@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"IMovementInterface_dtor": "??1IMovementInterface@@UEAA@XZ",
-"IMovementSetWarp_TypeString": "?TypeString@IMovementSetWarp@@2VBSFixedString@@B",
-"MovementPlannerAgentWarp_dtor": "??1MovementPlannerAgentWarp@@UEAA@XZ",
-"MovementPlannerAgent_dtor": "??1MovementPlannerAgent@@UEAA@XZ"
 }
 }

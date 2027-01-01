@@ -6136,29 +6136,6 @@ void hkTransformd::setIdentity()
 }
 }   // namespace f4m_141f1fac0
 
-// @f4 0x141f1fb00
-// hkcdPlanarGeometryPolygonCollection::Polygon::setMaterialId   hkcdplanargeometrypolygoncollection.inl:18
-namespace f4m_141f1fb10 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-namespace hkcdPlanarGeometryPolygonCollection
-{
-struct Polygon
-{
-    uint32_t m_materialId;
-    uint32_t m_posCellId;
-    uint32_t m_negCellId;
-    uint32_t m_supportId;
-};
-}
-
-void hkcdPlanarGeometryPolygonCollection_Polygon_setMaterialId(hkcdPlanarGeometryPolygonCollection::Polygon* const object, int mtlId)
-{
-    object->m_materialId &= 0xe0000000;
-    object->m_materialId |= mtlId & 0x1fffffff;
-}
-}   // namespace f4m_141f1fb10
-
 // @f4 0x141f204d0
 // hkcdPlanarGeometryPrimitives::Plane::setOpposite   hkcdplanargeometryprimitives.inl:76
 namespace f4m_141f204e0 {

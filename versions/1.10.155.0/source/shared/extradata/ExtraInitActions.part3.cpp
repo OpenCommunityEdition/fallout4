@@ -690,42 +690,6 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140044f50
 
-// @f4 0x1400450a0
-// <lambda_71855aa17081447a3c899923ebc14e69>::operator()   extrainitactions.h:136
-namespace f4m_1400450a0 {
-bool lambda_71855aa1_op_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
-    void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[1])(self, arg);
-    return true;
-}
-}   // namespace f4m_1400450a0
-
-// @f4 0x1400450d0
-// <lambda_6bf93371a3307db5e96e41440222ddd8>::operator()   extrainitactions.h:139
-namespace f4m_1400450d0 {
-bool lambda_6bf93371_op_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
-    void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[2])(self, arg);
-    return true;
-}
-}   // namespace f4m_1400450d0
-
-// @f4 0x140045100
-// <lambda_1cdaeed71a447a8cd94674ff182d89ce>::operator()   extrainitactions.h:150
-namespace f4m_140045100 {
-bool lambda_1cdaeed7_op_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
-    void* arg = *(void**)a;
-    ((void(*)(void*, void*))vt[5])(self, arg);
-    return true;
-}
-}   // namespace f4m_140045100
-
 // @f4 0x140045130
 // <lambda_0d0705f6f07f702c9b3c9fc8c11bbfa0>::operator()   extrainitactions.cpp:56
 namespace f4m_140045130 {
@@ -1127,51 +1091,6 @@ ExtraInitActions* ExtraInitActions::ExtraInitActions_scalar_deleting_destructor(
     return this;
 }
 }   // namespace f4m_140045cb0
-
-// @f4 0x140045d70
-// BSTCreateFactoryManager<unsigned int,InitActionI,16>::Create   bstcreatefactory.h:79
-namespace f4m_140045d70 {
-class BSFixedString;
-class FactoryManager_140045d70;
-
-class FactoryCreator_140045d70
-{
-public:
-    virtual ~FactoryCreator_140045d70();
-    virtual void* Create();
-};
-
-FactoryManager_140045d70* BSTSingletonImplicit_QInstance();
-FactoryCreator_140045d70* BSTFactoryManager_GetFactory(FactoryManager_140045d70* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_140045d70(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_140045d70* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_140045d70
-
-// @f4 0x140046010
-// ExtraInitActions::QEmpty   extrainitactions.h:129
-namespace f4m_140046010 {
-class NiRefObject {
-public:
-    bool ExtraInitActions_QEmpty();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* reference;
-};
-
-bool NiRefObject::ExtraInitActions_QEmpty()
-{
-    return reference == 0;
-}
-}   // namespace f4m_140046010
 
 // @f4 0x1429a2750
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162

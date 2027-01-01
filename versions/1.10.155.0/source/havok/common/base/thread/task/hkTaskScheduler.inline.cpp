@@ -22,12 +22,12 @@ template void hkArrayUtil::destruct<hkTaskScheduler::TaskDepth>(hkTaskScheduler:
 template hkTaskScheduler::TaskDepth * hkAllocateStack<hkTaskScheduler::TaskDepth>(int, char const *);
 template void hkDeallocateStack<hkTaskScheduler::TaskDepth>(hkTaskScheduler::TaskDepth *, int);
 template void hkAlgorithm::quickSort<hkTaskScheduler::TaskDepth, bool (*)(hkTaskScheduler::TaskDepth const &, hkTaskScheduler::TaskDepth const &)>(hkTaskScheduler::TaskDepth *, int, bool (*)(hkTaskScheduler::TaskDepth const &, hkTaskScheduler::TaskDepth const &));
-template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>();
-template hkArrayBase<hkTaskScheduler::TaskDepth>::hkArrayBase<hkTaskScheduler::TaskDepth>();
+template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkTaskScheduler::TaskDepth>::hkArrayBase();
 template hkLocalArray<hkTaskScheduler::TaskDepth>::hkLocalArray(int);
-template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::~hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>();
-template hkArrayBase<hkTaskScheduler::TaskDepth>::~hkArrayBase<hkTaskScheduler::TaskDepth>();
-template hkLocalArray<hkTaskScheduler::TaskDepth>::~hkLocalArray<hkTaskScheduler::TaskDepth>();
+template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkTaskScheduler::TaskDepth>::~hkArrayBase();
+template hkLocalArray<hkTaskScheduler::TaskDepth>::~hkLocalArray();
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::operator[](int);
 template hkTaskGraph::Dependency const & hkArrayBase<hkTaskGraph::Dependency>::operator[](int) const;
 template hkTaskScheduler::TaskDepth & hkArrayBase<hkTaskScheduler::TaskDepth>::operator[](int);

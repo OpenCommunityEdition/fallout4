@@ -460,26 +460,6 @@ void* BSShader_QBSGraphicsTexture(const Holder_142833a00* a_holder)
 }
 }   // namespace f4m_142833a00
 
-// @f4 0x142833a00
-// ImageSpaceTexture::QIsRenderTarget   imagespacetexture.h:80
-namespace f4m_142833a10 {
-// An object with a signed 32-bit value at +0x10.
-struct Signed_142833a10
-{
-	void* unk00;
-	void* unk08;
-	int m_value;  // 10
-
-	int ImageSpaceTexture_QIsRenderTarget();
-};
-
-// Is the value zero or more?
-int Signed_142833a10::ImageSpaceTexture_QIsRenderTarget()
-{
-	return m_value >= 0;
-}
-}   // namespace f4m_142833a10
-
 // @f4 0x142833a10
 // BSShaderUtil::SetW   bsshaderutil.h:241
 namespace f4m_142833a20 {

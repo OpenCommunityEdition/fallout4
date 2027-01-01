@@ -3616,46 +3616,6 @@ void DrawWorld_SetAnyActorsVisible(char v)
 }
 }   // namespace f4m_142857c40
 
-// @f4 0x142857c40
-// <lambda_50bb07ff2cd7c8407c7fae90479f3fa9>::<lambda_50bb07ff2cd7c8407c7fae90479f3fa9>   bsqueuedresourcecollection.h:216
-namespace f4m_142857c50 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_50bb07ff_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_142857c50
-
-// @f4 0x142857c50
-// <lambda_50bb07ff2cd7c8407c7fae90479f3fa9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142857c60 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_50bb07ff_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_142857c60
-
 // @f4 0x142857cd0
 // <lambda_e293999b4f865c40f61b27ebc0ab624d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_142857ce0 {
@@ -5668,18 +5628,6 @@ void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext
 }
 }   // namespace f4m_142859b60
 
-// @f4 0x142b4bfc0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142b4bfd0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4bfd0
-
 // @f4 0x142b4bfd0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142b4bfe0 {
@@ -6364,16 +6312,6 @@ void DrawWorld_init_spUnitBox()
     atexit_f(DrawWorld_destroy_spUnitBox);
 }
 }   // namespace f4m_142b4ca00
-
-// @f4 0x142c09590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142c095a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c095a0
 
 // @f4 0x142c095a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

@@ -928,21 +928,6 @@ void* TESModelTri_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140567420
 
-// @f4 0x1405675b0
-// BGSHeadPart::GetFormEditorID   bgsheadpart.h:184
-namespace f4m_1405675c0 {
-extern const char *BSFixedString_QString(const void *string);
-extern const char DAT_142c4bb83[];
-// src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
-// default.
-const char *GetHeadPartName(const void *part) {
-  const void *name = static_cast<const uint8_t *>(part) + 0x170;
-  if (BSFixedString_QString(name))
-    return BSFixedString_QString(name);
-  return DAT_142c4bb83;
-}
-}   // namespace f4m_1405675c0
-
 // @f4 0x1405678d0
 // BGSHeadPart::SetFormEditorID   bgsheadpart.h:186
 namespace f4m_1405678e0 {

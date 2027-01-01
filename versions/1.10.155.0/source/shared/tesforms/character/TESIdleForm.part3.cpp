@@ -1994,40 +1994,6 @@ size_t FUN_1405a9dd0_Name::TESIdleForm_GetFormEditorIDLength() const
 }
 }   // namespace f4m_1405a9dd0
 
-// @f4 0x1405a9e50
-// TESIdleForm::SetFlag   tesidleform.h:133
-namespace f4m_1405a9e60 {
-// Reasoned: sets or clears flag bits in the byte at 0x2a.
-struct FUN_1405a9e60_Object
-{
-    void TESIdleForm_SetFlag(uint8_t mask, bool on);
-
-    uint8_t unk00[0x2a];
-    uint8_t flags; // 0x2a
-};
-
-void FUN_1405a9e60_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
-{
-    if (on)
-        flags |= mask;
-    else
-        flags &= ~mask;
-}
-}   // namespace f4m_1405a9e60
-
-// @f4 0x1405a9e60
-// TESIdleForm::SetLooseIdle   tesidleform.h:137
-namespace f4m_1405a9e70 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[42] |= 0x1;
-    } else {
-        fields[42] &= ~0x1;
-    }
-}
-}   // namespace f4m_1405a9e70
-
 // @f4 0x1429d5be0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429d5bf0 {

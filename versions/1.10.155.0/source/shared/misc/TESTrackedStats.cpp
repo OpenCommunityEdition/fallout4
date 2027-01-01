@@ -1,6 +1,7 @@
 #include "shared/misc/xgamesetting.h"
 
 namespace TESTrackedEvents {
+
 SettingT<GameSettingCollection> sMiscStatLocationsDiscovered("sMiscStatLocationsDiscovered", "Locations Discovered");
 SettingT<GameSettingCollection> sMiscStatDungeonsCleared("sMiscStatDungeonsCleared", "Locations Cleared");
 SettingT<GameSettingCollection> sMiscStatDaysPassed("sMiscStatDaysPassed", "Days Passed");
@@ -92,4 +93,5 @@ SettingT<GameSettingCollection> sMiscStatMinigameJangles("sMiscStatMinigameJangl
 SettingT<GameSettingCollection> sMiscStatMinigameGrognak("sMiscStatMinigameGrognak", "HSGrognak");
 SettingT<GameSettingCollection> sMiscStatMinigameAutomatron("sMiscStatMinigameAutomatron", "HSAutomatron");
 SettingT<GameSettingCollection> sPlayedFutureRetroHolotape("sPlayedFutureRetroHolotape", "PlayedFutureRetroHolotape");
+
 }  // namespace TESTrackedEvents

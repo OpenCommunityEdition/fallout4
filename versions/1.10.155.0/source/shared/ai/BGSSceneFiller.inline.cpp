@@ -11,14 +11,12 @@ template BSTArrayConstIterator<BGSSceneFillerData>::BSTArrayConstIterator(BGSSce
 template BSTArrayConstIterator<BGSSceneFillerData>::BSTArrayConstIterator(BSTArrayConstIterator<BGSSceneFillerData> const &);
 template BSTArrayIterator<BGSSceneFillerData>::BSTArrayIterator(BGSSceneFillerData *);
 template BSTArrayIterator<BGSSceneFillerData>::BSTArrayIterator(BSTArrayIterator<BGSSceneFillerData> const &);
-template BSTArrayConstIterator<BGSSceneFillerData>::~BSTArrayConstIterator<BGSSceneFillerData>();
-template BSTArrayIterator<BGSSceneFillerData>::~BSTArrayIterator<BGSSceneFillerData>();
+template BSTArrayConstIterator<BGSSceneFillerData>::~BSTArrayConstIterator();
+template BSTArrayIterator<BGSSceneFillerData>::~BSTArrayIterator();
 template BSTArrayIterator<BGSSceneFillerData> const & BSTArrayIterator<BGSSceneFillerData>::operator=(BSTArrayIterator<BGSSceneFillerData> const &);
 template bool BSTArrayConstIterator<BGSSceneFillerData>::operator!=(BSTArrayConstIterator<BGSSceneFillerData> const &) const;
 template BGSSceneFillerData & BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSSceneFillerData const & BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BGSSceneFillerData & BSTArrayIterator<BGSSceneFillerData>::operator*() const;
-template BSTArrayIterator<BGSSceneFillerData> & BSTArrayIterator<BGSSceneFillerData>::operator++();
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

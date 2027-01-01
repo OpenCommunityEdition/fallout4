@@ -6,6 +6,6 @@ class __declspec(dllexport) BSMultiBound;
 #include "bsmain/bsmultiboundshape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template NiPointer<BSMultiBoundShape>::NiPointer<BSMultiBoundShape>();
-template NiPointer<BSMultiBoundShape>::~NiPointer<BSMultiBoundShape>();
+template NiPointer<BSMultiBoundShape>::NiPointer();
+template NiPointer<BSMultiBoundShape>::~NiPointer();
 template bool NiPointer<BSMultiBoundShape>::operator==(NiPointer<BSMultiBoundShape> const &) const;

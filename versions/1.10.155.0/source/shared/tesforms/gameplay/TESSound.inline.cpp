@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESSound.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace TESSoundDefs { struct __declspec(dllexport) RepeaterData; }
+
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/tessound.h"
@@ -9,8 +11,8 @@ template void BSSwap<float>(float &, float &);
 template float && std::move<float &>(float &);
 template ConcreteFormFactory<TESSound, 18>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESSound, 18, 23, 8>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESSound, 18>::~ConcreteFormFactory<TESSound, 18>();
-template ConcreteObjectFormFactory<TESSound, 18, 23, 8>::~ConcreteObjectFormFactory<TESSound, 18, 23, 8>();
+template ConcreteFormFactory<TESSound, 18>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESSound, 18, 23, 8>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<TESSound, 18>::GetFormID() const;
 template char const * ConcreteFormFactory<TESSound, 18>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESSound, 18, 23, 8>::GetObjectCategory() const;

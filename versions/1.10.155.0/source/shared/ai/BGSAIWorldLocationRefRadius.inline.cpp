@@ -7,6 +7,6 @@ class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 #include "shared/ai/bgsaiworldlocationrefradius.h"
 #include "shared/ai/bgstypeditem.h"
 
-template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>();
-template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::~BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>();
+template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::BGSTypedItem();
+template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::~BGSTypedItem();
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::QType() const;

@@ -14,20 +14,27 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template NiPointer<NiAdditionalGeometryData>::NiPointer(NiAdditionalGeometryData *);
 template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiColorA> const &);
-template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor<NiColorA>();
+template NiGeometryData::TConstPtrAccessor<NiColorA>::TConstPtrAccessor();
 template NiGeometryData::TConstPtrAccessor<NiPoint2>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiPoint2> const &);
-template NiGeometryData::TConstPtrAccessor<NiPoint2>::TConstPtrAccessor<NiPoint2>();
+template NiGeometryData::TConstPtrAccessor<NiPoint2>::TConstPtrAccessor();
 template NiGeometryData::TConstPtrAccessor<NiPoint3>::TConstPtrAccessor(NiGeometryData::TConstPtrAllocation<NiPoint3> const &);
-template NiGeometryData::TConstPtrAccessor<NiPoint3>::TConstPtrAccessor<NiPoint3>();
+template NiGeometryData::TConstPtrAccessor<NiPoint3>::TConstPtrAccessor();
 template NiGeometryData::TConstPtrAllocation<NiColorA>::TConstPtrAllocation(NiColorA const *);
 template NiGeometryData::TConstPtrAllocation<NiPoint2>::TConstPtrAllocation(NiPoint2 const *);
 template NiGeometryData::TConstPtrAllocation<NiPoint3>::TConstPtrAllocation(NiPoint3 const *);
 template NiGeometryData::TPtrAllocation<NiColorA>::TPtrAllocation(NiColorA *);
 template NiGeometryData::TPtrAllocation<NiPoint2>::TPtrAllocation(NiPoint2 *);
 template NiGeometryData::TPtrAllocation<NiPoint3>::TPtrAllocation(NiPoint3 *);
-template NiPointer<NiAdditionalGeometryData>::~NiPointer<NiAdditionalGeometryData>();
+template NiPointer<NiAdditionalGeometryData>::~NiPointer();
 template NiPointer<NiAdditionalGeometryData> & NiPointer<NiAdditionalGeometryData>::operator=(NiAdditionalGeometryData *);
 template bool NiGeometryData::TConstPtrAllocation<NiColorA>::operator==(NiGeometryData::TConstPtrAllocation<NiColorA> &) const;
 template bool NiGeometryData::TConstPtrAllocation<NiPoint2>::operator==(NiGeometryData::TConstPtrAllocation<NiPoint2> &) const;
@@ -39,6 +46,6 @@ template NiPointer<NiAdditionalGeometryData>::operator NiAdditionalGeometryData 
 template NiGeometryData::TConstPtrAllocation<NiColorA>::operator bool() const;
 template NiGeometryData::TConstPtrAllocation<NiPoint2>::operator bool() const;
 template NiGeometryData::TConstPtrAllocation<NiPoint3>::operator bool() const;
-template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::operator->() const;
 template NiAdditionalGeometryData * NiPointer<NiAdditionalGeometryData>::Acquire(NiAdditionalGeometryData *);
+template struct Emit<NiGeometryData::TPtrAllocation<NiColorA> (NiGeometryData::*)(unsigned int) const, &NiGeometryData::AllocateColors>;
 template void NiPointer<NiAdditionalGeometryData>::Release(NiAdditionalGeometryData *);

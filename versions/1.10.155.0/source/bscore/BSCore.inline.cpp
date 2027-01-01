@@ -7,23 +7,21 @@ class __declspec(dllexport) BSTGlobalEvent;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
 
-template BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::BSTArrayConstIterator(BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const *);
 template BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::BSTArrayIterator(BSTEventSink<BSTGlobalEvent::KillSDMEvent> **);
-template BSTEventSource<BSTGlobalEvent::KillSDMEvent>::BSTEventSource<BSTGlobalEvent::KillSDMEvent>();
-template BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>();
+template BSTEventSource<BSTGlobalEvent::KillSDMEvent>::BSTEventSource();
+template BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>();
-template BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::~BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>();
-template BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::~BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>();
-template BSTEventSource<BSTGlobalEvent::KillSDMEvent>::~BSTEventSource<BSTGlobalEvent::KillSDMEvent>();
-template BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::BSTSingletonSDMOpStaticBuffer();
+template BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::~BSTArrayIterator();
+template BSTEventSource<BSTGlobalEvent::KillSDMEvent>::~BSTEventSource();
+template BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *> const &) const;
-template BSTEventSink<BSTGlobalEvent::KillSDMEvent> *& BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *> & BSTArrayIterator<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator++();
 template void BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template BSTGlobalEvent * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent>::Destroy(BSTGlobalEvent *);

@@ -26,7 +26,7 @@ template void hkArrayUtil::constructWithArray<hkbGeneratorSyncInfo *>(hkbGenerat
 template void hkMemUtil::memCpy<4>(void *, void const *, int);
 template hkLocalPointerMap<int, int, hkContainerHeapAllocator>::hkLocalPointerMap(int);
 template hkPointerMap<int, int, hkContainerHeapAllocator>::hkPointerMap(hkPointerMap<int, int, hkContainerHeapAllocator>::InternalInitializer);
-template hkLocalPointerMap<int, int, hkContainerHeapAllocator>::~hkLocalPointerMap<int, int, hkContainerHeapAllocator>();
+template hkLocalPointerMap<int, int, hkContainerHeapAllocator>::~hkLocalPointerMap();
 template void hkArrayBase<float>::_append(hkMemoryAllocator &, float const *, int);
 template void hkArrayBase<hkbGenerator *>::_append(hkMemoryAllocator &, hkbGenerator *const *, int);
 template void hkArrayBase<hkbGeneratorSyncInfo *>::_append(hkMemoryAllocator &, hkbGeneratorSyncInfo *const *, int);

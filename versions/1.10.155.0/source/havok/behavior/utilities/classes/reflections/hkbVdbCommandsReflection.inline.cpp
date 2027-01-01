@@ -14,9 +14,9 @@
 template void hkArrayUtil::destruct<hkRefPtr<hkbBehaviorGraph>>(hkRefPtr<hkbBehaviorGraph> *, int, hkTrait::TraitBool<0>);
 template hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkbVariableInfo::VariableType, unsigned char>::hkEnum<hkbVariableInfo::VariableType, unsigned char>();
-template hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::~hkArrayBase<hkRefPtr<hkbBehaviorGraph>>();
+template hkEnum<hkbVariableInfo::VariableType, unsigned char>::hkEnum();
+template hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::~hkArrayBase();
 template void hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::clear();
 template void hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::clearAndDeallocate();

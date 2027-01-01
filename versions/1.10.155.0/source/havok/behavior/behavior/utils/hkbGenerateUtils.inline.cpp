@@ -7,10 +7,10 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkArray<hkbSceneCharacters::SceneCharacterInfo *, hkContainerHeapAllocator>::hkArray<hkbSceneCharacters::SceneCharacterInfo *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>::hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>();
-template hkFixedArray<hkbBehaviorGraph::GenerateWorkingData>::hkFixedArray<hkbBehaviorGraph::GenerateWorkingData>();
-template hkPadSpu<hkbBehaviorGraph::GenerateWorkingData *>::hkPadSpu<hkbBehaviorGraph::GenerateWorkingData *>();
+template hkArray<hkbSceneCharacters::SceneCharacterInfo *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>::hkArrayBase();
+template hkFixedArray<hkbBehaviorGraph::GenerateWorkingData>::hkFixedArray();
+template hkPadSpu<hkbBehaviorGraph::GenerateWorkingData *>::hkPadSpu();
 template void hkPadSpu<hkbBehaviorGraph::GenerateWorkingData *>::operator=(hkbBehaviorGraph::GenerateWorkingData *);
 template hkbSceneCharacters::SceneCharacterInfo *& hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>::operator[](int);
 template hkPadSpu<hkbBehaviorGraph::GenerateWorkingData *>::operator hkbBehaviorGraph::GenerateWorkingData *() const;

@@ -19,12 +19,12 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/menucursor.h"
 #include "bsshader/imagespaceeffecttemporalaa.h"
-#include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/examineconfirmmenu.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
@@ -33,10 +33,12 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
 template unsigned int BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::Add<BGSComponent *, unsigned char>(BGSComponent *, unsigned char);
+template unsigned int BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::Add<BGSInventoryItem *, int>(BGSInventoryItem *, int);
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::Add<TESBoundObject *, unsigned int>(TESBoundObject *, unsigned int);
 template BSUIMessageData * BSBetaDyncast<BSUIMessageData *, IUIMessageData *>(IUIMessageData *);
 template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<TESBoundObject *, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<TESBoundObject *, unsigned int> const &);
 template void BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::ConstructItems<BGSComponent *, unsigned char>(unsigned int, unsigned int, BGSComponent *, unsigned char);
+template void BSTArray<BSTTuple<BGSInventoryItem const *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<BGSInventoryItem *, int>(unsigned int, unsigned int, BGSInventoryItem *, int);
 template void BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<TESBoundObject *, unsigned int>(unsigned int, unsigned int, TESBoundObject *, unsigned int);
 template bool BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::CopyTo<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator> &) const;
 template unsigned int Find<unsigned short, ArrayEqualFunctor<unsigned short, unsigned int>, BSTSmallArrayHeapAllocator<8>, unsigned int>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &, unsigned int const &, unsigned int, ArrayEqualFunctor<unsigned short, unsigned int> const &);
@@ -47,33 +49,33 @@ template TESObjectARMO * BGSDefaultObject::QFormT<TESObjectARMO>() const;
 template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>(BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *);
 template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>(BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>> *);
 template BSTTuple<TESForm *, unsigned int> && std::move<BSTTuple<TESForm *, unsigned int> &>(BSTTuple<TESForm *, unsigned int> &);
-template BSTArray<BGSComponent *, BSTArrayHeapAllocator>::BSTArray<BGSComponent *, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>();
+template BSTArray<BGSComponent *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::BSTArrayConstIterator(BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *const *);
 template BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>>::BSTArrayConstIterator(BSTTuple<BGSComponent *, unsigned char> const *);
 template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> const &);
 template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::BSTArrayIterator(BSTEventSink<ShowingFeaturedItemVaultBoyEvent> **);
 template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::BSTArrayIterator(BSTTuple<BGSComponent *, unsigned char> *);
 template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>>::BSTArrayIterator(BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> const &);
-template BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>();
+template BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::BSTEventSink();
 template BSTTuple<BGSComponent *, unsigned char>::BSTTuple(BGSComponent *const &, unsigned char const &);
 template BSTTuple<BGSComponent *, unsigned char>::BSTTuple(BSTTuple<BGSComponent *, unsigned char> const &);
-template BSTTuple<NiAVObject *, BGSKeyword const *>::BSTTuple<NiAVObject *, BGSKeyword const *>();
+template BSTTuple<NiAVObject *, BGSKeyword const *>::BSTTuple();
 template BSTTuple<TESForm *, unsigned int>::BSTTuple(BSTTuple<TESForm *, unsigned int> &&);
 template BSTTuple<TESForm *, unsigned int>::BSTTuple(BSTTuple<TESForm *, unsigned int> const &);
-template BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>();
-template BSTArray<BGSComponent *, BSTArrayHeapAllocator>::~BSTArray<BGSComponent *, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::~BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>();
-template BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>>::~BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>>();
-template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::~BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>();
-template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::~BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>();
-template BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>();
-template BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::~BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>();
+template BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSource();
+template BSTArray<BGSComponent *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<NiAVObject *, BGSKeyword const *>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::~BSTArrayIterator();
+template BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink();
+template BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::~BSTValueEventSource();
 template BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> const & BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>>::operator=(BSTArrayIterator<BSTTuple<TESBoundObject *, unsigned int>> const &);
 template bool BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSComponent *, unsigned char>> const &) const;
@@ -81,11 +83,6 @@ template BSTTuple<BGSComponent *, unsigned char> & BSTArray<BSTTuple<BGSComponen
 template BSTTuple<TESBoundObject *, unsigned int> & BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTTuple<TESForm *, unsigned int> & BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<TESForm *, unsigned int> const & BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *& BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator*() const;
-template BSTTuple<BGSComponent *, unsigned char> & BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::operator*() const;
-template TBO_InstanceData & BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *> & BSTArrayIterator<BSTEventSink<ShowingFeaturedItemVaultBoyEvent> *>::operator++();
-template BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>> & BSTArrayIterator<BSTTuple<BGSComponent *, unsigned char>>::operator++();
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add(BSTTuple<TESBoundObject *, unsigned int> const &);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<TESForm *, unsigned int> &&);
 template unsigned int BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator>::AddUninitialized();

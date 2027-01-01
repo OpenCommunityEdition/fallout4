@@ -848,99 +848,6 @@ const Scaleform::Ptr<Scaleform::GFx::CharacterHandle>& Scaleform::Ptr<Scaleform:
 }
 }   // namespace f4m_1421e4130
 
-// @f4 0x1421e4350
-// Scaleform::GFx::LogBase<Scaleform::GFx::DisplayObjectBase>::`scalar deleting destructor'
-namespace f4m_1421e4360 {
-void op_delete(void *object);
-
-extern void *DAT_142ec9ab0;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *GFx_LogBase_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142ec9ab0;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_1421e4360
-
-// @f4 0x1421e4380
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountWeakSupportImpl,322>::`scalar deleting destructor'
-namespace f4m_1421e4390 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountWeakSupportImpl_dtor(void*, int);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountWeakSupportImpl_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421e4390
-
-// @f4 0x1421e43c0
-// Scaleform::RefCountBaseWeakSupport<Scaleform::GFx::DisplayObjectBase,322>::`scalar deleting destructor'
-namespace f4m_1421e43d0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountWeakSupportImpl_dtor(void*, int);
-
-void* Scaleform_RefCountBaseWeakSupport_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountWeakSupportImpl_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421e43d0
-
 // @f4 0x1421e4400
 // Scaleform::GFx::DisplayObject::`scalar deleting destructor'
 namespace f4m_1421e4410 {
@@ -4493,24 +4400,6 @@ bool DisplayObjectBase::GetViewMatrix3D(Render::Matrix3x4<float>* m, bool bInher
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1421e6740
-
-// @f4 0x1421e6800
-// Scaleform::GFx::MovieImpl::GetVisibleFrameRectInTwips   gfx_playerimpl.h:757
-namespace f4m_1421e6810 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xf0];
-    unsigned char mf0; // +0xf0
-};
-
-
-void* GFx_MovieImpl_GetVisibleFrameRectInTwips(Object* apArg1)
-{
-    return &apArg1->mf0;
-}
-}   // namespace f4m_1421e6810
 
 // @f4 0x1421e68e0
 // Scaleform::GFx::DisplayObjectBase::GetWorldCxform   gfx_displayobject.cpp:661

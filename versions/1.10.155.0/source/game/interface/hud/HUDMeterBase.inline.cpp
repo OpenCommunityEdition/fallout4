@@ -6,10 +6,10 @@
 #include "bssystem/bsfixedstring.h"
 
 template std::default_delete<BSGFxShaderFXTarget> && std::forward<std::default_delete<BSGFxShaderFXTarget>>(std::default_delete<BSGFxShaderFXTarget> &);
-template BSTOptional<BSFixedStringCS>::BSTOptional<BSFixedStringCS>();
+template BSTOptional<BSFixedStringCS>::BSTOptional();
 template std::_Unique_ptr_base<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>, 1>::_Unique_ptr_base(BSGFxShaderFXTarget *, std::default_delete<BSGFxShaderFXTarget>);
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::unique_ptr(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &&);
-template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>();
+template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::unique_ptr();
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> & std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::operator=(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &&);
 template void BSTOptional<BSFixedStringCS>::Create(BSFixedStringCS const &);
 template bool BSTOptional<BSFixedStringCS>::IsEqualValue(BSFixedStringCS const &) const;

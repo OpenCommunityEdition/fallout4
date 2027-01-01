@@ -2850,55 +2850,6 @@ struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned
 void Map::NiTMapBase_GetNext(Node** entry,unsigned* key,unsigned* value){unsigned index;Node* current=*entry;*key=current->GetKey();*value=current->value;if(current->next){*entry=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*entry=current;return;}}*entry=0;}}
 }   // namespace f4m_14013eb60
 
-// @f4 0x14013ec00
-// NiControllerManager::GetSequenceByName   nicontrollermanager.inl:23
-namespace f4m_14013ec10 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct Entry_14013ec10 { uint64_t key; void* value; Entry_14013ec10* next; };
-
-struct Table_14013ec10 {
-    uint8_t pad0[0x4];
-    uint32_t capacity;
-    uint8_t pad8[0x8];
-    Entry_14013ec10* sentinel;
-    uint8_t pad18[0x8];
-    Entry_14013ec10* entries;
-
-    __forceinline Entry_14013ec10* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        Entry_14013ec10* result = 0;
-        if (entries) {
-            Entry_14013ec10* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_14013ec10 {
-    uint8_t pad0[0x78];
-    Table_14013ec10 table;
-};
-
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue_14013ec10(Owner_14013ec10* table, const uint64_t& key)
-{
-    void* value = 0;
-    Entry_14013ec10* e = table->table.find(key);
-    if (e)
-        value = e->value;
-    return value;
-}
-}   // namespace f4m_14013ec10
-
 // @f4 0x14013ed00
 // NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::IsKeysEqual   nitmapbase.inl:181
 namespace f4m_14013ed10 {

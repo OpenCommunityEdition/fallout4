@@ -1035,7 +1035,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1422d7e10@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422d7e50@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422d7e90@@3PEAUObject@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Ptr_ctor@f4m_1422d0be0@@YAPEAUHolder_1422d0be0@1@PEAU21@PEAUSource_1422d0be0@1@@Z": "??$?0VImageBase@Render@Scaleform@@@?$Ptr@VImageBase@Render@Scaleform@@@Scaleform@@QEAA@AEAV01@@Z",
 "?Scaleform_RefCountImplCore_dtor@f4m_1422d69c0@@YAXPEAUObject@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_1422d7e10@@YAXPEAXH@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_1422d1290@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",

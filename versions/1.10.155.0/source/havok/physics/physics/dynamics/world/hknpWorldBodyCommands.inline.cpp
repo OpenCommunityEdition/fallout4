@@ -9,6 +9,7 @@
 #ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
@@ -34,10 +35,10 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<36>();
 template hkArray<hknpBodyId, hkContainerHeapAllocator>::hkArray(hknpBodyId *, int, int);
 template hkArrayBase<hknpBodyId>::hkArrayBase(hknpBodyId *, int, int);
 template hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::hkFlags(unsigned short);
-template hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>();
-template hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>();
+template hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::hkFlags();
+template hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::hkHandle();
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::hkHandle(int);
-template hkInplaceArray<hknpBodyId, 32, hkContainerHeapAllocator>::~hkInplaceArray<hknpBodyId, 32, hkContainerHeapAllocator>();
+template hkInplaceArray<hknpBodyId, 32, hkContainerHeapAllocator>::~hkInplaceArray();
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> & hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::operator=(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>);
 template bool hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::operator!=(hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>) const;
 template bool hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::operator!=(hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>) const;

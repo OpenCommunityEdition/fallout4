@@ -48,7 +48,6 @@
 "?BGSStandardSoundDef_InitItem@f4m_1404c1b70@@YAX_J0@Z": "?InitItem@BGSStandardSoundDef@@UEAAXPEAVTESForm@@@Z",
 "?BGSStandardSoundDef_QBigRumbleSend@f4m_1404c2c60@@YAIPEAUObject@1@@Z": "?QBigRumbleSend@BGSStandardSoundDef@@IEBAEXZ",
 "?BGSStandardSoundDef_QOutputModel@f4m_1404c2c90@@YAPEAXPEAUUnkObject@1@@Z": "?QOutputModel@BGSStandardSoundDef@@QEBAPEBVBGSSoundOutput@@XZ",
-"?BGSStandardSoundDef_QSidechainSend@f4m_1404c2ca0@@YAIPEAUUnkObject@1@@Z": "?QSidechainSend@BGSStandardSoundDef@@IEBAEXZ",
 "?BGSStandardSoundDef_QSmallRumbleSend@f4m_1404c2cb0@@YAIPEBURecord_1404c2cb0@1@@Z": "?QSmallRumbleSend@BGSStandardSoundDef@@IEBAEXZ",
 "?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift@f4m_1404c1f40@@YAIPEAUUnkObject@1@@Z": "?GetFrequencyShift@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBADXZ",
 "?BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance@f4m_1404c1f50@@YAIPEAUUnkObject@1@@Z": "?GetFrequencyVariance@SoundPlaybackCharacteristics@BGSStandardSoundDef@@UEBAEXZ",

@@ -16,11 +16,11 @@ struct __declspec(dllexport) hknpEvent;
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventtype.h"
 
 template void hkArrayUtil::destruct<hknpEventDispatcher::Entry>(hknpEventDispatcher::Entry *, int, hkTrait::TraitBool<0>);
-template hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>();
-template hkArrayBase<hknpEventDispatcher::Entry>::hkArrayBase<hknpEventDispatcher::Entry>();
-template hkEnum<hknpEventType::Enum, unsigned short>::hkEnum<hknpEventType::Enum, unsigned short>();
-template hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::~hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>();
-template hkArrayBase<hknpEventDispatcher::Entry>::~hkArrayBase<hknpEventDispatcher::Entry>();
+template hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpEventDispatcher::Entry>::hkArrayBase();
+template hkEnum<hknpEventType::Enum, unsigned short>::hkEnum();
+template hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hknpEventDispatcher::Entry>::~hkArrayBase();
 template void hkEnum<hknpEventType::Enum, unsigned short>::operator=(hknpEventType::Enum);
 template void hkArrayBase<hknpEventDispatcher::Entry>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hknpEventDispatcher::Entry>::_reserve(hkMemoryAllocator &, int);

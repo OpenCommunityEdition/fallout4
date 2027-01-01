@@ -2035,65 +2035,6 @@ void BSTArray_dtor(void* apArg1)
 }
 }   // namespace f4m_140f5b3a0
 
-// @f4 0x140f5b3c0
-// SpectatorThreatInfo::operator=
-namespace f4m_140f5b3d0 {
-struct FUN_140f5b3d0_RefObject {
-    virtual void Unknown00();
-    virtual void Destroy();
-    volatile long refCount;
-};
-
-struct FUN_140f5b3d0_Record {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t pad;
-    uint64_t d;
-    uint32_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-    uint32_t i;
-    uint32_t j;
-    uint32_t k;
-    uint8_t l;
-    uint8_t m;
-    uint8_t pad2[2];
-    FUN_140f5b3d0_RefObject* object;
-};
-
-// Copy assignment: copies every field and replaces the held reference, releasing the previous object.
-FUN_140f5b3d0_Record* SpectatorThreatInfo_op_assign(FUN_140f5b3d0_Record* record, const FUN_140f5b3d0_Record* other)
-{
-    record->a = other->a;
-    record->b = other->b;
-    record->c = other->c;
-    record->d = other->d;
-    record->e = other->e;
-    record->f = other->f;
-    record->g = other->g;
-    record->h = other->h;
-    record->i = other->i;
-    record->j = other->j;
-    record->k = other->k;
-    record->l = other->l;
-    record->m = other->m;
-    FUN_140f5b3d0_RefObject* previous = record->object;
-    FUN_140f5b3d0_RefObject* incoming = other->object;
-    if (previous != incoming) {
-        if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
-        }
-        record->object = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
-            previous->Destroy();
-        }
-    }
-    return record;
-}
-}   // namespace f4m_140f5b3d0
-
 // @f4 0x140f5b480
 // SpectatorPackage::`scalar deleting destructor'
 namespace f4m_140f5b490 {
@@ -2301,23 +2242,6 @@ extern "C" bool BSTArray_InitialSetup(Array_140f5b7f0* self, uint32_t newSize, u
     return ok;
 }
 }   // namespace f4m_140f5b7f0
-
-// @f4 0x140f5b870
-// BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140f5b880 {
-struct SpectatorThreatInfo;  // SpectatorThreatInfo
-
-// BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>
-struct SpectatorThreatInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SpectatorThreatInfoArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 64  /* sizeof(SpectatorThreatInfo) */);
-}
-}   // namespace f4m_140f5b880
 
 // @f4 0x140f5b8b0
 // BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146

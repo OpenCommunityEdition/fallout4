@@ -6,4 +6,4 @@
 
 template hkRefPtr<hkxMesh>::hkRefPtr(hkxMesh *);
 template hkRefPtr<hkxMesh>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkxMesh>::~hkRefPtr<hkxMesh>();
+template hkRefPtr<hkxMesh>::~hkRefPtr();

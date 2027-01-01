@@ -11,15 +11,13 @@ class __declspec(dllexport) NiBound;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<NiSkinData>::NiPointer(NiSkinData *);
-template NiPointer<NiSkinPartition>::NiPointer<NiSkinPartition>();
-template NiPointer<NiSkinData>::~NiPointer<NiSkinData>();
-template NiPointer<NiSkinPartition>::~NiPointer<NiSkinPartition>();
+template NiPointer<NiSkinPartition>::NiPointer();
+template NiPointer<NiSkinData>::~NiPointer();
+template NiPointer<NiSkinPartition>::~NiPointer();
 template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiPointer<NiSkinData> const &);
 template NiPointer<NiSkinData> & NiPointer<NiSkinData>::operator=(NiSkinData *);
 template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiPointer<NiSkinPartition> const &);
 template NiPointer<NiSkinPartition> & NiPointer<NiSkinPartition>::operator=(NiSkinPartition *);
-template NiSkinData * NiPointer<NiSkinData>::operator->() const;
-template NiSkinPartition * NiPointer<NiSkinPartition>::operator->() const;
 template NiSkinData * NiPointer<NiSkinData>::Acquire(NiSkinData *);
 template NiSkinPartition * NiPointer<NiSkinPartition>::Acquire(NiSkinPartition *);
 template void NiPointer<NiSkinData>::Release(NiSkinData *);

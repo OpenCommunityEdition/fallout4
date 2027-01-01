@@ -8,9 +8,9 @@ class __declspec(dllexport) ArchiveManager;
 
 template unsigned int BSTArray<char const *, BSTArrayHeapAllocator>::Add<char *>(char *);
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char *>(unsigned int, unsigned int, char *);
-template BSTArray<char const *, BSTArrayHeapAllocator>::BSTArray<char const *, BSTArrayHeapAllocator>();
-template BSSimpleList<char const *>::~BSSimpleList<char const *>();
-template BSTArray<char const *, BSTArrayHeapAllocator>::~BSTArray<char const *, BSTArrayHeapAllocator>();
+template BSTArray<char const *, BSTArrayHeapAllocator>::BSTArray();
+template BSSimpleList<char const *>::~BSSimpleList();
+template BSTArray<char const *, BSTArrayHeapAllocator>::~BSTArray();
 template char const *& BSTArray<char const *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<char const *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<char const *, BSTArrayHeapAllocator>::Clear(bool);

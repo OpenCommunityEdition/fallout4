@@ -15,9 +15,9 @@ class __declspec(dllexport) hkbEventQueue;
 
 template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkbDockingTarget>::hkRefPtr(hkbDockingTarget *);
-template hkRefPtr<hkbRagdollInterface>::hkRefPtr<hkbRagdollInterface>();
-template hkRefPtr<hkbDockingTarget>::~hkRefPtr<hkbDockingTarget>();
-template hkRefPtr<hkbRagdollInterface>::~hkRefPtr<hkbRagdollInterface>();
+template hkRefPtr<hkbRagdollInterface>::hkRefPtr();
+template hkRefPtr<hkbDockingTarget>::~hkRefPtr();
+template hkRefPtr<hkbRagdollInterface>::~hkRefPtr();
 template void hkRefPtr<hkbAnimationBindingSet>::operator=(hkbAnimationBindingSet *);
 template void hkRefPtr<hkbRagdollInterface>::operator=(hkbRagdollInterface *);
 template hkbWorldListener *const & hkArrayBase<hkbWorldListener *>::operator[](int) const;

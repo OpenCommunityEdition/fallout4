@@ -3,4 +3,4 @@
 #include "havok/source/behavior/behavior/utils/hkbblendcurveutils.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hkbBlendCurveUtils::BlendCurve, signed char>::hkEnum<hkbBlendCurveUtils::BlendCurve, signed char>();
+template hkEnum<hkbBlendCurveUtils::BlendCurve, signed char>::hkEnum();

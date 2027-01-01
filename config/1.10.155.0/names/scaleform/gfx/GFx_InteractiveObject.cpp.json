@@ -30,7 +30,6 @@
 "?GFx_DisplayObject_dtor@f4m_142203e10@@YAXPEAX@Z": "??1DisplayObject@GFx@Scaleform@@UEAA@XZ",
 "?GFx_DisplayObject_dtor@f4m_142203ed0@@YAXPEAX@Z": "??1DisplayObject@GFx@Scaleform@@UEAA@XZ",
 "?GFx_InteractiveObject_AddToPlayList@f4m_1422040a0@@YAXPEAUThing@1@@Z": "?AddToPlayList@InteractiveObject@GFx@Scaleform@@QEAAXXZ",
-"?GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag@f4m_1422040f0@@YAXPEAX@Z": "?ClearMarkToRemoveFromOptimizedPlayListFlag@InteractiveObject@GFx@Scaleform@@QEAAXXZ",
 "?GFx_InteractiveObject_CloneInternalData@f4m_142204100@@YAXPEAUOwner_142204100@1@PEAUOther_142204100@1@@Z": "?CloneInternalData@InteractiveObject@GFx@Scaleform@@UEAAXPEBV123@@Z",
 "?GFx_InteractiveObject_CreateRenderNode@f4m_142204260@@YAPEA_J_KPEA_JPEA_K@Z": "?CreateRenderNode@InteractiveObject@GFx@Scaleform@@MEBA?AV?$Ptr@VTreeNode@Render@Scaleform@@@3@AEAVContext@ContextImpl@Render@3@@Z",
 "?GFx_InteractiveObject_GetCursorType@f4m_142204570@@YAIQEBUInteractiveObject@GFx@Scaleform@1@@Z": "?GetCursorType@InteractiveObject@GFx@Scaleform@@UEBAIXZ",
@@ -79,7 +78,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_142204920@@3PEAUObject5@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?SetCxform@DisplayObjectBase@GFx@Scaleform@f4m_142204150@@QEAAXAEBVCxform@Render@34@@Z": "?SetCxform@DisplayObjectBase@GFx@Scaleform@@QEAAXAEBVCxform@Render@3@@Z",
 "?SetGeomData@DisplayObjectBase@GFx@Scaleform@f4m_142204150@@QEAAXAEBUGeomDataType@1234@@Z": "?SetGeomData@DisplayObjectBase@GFx@Scaleform@@QEAAXAEBUGeomDataType@123@@Z",
-"?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@f4m_142204ca0@@IEAAXXZ": "?SetInteractiveObjectFlag@DisplayObjectBase@GFx@Scaleform@@IEAAXXZ",
 "?TreeNode_NodeData_ctor@f4m_142204260@@YAX_K0@Z": "??0NodeData@TreeNode@Render@Scaleform@@QEAA@W4EntryType@EntryData@ContextImpl@23@@Z",
 "?init_Identity@f4m_142b1b040@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''"
 }

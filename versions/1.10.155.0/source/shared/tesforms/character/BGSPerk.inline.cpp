@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPerk.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace PerkAdded { struct __declspec(dllexport) Event; }
 class __declspec(dllexport) BGSPerkEntry;
 class __declspec(dllexport) TESConditionItem;
 class __declspec(dllexport) TESCondition;
@@ -35,32 +36,28 @@ template bool IsInArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator,
 template bool RemoveFirstEqual<BGSPerkEntry *, ArrayEqualFunctor<BGSPerkEntry *, BGSPerkEntry *>, BSTArrayHeapAllocator, BGSPerkEntry *>(BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator> &, BGSPerkEntry *const &, ArrayEqualFunctor<BGSPerkEntry *, BGSPerkEntry *> const &);
 template bool RemoveFirstEqual<BGSPerkEntry *, BSTArrayHeapAllocator, BGSPerkEntry *>(BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator> &, BGSPerkEntry *const &);
 template unsigned int SortedInsert<BGSPerkEntry *, int (BGSPerkEntry *, BGSPerkEntry *), BSTArrayHeapAllocator>(BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator> &, BGSPerkEntry *const &, int (&)(BGSPerkEntry *, BGSPerkEntry *));
-template BSContainer::ArrayElementDeleter<BGSPerkEntry>::ArrayElementDeleter<BGSPerkEntry>();
-template BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>();
+template BSContainer::ArrayElementDeleter<BGSPerkEntry>::ArrayElementDeleter();
+template BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *>::BSTArrayConstIterator(BSTEventSink<PerkAdded::Event> *const *);
 template BSTArrayConstIterator<BGSPerkEntry *>::BSTArrayConstIterator(BGSPerkEntry *const *);
 template BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::BSTArrayIterator(BSTEventSink<PerkAdded::Event> **);
 template BSTArrayIterator<BGSPerkEntry *>::BSTArrayIterator(BGSPerkEntry **);
-template BSTEventSource<PerkAdded::Event>::BSTEventSource<PerkAdded::Event>();
+template BSTEventSource<PerkAdded::Event>::BSTEventSource();
 template ConcreteFormFactory<BGSPerk, 95>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSPerk, 95, 39, 0>::ConcreteObjectFormFactory(char const *);
-template BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::~BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *>::~BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *>();
-template BSTArrayConstIterator<BGSPerkEntry *>::~BSTArrayConstIterator<BGSPerkEntry *>();
-template BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::~BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>();
-template BSTArrayIterator<BGSPerkEntry *>::~BSTArrayIterator<BGSPerkEntry *>();
-template ConcreteFormFactory<BGSPerk, 95>::~ConcreteFormFactory<BGSPerk, 95>();
-template ConcreteObjectFormFactory<BGSPerk, 95, 39, 0>::~ConcreteObjectFormFactory<BGSPerk, 95, 39, 0>();
+template BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BGSPerkEntry *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::~BSTArrayIterator();
+template BSTArrayIterator<BGSPerkEntry *>::~BSTArrayIterator();
+template ConcreteFormFactory<BGSPerk, 95>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSPerk, 95, 39, 0>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PerkAdded::Event> *> const &) const;
 template bool BSTArrayConstIterator<BGSPerkEntry *>::operator!=(BSTArrayConstIterator<BGSPerkEntry *> const &) const;
 template BSTEventSink<PerkAdded::Event> *const & BSTArray<BSTEventSink<PerkAdded::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSPerkEntry *const & BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTEventSink<PerkAdded::Event> *& BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::operator*() const;
-template BGSPerkEntry *& BSTArrayIterator<BGSPerkEntry *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<PerkAdded::Event> *> & BSTArrayIterator<BSTEventSink<PerkAdded::Event> *>::operator++();
-template BSTArrayIterator<BGSPerkEntry *> & BSTArrayIterator<BGSPerkEntry *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSPerkEntry>::operator()(BGSPerkEntry *);
 template bool ArrayEqualFunctor<BSTEventSink<PerkAdded::Event> *, BSTEventSink<PerkAdded::Event> *>::operator()(BSTEventSink<PerkAdded::Event> *const &, BSTEventSink<PerkAdded::Event> *const &) const;
 template bool ArrayEqualFunctor<BGSPerkEntry *, BGSPerkEntry *>::operator()(BGSPerkEntry *const &, BGSPerkEntry *const &) const;

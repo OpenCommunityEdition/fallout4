@@ -852,12 +852,6 @@ void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* arg)
 }
 }   // namespace f4m_1406d2ad0
 
-// @f4 0x1406d2ae0
-// <lambda_7b1fdf4f4b85d350a81cd85dcd9718d5>::<lambda_7b1fdf4f4b85d350a81cd85dcd9718d5>   aiprocess.h:1380
-namespace f4m_1406d2af0 {
-void* lambda_7b1fdf4f_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1406d2af0
-
 // @f4 0x1406d2af0
 // <lambda_7b1fdf4f4b85d350a81cd85dcd9718d5>::operator()   aiprocess.h:1380
 namespace f4m_1406d2b00 {

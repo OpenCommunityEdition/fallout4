@@ -10,12 +10,12 @@ namespace Scaleform { namespace Render { namespace RBGenericImpl { class __decls
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/src/render/render_buffergeneric.h"
 
-template Scaleform::List<Scaleform::Render::RBGenericImpl::CacheData, Scaleform::Render::RBGenericImpl::CacheData>::List<Scaleform::Render::RBGenericImpl::CacheData, Scaleform::Render::RBGenericImpl::CacheData>();
+template Scaleform::List<Scaleform::Render::RBGenericImpl::CacheData, Scaleform::Render::RBGenericImpl::CacheData>::List();
 template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::Ptr(Scaleform::Render::DepthStencilSurface &);
-template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::Ptr<Scaleform::Render::DepthStencilSurface>();
-template Scaleform::RefCountBase<Scaleform::Render::RenderBufferManager, 72>::RefCountBase<Scaleform::Render::RenderBufferManager, 72>();
-template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::~Ptr<Scaleform::Render::DepthStencilSurface>();
-template Scaleform::RefCountBase<Scaleform::Render::RenderBufferManager, 72>::~RefCountBase<Scaleform::Render::RenderBufferManager, 72>();
+template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::RenderBufferManager, 72>::RefCountBase();
+template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::~Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::RenderBufferManager, 72>::~RefCountBase();
 template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface> const & Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::operator=(Scaleform::Render::DepthStencilSurface *);
 template Scaleform::Ptr<Scaleform::Render::DepthStencilSurface>::operator Scaleform::Render::DepthStencilSurface *() const;
 template unsigned long Scaleform::Render::Size<unsigned long>::Area() const;

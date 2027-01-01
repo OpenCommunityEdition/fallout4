@@ -6,24 +6,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140266150
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140266160 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140266160
-
 // @f4 0x140266170
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_140266180 {

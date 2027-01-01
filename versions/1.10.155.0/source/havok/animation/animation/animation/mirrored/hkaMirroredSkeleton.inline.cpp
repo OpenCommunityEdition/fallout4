@@ -8,7 +8,7 @@
 
 template short * hkAlignedAllocate<short>(int, int, int);
 template void hkAlignedDeallocate<short>(short *);
-template hkStringMap<char const *, hkContainerHeapAllocator>::hkStringMap<char const *, hkContainerHeapAllocator>();
+template hkStringMap<char const *, hkContainerHeapAllocator>::hkStringMap();
 template hkResult hkArrayBase<unsigned int>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkStringMap<char const *, hkContainerHeapAllocator>::clear();
 template hkResult hkStringMap<char const *, hkContainerHeapAllocator>::get(char const *, char const **) const;

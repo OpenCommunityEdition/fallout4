@@ -7,8 +7,8 @@
 
 template ConcreteFormFactory<BGSMenuIcon, 10>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSMenuIcon, 10>::~ConcreteFormFactory<BGSMenuIcon, 10>();
-template ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>::~ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>();
+template ConcreteFormFactory<BGSMenuIcon, 10>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<BGSMenuIcon, 10>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSMenuIcon, 10>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>::GetObjectCategory() const;

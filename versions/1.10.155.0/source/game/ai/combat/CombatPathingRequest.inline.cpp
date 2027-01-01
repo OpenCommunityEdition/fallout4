@@ -11,32 +11,40 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/bspathingstreamhelper.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::GenericShape>(CombatMathUtilities::GenericShape const &, unsigned short);
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::GenericShape>(CombatMathUtilities::GenericShape const &, unsigned short, CombatFlagsT<char>);
+template bool BSPathingStreamRead::Read<BSNavmeshTriLocation>(BSNavmeshTriLocation &);
 template BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>();
-template BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>();
-template BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>();
-template BSTTuple<unsigned char, unsigned char>::BSTTuple<unsigned char, unsigned char>();
+template BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray();
+template BSTTuple<unsigned char, unsigned char>::BSTTuple();
 template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>::BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>();
-template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>();
+template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::BSTTuple();
 template BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>();
-template BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::~BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>();
-template BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::~BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::~BSTArray();
 template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> & BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> & BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSFastNavmeshTriLocation const & BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSNavmeshEdgeHandle & BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSNavmeshTriLocation & BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSPathingStart const & BSTArrayConstIterator<BSPathingStart>::operator*() const;
-template BSTArrayConstIterator<BSPathingStart> & BSTArrayConstIterator<BSPathingStart>::operator++();
 template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::Clear(bool);
@@ -49,6 +57,7 @@ template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocat
 template void BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<bool (*)(BSPathingStreamRead &, BSNavmeshTriLocation &), &BSPathingStream::Trait<BSNavmeshTriLocation>::Read>;
 template bool BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -66,7 +75,7 @@ template BSNavmeshEdgeHandle && std::move<BSNavmeshEdgeHandle &>(BSNavmeshEdgeHa
 template BSNavmeshTriLocation && std::move<BSNavmeshTriLocation &>(BSNavmeshTriLocation &);
 template BSTTuple<unsigned char, unsigned char>::BSTTuple(unsigned char const &, unsigned char const &);
 template BSTTuple<unsigned char, unsigned char>::BSTTuple(BSTTuple<unsigned char, unsigned char> const &);
-template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>::BSTTuple(BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> const &, BSTTuple<unsigned char, unsigned char> const &);
+template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>::BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>(BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> const &, BSTTuple<unsigned char, unsigned char> const &);
 template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::BSTTuple(BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> const &);
 template BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::BSTTuple(BSNavmeshTriLocation const &, BSNavmeshTriLocation const &);
 template BSTTuple<unsigned char, unsigned char> & BSTTuple<unsigned char, unsigned char>::operator=(BSTTuple<unsigned char, unsigned char> &&);

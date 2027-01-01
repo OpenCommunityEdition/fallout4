@@ -3,4 +3,4 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
 
-template hkDebugOnlyMember<hkBool>::hkDebugOnlyMember<hkBool>();
+template hkDebugOnlyMember<hkBool>::hkDebugOnlyMember();

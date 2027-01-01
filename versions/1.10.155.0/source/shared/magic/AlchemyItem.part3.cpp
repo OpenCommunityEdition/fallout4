@@ -1111,19 +1111,6 @@ void TESForm_LoadEdit(__int64 a0)
 }
 }   // namespace f4m_14006b0d0
 
-// @f4 0x14006b1d0
-// BGSDefaultObjectManager::QDefaultObject   bgsdefaultobjectmanager.h:546
-namespace f4m_14006b1d0 {
-struct SharedEffectResources;
-
-// src: reasoned name; selects a resource from the indexed pointer table.
-void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t index)
-{
-    void* const* entries = reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x20);
-    return entries[index];
-}
-}   // namespace f4m_14006b1d0
-
 // @f4 0x14006b1e0
 // TESForm::QHasCurrents   tesform.h:515
 namespace f4m_14006b1e0 {

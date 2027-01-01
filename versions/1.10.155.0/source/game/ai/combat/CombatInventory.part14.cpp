@@ -7758,14 +7758,6 @@ __int64 CombatInventory_QCombatController(const __int64* value)
 }
 }   // namespace f4m_14104c3a0
 
-// @f4 0x14104c3a0
-// TESRace::QEquipSlotArray   tesrace.h:697
-namespace f4m_14104c3b0 {
-// TESRace_QEquipSlotArray: returns address 0x5d8 into self.
-// src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* TESRace_QEquipSlotArray(void* self) { return (char*)self + 0x5d8; }
-}   // namespace f4m_14104c3b0
-
 // @f4 0x14104c3b0
 // CombatEquippedItem::QEquipTime   combatinventory.h:81
 namespace f4m_14104c3c0 {

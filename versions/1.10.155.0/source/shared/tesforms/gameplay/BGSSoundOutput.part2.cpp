@@ -265,17 +265,3 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
 }
 }
 }   // namespace f4m_1404c0ac0
-
-// @f4 0x1404c17d0
-// BGSSoundOutput::DynamicAttenuationCharacteristics::QUsesFadeInCurve   bgssoundoutput.h:159
-namespace f4m_1404c17e0 {
-uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t arg1)
-{
-    const float value31 = *reinterpret_cast<const float*>(arg1 + 0xc);
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) == value31)) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-}   // namespace f4m_1404c17e0

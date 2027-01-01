@@ -9,8 +9,8 @@
 #ifdef BETAVERSION
 template unsigned int BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::Add<NiTimeController *>(NiTimeController *);
 template void BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::ConstructItems<NiTimeController *>(unsigned int, unsigned int, NiTimeController *);
-template BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>();
+template BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<NiTimeController>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

@@ -2,5 +2,15 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSRegisteredStoryEvent;
 
+#include "bscore/bstarray.h"
 #include "shared/events/bgsstoryeventmanager.h"
+#include "shared/events/bgsstoryeventmember.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<const BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * (BGSRegisteredStoryEvent::*)() const, &BGSRegisteredStoryEvent::QMemberArray>;

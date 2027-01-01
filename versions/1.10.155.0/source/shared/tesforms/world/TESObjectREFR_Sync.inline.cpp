@@ -5,11 +5,11 @@
 #endif
 
 #ifdef BETAVERSION
-template BSStaticStringT<32>::BSStaticStringT<32>();
-template BSStringT<char, 32, FixedLengthMemoryManagementPol>::BSStringT<char, 32, FixedLengthMemoryManagementPol>();
-template FixedLengthMemoryManagementPol<char, 32>::FixedLengthMemoryManagementPol<char, 32>();
-template BSStringT<char, 32, FixedLengthMemoryManagementPol>::~BSStringT<char, 32, FixedLengthMemoryManagementPol>();
-template FixedLengthMemoryManagementPol<char, 32>::~FixedLengthMemoryManagementPol<char, 32>();
+template BSStaticStringT<32>::BSStaticStringT();
+template BSStringT<char, 32, FixedLengthMemoryManagementPol>::BSStringT();
+template FixedLengthMemoryManagementPol<char, 32>::FixedLengthMemoryManagementPol();
+template BSStringT<char, 32, FixedLengthMemoryManagementPol>::~BSStringT();
+template FixedLengthMemoryManagementPol<char, 32>::~FixedLengthMemoryManagementPol();
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 32>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 32, FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void FixedLengthMemoryManagementPol<char, 32>::Deallocate(char *&);

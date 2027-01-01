@@ -12,12 +12,12 @@
 
 template void hkArrayUtil::construct<hkMeshShape const *>(hkMeshShape const **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMeshShape const *>(hkMeshShape const **, int, hkTrait::TraitBool<1>);
-template hkArray<hkMeshShape const *, hkContainerHeapAllocator>::hkArray<hkMeshShape const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshShape const *>::hkArrayBase<hkMeshShape const *>();
+template hkArray<hkMeshShape const *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkMeshShape const *>::hkArrayBase();
 template hkRefPtr<hkMeshShape>::hkRefPtr(hkMeshShape *);
 template hkRefPtr<hkMeshShape>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkArray<hkMeshShape const *, hkContainerHeapAllocator>::~hkArray<hkMeshShape const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshShape const *>::~hkArrayBase<hkMeshShape const *>();
+template hkArray<hkMeshShape const *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkMeshShape const *>::~hkArrayBase();
 template void hkRefPtr<hkMeshShape>::operator=(hkRefPtr<hkMeshShape> const &);
 template void hkRefPtr<hkMeshShape>::operator=(hkMeshShape *);
 template hkBool hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::operator==(hkMeshSection::MeshSectionIndexType) const;

@@ -9,13 +9,13 @@
 #include "bssystem/bstfactory.h"
 
 template IMovementQueryAnimDeltas * IMovementControllerRegisterInterface::GetInterface<IMovementQueryAnimDeltas>();
-template AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>();
+template BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementTweenerAgentTargetPosAndVel, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>::~AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>();
-template BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::~BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>();
+template AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>::Destroy(MovementAgent const *) const;

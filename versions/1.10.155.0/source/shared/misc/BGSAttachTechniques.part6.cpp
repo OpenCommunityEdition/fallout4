@@ -1960,31 +1960,6 @@ void* BGSParticleArrayAttach_scalar_deleting_destructor(void* object, uint32_t f
 }
 }   // namespace f4m_140174650
 
-// @f4 0x1401746a0
-// BSAttachTechniques::BSAttachTechnique::`scalar deleting destructor'
-namespace f4m_1401746b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSAttachTechniques_BSAttachTechnique_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSAttachTechniques_BSAttachTechnique_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSAttachTechniques_BSAttachTechnique_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1401746b0
-
 // @f4 0x140174700
 // BGSParticleArrayAttach::ClearEmitterPolicy::`scalar deleting destructor'
 namespace f4m_140174710 {
@@ -2998,56 +2973,6 @@ void BGSParticleArrayAttach_EmitterPolicy_Reset()
 {
 }
 }   // namespace f4m_140175e70
-
-// @f4 0x140176060
-// BSAttachTechniques::AttachTechniqueInput::SetAttaching   bsattachtechniques.h:56
-namespace f4m_140176070 {
-// addr: 0x140176070
-// src: reasoned
-class RefObj_140176070
-{
-public:
-    virtual ~RefObj_140176070();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
-
-class Holder_140176070
-{
-public:
-    void* unk00;
-    void* unk08;
-    RefObj_140176070* obj;
-};
-
-void BSAttachTechniques_AttachTechniqueInput_SetAttaching(Holder_140176070* self, RefObj_140176070* nextObj)
-{
-    if (nextObj != NULL)
-        _InterlockedIncrement(&nextObj->refCount);
-
-    RefObj_140176070* prevObj = self->obj;
-    if (prevObj != nextObj)
-    {
-        if (nextObj != NULL)
-            _InterlockedIncrement(&nextObj->refCount);
-        self->obj = nextObj;
-        if (prevObj != NULL)
-        {
-            uint32_t newCount = _InterlockedDecrement(&prevObj->refCount);
-            if (newCount == 0)
-                prevObj->DeleteThis();
-        }
-    }
-
-    if (nextObj != NULL)
-    {
-        uint32_t newCount = _InterlockedDecrement(&nextObj->refCount);
-        if (newCount == 0)
-            nextObj->DeleteThis();
-    }
-}
-}   // namespace f4m_140176070
 
 // @f4 0x140176100
 // BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::SetName   bgsattachtechniques.cpp:118

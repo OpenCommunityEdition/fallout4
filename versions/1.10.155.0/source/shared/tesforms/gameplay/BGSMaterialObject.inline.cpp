@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiStream;
 
 #include "bscore/bstarray.h"
+#include "bsmain/bsmaterialobject.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsmaterialobject.h"
@@ -24,16 +26,17 @@ template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructI
 template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiAlphaProperty *>(unsigned int, unsigned int, NiAlphaProperty *);
 template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiShadeProperty *>(unsigned int, unsigned int, NiShadeProperty *);
 template void TESDataHandler::ForEachFormOfType<BGSMaterialObject::PropertyFreeFunc>(ENUM_FORM_ID, BGSMaterialObject::PropertyFreeFunc &);
-template BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>();
+template bool TESFile::GetChunkDataStruct<BSMaterialObject::DIRECTIONAL_DATA>(BSMaterialObject::DIRECTIONAL_DATA &);
+template BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::BSTArray();
 template ConcreteFormFactory<BGSMaterialObject, 130>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::ConcreteObjectFormFactory(char const *);
 template NiPointer<NiProperty>::NiPointer(NiPointer<NiProperty> const &);
 template NiPointer<NiProperty>::NiPointer(NiProperty *);
-template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>();
-template ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory<BGSMaterialObject, 130>();
-template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::~ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>();
-template NiPointer<NiProperty>::~NiPointer<NiProperty>();
+template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::~BSTArray();
+template ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::~ConcreteObjectFormFactory();
+template NiPointer<NiProperty>::~NiPointer();
 template BGSMaterialObject::FILE_DATA & BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::Add(BGSMaterialObject::FILE_DATA const &);
 template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add(NiPointer<NiProperty> const &);

@@ -9,5 +9,5 @@ class __declspec(dllexport) hclOutputConvertOperator;
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>();
+template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum();
 #endif

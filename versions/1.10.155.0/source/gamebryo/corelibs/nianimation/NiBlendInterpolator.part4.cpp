@@ -1497,24 +1497,6 @@ void* NiBlendInterpolator_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141c2b4d0
 
-// @f4 0x141c2b590
-// std::numeric_limits<float>::lowest   limits:1107
-namespace f4m_141c2b5a0 {
-float std_numeric_limits_lowest()
-{
-    return -3.402823466e+38f;
-}
-}   // namespace f4m_141c2b5a0
-
-// @f4 0x141c2b5a0
-// std::numeric_limits<float>::max   limits:1100
-namespace f4m_141c2b5b0 {
-float std_numeric_limits_max()
-{
-    return 3.402823466e+38f;
-}
-}   // namespace f4m_141c2b5b0
-
 // @f4 0x142af0fc0
 // `dynamic initializer for 'NiBlendInterpolator::ms_RTTI''   niblendinterpolator.cpp:22
 namespace f4m_142af0fd0 {

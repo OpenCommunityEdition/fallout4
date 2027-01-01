@@ -6,10 +6,10 @@ class __declspec(dllexport) hkbGeneratorPartitionInfo;
 #include "havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkFixedArray<short>::hkFixedArray<short>();
+template hkFixedArray<short>::hkFixedArray();
 template hkLocalBuffer<short>::hkLocalBuffer(int, char const *);
-template hkPadSpu<short *>::hkPadSpu<short *>();
-template hkLocalBuffer<short>::~hkLocalBuffer<short>();
+template hkPadSpu<short *>::hkPadSpu();
+template hkLocalBuffer<short>::~hkLocalBuffer();
 template void hkPadSpu<short *>::operator=(short *);
 template short & hkFixedArray<short>::operator[](int);
 template hkPadSpu<short *>::operator short *() const;

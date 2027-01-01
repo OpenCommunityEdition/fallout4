@@ -6,6 +6,9 @@
 #endif
 
 #ifdef BETAVERSION
-template BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>();
-template BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::~BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>>>();
+template BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSLOSGenerator, BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>>>();
+template BSTSingletonSDMOpStaticBuffer<BGSLOSGenerator>::~BSTSingletonSDMOpStaticBuffer();
 #endif

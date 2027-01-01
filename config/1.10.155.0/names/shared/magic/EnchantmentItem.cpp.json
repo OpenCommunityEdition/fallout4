@@ -103,18 +103,5 @@
 "MagicFormulas_GetEnchantmentCharge": "?GetEnchantmentCharge@MagicFormulas@@SAMM@Z",
 "MagicItem_GetCost": "?GetCost@MagicItem@@QEBAMPEAVActor@@@Z",
 "MagicItem_RemoveAllEffects": "?RemoveAllEffects@MagicItem@@QEAAXXZ"
-},
-"4": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSStreamer_ScrapAllocator_Allocate@f4m_1400742e0@@YAPEAUKey_1400742e0@1@PEAU21@@Z": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?BSStreamer_ScrapAllocator_Free@f4m_1400742e0@@YAXPEAUKey_1400742e0@1@@Z": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?EnchantmentItem_Data_LoadFrom@f4m_1400742e0@@YAXPEAXPEAUKey_1400742e0@1@@Z": "?LoadFrom@Data@EnchantmentItem@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
-"?TESFile_GetChunkData@Owner_1400742e0@f4m_1400742e0@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?TESFile_GetChunkDataStructStream@Owner_1400742e0@f4m_1400742e0@@QEAA_NPEAX@Z": "??$GetChunkDataStructStream@VData@EnchantmentItem@@@TESFile@@QEAA_NAEAVData@EnchantmentItem@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
-"MagicFormulas_GetEnchantmentCharge": "?GetEnchantmentCharge@MagicFormulas@@SAMM@Z",
-"MagicItem_GetCost": "?GetCost@MagicItem@@QEBAMPEAVActor@@@Z",
-"MagicItem_RemoveAllEffects": "?RemoveAllEffects@MagicItem@@QEAAXXZ"
 }
 }

@@ -11,7 +11,7 @@ class __declspec(dllexport) TESClass;
 
 template BSScrapArray<FollowerDist>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<FollowerDist, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<FollowerDist, BSScrapArrayAllocator>::~BSTArray<FollowerDist, BSScrapArrayAllocator>();
+template BSTArray<FollowerDist, BSScrapArrayAllocator>::~BSTArray();
 template FollowerDist & BSTArray<FollowerDist, BSScrapArrayAllocator>::operator[](unsigned int);
 template void BSTArray<FollowerDist, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<FollowerDist, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

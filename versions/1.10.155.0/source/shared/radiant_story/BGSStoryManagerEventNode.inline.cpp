@@ -9,8 +9,8 @@ class __declspec(dllexport) BGSStoryManagerEventNode;
 
 template ConcreteFormFactory<BGSStoryManagerEventNode, 118>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSStoryManagerEventNode, 118>::~ConcreteFormFactory<BGSStoryManagerEventNode, 118>();
-template ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>::~ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>();
+template ConcreteFormFactory<BGSStoryManagerEventNode, 118>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSStoryManagerEventNode, 118>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSStoryManagerEventNode, 118>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSStoryManagerEventNode, 118>::GetFormName() const;

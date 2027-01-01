@@ -27,17 +27,14 @@ template void NiBinaryStreamLoad<unsigned __int64>(NiBinaryStream &, unsigned __
 template void NiBinaryStreamSave<unsigned __int64>(NiBinaryStream &, unsigned __int64 const *, unsigned int);
 template void NiStreamLoadBinary<unsigned __int64>(NiStream &, unsigned __int64 &);
 template void NiStreamSaveBinary<unsigned __int64>(NiStream &, unsigned __int64 const &);
-template NiPointer<BSSkin::Instance>::NiPointer<BSSkin::Instance>();
-template NiPointer<NiProperty>::NiPointer<NiProperty>();
-template NiPointer<BSSkin::Instance>::~NiPointer<BSSkin::Instance>();
-template BSSkin::Instance * NiPointer<BSSkin::Instance>::operator->() const;
+template NiPointer<BSSkin::Instance>::NiPointer();
+template NiPointer<NiProperty>::NiPointer();
+template NiPointer<BSSkin::Instance>::~NiPointer();
 
 #ifdef BETAVERSION
 template NiPointer<BSSkin::Instance>::NiPointer(BSSkin::Instance *);
 template NiPointer<NiSkinInstance>::NiPointer(NiSkinInstance *);
-template NiPointer<NiSkinInstance>::~NiPointer<NiSkinInstance>();
-template NiSkinInstance * NiPointer<NiSkinInstance>::operator->() const;
-template NiSkinInstance & NiPointer<NiSkinInstance>::operator*() const;
+template NiPointer<NiSkinInstance>::~NiPointer();
 template NiSkinInstance * NiPointer<NiSkinInstance>::Acquire(NiSkinInstance *);
 template void NiPointer<NiSkinInstance>::Release(NiSkinInstance *);
 template BSSkin::Instance * NiPointer<BSSkin::Instance>::getPtr() const;

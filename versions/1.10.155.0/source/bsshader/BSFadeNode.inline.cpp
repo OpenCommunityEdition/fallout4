@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSFadeNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) BSShaderProperty;
@@ -9,20 +10,20 @@ class __declspec(dllexport) BSShaderProperty;
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/niaccumulator.h"
+#endif
 
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::ConstructItems<BSFadeNode::FlattenedGeometryData const &>(unsigned int, unsigned int, BSFadeNode::FlattenedGeometryData const &);
-template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>();
+template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>();
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::BSTArrayIterator(BSFadeNode::FlattenedGeometryData *);
-template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::~BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>();
+template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator>();
-template BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::~BSTArrayIterator<BSFadeNode::FlattenedGeometryData>();
-template BSFadeNode::FlattenedGeometryData & BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::operator*() const;
-template BSGeometry & NiPointer<BSGeometry>::operator*() const;
-template BSTArrayIterator<BSFadeNode::FlattenedGeometryData> & BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::operator++();
+template BSTArrayIterator<BSFadeNode::FlattenedGeometryData>::~BSTArrayIterator();
 template unsigned int BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Add(BSFadeNode::FlattenedGeometryData const &);
 template unsigned int BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Clear(bool);

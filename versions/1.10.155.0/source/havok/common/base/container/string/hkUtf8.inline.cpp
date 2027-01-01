@@ -12,8 +12,8 @@ namespace hkUtf8 { class __declspec(dllexport) Iterator; }
 
 template void hkArrayUtil::constructWithCopy<wchar_t>(wchar_t *, int, wchar_t const &, hkTrait::TraitBool<0>);
 template wchar_t const * hkAddByteOffsetConst<wchar_t>(wchar_t const *, __int64);
-template hkArray<wchar_t, hkContainerTempAllocator>::hkArray<wchar_t, hkContainerTempAllocator>();
-template hkArrayBase<wchar_t>::hkArrayBase<wchar_t>();
+template hkArray<wchar_t, hkContainerTempAllocator>::hkArray();
+template hkArrayBase<wchar_t>::hkArrayBase();
 template void hkArrayBase<wchar_t>::_pushBack(hkMemoryAllocator &, wchar_t const &);
 template hkResult hkArrayBase<wchar_t>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<wchar_t>::popBack(int);

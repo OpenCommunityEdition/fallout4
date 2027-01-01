@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -20,23 +21,22 @@ template hkMeshVertexBuffer ** hkAllocateStack<hkMeshVertexBuffer *>(int, char c
 template void hkDeallocateStack<hkMeshVertexBuffer *>(hkMeshVertexBuffer **, int);
 template void hkReferencedObject::removeReferences<hkMeshVertexBuffer>(hkMeshVertexBuffer const *const *, int, int);
 template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>();
+template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkMeshVertexBuffer *>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkMeshVertexBuffer *>::hkArrayBase<hkMeshVertexBuffer *>();
+template hkArrayBase<hkMeshVertexBuffer *>::hkArrayBase();
 template hkLocalArray<hkMeshVertexBuffer *>::hkLocalArray(int);
 template hkRefPtr<hkMeshShape const>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkMeshShape const>::hkRefPtr<hkMeshShape const>();
+template hkRefPtr<hkMeshShape const>::hkRefPtr();
 template hkRefPtr<hkIndexedTransformSet>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkIndexedTransformSet>::hkRefPtr<hkIndexedTransformSet>();
-template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::~hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshVertexBuffer *>::~hkArrayBase<hkMeshVertexBuffer *>();
-template hkLocalArray<hkMeshVertexBuffer *>::~hkLocalArray<hkMeshVertexBuffer *>();
-template hkRefPtr<hkMeshShape const>::~hkRefPtr<hkMeshShape const>();
-template hkRefPtr<hkIndexedTransformSet>::~hkRefPtr<hkIndexedTransformSet>();
+template hkRefPtr<hkIndexedTransformSet>::hkRefPtr();
+template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkMeshVertexBuffer *>::~hkArrayBase();
+template hkLocalArray<hkMeshVertexBuffer *>::~hkLocalArray();
+template hkRefPtr<hkMeshShape const>::~hkRefPtr();
+template hkRefPtr<hkIndexedTransformSet>::~hkRefPtr();
 template void hkRefPtr<hkMeshShape const>::operator=(hkMeshShape const *);
 template void hkRefPtr<hkIndexedTransformSet>::operator=(hkIndexedTransformSet *);
 template hkMeshVertexBuffer *& hkArrayBase<hkMeshVertexBuffer *>::operator[](int);
-template hkIndexedTransformSet * hkRefPtr<hkIndexedTransformSet>::operator->() const;
 template void hkArrayBase<hkMeshVertexBuffer *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMeshVertexBuffer *>::_pushBack(hkMemoryAllocator &, hkMeshVertexBuffer *const &);
 template hkResult hkArrayBase<hkMeshVertexBuffer *>::_reserve(hkMemoryAllocator &, int);

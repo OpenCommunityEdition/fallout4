@@ -25,12 +25,12 @@ template void hkArrayUtil::constructWithCopy<hclUpdateSomeVertexFramesOperator::
 template void hkArrayUtil::destruct<hkArray<unsigned int, hkContainerHeapAllocator>>(hkArray<unsigned int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hclUpdateSomeVertexFramesOperator::Triangle const * hkAddByteOffsetConst<hclUpdateSomeVertexFramesOperator::Triangle>(hclUpdateSomeVertexFramesOperator::Triangle const *, __int64);
 template void hkAlgorithm::quickSort<unsigned int, bool (*)(unsigned int const &, unsigned int const &)>(unsigned int *, int, bool (*)(unsigned int const &, unsigned int const &));
-template hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>::hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>();
-template hkQueue<unsigned int>::hkQueue<unsigned int>();
-template hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>();
-template hkQueue<unsigned int>::~hkQueue<unsigned int>();
+template hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>::hkArrayBase();
+template hkQueue<unsigned int>::hkQueue();
+template hkArray<hkArray<unsigned int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkArray<unsigned int, hkContainerHeapAllocator>>::~hkArrayBase();
+template hkQueue<unsigned int>::~hkQueue();
 template void hkArrayBase<unsigned int>::operator delete(void *, unsigned __int64);
 template hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator> & hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator>::operator=(hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator> const &);
 template hkArray<hkBool, hkContainerHeapAllocator> & hkArray<hkBool, hkContainerHeapAllocator>::operator=(hkArray<hkBool, hkContainerHeapAllocator> const &);

@@ -8,13 +8,13 @@ class __declspec(dllexport) PathingRequestFlyAction;
 #include "bssystem/bstfactory.h"
 #include "shared/pathfinding/searches/pathingrequestflyaction.h"
 
-template AutoRegisterCreator<PathingRequestFlyAction, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterCreator<PathingRequestFlyAction, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestFlyAction, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyAction, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
-template BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>();
+template BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::BSTDerivedCreator();
 template AutoRegisterCreator<PathingRequestFlyAction, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestFlyAction, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyAction, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyAction, BSPathingRequest, 64>();
-template BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::~BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>();
+template AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyAction, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
+template BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::~BSTDerivedCreator();
 template BSPathingRequest * BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::Create() const;
 template void BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

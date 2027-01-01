@@ -1000,30 +1000,6 @@ void Object_140c5bf40::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
 }
 }   // namespace f4m_140c5bf40
 
-// @f4 0x140c5bf40
-// DetectionCollector::QFlag   detectionlistener.h:55
-namespace f4m_140c5bf50 {
-struct Record_140c5bf50
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-};
-bool DetectionCollector_QFlag(const Record_140c5bf50* record, unsigned int mask)
-{
-    return (record->unk2c & mask) != 0;
-}
-}   // namespace f4m_140c5bf50
-
 // @f4 0x140c5bf50
 // NiPointer<DisguiseEffect::DetectionChecker>::Release   nismartpointer.h:82
 namespace f4m_140c5bf60 {

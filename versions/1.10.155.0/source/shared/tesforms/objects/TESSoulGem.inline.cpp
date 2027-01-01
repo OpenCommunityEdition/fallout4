@@ -10,8 +10,8 @@ template bool TESForm::InitItemT<TESSoulGem>(TESSoulGem *&, unsigned int &, TESF
 template bool TESForm::InitItemTT<TESSoulGem, TESForm::DefaultFormIDResolver<TESSoulGem>>(TESSoulGem *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<TESSoulGem, 54>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESSoulGem, 54>::~ConcreteFormFactory<TESSoulGem, 54>();
-template ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::~ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>();
+template ConcreteFormFactory<TESSoulGem, 54>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::~ConcreteObjectFormFactory();
 template TESSoulGem * TESForm::DefaultFormIDResolver<TESSoulGem>::operator()(unsigned int &);
 template TESForm * ConcreteFormFactory<TESSoulGem, 54>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESSoulGem, 54>::GetFormID() const;

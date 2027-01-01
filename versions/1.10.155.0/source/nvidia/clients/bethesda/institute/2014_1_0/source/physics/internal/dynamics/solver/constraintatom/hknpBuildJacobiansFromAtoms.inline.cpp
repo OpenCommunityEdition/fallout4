@@ -8,7 +8,7 @@
 #endif
 
 template void * hkAddByteOffsetCpuPtr<void *>(void *, __int64);
-template hkPadSpu<hkpConstraintQueryStepInfo const *>::hkPadSpu<hkpConstraintQueryStepInfo const *>();
+template hkPadSpu<hkpConstraintQueryStepInfo const *>::hkPadSpu();
 template void hkPadSpu<hkpConstraintQueryStepInfo const *>::operator=(hkpConstraintQueryStepInfo const *);
 template float hkPadSpu<float>::val() const;
 template hkpSolverResults * hkPadSpu<hkpSolverResults *>::val() const;

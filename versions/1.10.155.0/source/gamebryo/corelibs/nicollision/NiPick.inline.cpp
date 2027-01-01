@@ -12,10 +12,10 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>(unsigned int, unsigned int);
 template NiTScrapArray<NiPick::Record *>::NiTScrapArray(unsigned int, unsigned int);
 template NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::~NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>();
-template NiTScrapArray<NiPick::Record *>::~NiTScrapArray<NiPick::Record *>();
+template NiTScrapArray<NiPick::Record *>::~NiTScrapArray();
 template NiPick::Record ** NiTScrapHeapInterface<NiPick::Record *>::Allocate(unsigned int);
 template void NiTScrapHeapInterface<NiPick::Record *>::Deallocate(NiPick::Record **);
 template void NiTScrapHeapInterface<NiPick::Record>::Deallocate(NiPick::Record *);

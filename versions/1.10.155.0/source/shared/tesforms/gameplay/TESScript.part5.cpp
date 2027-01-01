@@ -4419,54 +4419,6 @@ void Script::ClearVariableList()
 }
 }   // namespace f4m_1404e53f0
 
-// @f4 0x1404e5510
-// <lambda_dc9725cb1db3e86b89ee7e83d4cb2494>::operator()   bgsbasealias.h:166
-namespace f4m_1404e5520 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_dc9725cb_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1404e5520
-
-// @f4 0x1404e5540
-// <lambda_dc9725cb1db3e86b89ee7e83d4cb2494>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1404e5550 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_dc9725cb(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1404e5550
-
 // @f4 0x1404e55a0
 // `anonymous namespace'::ClearProfilerTimersFunctor   tesscript.cpp:1956
 namespace f4m_1404e55b0 {
@@ -4918,21 +4870,6 @@ BufferOwner* BufferOwner::ScriptVariable_scalar_deleting_destructor(uint32_t fla
 }
 }   // namespace f4m_1404e6300
 
-// @f4 0x1404e6860
-// ScriptLocals::GetLocalList   tesscript.h:138
-namespace f4m_1404e6870 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* ScriptLocals_GetLocalList(UnkObject* self) {
-    return self->unk18;
-}
-}   // namespace f4m_1404e6870
-
 // @f4 0x1404e6870
 // ScriptLocals::GetLocalList   tesscript.h:139
 namespace f4m_1404e6880 {
@@ -4947,110 +4884,6 @@ void* ScriptLocals_GetLocalList_2(UnkObject* self) {
     return self->unk18;
 }
 }   // namespace f4m_1404e6880
-
-// @f4 0x1404e6900
-// ScriptCompileData::GetReferencedObjectList   tesscriptcompiler.h:146
-namespace f4m_1404e6910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-};
-
-void* ScriptCompileData_GetReferencedObjectList(UnkObject* self) {
-    return &self->unk60;
-}
-}   // namespace f4m_1404e6910
-
-// @f4 0x1404e6910
-// TESQuest::GetScriptProcessingDelay   tesquest.h:378
-namespace f4m_1404e6920 {
-// TESQuest_GetScriptProcessingDelay: returns the float at +0xF0.
-// src: reasoned (name unknown)
-struct Object_1404e6920 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    float    value;  // F0
-
-    float TESQuest_GetScriptProcessingDelay();
-};
-
-float Object_1404e6920::TESQuest_GetScriptProcessingDelay()
-{
-    return value;
-}
-}   // namespace f4m_1404e6920
-
-// @f4 0x1404e6950
-// ScriptCompileData::GetVariableList   tesscriptcompiler.h:150
-namespace f4m_1404e6960 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50;
-};
-
-void* ScriptCompileData_GetVariableList(UnkObject* self) {
-    return &self->unk50;
-}
-}   // namespace f4m_1404e6960
-
-// @f4 0x1404e6a40
-// TESQuest::QStartingEventData   tesquest.h:775
-namespace f4m_1404e6a50 {
-struct Obj {
-    char m_pad_0x0[0x2c8];
-    void* m_value;
-};
-
-void* TESQuest_QStartingEventData(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404e6a50
 
 // @f4 0x1404e6a50
 // BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::Remove   bssimplelist.inl:125

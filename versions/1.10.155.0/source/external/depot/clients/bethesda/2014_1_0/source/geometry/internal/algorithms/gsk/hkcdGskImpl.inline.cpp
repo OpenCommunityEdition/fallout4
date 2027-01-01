@@ -2,6 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkPadSpu<void const *>::hkPadSpu<void const *>();
+template hkPadSpu<void const *>::hkPadSpu();
 template void hkPadSpu<void const *>::operator=(void const *);
 template int & hkPadSpu<int>::ref() const;

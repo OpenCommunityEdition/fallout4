@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> bUseActorAvoidanceSC("bUseActorAvoidance:Pathfinding", true);
 SettingT<INISettingCollection> fMinDistanceMovedSC("fMaxDistanceMoved:Pathfinding", 5.0f);
 SettingT<INISettingCollection> fMaxDistanceMovedSC("fMaxDistanceMoved:Pathfinding", 50.0f);
@@ -10,6 +11,7 @@ SettingT<INISettingCollection> fMaxAvoidanceRadiusSC("fMaxAvoidanceRadius:Pathfi
 SettingT<INISettingCollection> fAvoidanceTimeDeltaSC("fAvoidanceTimeDelta:Pathfinding", 3.0f);
 SettingT<INISettingCollection> iMaxActorsToAvoidSC("iMaxActorsToAvoid:Pathfinding", 10);
 SettingT<INISettingCollection> fMaxTimeBlockedByActorsSC("fMaxTimeBlockedByActors:Pathfinding", 1.0f);
+
 }  // namespace
 
 SettingT<INISettingCollection> fAvoidNodeRadiusAddSC("fAvoidNodeRadiusAdd:Pathfinding", 11.0f);

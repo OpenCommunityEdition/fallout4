@@ -7,8 +7,8 @@ class __declspec(dllexport) NiPoint3A;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<96> *);
-template BSTSmallArrayHeapAllocator<96>::BSTSmallArrayHeapAllocator<96>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>();
+template BSTSmallArrayHeapAllocator<96>::BSTSmallArrayHeapAllocator();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::~BSTArrayAllocatorFunctor();
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::Allocate(unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<96>::Allocate(unsigned int, unsigned int);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::Deallocate() const;

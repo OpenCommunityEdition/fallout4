@@ -8,5 +8,5 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/hknpsurfacevelocity.h"
 
-template hkEnum<hknpSurfaceVelocity::Space, unsigned char>::hkEnum<hknpSurfaceVelocity::Space, unsigned char>();
+template hkEnum<hknpSurfaceVelocity::Space, unsigned char>::hkEnum();
 template hkBool hkEnum<hknpSurfaceVelocity::Space, unsigned char>::operator==(hknpSurfaceVelocity::Space) const;

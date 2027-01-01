@@ -25,8 +25,8 @@ template hkArrayBase<hkbEventPayload *>::hkArrayBase(hkFinishLoadedObjectFlag);
 
 #ifdef BETAVERSION
 template void hkArrayUtil::destruct<hkbEventPayload *>(hkbEventPayload **, int, hkTrait::TraitBool<1>);
-template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::~hkArray<hkbEventPayload *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbEventPayload *>::~hkArrayBase<hkbEventPayload *>();
+template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbEventPayload *>::~hkArrayBase();
 template void hkArrayBase<hkbEventPayload *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbEventPayload *>::clear();
 template void hkArray<hkbEventPayload *, hkContainerHeapAllocator>::clearAndDeallocate();

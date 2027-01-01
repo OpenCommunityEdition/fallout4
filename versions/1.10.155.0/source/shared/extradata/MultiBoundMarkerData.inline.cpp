@@ -25,11 +25,10 @@ template void NiPointer<BSMultiBoundShape>::Release(BSMultiBoundShape *);
 
 #ifdef BETAVERSION
 template NiPointer<NiAlphaProperty>::NiPointer(NiAlphaProperty *);
-template NiTFlags<unsigned short, NiProperty>::NiTFlags<unsigned short, NiProperty>();
-template NiPointer<NiAlphaProperty>::~NiPointer<NiAlphaProperty>();
+template NiTFlags<unsigned short, NiProperty>::NiTFlags();
+template NiPointer<NiAlphaProperty>::~NiPointer();
 template NiTFlags<unsigned short, NiProperty> & NiTFlags<unsigned short, NiProperty>::operator=(unsigned short const &);
 template NiPointer<NiAlphaProperty>::operator NiAlphaProperty *() const;
-template NiAlphaProperty * NiPointer<NiAlphaProperty>::operator->() const;
 template NiAlphaProperty * NiPointer<NiAlphaProperty>::Acquire(NiAlphaProperty *);
 template void NiPointer<NiAlphaProperty>::Release(NiAlphaProperty *);
 template void NiTFlags<unsigned short, NiProperty>::SetBit(bool, unsigned short);

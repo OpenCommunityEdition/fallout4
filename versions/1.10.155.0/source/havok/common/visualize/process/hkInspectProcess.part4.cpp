@@ -642,76 +642,6 @@ void* _FindMemberItem(void* memberPtr, const hkArray<hkUint16>& memberPath, int 
 }
 }   // namespace f4m_141a8e6d0
 
-// @f4 0x141a8e950
-// hkInspectProcess::operator new   hkinspectprocess.h:26
-namespace f4m_141a8e960 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkInspectProcess_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_141a8e960
-
-// @f4 0x141a8e980
-// hkInspectProcess::operator delete   hkinspectprocess.h:26
-namespace f4m_141a8e990 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkInspectProcess_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141a8e990
-
 // @f4 0x141a8ea00
 // hkInspectProcess::`scalar deleting destructor'
 namespace f4m_141a8ea10 {
@@ -747,23 +677,6 @@ hkObj* target_141a8ea10(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141a8ea10
-
-// @f4 0x141a8ec20
-// hkInspectProcess::getProcessTag   hkinspectprocess.h:37
-namespace f4m_141a8ec30 {
-extern "C" int hkInspectProcess_m_tag;
-
-class hkInspectProcess {
-public:
-    virtual int getProcessTag();
-};
-
-// src: PC_PDB_2019 0x141a8ec30
-int hkInspectProcess::getProcessTag()
-{
-    return hkInspectProcess_m_tag;
-}
-}   // namespace f4m_141a8ec30
 
 // @f4 0x141a8ec40
 // hkVisualDebugger::getTrackedObjects   hkvisualdebugger.h:163

@@ -8,5 +8,5 @@ class __declspec(dllexport) hkbModifierGenerator;
 
 template hkRefPtr<hkbModifier>::hkRefPtr(hkRefPtr<hkbModifier> const &);
 template hkRefPtr<hkbModifier>::hkRefPtr(hkbModifier *);
-template hkRefPtr<hkbModifier>::hkRefPtr<hkbModifier>();
+template hkRefPtr<hkbModifier>::hkRefPtr();
 template void hkRefPtr<hkbModifier>::operator=(hkbModifier *);

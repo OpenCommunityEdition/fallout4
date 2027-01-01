@@ -20,37 +20,41 @@ class __declspec(dllexport) BSPathingStart;
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosestgoal.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::ConstructItems<BSPathingLocation const &>(unsigned int, unsigned int, BSPathingLocation const &);
 template bool BSPathingStreamRead::Read<BSTArray<BSPathingLocation, BSTArrayHeapAllocator>>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &);
 template bool BSPathingStreamWrite::Write<BSTArray<BSPathingLocation, BSTArrayHeapAllocator>>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> const &);
-template AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
 template BSScrapArray<BSFastNavmeshEdgeHandle>::BSScrapArray(unsigned int);
 template BSScrapArray<BSFastNavmeshTriLocation>::BSScrapArray(unsigned int);
 template BSScrapArray<BSPathingSolution>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::BSTArray<BSPathingLocation, BSTArrayHeapAllocator>();
+template BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSPathingSolution, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 template BSTArrayConstIterator<BSPathingLocation>::BSTArrayConstIterator(BSPathingLocation const *);
-template BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>();
+template BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::BSTDerivedCreator();
 template BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestClosestGoal *);
 template AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestClosestGoal, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>();
-template BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::~BSTArray<BSPathingLocation, BSTArrayHeapAllocator>();
-template BSTArray<BSPathingSolution, BSScrapArrayAllocator>::~BSTArray<BSPathingSolution, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<BSPathingLocation>::~BSTArrayConstIterator<BSPathingLocation>();
-template BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::~BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>();
-template BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>();
+template AutoRegisterSmartPtrDerivedPathingType<PathingRequestClosestGoal, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
+template BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSPathingSolution, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSPathingLocation>::~BSTArrayConstIterator();
+template BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::~BSTDerivedCreator();
+template BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template bool BSTArrayConstIterator<BSPathingLocation>::operator!=(BSTArrayConstIterator<BSPathingLocation> const &) const;
 template BSPathingLocation & BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPathingLocation const & BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPathingSolution & BSTArray<BSPathingSolution, BSScrapArrayAllocator>::operator[](unsigned int);
-template PathingRequestClosestGoal * BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::operator->() const;
-template BSPathingLocation const & BSTArrayConstIterator<BSPathingLocation>::operator*() const;
-template BSTArrayConstIterator<BSPathingLocation> & BSTArrayConstIterator<BSPathingLocation>::operator++();
 template PathingRequestClosestGoal * BSTSmartPointerIntrusiveRefCount<PathingRequestClosestGoal>::Acquire(PathingRequestClosestGoal *);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(BSPathingLocation const &);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::AddUninitialized();
@@ -64,6 +68,7 @@ template void BSTArray<BSPathingSolution, BSScrapArrayAllocator>::DestructItems(
 template bool BSTArray<BSPathingSolution, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSPathingSolution, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::QAllocSize() const;
+template struct Emit<const BSTArray<BSPathingLocation, BSTArrayHeapAllocator> & (PathingRequestClosestGoal::*)() const, &PathingRequestClosestGoal::QGoals>;
 template bool BSPathingStream::Trait<BSTArray<BSPathingLocation, BSTArrayHeapAllocator>>::Read(BSPathingStreamRead &, BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestClosestGoal>::Release(PathingRequestClosestGoal *);
 template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
@@ -77,5 +82,4 @@ template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BS
 #ifdef BETAVERSION
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
 template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
-template bool BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 #endif

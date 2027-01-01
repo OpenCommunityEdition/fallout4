@@ -89,7 +89,6 @@
 "?BGSTextureSet_GetTexturesFromMaterial@f4m_1404c3460@@YAXXZ": "?GetTexturesFromMaterial@BGSTextureSet@@QEAAXXZ",
 "?BGSTextureSet_InitItemImpl@f4m_1404c3460@@YAXXZ": "?InitItemImpl@BGSTextureSet@@UEAAXXZ",
 "?BGSTextureSet_InitializeData@f4m_1404c2f40@@YAX_J@Z": "?InitializeData@BGSTextureSet@@UEAAXXZ",
-"?BGSTextureSet_SetHasModelSpaceNormalMap@Object_1404c48a0@f4m_1404c48a0@@QEAAX_N@Z": "?SetHasModelSpaceNormalMap@BGSTextureSet@@QEAAX_N@Z",
 "?BGSTextureSet_UnClone3D@f4m_1404c3560@@YAXPEAUForm@1@PEAUReference@1@@Z": "?UnClone3D@BGSTextureSet@@UEAAXPEAVTESObjectREFR@@@Z",
 "?BGSTextureSet_dtor@f4m_1404c2ea0@@YAXPEAUObject@1@@Z": "??1BGSTextureSet@@UEAA@XZ",
 "?BGSTextureSet_dtor@f4m_1404c4630@@YAXPEAX@Z": "??1BGSTextureSet@@UEAA@XZ",

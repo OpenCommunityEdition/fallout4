@@ -8,10 +8,10 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>();
-template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>();
+template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::hkArrayBase();
+template hkArray<hkArray<bool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<bool>::operator delete(void *, unsigned __int64);
 template void hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkArray<bool, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);

@@ -9,7 +9,7 @@
 
 template hkFlags<hknpBodyQuality::FlagsEnum, unsigned short>::hkFlags(unsigned short);
 template hkInplaceArray<unsigned int, 1024, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<unsigned int, 1024, hkContainerHeapAllocator>::~hkInplaceArray<unsigned int, 1024, hkContainerHeapAllocator>();
+template hkInplaceArray<unsigned int, 1024, hkContainerHeapAllocator>::~hkInplaceArray();
 template void hkEnum<hknpCollisionCacheType::Enum, unsigned char>::operator=(hknpCollisionCacheType::Enum);
 template unsigned int hkPadSpu<unsigned int>::operator++(int);
 template void hkPadSpu<unsigned int>::operator+=(unsigned int);

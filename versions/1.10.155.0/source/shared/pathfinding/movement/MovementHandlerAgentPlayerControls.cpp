@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> bDoPlayerControlsPickIdleSC("bDoPlayerControlsPickIdle:Controls", true);
 SettingT<INISettingCollection> fDefaultAngleThresholdSC("fDefaultAngleThreshold:Controls", 60.0f);
 SettingT<INISettingCollection> fDefaultWalkSpeedPercentageThresholdSC("fDefaultWalkSpeedPercentageThreshold:Controls", 0.4f);
@@ -9,4 +10,5 @@ SettingT<INISettingCollection> fLockCooldownFromRunTimeSC("fLockCooldownFromRunT
 SettingT<INISettingCollection> fLockedWalkAccelerationMultSC("fAccelerationDampeningMult:Controls", 1.0f);
 SettingT<INISettingCollection> ThirdPersonAngularAccelerationMultSC("fThirdPersonAngularAccelerationMult:Controls", 1.5f);
 SettingT<INISettingCollection> ThirdPersonTransitionExtraAngularSpeed("fThirdPersonTransitionExtraAngularSpeed", 90.0f);
+
 }  // namespace

@@ -152,10 +152,13 @@ SettingT<GameSettingCollection> iGreaterSoulActorLevel("iGreaterSoulActorLevel",
 SettingT<GameSettingCollection> iGrandSoulActorLevel("iGrandSoulActorLevel", 19);
 SettingT<GameSettingCollection> iMagicGuideWaypoints("iMagicGuideWaypoints", 10);
 SettingT<GameSettingCollection> fMagicGuideSpacing("fMagicGuideSpacing", 500.0f);
+
 SettingT<GameSettingCollection> sMagicGuideNoMarker("sMagicGuideNoMarker",
     "You must have an active quest or have placed a marker on the map.");
+
 SettingT<GameSettingCollection> sMagicGuideNoPath("sMagicGuideNoPath",
     "There's no way to get to the nearest active quest location or map marker.");
+
 SettingT<GameSettingCollection> fVANSButtonHeldThreshold("fVANSButtonHeldThreshold", 0.25f);
 SettingT<GameSettingCollection> fWardAngleForExplosions("fWardAngleForExplosions", 90.0f);
 SettingT<GameSettingCollection> fMagicLesserPowerCooldownTimer("fMagicLesserPowerCooldownTimer", 3.0f);

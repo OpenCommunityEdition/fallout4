@@ -16,9 +16,9 @@ template void hkArrayUtil::destruct<hkxEnum::Item>(hkxEnum::Item *, int, hkTrait
 template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkxEnum::Item>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkxEnum>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray<hkxEnum::Item, hkContainerHeapAllocator>();
-template hkArrayBase<hkxEnum::Item>::~hkArrayBase<hkxEnum::Item>();
-template hkRefPtr<hkxEnum>::~hkRefPtr<hkxEnum>();
+template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkxEnum::Item>::~hkArrayBase();
+template hkRefPtr<hkxEnum>::~hkRefPtr();
 template void hkArrayBase<hkxEnum::Item>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkxEnum::Item>::clear();
 template void hkArray<hkxEnum::Item, hkContainerHeapAllocator>::clearAndDeallocate();

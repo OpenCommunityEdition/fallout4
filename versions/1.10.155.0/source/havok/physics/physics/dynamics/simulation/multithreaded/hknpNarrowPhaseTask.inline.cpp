@@ -6,6 +6,5 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkPadSpu<hknpSolverData *>::operator=(hknpSolverData *);
-template hknpSolverData * hkPadSpu<hknpSolverData *>::operator->() const;
 template hkBlockStreamBase::Range * hkArrayBase<hkBlockStreamBase::Range>::begin();
 template unsigned int & hkPadSpu<unsigned int>::ref() const;

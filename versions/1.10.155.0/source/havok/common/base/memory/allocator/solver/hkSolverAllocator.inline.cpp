@@ -10,7 +10,7 @@ class __declspec(dllexport) hkSolverAllocator;
 template void hkArrayUtil::construct<hkSolverAllocator::Element>(hkSolverAllocator::Element *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkSolverAllocator::Element>(hkSolverAllocator::Element *, int, hkTrait::TraitBool<1>);
 template hkArrayBase<hkSolverAllocator::Element>::hkArrayBase(hkSolverAllocator::Element *, int, int);
-template hkArrayBase<hkSolverAllocator::Element>::~hkArrayBase<hkSolverAllocator::Element>();
+template hkArrayBase<hkSolverAllocator::Element>::~hkArrayBase();
 template hkSolverAllocator::Element & hkArrayBase<hkSolverAllocator::Element>::operator[](int);
 template void hkArrayBase<hkSolverAllocator::Element>::_setData(hkSolverAllocator::Element *, int, int, hkTrait::TraitBool<1>);
 template void hkArrayBase<hkSolverAllocator::Element>::_setDataUnchecked(hkSolverAllocator::Element *, int, int);

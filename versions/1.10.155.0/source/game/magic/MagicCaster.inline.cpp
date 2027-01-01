@@ -11,6 +11,7 @@ class __declspec(dllexport) BGSCastMagicEvent;
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 
 template unsigned int BGSStoryEventManager::AddEvent<BGSCastMagicEvent>(BGSCastMagicEvent const &);

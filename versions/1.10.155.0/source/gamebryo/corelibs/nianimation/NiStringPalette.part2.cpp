@@ -287,66 +287,6 @@ Object* NiStringPalette_ctor(Object* apThis)
 }
 }   // namespace f4m_141c466b0
 
-// @f4 0x141c466d0
-// NiStringPalette::~NiStringPalette   nistringpalette.inl:32
-namespace f4m_141c466e0 {
-uint64_t NiFree(uint64_t);
-
-extern unsigned char DAT_142e23ec8[];
-extern unsigned char DAT_142c4cc38[];
-extern volatile long NiRefObject_ms_uiObjects;
-
-uint64_t NiStringPalette_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e23ec8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    NiFree(value2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4cc38);
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    return reinterpret_cast<uintptr_t>(DAT_142c4cc38);
-}
-}   // namespace f4m_141c466e0
-
-// @f4 0x141c46710
-// NiStringPalette::`scalar deleting destructor'
-namespace f4m_141c46720 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-};
-
-
-extern int DAT_1438cce00;
-extern int NiRefObject_ms_uiObjects;
-extern unsigned char DAT_142c4cc38[];
-extern unsigned char DAT_142e23ec8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree(void*, int);
-
-void* NiStringPalette_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e23ec8;
-    NiFree(apArg1->m10, apArg2);
-    apArg1->m0 = DAT_142c4cc38;
-    _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c46720
-
 // @f4 0x142af1ce0
 // `dynamic initializer for 'NiStringPalette::ms_RTTI''   nistringpalette.cpp:22
 namespace f4m_142af1cf0 {

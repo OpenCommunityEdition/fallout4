@@ -4,7 +4,7 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>();
-template hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>();
+template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::hkArrayBase();
 template hclMoveParticlesOperator::VertexParticlePair const & hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::operator[](int) const;
 template int hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::getSize() const;

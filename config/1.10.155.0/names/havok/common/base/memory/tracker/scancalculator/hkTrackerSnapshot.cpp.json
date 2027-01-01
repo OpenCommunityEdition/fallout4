@@ -15,7 +15,6 @@
 "hkMemoryTracker_s_singleton": "?s_singleton@hkMemoryTracker@@1PEAV1@EA"
 },
 "3": {
-"??$quickSortRecursive@UClassAlloc@hkDefaultMemoryTracker@f4m_141abbf50@@P6AIAEBU123@0@Z@hkAlgorithm@f4m_141abbf50@@YAXPEAUClassAlloc@hkDefaultMemoryTracker@1@HHP6AIAEBU231@1@Z@Z": "??$quickSortRecursive@UClassAlloc@hkDefaultMemoryTracker@@P6AIAEBU12@0@Z@hkAlgorithm@@YAXPEAUClassAlloc@hkDefaultMemoryTracker@@HHP6AIAEBU12@1@Z@Z",
 "??0hkMemorySnapshot@f4m_141abbcd0@@QEAA@PEAVhkMemoryAllocator@1@@Z": "??0hkMemorySnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",
 "??0hkMemorySnapshot@f4m_141abbd30@@QEAA@AEBV01@@Z": "??0hkMemorySnapshot@@QEAA@AEBV0@@Z",
 "??0hkTrackerSnapshot@f4m_141abbcd0@@QEAA@PEAVhkMemoryAllocator@1@@Z": "??0hkTrackerSnapshot@@QEAA@PEAVhkMemoryAllocator@@@Z",

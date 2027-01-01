@@ -11,7 +11,8 @@ class __declspec(dllexport) HUDDataBase;
 #include "scaleform/gfx/gfx_player.h"
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<HUDActorValueMeterBase> *>(BSTFunction<HUDActorValueMeterBase> *);
+template void UsesBSGFXFunctionHandler::AddFunction<HUDActorValueMeterBase>(HUDActorValueMeterBase &, void (HUDActorValueMeterBase::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &, Scaleform::GFx::Value const &);
 template void BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::ConstructItems<BSTFunction<HUDActorValueMeterBase> *>(unsigned int, unsigned int, BSTFunction<HUDActorValueMeterBase> *);
 template BSTFunction<HUDActorValueMeterBase>::BSTFunction(HUDActorValueMeterBase &, void (HUDActorValueMeterBase::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &, Scaleform::GFx::Value const &);
-template BSTFunction<HUDActorValueMeterBase>::~BSTFunction<HUDActorValueMeterBase>();
+template BSTFunction<HUDActorValueMeterBase>::~BSTFunction();
 template void BSTFunction<HUDActorValueMeterBase>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);

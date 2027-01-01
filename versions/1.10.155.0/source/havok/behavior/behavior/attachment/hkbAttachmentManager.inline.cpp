@@ -18,13 +18,13 @@ template void hkArrayUtil::constructWithCopy<hkbAttachmentInstance *>(hkbAttachm
 template void hkArrayUtil::destruct<hkbAttachmentInstance *>(hkbAttachmentInstance **, int, hkTrait::TraitBool<1>);
 template hkbAttachmentInstance ** hkAllocateStack<hkbAttachmentInstance *>(int, char const *);
 template void hkDeallocateStack<hkbAttachmentInstance *>(hkbAttachmentInstance **, int);
-template hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbAttachmentInstance *>::hkArrayBase<hkbAttachmentInstance *>();
+template hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbAttachmentInstance *>::hkArrayBase();
 template hkEnum<hkbConstraintSetup::Type, signed char>::hkEnum(hkbConstraintSetup::Type);
 template hkLocalArray<hkbAttachmentInstance *>::hkLocalArray(int);
-template hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::~hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbAttachmentInstance *>::~hkArrayBase<hkbAttachmentInstance *>();
-template hkLocalArray<hkbAttachmentInstance *>::~hkLocalArray<hkbAttachmentInstance *>();
+template hkArray<hkbAttachmentInstance *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbAttachmentInstance *>::~hkArrayBase();
+template hkLocalArray<hkbAttachmentInstance *>::~hkLocalArray();
 template hkbAttachmentInstance *& hkArrayBase<hkbAttachmentInstance *>::operator[](int);
 template void hkArrayBase<hkbAttachmentInstance *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbAttachmentInstance *>::_pushBack(hkMemoryAllocator &, hkbAttachmentInstance *const &);

@@ -11,24 +11,33 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) OrigScale9P
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_matrix3x4.h"
 #include "scaleform/render/render_meshkey.h"
 #include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_treecachenode.h"
 #include "scaleform/render/renderer2dimpl.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr(Scaleform::Ptr<Scaleform::Render::Bundle> &);
 template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::Ptr(Scaleform::Render::Scale9GridData &);
-template Scaleform::Ptr<Scaleform::Render::MeshBase>::Ptr<Scaleform::Render::MeshBase>();
-template Scaleform::Ptr<Scaleform::Render::MeshKey>::Ptr<Scaleform::Render::MeshKey>();
+template Scaleform::Ptr<Scaleform::Render::MeshBase>::Ptr();
+template Scaleform::Ptr<Scaleform::Render::MeshKey>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::Ptr(Scaleform::Render::PrimitiveFill &);
 template Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2>::RefCountBase(Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2> const &);
-template Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2>::RefCountBase<Scaleform::Render::Scale9GridData, 2>();
-template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::~Ptr<Scaleform::Render::Scale9GridData>();
-template Scaleform::Ptr<Scaleform::Render::Bundle>::~Ptr<Scaleform::Render::Bundle>();
-template Scaleform::Ptr<Scaleform::Render::MeshBase>::~Ptr<Scaleform::Render::MeshBase>();
-template Scaleform::Ptr<Scaleform::Render::MeshKey>::~Ptr<Scaleform::Render::MeshKey>();
-template Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::~Ptr<Scaleform::Render::PrimitiveFill>();
-template Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2>::~RefCountBase<Scaleform::Render::Scale9GridData, 2>();
+template Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2>::RefCountBase();
+template Scaleform::Ptr<Scaleform::Render::Scale9GridData>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::Bundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::MeshBase>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::MeshKey>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::~Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::Scale9GridData, 2>::~RefCountBase();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 68>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
 template Scaleform::Ptr<Scaleform::Render::Scale9GridData> const & Scaleform::Ptr<Scaleform::Render::Scale9GridData>::operator=(Scaleform::Render::Scale9GridData *);
 template Scaleform::Ptr<Scaleform::Render::MeshBase> const & Scaleform::Ptr<Scaleform::Render::MeshBase>::operator=(Scaleform::Render::MeshBase &);
@@ -36,13 +45,11 @@ template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scale
 template Scaleform::Ptr<Scaleform::Render::MeshKey> const & Scaleform::Ptr<Scaleform::Render::MeshKey>::operator=(Scaleform::Render::MeshKey *);
 template Scaleform::Ptr<Scaleform::Render::Bundle>::operator Scaleform::Render::Bundle *() const;
 template Scaleform::Ptr<Scaleform::Render::MeshBase>::operator Scaleform::Render::MeshBase *() const;
-template Scaleform::Render::Bundle * Scaleform::Ptr<Scaleform::Render::Bundle>::operator->() const;
-template Scaleform::Render::MeshBase * Scaleform::Ptr<Scaleform::Render::MeshBase>::operator->() const;
-template Scaleform::Render::MeshKey * Scaleform::Ptr<Scaleform::Render::MeshKey>::operator->() const;
 template void Scaleform::Ptr<Scaleform::Render::Bundle>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::MeshKey>::Clear();
 template float Scaleform::Render::Matrix2x4<float>::GetDeterminant() const;
 template Scaleform::Render::TreeCacheNode * Scaleform::List<Scaleform::Render::TreeCacheNode, Scaleform::Render::TreeCacheNode>::GetFirst();
+template struct Emit<const Scaleform::Render::Matrix3x4<float> & (Scaleform::Render::TransformArgs::*)() const, &Scaleform::Render::TransformArgs::GetMat3DDirect>;
 template Scaleform::Render::Bundle * Scaleform::Ptr<Scaleform::Render::Bundle>::GetPtr() const;
 template Scaleform::Render::MeshBase * Scaleform::Ptr<Scaleform::Render::MeshBase>::GetPtr() const;
 template Scaleform::Render::PrimitiveFill * Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::GetPtr() const;

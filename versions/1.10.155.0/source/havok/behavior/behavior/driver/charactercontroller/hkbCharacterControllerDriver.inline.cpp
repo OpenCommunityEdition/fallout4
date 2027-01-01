@@ -6,9 +6,8 @@ struct __declspec(dllexport) hkbCharacterControllerInstanceSetup;
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkbCharacterController>::hkRefPtr<hkbCharacterController>();
-template hkRefPtr<hkbCharacterController>::~hkRefPtr<hkbCharacterController>();
+template hkRefPtr<hkbCharacterController>::hkRefPtr();
+template hkRefPtr<hkbCharacterController>::~hkRefPtr();
 template void hkRefPtr<hkbCharacterController>::operator=(hkbCharacterController *);
-template hkbCharacterController * hkRefPtr<hkbCharacterController>::operator->() const;
 template void hkRefPtr<hkbCharacterController>::setAndDontIncrementRefCount(hkbCharacterController *);
 template hkbCharacterController * hkRefPtr<hkbCharacterController>::val() const;

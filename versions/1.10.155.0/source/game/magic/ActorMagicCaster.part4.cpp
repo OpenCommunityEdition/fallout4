@@ -17,104 +17,6 @@
 #include "BSTEventSink.h"
 #include <Windows.h>
 
-// @f4 0x140c52300
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140c52310 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140c52310
-
-// @f4 0x140c52320
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_140c52330 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_140c52330
-
-// @f4 0x140c52360
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_140c52370 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140c52370
-
-// @f4 0x140c52370
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c52380 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c52380
-
-// @f4 0x140c523c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c523d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c523d0
-
 // @f4 0x140c52410
 // ActorMagicCaster::ActorMagicCaster   actormagiccaster.cpp:321
 namespace f4m_140c52420 {
@@ -4269,20 +4171,6 @@ bool lambda_07e7c2e4_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140c55300
 
-// @f4 0x140c55370
-// <lambda_30171d0c11fcb1ee5cfaf93995ae056c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c55380 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_30171d0c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c55380
-
 // @f4 0x140c55400
 // <lambda_98a307a30a6acd1c6061a1616221a3bf>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140c55410 {
@@ -4365,62 +4253,6 @@ bool lambda_df640886(void* apArg)
 	return true;
 }
 }   // namespace f4m_140c55500
-
-// @f4 0x140c55540
-// <lambda_631f4358f8ed6531faef90ce912069cd>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c55550 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_631f4358_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c55550
-
-// @f4 0x140c55590
-// <lambda_631f4358f8ed6531faef90ce912069cd>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c555a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_631f4358(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c555a0
 
 // @f4 0x140c55650
 // <lambda_d762b8561530f0a903236764eb7732ae>::operator()   aiprocess.h:1441
@@ -4618,27 +4450,6 @@ int BSTArray_ForEach(EntryArray* array, void** ppValue)
 }
 }   // namespace f4m_140c558d0
 
-// @f4 0x140c559e0
-// BGSLoadGameBuffer::LoadFormID<BGSArtObject>   bgsloadgamebuffer.h:123
-namespace f4m_140c559f0 {
-class BGSArtObject : public TESForm
-{
-public:
-	virtual ~BGSArtObject();
-};
-
-bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
-TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
-
-bool BGSLoadGameBuffer_LoadFormID_2(void* a_stream, BGSArtObject** a_spell)
-{
-	uint32_t formID = 0;
-	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
-	*a_spell = dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(formID));
-	return result;
-}
-}   // namespace f4m_140c559f0
-
 // @f4 0x140c55a60
 // BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>   bsanimationgraphchannel.h:109
 namespace f4m_140c55a70 {
@@ -4687,84 +4498,6 @@ public:
 template BSTAnimationGraphDataChannel<Actor, float, ActorWardHealthChannel>::BSTAnimationGraphDataChannel(
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace f4m_140c55a70
-
-// @f4 0x140c55b80
-// BSAnimationGraphChannel::BSAnimationGraphChannel   bsanimationgraphchannel.h:33
-namespace f4m_140c55b90 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& aRhs);
-
-    const char* pData;   // 0x0
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-
-    unsigned int uiRefCount;   // 0x0
-};
-
-class BSAnimationGraphChannel : public BSIntrusiveRefCounted
-{
-public:
-    BSAnimationGraphChannel(const BSFixedString& arChannelName);
-    virtual ~BSAnimationGraphChannel();
-    virtual void PollChannelUpdateImpl(const bool) = 0;
-    virtual void ResetImpl() = 0;
-
-    const BSFixedString ChannelName;   // 0x10
-    unsigned int iValue;               // 0x18
-};
-
-// src: PC_PDB_2019 0x140c55b90
-BSAnimationGraphChannel::BSAnimationGraphChannel(const BSFixedString& arChannelName)
-    : ChannelName(arChannelName), iValue(0)
-{
-}
-}   // namespace f4m_140c55b90
-
-// @f4 0x140c55bd0
-// RefAttachTechniqueInput::RefAttachTechniqueInput   bgsattachtechniques.h:41
-namespace f4m_140c55be0 {
-// The vtable of the technique input.  src: RTTI (??_7RefAttachTechniqueInput@@6B@)
-extern "C" char DAT_142d2d638[];
-
-// Constructs a fixed string object in place.  src: reasoned name
-extern "C" void BSFixedString_ctor(void* string);
-
-// A technique input object built around a fixed string.  src: reasoned name
-struct RefAttachTechniqueInput {
-    void* vtable;       // +0x00
-    void* link08;       // +0x08
-    void* link10;       // +0x10
-    uint32_t value18;   // +0x18
-    uint32_t pad1c;     // +0x1c
-    void* link20;       // +0x20
-    void* link28;       // +0x28
-    void* link30;       // +0x30
-    uint32_t value38;   // +0x38
-    uint32_t pad3c;     // +0x3c
-    void* name;         // +0x40
-};
-
-// Initialises the input object and its fixed string.  src: reasoned name
-RefAttachTechniqueInput* BuildTechniqueInput(RefAttachTechniqueInput* self)
-{
-    self->link08 = NULL;
-    self->link10 = NULL;
-    self->value18 = 0;
-    self->vtable = DAT_142d2d638;
-    self->link20 = NULL;
-    self->link28 = NULL;
-    self->link30 = NULL;
-    self->value38 = 0;
-    BSFixedString_ctor(&self->name);
-    return self;
-}
-}   // namespace f4m_140c55be0
 
 // @f4 0x140c55c20
 // `anonymous namespace'::ReticuleController::ReticuleController   actormagiccaster.cpp:232
@@ -4825,89 +4558,6 @@ void BSTSmallArray_dtor(SmallArray* array)
     BSTArrayBase_dtor(array);
 }
 }   // namespace f4m_140c55cc0
-
-// @f4 0x140c55d30
-// MagicItemDataCollector::~MagicItemDataCollector   magicutilities.h:94
-namespace f4m_140c55d40 {
-// src: RTTI (MagicItemDataCollector : MagicItemTraversalFunctor). Destructor: frees the collected-data array, then
-// the base part (vtable only).
-
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();                     // ~BSTArrayBase
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();       // ~BSTArrayHeapAllocator
-
-// src: RTTI (MagicItemTraversalFunctor)
-class MagicItemTraversalFunctor
-{
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-
-    char unk08[0x10 - 0x08];
-};
-
-struct DataArray140c55d40
-{
-    ~DataArray140c55d40() throw()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;   // 00
-    BSTArrayBase base;                 // 10
-};
-
-// src: RTTI (MagicItemDataCollector)
-class MagicItemDataCollector : public MagicItemTraversalFunctor
-{
-public:
-    virtual ~MagicItemDataCollector();
-
-    DataArray140c55d40 data;   // 10
-};
-
-MagicItemDataCollector::~MagicItemDataCollector()
-{
-}
-}   // namespace f4m_140c55d40
-
-// @f4 0x140c55d90
-// RefAttachTechniqueInput::~RefAttachTechniqueInput
-namespace f4m_140c55da0 {
-// Both destructors are virtual in the game; declared plainly here because this one does not set the virtual table again.
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* pData;   // 0x0
-};
-
-namespace BSAttachTechniques {
-struct AttachTechniqueInput
-{
-    ~AttachTechniqueInput() throw();
-
-    char pad00[0x20];
-};
-}
-
-struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
-{
-    ~RefAttachTechniqueInput();
-
-    char pad20[0x20];
-    BSFixedString TechniqueSuffix;   // 0x40
-};
-
-// src: PC_PDB_2019 0x140c55da0
-RefAttachTechniqueInput::~RefAttachTechniqueInput()
-{
-}
-}   // namespace f4m_140c55da0
 
 // @f4 0x140c55db0
 // `anonymous namespace'::ReticuleController::~ReticuleController
@@ -5123,151 +4773,6 @@ void* ScalarDeletingDestructor(ActorMagicCaster* object, unsigned int flags)
 }
 }   // namespace f4m_140c55f70
 
-// @f4 0x140c55fc0
-// BSAttachTechniques::AttachTechniqueInput::`scalar deleting destructor'
-namespace f4m_140c55fd0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BSAttachTechniques {
-    struct AttachTechniqueInput;
-}
-
-void BSAttachTechniques_AttachTechniqueInput_dtor(BSAttachTechniques::AttachTechniqueInput* object);  // BSAttachTechniques::AttachTechniqueInput's destructor
-
-// src: RTTI (slot 0 of BSAttachTechniques::AttachTechniqueInput's vtable, .?AUAttachTechniqueInput@BSAttachTechniques@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSAttachTechniques::AttachTechniqueInput* object, unsigned int flags)
-{
-    BSAttachTechniques_AttachTechniqueInput_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c55fd0
-
-// @f4 0x140c56020
-// BSAnimationGraphChannel::`scalar deleting destructor'
-namespace f4m_140c56030 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142d2d850[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*, int);
-
-void* BSAnimationGraphChannel_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d2d850;
-    BSFixedString_dtor(&apArg1->m10, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c56030
-
-// @f4 0x140c56090
-// MagicItemDataCollector::`scalar deleting destructor'
-namespace f4m_140c560a0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    uint8_t pad18[0x8];
-    int m20; // +0x20
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c4fc10[];
-extern unsigned char DAT_142d2d608[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTArrayBase_dtor(void*);
-void* BSTArrayHeapAllocator_Deallocate(void*, int);
-void* BSTArrayHeapAllocator_dtor(void*);
-
-void* MagicItemDataCollector_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142d2d608;
-    if ((&apArg1->m10)[0] != 0)
-    {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m10, apArg2);
-        apArg1->m20 = 0;
-    }
-    BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
-    apArg1->m0 = DAT_142c4fc10;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c560a0
-
-// @f4 0x140c56130
-// RefAttachTechniqueInput::`scalar deleting destructor'
-namespace f4m_140c56140 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*, int);
-void* BSAttachTechniques_AttachTechniqueInput_dtor(void*);
-
-void* RefAttachTechniqueInput_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    BSFixedString_dtor(&apArg1->m40, apArg2);
-    BSAttachTechniques_AttachTechniqueInput_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c56140
-
 // @f4 0x140c56230
 // `anonymous namespace'::ReticuleController::Add   actormagiccaster.cpp:238
 namespace f4m_140c56240 {
@@ -5379,72 +4884,6 @@ bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
     return (uiFlags & auiFlag) != 0;
 }
 }   // namespace f4m_140c56430
-
-// @f4 0x140c56430
-// BSTempEffect::IsKindOf   bstempeffect.h:121
-namespace f4m_140c56440 {
-class NiRTTI
-{
-public:
-    const char* m_pcName;         // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
-
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-
-    bool IsKindOf(const NiRTTI* pkRTTI) const;
-};
-
-// src: PC_PDB_2019 0x140c56440
-bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
-{
-    for (const NiRTTI* pkTmp = GetRTTI(); pkTmp; pkTmp = pkTmp->m_pkBaseRTTI) {
-        if (pkTmp == pkRTTI) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140c56440
-
-// @f4 0x140c56470
-// BSTempEffect::IsKindOf   bstempeffect.h:121
-namespace f4m_140c56480 {
-class NiRTTI
-{
-public:
-    const char* m_pcName;         // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
-
-class BSTempEffect
-{
-public:
-    virtual ~BSTempEffect();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-
-    static bool IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject);
-};
-
-// src: PC_PDB_2019 0x140c56480
-bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
-{
-    if (pkObject) {
-        for (const NiRTTI* pkCurrent = pkObject->GetRTTI(); pkCurrent; pkCurrent = pkCurrent->m_pkBaseRTTI) {
-            if (pkCurrent == pkRTTI) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140c56480
 
 // @f4 0x140c564b0
 // `anonymous namespace'::ReticuleController::LoadGame   actormagiccaster.cpp:280
@@ -5577,95 +5016,6 @@ namespace
 }
 }   // namespace f4m_140c56810
 
-// @f4 0x140c56910
-// BSAttachTechniques::AttachTechniqueInput::SetRoot   bsattachtechniques.h:54
-namespace f4m_140c56920 {
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        const long lcount = _InterlockedDecrement(&m_uiRefCount);
-        if (lcount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;   // 0x8
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* ptmp = m_pObject;
-        if (ptmp != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (ptmp) {
-                ptmp->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // 0x0
-};
-
-namespace BSAttachTechniques {
-struct AttachTechniqueInput
-{
-    void SetRoot(NiNode* apRoot);
-
-    char pad00[0x8];
-    NiPointer<NiNode> spRoot;   // 0x8
-};
-}
-
-// The first count and the last are those of a temporary pointer to the new root.
-// src: PC_PDB_2019 0x140c56920
-void BSAttachTechniques::AttachTechniqueInput::SetRoot(NiNode* apRoot)
-{
-    if (apRoot) {
-        apRoot->IncRefCount();
-    }
-    spRoot = apRoot;
-    if (apRoot) {
-        apRoot->DecRefCount();
-    }
-}
-}   // namespace f4m_140c56920
-
-// @f4 0x140c56a20
-// MagicItem::UsesProjectile   magicitem.h:387
-namespace f4m_140c56a30 {
-namespace MagicSystem {
-enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
-}
-
-class MagicItem
-{
-public:
-    // Slot 107.
-    MagicSystem::Delivery GetDelivery() const { return (*reinterpret_cast<MagicSystem::Delivery (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[107](this); }
-    bool UsesProjectile() const;
-};
-
-// src: PC_PDB_2019 0x140c56a30
-bool MagicItem::UsesProjectile() const
-{
-    return GetDelivery() == MagicSystem::AIMED;
-}
-}   // namespace f4m_140c56a30
-
 // @f4 0x142a944b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a944c0 {
@@ -5715,18 +5065,6 @@ void InitIdentityMatrix_142a94500()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a94500
-
-// @f4 0x142a94540
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a94550 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a94550
 
 // @f4 0x142a94550
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -5960,16 +5298,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bd4850
-
-// @f4 0x142bd48a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd48b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd48b0
 
 // @f4 0x142bd48b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

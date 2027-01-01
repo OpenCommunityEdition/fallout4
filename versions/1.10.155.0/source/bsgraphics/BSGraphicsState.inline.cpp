@@ -3,16 +3,14 @@
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicsstate.h"
 
-template BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>();
+template BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSGraphics::CameraStateData>::BSTArrayConstIterator(BSGraphics::CameraStateData const *);
 template BSTArrayIterator<BSGraphics::CameraStateData>::BSTArrayIterator(BSGraphics::CameraStateData *);
-template BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::~BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSGraphics::CameraStateData>::~BSTArrayConstIterator<BSGraphics::CameraStateData>();
-template BSTArrayIterator<BSGraphics::CameraStateData>::~BSTArrayIterator<BSGraphics::CameraStateData>();
+template BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSGraphics::CameraStateData>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSGraphics::CameraStateData>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSGraphics::CameraStateData>::operator!=(BSTArrayConstIterator<BSGraphics::CameraStateData> const &) const;
 template BSGraphics::CameraStateData & BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSGraphics::CameraStateData & BSTArrayIterator<BSGraphics::CameraStateData>::operator*() const;
-template BSTArrayIterator<BSGraphics::CameraStateData> & BSTArrayIterator<BSGraphics::CameraStateData>::operator++();
 template unsigned int BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

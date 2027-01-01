@@ -20,8 +20,8 @@ template hkbVariableBindingSet::Binding const * hkAddByteOffsetConst<hkbVariable
 template void hkMemUtil::memCpyOneAligned<40, 8>(void *, void const *);
 template hkEnum<hkbVariableBindingSet::Binding::BindingType, signed char>::hkEnum(hkbVariableBindingSet::Binding::BindingType);
 template hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char>::hkFlags(signed char);
-template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::~hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>();
-template hkArrayBase<hkbVariableBindingSet::Binding>::~hkArrayBase<hkbVariableBindingSet::Binding>();
+template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbVariableBindingSet::Binding>::~hkArrayBase();
 template hkbVariableBindingSet::Binding const & hkArrayBase<hkbVariableBindingSet::Binding>::operator[](int) const;
 template void hkArrayBase<hkbVariableBindingSet::Binding>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbVariableBindingSet::Binding>::_pushBack(hkMemoryAllocator &, hkbVariableBindingSet::Binding const &);

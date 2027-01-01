@@ -9,8 +9,8 @@ namespace Scaleform { namespace HeapPT { class __declspec(dllexport) AllocBitSet
 #include "scaleform/kernel/sf_heaptypes.h"
 #include "scaleform/kernel/sf_list.h"
 
-template Scaleform::List<Scaleform::Heap::HeapSegment, Scaleform::Heap::HeapSegment>::List<Scaleform::Heap::HeapSegment, Scaleform::Heap::HeapSegment>();
-template Scaleform::List<Scaleform::HeapPT::AllocEngine::TinyBlock, Scaleform::HeapPT::AllocEngine::TinyBlock>::List<Scaleform::HeapPT::AllocEngine::TinyBlock, Scaleform::HeapPT::AllocEngine::TinyBlock>();
+template Scaleform::List<Scaleform::Heap::HeapSegment, Scaleform::Heap::HeapSegment>::List();
+template Scaleform::List<Scaleform::HeapPT::AllocEngine::TinyBlock, Scaleform::HeapPT::AllocEngine::TinyBlock>::List();
 template Scaleform::Heap::HeapSegment * Scaleform::List<Scaleform::Heap::HeapSegment, Scaleform::Heap::HeapSegment>::GetFirst();
 template Scaleform::Heap::HeapSegment const * Scaleform::List<Scaleform::Heap::HeapSegment, Scaleform::Heap::HeapSegment>::GetFirst() const;
 template Scaleform::HeapPT::AllocEngine::TinyBlock * Scaleform::List<Scaleform::HeapPT::AllocEngine::TinyBlock, Scaleform::HeapPT::AllocEngine::TinyBlock>::GetFirst();

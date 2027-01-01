@@ -2,9 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESTopic;
 class __declspec(dllexport) BGSSceneActionRadio;
+class __declspec(dllexport) BGSScene;
 
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionradio.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"

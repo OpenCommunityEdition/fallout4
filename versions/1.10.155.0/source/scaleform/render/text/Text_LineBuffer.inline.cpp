@@ -1,23 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Text_LineBuffer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) HighlighterPosIterator; } } }
+
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/render/render_font.h"
+#include "scaleform/render/render_image.h"
 #include "scaleform/render/render_types2d.h"
+#include "scaleform/render/text/text_highlight.h"
 #include "scaleform/render/text/text_linebuffer.h"
 
 template unsigned __int64 Scaleform::Alg::LowerBound<Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>, unsigned int, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, int)>(Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy> const &, unsigned int const &, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, int));
 template unsigned __int64 Scaleform::Alg::LowerBound<Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>, float, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, float)>(Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy> const &, float const &, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, float));
 template unsigned __int64 Scaleform::Alg::LowerBoundSliced<Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>, unsigned int, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, int)>(Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy> const &, unsigned __int64, unsigned __int64, unsigned int const &, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, int));
 template unsigned __int64 Scaleform::Alg::LowerBoundSliced<Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>, float, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, float)>(Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy> const &, unsigned __int64, unsigned __int64, float const &, int (*)(Scaleform::Render::Text::LineBuffer::Line const *, float));
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
 template Scaleform::Render::Text::LineBuffer::Line *const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator-() const;
 template Scaleform::Render::Rect<float> & Scaleform::Render::Rect<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *);

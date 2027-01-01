@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectCELL_Reference.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) NiNode;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSNonReentrantSpinLock;
@@ -11,7 +13,6 @@ class __declspec(dllexport) BSNonReentrantSpinLock;
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundnode.h"
-#include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsportal.h"
 #include "bsshader/bsfadenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -23,6 +24,7 @@ class __declspec(dllexport) BSNonReentrantSpinLock;
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "shared/facegen/bsfacegenninode.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectcell_priv.h"
 #ifdef BETAVERSION
 #include "bscore/bstarrayalg.h"
@@ -36,7 +38,6 @@ template NiPointer<BSMultiBound> & NiPointer<BSMultiBound>::operator=(NiPointer<
 template NiPointer<BSMultiBoundNode> & NiPointer<BSMultiBoundNode>::operator=(BSMultiBoundNode *);
 template bool NiPointer<NiNode>::operator==(NiPointer<NiNode> const &) const;
 template LOADED_CELL_DATA::AnimatedRefObject const & BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSMultiBoundShape * NiPointer<BSMultiBoundShape>::operator->() const;
 template unsigned int BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::Add(LOADED_CELL_DATA::AnimatedRefObject const &);
 template void NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::AddNodeTail(NiTListItem<BSPortal *> *);
 template void NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::AddNodeTail(NiTListItem<NiPointer<BSMultiBound>> *);

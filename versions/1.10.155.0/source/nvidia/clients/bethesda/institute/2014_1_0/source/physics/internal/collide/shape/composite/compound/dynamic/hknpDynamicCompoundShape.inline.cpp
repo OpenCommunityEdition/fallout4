@@ -21,8 +21,8 @@ template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(unsigned sho
 template hkArrayBase<unsigned short>::hkArrayBase(unsigned short *, int, int);
 template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkLocalArray<unsigned short>::hkLocalArray(int);
-template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::~hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>();
-template hkLocalArray<unsigned short>::~hkLocalArray<unsigned short>();
+template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkLocalArray<unsigned short>::~hkLocalArray();
 template hkBool hkEnum<hknpCollisionDispatchType::Enum, unsigned char>::operator!=(hknpCollisionDispatchType::Enum) const;
 template hknpShapeKeyMask *const & hkArrayBase<hknpShapeKeyMask *>::operator[](int) const;
 template unsigned short & hkArrayBase<unsigned short>::_expandOne(hkMemoryAllocator &);

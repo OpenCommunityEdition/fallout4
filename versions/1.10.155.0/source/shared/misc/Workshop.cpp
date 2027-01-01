@@ -14,10 +14,13 @@ SettingT<INISettingCollection> uWorkshopLogicGateLoopFailsafe("uWorkshopLogicGat
 SettingT<INISettingCollection> uWorkshopSnapTargetOnlyThreshold("uWorkshopSnapTargetOnlyThreshold:Workshop", 75u);
 
 namespace Workshop {
+
 SettingT<GameSettingCollection> fWorkshopRepairComponentMult("fWorkshopRepairComponentMult", 0.1f);
+
 }  // namespace Workshop
 
 namespace {
+
 SettingT<GameSettingCollection> fWorkshopExperienceMult("fWorkshopExperienceMult", 0.5f);
 SettingT<GameSettingCollection> fWorkshopExperienceBase("fWorkshopExperienceBase", 0.0f);
 SettingT<GameSettingCollection> fWorkshopExperienceMax("fWorkshopExperienceMax", 200.0f);
@@ -30,6 +33,7 @@ SettingT<INISettingCollection> fWorkshopShaderOutlineBurstAmount("fWorkshopShade
 SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount("fWorkshopShaderSolidBurstAmount:Workshop", 0.0f);
 SettingT<INISettingCollection> fWorkshopDropProxyMaxZDelta("fWorkshopDropProxyMaxZDelta:Workshop", 1.0f);
 SettingT<INISettingCollection> fWorkshopItemWouldBeSnappedDistance("fWorkshopItemWouldBeSnappedDistance:Workshop", 8.0f);
+
 }  // namespace
 
 SettingT<GameSettingCollection> fWorkshopWireMaxLength("fWorkshopWireMaxLength", 1100.0f);
@@ -38,6 +42,7 @@ SettingT<INISettingCollection> fWorkshopSplineMaxSlack("fWorkshopSplineMaxSlack:
 SettingT<GameSettingCollection> sTerminalLinkKeywordPrefix("sTerminalLinkKeywordPrefix", "LinkTerminal");
 
 namespace Workshop {
+
 SettingT<INISettingCollection> fWorkshopItemConnectPointQueryRadius("fWorkshopItemConnectPointQueryRadius:Workshop", 48.0f);
 SettingT<INISettingCollection> fWorkshopSnapIntersectTolerance("fWorkshopSnapIntersectTolerance:Workshop", 15.0f);
 SettingT<INISettingCollection> fWorkshopSnapIntersectOffset("fWorkshopSnapIntersectOffset:Workshop", 32.0f);
@@ -67,21 +72,27 @@ SettingT<GameSettingCollection> sWorkshopRatingSafety("sWorkshopRatingSafety", "
 SettingT<GameSettingCollection> sWorkshopRatingWater("sWorkshopRatingWater", "Water");
 SettingT<GameSettingCollection> sWorkshopRatingPower("sWorkshopRatingPower", "Power");
 SettingT<GameSettingCollection> sWorkshopRatingBeds("sWorkshopRatingBeds", "Beds");
+
 SettingT<GameSettingCollection> sWorkshopContainerContentsTransferred("sWorkshopContainerContentsTransferred",
     "Contents transferred to the Workbench.");
+
 SettingT<GameSettingCollection> sWorkshopItemStored("sWorkshopItemStored", "Item stored in the Workbench.");
 SettingT<GameSettingCollection> sWorkshopWallItemsStored("sWorkshopWallItemsStored", "Clamped items were stored in the Workbench.");
 SettingT<GameSettingCollection> sWorkshopItemsUsed("sWorkshopItemsUsed", "Workshop Items Used:");
 SettingT<GameSettingCollection> sWorkshopRedundantWiresRemoved("sWorkshopRedundantWiresRemoved", "Redundant wires removed.");
 SettingT<INISettingCollection> uWorkshopBudgetTriangleCount("uWorkshopBudgetTriangleCount:Workshop", 10000000u);
 SettingT<INISettingCollection> uWorkshopBudgetDrawCount("uWorkshopBudgetDrawCount:Workshop", 10000u);
+
 }  // namespace Workshop
 
 namespace Workshop { namespace Budget {
+
 SettingT<INISettingCollection> fEffectShaderDrawCountPerGeometry("fEffectShaderDrawCountPerGeometry:Workshop", 0.75f);
+
 }}  // namespace Workshop::Budget
 
 namespace Workshop {
+
 SettingT<INISettingCollection> fRecalculateResourcesMaxTime("fRecalculateResourcesMaxTime:Workshop", 0.5f);
 SettingT<INISettingCollection> fWorkshopShelterCheckHeight("fWorkshopShelterCheckHeight:Workshop", 500.0f);
 SettingT<GameSettingCollection> sWorkshopScrapItemPrompt("sWorkshopScrapItemPrompt", "Scrap %s?");
@@ -90,8 +101,10 @@ SettingT<GameSettingCollection> sWorkshopStoreItemPrompt("sWorkshopStoreItemProm
 SettingT<GameSettingCollection> sWorkshopWire("sWorkshopWire", "Wire");
 SettingT<INISettingCollection> bWorkshopShowItemsUsedMessage("bWorkshopShowItemsUsedMessage:Workshop", false);
 SettingT<GameSettingCollection> sWorkshopRepairItemPrompt("sWorkshopRepairItemPrompt", "Repair %s for:");
+
 SettingT<GameSettingCollection> sWorkshopCannotRepairItemPrompt("sWorkshopCannotRepairItemPrompt",
     "You do not have components to repair %s:");
+
 SettingT<INISettingCollection> fWorkshopShapeCastMinNormal("fWorkshopShapeCastMinNormal:Workshop", 0.8f);
 SettingT<INISettingCollection> fWorkshopForwardCastMaxXYBound("fWorkshopForwardCastMaxXYBound:Workshop", 0.75f);
 SettingT<INISettingCollection> fWorkshopSupportedItemRayCastStart("fWorkshopSupportedItemRayCastStart:Workshop", 16.0f);
@@ -99,6 +112,7 @@ SettingT<INISettingCollection> fWorkshopSupportedItemRayCastLength("fWorkshopSup
 SettingT<INISettingCollection> fWorkshopSupportedItemBoundsMult("fWorkshopSupportedItemBoundsMult:Workshop", 0.9f);
 SettingT<INISettingCollection> fWorkshopThinItemCeilingCheckHeight("fWorkshopThinItemCeilingCheckHeight:Workshop", 16.0f);
 SettingT<GameSettingCollection> fPlayerOutsideBuildAreaTimerDuration("fPlayerOutsideBuildAreaTimerDuration", 5.0f);
+
 }  // namespace Workshop
 
 SettingT<INISettingCollection> bWorkshopItemCastSphere("bWorkshopItemCastSphere:Workshop", false);

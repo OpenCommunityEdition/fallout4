@@ -11,11 +11,11 @@
 
 template void hkArrayUtil::constructWithCopy<hkaPredictiveCompressedAnimation::TrackCompressionParams>(hkaPredictiveCompressedAnimation::TrackCompressionParams *, int, hkaPredictiveCompressedAnimation::TrackCompressionParams const &, hkTrait::TraitBool<0>);
 template hkaPredictiveCompressedAnimation::TrackCompressionParams const * hkAddByteOffsetConst<hkaPredictiveCompressedAnimation::TrackCompressionParams>(hkaPredictiveCompressedAnimation::TrackCompressionParams const *, __int64);
-template hkArray<hkaPredictiveCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::hkArray<hkaPredictiveCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>();
-template hkArrayBase<hkaPredictiveCompressedAnimation::TrackCompressionParams>::hkArrayBase<hkaPredictiveCompressedAnimation::TrackCompressionParams>();
-template hkFixedArray<unsigned char>::hkFixedArray<unsigned char>();
+template hkArray<hkaPredictiveCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkaPredictiveCompressedAnimation::TrackCompressionParams>::hkArrayBase();
+template hkFixedArray<unsigned char>::hkFixedArray();
 template hkLocalBuffer<unsigned char>::hkLocalBuffer(int, char const *);
-template hkLocalBuffer<unsigned char>::~hkLocalBuffer<unsigned char>();
+template hkLocalBuffer<unsigned char>::~hkLocalBuffer();
 template unsigned char & hkFixedArray<unsigned char>::operator[](int);
 template void hkArrayBase<hkaPredictiveCompressedAnimation::TrackCompressionParams>::_pushBack(hkMemoryAllocator &, hkaPredictiveCompressedAnimation::TrackCompressionParams const &);
 template void hkArrayBase<unsigned short>::_setData(unsigned short *, int, int, hkTrait::TraitBool<1>);

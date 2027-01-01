@@ -2075,24 +2075,3 @@ float ComputeError(const LDRColorA& pixel, const LDRColorA aPalette[], uint8_t u
 
 }
 }   // namespace f4m_141d64ea0
-
-// @f4 0x141d65c50
-// DirectX::HDRColorA::Clamp   bc.h:251
-namespace f4m_141d65c60 {
-namespace DirectX {
-class HDRColorA {
-public:
-    float r, g, b, a;
-    HDRColorA& Clamp(float fMin, float fMax);
-};
-// src: PC_PDB_2019 0x141d65c60
-HDRColorA& HDRColorA::Clamp(float fMin, float fMax)
-{
-    r = std::min<float>(fMax, std::max<float>(fMin, r));
-    g = std::min<float>(fMax, std::max<float>(fMin, g));
-    b = std::min<float>(fMax, std::max<float>(fMin, b));
-    a = std::min<float>(fMax, std::max<float>(fMin, a));
-    return *this;
-}
-}
-}   // namespace f4m_141d65c60

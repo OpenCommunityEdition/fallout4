@@ -1,12 +1,9 @@
 {
 "2": {
 "??0?$EventSource@VControlsRemappedEvent@f4m_140bbf8e0@@@BSTGlobalEvent@f4m_140bbf8e0@@QEAA@PEAVKillSDMEventSource@12@@Z": "??0?$EventSource@VControlsRemappedEvent@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"??0BSFixedString@f4m_140bc0830@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
 "??0BSFixedStringCS@f4m_140bc0480@@QEAA@XZ": "??0BSFixedStringCS@@QEAA@XZ",
-"??1BSFixedString@f4m_140bc0830@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1BSFixedStringCS@f4m_140bc0480@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
 "??1RemapHandler@nsStartMenu_InputMapping@f4m_140bc0350@@QEAA@XZ": "??1RemapHandler@nsStartMenu_InputMapping@@QEAA@XZ",
-"??4BSFixedString@f4m_140bc0830@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
 "??RInputMappingCollector@nsStartMenu_InputMapping@f4m_140bc0480@@QEAAXAEBVBSFixedString@2@HI@Z": "??RInputMappingCollector@nsStartMenu_InputMapping@@QEAAXAEBVBSFixedString@@HI@Z",
 "?CreateManagedString@UIUtils@f4m_140bc0480@@YAXAEAVMovie@GFx@Scaleform@2@PEAVValue@452@PEBD@Z": "?CreateManagedString@UIUtils@@YAXAEAVMovie@GFx@Scaleform@@PEAVValue@34@PEBD@Z",
 "?DAT_1458cec18@f4m_140bbf8e0@@3PEAVBSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
@@ -16,10 +13,8 @@
 "?DAT_145a65870@f4m_140bbf8e0@@3PEAV?$EventSource@VControlsRemappedEvent@f4m_140bbf8e0@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@VControlsRemappedEvent@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@VControlsRemappedEvent@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@VControlsRemappedEvent@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
 "?DAT_145a65960@f4m_140bbf8e0@@3PADA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@VControlsRemappedEvent@@@BSTGlobalEvent@@@@SAPEAXXZ@4PADA",
 "?GFx_Movie_CreateObject@Movie@GFx@Scaleform@f4m_140bc0480@@QEAAXPEAVValue@234@PEBDPEBV5234@I@Z": "?CreateObject@Movie@GFx@Scaleform@@QEAAXPEAVValue@23@PEBDPEBV423@I@Z",
-"?GenerateCRC@BSCRC32@f4m_140bc0830@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?GetButtonNameFromID@BSInputDeviceManager@f4m_140bc0480@@QEBA_NW4INPUT_DEVICE@2@HAEAVBSFixedStringCS@2@@Z": "?GetButtonNameFromID@BSInputDeviceManager@@QEBA_NW4INPUT_DEVICE@@HAEAVBSFixedStringCS@@@Z",
 "?GetIsElement@?$BSTSetBase@U?$BSTSetTraits@VBSFixedString@f4m_140bc0480@@UBSTScatterTableDefaultHashPolicy@2@UBSTScatterTableHeapAllocator@2@@f4m_140bc0480@@@f4m_140bc0480@@QEBA_NAEBVBSFixedString@2@@Z": "?GetIsElement@?$BSTSetBase@U?$BSTSetTraits@VBSFixedString@@UBSTScatterTableDefaultHashPolicy@@UBSTScatterTableHeapAllocator@@@@@@QEBA_NAEBVBSFixedString@@@Z",
-"?GetIsElement@?$BSTSetBase@U?$BSTSetTraits@VBSFixedString@f4m_140bc0830@@UBSTScatterTableDefaultHashPolicy@2@UBSTScatterTableHeapAllocator@2@@f4m_140bc0830@@@f4m_140bc0830@@QEBA_NAEBVBSFixedString@2@@Z": "?GetIsElement@?$BSTSetBase@U?$BSTSetTraits@VBSFixedString@@UBSTScatterTableDefaultHashPolicy@@UBSTScatterTableHeapAllocator@@@@@@QEBA_NAEBVBSFixedString@@@Z",
 "?Invoke@ObjectInterface@Value@GFx@Scaleform@f4m_140bbf8e0@@QEAA_NPEAXPEAV2345@PEBDPEBV2345@_K_N@Z": "?Invoke@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEAV234@PEBDPEBV234@_K_N@Z",
 "?Notify@?$BSTEventSource@VControlsRemappedEvent@f4m_140bbf8e0@@@f4m_140bbf8e0@@QEAAXAEBVControlsRemappedEvent@2@@Z": "?Notify@?$BSTEventSource@VControlsRemappedEvent@@@@QEAAXAEBVControlsRemappedEvent@@@Z",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140bc0350@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",

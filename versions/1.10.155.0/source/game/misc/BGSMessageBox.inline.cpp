@@ -5,4 +5,4 @@ namespace BSCoreMessage { struct __declspec(dllexport) Event; }
 #include "bscore/bscoremessage.h"
 #include "bscore/bstevent.h"
 
-template BSTEventSink<BSCoreMessage::Event>::~BSTEventSink<BSCoreMessage::Event>();
+template BSTEventSink<BSCoreMessage::Event>::~BSTEventSink();

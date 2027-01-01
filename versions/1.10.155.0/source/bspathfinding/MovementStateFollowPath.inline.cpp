@@ -6,12 +6,12 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
-template AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementStateFollowPath>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementStateFollowPath, MovementAgent>::BSTDerivedCreator<MovementStateFollowPath, MovementAgent>();
+template BSTDerivedCreator<MovementStateFollowPath, MovementAgent>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementStateFollowPath>::~AutoRegisterMovementAgentCreator<MovementStateFollowPath>();
-template BSTDerivedCreator<MovementStateFollowPath, MovementAgent>::~BSTDerivedCreator<MovementStateFollowPath, MovementAgent>();
+template AutoRegisterMovementAgentCreator<MovementStateFollowPath>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementStateFollowPath, MovementAgent>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementStateFollowPath, MovementAgent>::Destroy(MovementAgent const *) const;

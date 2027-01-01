@@ -10,8 +10,8 @@ class __declspec(dllexport) BGSKeyword;
 
 template ConcreteFormFactory<BGSLocationRefType, 5>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSLocationRefType, 5>::~ConcreteFormFactory<BGSLocationRefType, 5>();
-template ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>::~ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>();
+template ConcreteFormFactory<BGSLocationRefType, 5>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<BGSLocationRefType, 5>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSLocationRefType, 5>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>::GetObjectCategory() const;

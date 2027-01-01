@@ -225,25 +225,6 @@ BGSFootstep* ConcreteFormFactory_Create()
 }
 }   // namespace f4m_1404aa5e0
 
-// @f4 0x1404aa6b0
-// BGSFootstep::SetTag   bgsfootstep.h:31
-namespace f4m_1404aa6c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void BSFixedString_op_assign(void*);
-
-void BGSFootstep_SetTag(Object* apArg1)
-{
-    BSFixedString_op_assign(&apArg1->m20);
-}
-}   // namespace f4m_1404aa6c0
-
 // @f4 0x1429cfc30
 // `anonymous namespace'::`dynamic initializer for 'sFootstepFactory''   bgsfootstep.cpp:21
 namespace f4m_1429cfc40 {

@@ -25,10 +25,8 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bspathfinding/bsnavmeshflagfilters.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
-#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bssystem/bstsmartpointer.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Allocate<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation const &);
@@ -54,23 +52,23 @@ template bool AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>:
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SearchAtRoot<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor>(unsigned __int64 const &, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor &) const;
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor &);
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::AStarNode(BSFastNavmeshTriLocation const &);
-template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>();
-template AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>::AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>();
-template AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>();
-template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>();
+template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::AStarNode();
+template AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>::AStarNodeHeap();
+template AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::AStarQueue();
+template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::AStarSearch();
 template BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>::BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>();
 template BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<64> *);
 template BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>();
-template BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>();
-template BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>::BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>();
-template BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>::BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>();
-template BSTSmallArrayHeapAllocator<64>::BSTSmallArrayHeapAllocator<64>();
+template BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena();
+template BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>::BSTSmallArray();
+template BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<64>::BSTSmallArrayHeapAllocator();
 template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>();
-template BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *>::BSTTuple(BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *> const &);
+template BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *>::BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *>(BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *> const &);
 template BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *>::BSTTuple<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *>();
 template CopyConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::CopyConstructNodeHelper(AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512> &, BSFastNavmeshTriLocation const &);
 template DefaultConstructNodeHelper<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::DefaultConstructNodeHelper(AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512> &);
@@ -80,21 +78,21 @@ template BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BS
 template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry::MapEntry(AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry const &);
 template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry::MapEntry();
 template BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Page::Page(BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Page **&);
-template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::~AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>();
-template AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>::~AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>();
-template AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::~AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>();
-template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::~AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>();
+template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::~AStarNode();
+template AStarNodeHeap<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 512>::~AStarNodeHeap();
+template AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::~AStarQueue();
+template AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::~AStarSearch();
 template BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>::~BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>();
 template BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::~BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>();
 template BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::~BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>::~BSTArrayAllocatorFunctor();
 template BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>();
-template BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>();
-template BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>::~BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>();
-template BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>::~BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>();
-template BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>::~BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>();
+template BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
+template BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3>::~BSTSmallArray();
+template BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4>::~BSTSmallArray();
+template BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>::~BSTSmallArray();
 template BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::~EntryAccum();
 template BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor> const & BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>::operator=(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);
@@ -104,8 +102,6 @@ template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocatio
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *& BSTArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int);
 template BSNavmeshFlagFilters::FlagCosts const & BSTArray<BSNavmeshFlagFilters::FlagCosts, BSTSmallArrayHeapAllocator<64>>::operator[](unsigned int) const;
-template BSPathingAvoidNodeArray * NiPointer<BSPathingAvoidNodeArray>::operator->() const;
-template PathingRequestClosePoint & BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo *>::operator()(BSNavmeshInfo const *const &, BSNavmeshInfo *const &) const;
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor::operator()(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);
 template BSContainer::ForEachResult BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor::operator()(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);

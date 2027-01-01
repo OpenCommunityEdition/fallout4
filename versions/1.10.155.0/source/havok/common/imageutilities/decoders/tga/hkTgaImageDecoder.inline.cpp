@@ -10,10 +10,10 @@
 
 template void hkArrayUtil::construct<hkImage::ChannelInfo>(hkImage::ChannelInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkImage::ChannelInfo>(hkImage::ChannelInfo *, int, hkTrait::TraitBool<0>);
-template hkEnum<hkImage::DataType, unsigned char>::hkEnum<hkImage::DataType, unsigned char>();
-template hkEnum<hkImage::UsageType, unsigned char>::hkEnum<hkImage::UsageType, unsigned char>();
-template hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>::~hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkImage::ChannelInfo>::~hkArrayBase<hkImage::ChannelInfo>();
+template hkEnum<hkImage::DataType, unsigned char>::hkEnum();
+template hkEnum<hkImage::UsageType, unsigned char>::hkEnum();
+template hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkImage::ChannelInfo>::~hkArrayBase();
 template void hkEnum<hkImage::DataType, unsigned char>::operator=(hkImage::DataType);
 template void hkEnum<hkImage::UsageType, unsigned char>::operator=(hkImage::UsageType);
 template void hkArrayBase<hkImage::ChannelInfo>::_clearAndDeallocate(hkMemoryAllocator &);

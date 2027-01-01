@@ -3,6 +3,7 @@
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
@@ -12,6 +13,13 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hkcdVertexGeometry::Edge>(hkcdVertexGeometry::Edge *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdVertexGeometry::Line>(hkcdVertexGeometry::Line *, int, hkTrait::TraitBool<0>);
@@ -35,32 +43,35 @@ template void hkAlgorithm::quickSort<hkcdVertexGeometry::Edge, unsigned int (*)(
 template void hkAlgorithm::quickSort<hkcdVertexGeometry::Line, unsigned int (*)(hkcdVertexGeometry::Line const &, hkcdVertexGeometry::Line const &)>(hkcdVertexGeometry::Line *, int, unsigned int (*)(hkcdVertexGeometry::Line const &, hkcdVertexGeometry::Line const &));
 template void hkAlgorithm::quickSort<hkcdVertexGeometry::Vertex, unsigned int (*)(hkcdVertexGeometry::Vertex const &, hkcdVertexGeometry::Vertex const &)>(hkcdVertexGeometry::Vertex *, int, unsigned int (*)(hkcdVertexGeometry::Vertex const &, hkcdVertexGeometry::Vertex const &));
 template void hkAlgorithm::quickSort<hkcdVertexGeometryImpl::VertexLinePair, bool (*)(hkcdVertexGeometryImpl::VertexLinePair const &, hkcdVertexGeometryImpl::VertexLinePair const &)>(hkcdVertexGeometryImpl::VertexLinePair *, int, bool (*)(hkcdVertexGeometryImpl::VertexLinePair const &, hkcdVertexGeometryImpl::VertexLinePair const &));
+template void hkAlgorithm::quickSortRecursive<hkcdVertexGeometry::Edge, unsigned int (*)(hkcdVertexGeometry::Edge const &, hkcdVertexGeometry::Edge const &)>(hkcdVertexGeometry::Edge *, int, int, unsigned int (*)(hkcdVertexGeometry::Edge const &, hkcdVertexGeometry::Edge const &));
+template void hkAlgorithm::quickSortRecursive<hkcdVertexGeometry::Line, unsigned int (*)(hkcdVertexGeometry::Line const &, hkcdVertexGeometry::Line const &)>(hkcdVertexGeometry::Line *, int, int, unsigned int (*)(hkcdVertexGeometry::Line const &, hkcdVertexGeometry::Line const &));
+template void hkAlgorithm::quickSortRecursive<hkcdVertexGeometry::Vertex, unsigned int (*)(hkcdVertexGeometry::Vertex const &, hkcdVertexGeometry::Vertex const &)>(hkcdVertexGeometry::Vertex *, int, int, unsigned int (*)(hkcdVertexGeometry::Vertex const &, hkcdVertexGeometry::Vertex const &));
 template int hkAlgorithm::removeDuplicatesFromSortedList<hkcdVertexGeometryImpl::VertexLinePair, bool (*)(hkcdVertexGeometryImpl::VertexLinePair const &, hkcdVertexGeometryImpl::VertexLinePair const &)>(hkcdVertexGeometryImpl::VertexLinePair *__restrict, int, bool (*)(hkcdVertexGeometryImpl::VertexLinePair const &, hkcdVertexGeometryImpl::VertexLinePair const &));
-template hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>::hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>();
-template hkArray<hkcdIntAabb, hkContainerHeapAllocator>::hkArray<hkcdIntAabb, hkContainerHeapAllocator>();
-template hkArrayBase<hkcdVertexGeometry::Edge>::hkArrayBase<hkcdVertexGeometry::Edge>();
-template hkArrayBase<hkcdVertexGeometry::Line>::hkArrayBase<hkcdVertexGeometry::Line>();
-template hkArrayBase<hkcdVertexGeometry::Vertex>::hkArrayBase<hkcdVertexGeometry::Vertex>();
-template hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>();
-template hkArrayBase<hkcdIntAabb>::hkArrayBase<hkcdIntAabb>();
-template hkFixedArray<hkcdVertexGeometryImpl::VertexPlanePair>::hkFixedArray<hkcdVertexGeometryImpl::VertexPlanePair>();
+template hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkcdIntAabb, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkcdVertexGeometry::Edge>::hkArrayBase();
+template hkArrayBase<hkcdVertexGeometry::Line>::hkArrayBase();
+template hkArrayBase<hkcdVertexGeometry::Vertex>::hkArrayBase();
+template hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::hkArrayBase();
+template hkArrayBase<hkcdIntAabb>::hkArrayBase();
+template hkFixedArray<hkcdVertexGeometryImpl::VertexPlanePair>::hkFixedArray();
 template hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::hkHandle(int);
 template hkLocalBuffer<hkcdVertexGeometryImpl::VertexPlanePair>::hkLocalBuffer(int, char const *);
-template hkPadSpu<hkcdVertexGeometryImpl::VertexPlanePair *>::hkPadSpu<hkcdVertexGeometryImpl::VertexPlanePair *>();
-template hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::~hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::~hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::~hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>();
-template hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>::~hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>();
-template hkArray<hkcdIntAabb, hkContainerHeapAllocator>::~hkArray<hkcdIntAabb, hkContainerHeapAllocator>();
-template hkArrayBase<hkcdVertexGeometry::Edge>::~hkArrayBase<hkcdVertexGeometry::Edge>();
-template hkArrayBase<hkcdVertexGeometry::Line>::~hkArrayBase<hkcdVertexGeometry::Line>();
-template hkArrayBase<hkcdVertexGeometry::Vertex>::~hkArrayBase<hkcdVertexGeometry::Vertex>();
-template hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::~hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>();
-template hkArrayBase<hkcdIntAabb>::~hkArrayBase<hkcdIntAabb>();
-template hkLocalBuffer<hkcdVertexGeometryImpl::VertexPlanePair>::~hkLocalBuffer<hkcdVertexGeometryImpl::VertexPlanePair>();
+template hkPadSpu<hkcdVertexGeometryImpl::VertexPlanePair *>::hkPadSpu();
+template hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkcdIntAabb, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkcdVertexGeometry::Edge>::~hkArrayBase();
+template hkArrayBase<hkcdVertexGeometry::Line>::~hkArrayBase();
+template hkArrayBase<hkcdVertexGeometry::Vertex>::~hkArrayBase();
+template hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::~hkArrayBase();
+template hkArrayBase<hkcdIntAabb>::~hkArrayBase();
+template hkLocalBuffer<hkcdVertexGeometryImpl::VertexPlanePair>::~hkLocalBuffer();
 template hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> & hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::operator=(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>);
 template void hkPadSpu<hkcdVertexGeometryImpl::VertexPlanePair *>::operator=(hkcdVertexGeometryImpl::VertexPlanePair *);
 template hkcdVertexGeometry::Edge & hkArrayBase<hkcdVertexGeometry::Edge>::operator[](int);
@@ -94,6 +105,9 @@ template void hkArrayBase<hkcdVertexGeometry::Edge>::_setSize(hkMemoryAllocator 
 template void hkArrayBase<hkcdVertexGeometry::Line>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdVertexGeometry::Vertex>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::_setSize(hkMemoryAllocator &, int);
+template struct Emit<hkIntVector & (hkcdVertexGeometry::Vertex::*)(), &hkcdVertexGeometry::Vertex::accessPlanes>;
+template struct Emit<hkIntVector & (hkcdVertexGeometry::Vertex::*)(), &hkcdVertexGeometry::Vertex::accessPosition>;
+template struct Emit<hkIntVector & (hkcdVertexGeometry::Edge::*)(), &hkcdVertexGeometry::Edge::accessVertices>;
 template hkcdVertexGeometry::Edge * hkArrayBase<hkcdVertexGeometry::Edge>::begin();
 template hkcdVertexGeometry::Line * hkArrayBase<hkcdVertexGeometry::Line>::begin();
 template hkcdVertexGeometry::Vertex * hkArrayBase<hkcdVertexGeometry::Vertex>::begin();
@@ -118,11 +132,18 @@ template int hkArrayBase<hkcdVertexGeometry::Line>::getCapacity() const;
 template int hkArrayBase<hkcdVertexGeometry::Vertex>::getCapacity() const;
 template int hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::getCapacity() const;
 template int hkArrayBase<hkcdIntAabb>::getCapacity() const;
+template struct Emit<unsigned int (hkcdVertexGeometry::VPolygon::*)() const, &hkcdVertexGeometry::VPolygon::getMaterialId>;
+template struct Emit<const hkIntVector & (hkcdVertexGeometry::Line::*)() const, &hkcdVertexGeometry::Line::getPlanes>;
+template struct Emit<const hkIntVector & (hkcdVertexGeometry::Vertex::*)() const, &hkcdVertexGeometry::Vertex::getPlanes>;
+template struct Emit<const hkIntVector & (hkcdVertexGeometry::Vertex::*)() const, &hkcdVertexGeometry::Vertex::getPosition>;
 template int hkArrayBase<hkcdVertexGeometry::Edge>::getSize() const;
 template int hkArrayBase<hkcdVertexGeometry::Line>::getSize() const;
 template int hkArrayBase<hkcdVertexGeometry::Vertex>::getSize() const;
 template int hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::getSize() const;
 template int hkArrayBase<hkcdIntAabb>::getSize() const;
+template struct Emit<unsigned int (hkcdVertexGeometry::VPolygon::*)() const, &hkcdVertexGeometry::VPolygon::getUserData>;
+template struct Emit<const hkIntVector & (hkcdVertexGeometry::Edge::*)() const, &hkcdVertexGeometry::Edge::getVertices>;
+template struct Emit<const hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> & (hkcdVertexGeometry::*)() const, &hkcdVertexGeometry::getVertices>;
 template bool hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>::isValid() const;
 template void hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>::pushBack(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> const &);
 template void hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::pushBack(hkcdVertexGeometry::Edge const &);
@@ -130,10 +151,12 @@ template void hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::pushB
 template void hkArray<hkcdIntAabb, hkContainerHeapAllocator>::pushBack(hkcdIntAabb const &);
 template void hkArrayBase<hkcdVertexGeometryImpl::VertexLinePair>::removeAt(int);
 template hkResult hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::reserve(int);
+template struct Emit<void (hkcdVertexGeometry::VPolygon::*)(int), &hkcdVertexGeometry::VPolygon::setMaterialId>;
 template void hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdVertexGeometryImpl::VertexLinePair, hkContainerHeapAllocator>::setSize(int);
+template struct Emit<void (hkcdVertexGeometry::VPolygon::*)(unsigned int), &hkcdVertexGeometry::VPolygon::setUserData>;
 template void hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator>::swap(hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator> &);
 template void hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator>::swap(hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator> &);
 template void hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator>::swap(hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> &);

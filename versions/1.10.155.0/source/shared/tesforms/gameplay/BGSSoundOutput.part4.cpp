@@ -1482,18 +1482,6 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 }   // namespace f4m_1404c1730
 
-// @f4 0x1404c1740
-// BGSSoundOutput::SpeakerArrays::QArrayIndexForChannel   bgssoundoutput.h:112
-namespace f4m_1404c1750 {
-// src: reasoned - returns the incremented value for selector two, otherwise zero.
-unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigned int value)
-{
-    if (selector == 2)
-        return value + 1;
-    return 0;
-}
-}   // namespace f4m_1404c1750
-
 // @f4 0x1404c1780
 // BGSSoundOutput::QPlayThroughController   bgssoundoutput.h:215
 namespace f4m_1404c1790 {
@@ -1515,28 +1503,6 @@ unsigned char BGSSoundOutput_QPlayThroughController(const Record_1404c1790* reco
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace f4m_1404c1790
-
-// @f4 0x1404c1790
-// BGSSoundOutput::QReverbSendLevel   bgssoundoutput.h:218
-namespace f4m_1404c17a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-    uint8_t unk42;
-    uint8_t unk43;
-};
-
-unsigned int BGSSoundOutput_QReverbSendLevel(UnkObject* self) {
-    return self->unk43;
-}
-}   // namespace f4m_1404c17a0
 
 // @f4 0x1429d0870
 // `anonymous namespace'::`dynamic initializer for 'fAbsoluteMaxDistC''   bgssoundoutput.cpp:41

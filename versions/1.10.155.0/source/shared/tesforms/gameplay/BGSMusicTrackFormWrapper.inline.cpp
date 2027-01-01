@@ -15,8 +15,8 @@
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIMusicTrack> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIMusicTrack> const *, 8, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIMusicTrack> const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IBSTCreator<BSIMusicTrack> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSIMusicTrack> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSIMusicTrack> const *&) const;
 template ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMusicTrackFormWrapper, 120, 77, 8>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::~ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>();
-template ConcreteObjectFormFactory<BGSMusicTrackFormWrapper, 120, 77, 8>::~ConcreteObjectFormFactory<BGSMusicTrackFormWrapper, 120, 77, 8>();
+template ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSMusicTrackFormWrapper, 120, 77, 8>::~ConcreteObjectFormFactory();
 template BSIMusicTrack * BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>::Create(unsigned int const &);
 template void BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>::Destroy(unsigned int const &, BSIMusicTrack const *);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSIMusicTrack> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIMusicTrack> const *, 8, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIMusicTrack> const *>>>::GetAt(unsigned int const &, IBSTCreator<BSIMusicTrack> const *&) const;

@@ -7,6 +7,8 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 #include <xmemory0>
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/iuimessagedata.h"
+#include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptvariable.h"
@@ -14,25 +16,28 @@ namespace BSScript { class __declspec(dllexport) Variable; }
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/workshop_caravanmenu.h"
 
+template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(nsWS_Caravan::MessageData *, std::default_delete<nsWS_Caravan::MessageData>);
+template std::default_delete<BSGFxShaderFXTarget>::default_delete(std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> const &, void **);
+template std::default_delete<UIMessage>::default_delete(std::default_delete<nsWS_Caravan::MessageData> const &, void **);
+template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> &&, void **);
 template std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> & std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::operator=<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>(std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>> &&);
 template void UIMessageQueue::AddMessage<nsWS_Caravan::MessageData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> &);
+template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> UIMessageDataFactory::CreateT<nsWS_Caravan::MessageData>();
 template nsWS_Caravan::MessageData * std::addressof<nsWS_Caravan::MessageData>(nsWS_Caravan::MessageData &);
 template std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> && std::forward<std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>(std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu> &);
 template std::default_delete<nsWS_Caravan::MessageData> && std::forward<std::default_delete<nsWS_Caravan::MessageData>>(std::default_delete<nsWS_Caravan::MessageData> &);
 template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> && std::move<std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> &>(std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> &);
 template std::_Unique_ptr_base<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>, 1>::_Unique_ptr_base(Workshop_CaravanMenu::FXWorkshopCaravanMenu *);
 template std::_Unique_ptr_base<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>, 1>::_Unique_ptr_base(nsWS_Caravan::MessageData *);
-template std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>();
-template std::default_delete<nsWS_Caravan::MessageData>::default_delete<nsWS_Caravan::MessageData>();
+template std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>::default_delete();
+template std::default_delete<nsWS_Caravan::MessageData>::default_delete();
 template std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::unique_ptr(Workshop_CaravanMenu::FXWorkshopCaravanMenu *);
 template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::unique_ptr(nsWS_Caravan::MessageData *);
-template std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::~unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>();
-template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::~unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>();
+template std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::~unique_ptr();
+template std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::~unique_ptr();
 template BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator=(BSScript::IVirtualMachine *);
 template bool BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator==(BSScript::IVirtualMachine const *) const;
 template bool BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::IVirtualMachine const *) const;
-template nsWS_Caravan::MessageData * std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::operator->() const;
-template nsWS_Caravan::MessageData & std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::operator*() const;
 template void std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>::operator()(Workshop_CaravanMenu::FXWorkshopCaravanMenu *) const;
 template void std::default_delete<nsWS_Caravan::MessageData>::operator()(nsWS_Caravan::MessageData *) const;
 template void std::unique_ptr<Workshop_CaravanMenu::FXWorkshopCaravanMenu, std::default_delete<Workshop_CaravanMenu::FXWorkshopCaravanMenu>>::_Delete();

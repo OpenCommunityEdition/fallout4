@@ -10,7 +10,7 @@
 
 #ifdef BETAVERSION
 template char * hkMemoryAllocator::_bufAlloc<char>(int &);
-template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap(void *, int);
+template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>(void *, int);
 template hkTraceStream & hkSingleton<hkTraceStream>::getInstance();
 template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::setValue(Dummy *, unsigned __int64);
 #endif

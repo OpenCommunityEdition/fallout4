@@ -4,8 +4,6 @@
 
 template bool BSTArray<int, BSTArrayHeapAllocator>::CopyTo<int, BSTArrayHeapAllocator>(BSTArray<int, BSTArrayHeapAllocator> &) const;
 template BSTArray<int, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template int const & BSTArrayConstIterator<int>::operator*() const;
-template BSTArrayConstIterator<int> & BSTArrayConstIterator<int>::operator++();
 template bool BSTArray<int, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template unsigned int BSTArray<int, BSTArrayHeapAllocator>::QAllocSize() const;
 template bool BSTArray<int, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

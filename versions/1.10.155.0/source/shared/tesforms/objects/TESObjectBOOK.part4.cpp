@@ -2317,17 +2317,6 @@ void* TESObjectBOOK_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140337f10
 
-// @f4 0x140338140
-// TESObjectBOOK::GetText   tesobjectbook.h:307
-namespace f4m_140338150 {
-void TESDescription_GetDescription(unsigned __int64, unsigned __int64, unsigned int);
-
-void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	TESDescription_GetDescription(auiArg0 + 0xe8, auiArg1, 0);
-}
-}   // namespace f4m_140338150
-
 // @f4 0x140338150
 // OBJ_BOOK::IsFlagSet   tesobjectbook.h:116
 namespace f4m_140338160 {

@@ -5,4 +5,4 @@ class __declspec(dllexport) hkxIndexBuffer;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 
-template hkEnum<hkxIndexBuffer::IndexType, signed char>::hkEnum<hkxIndexBuffer::IndexType, signed char>();
+template hkEnum<hkxIndexBuffer::IndexType, signed char>::hkEnum();

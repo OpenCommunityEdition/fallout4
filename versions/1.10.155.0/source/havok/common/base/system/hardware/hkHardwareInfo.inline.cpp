@@ -5,4 +5,4 @@ class __declspec(dllexport) hkHardwareInfo;
 #include "havok/common/base/system/hardware/hkhardwareinfo.h"
 #include "havok/source/common/base/object/hksingleton.h"
 
-template hkSingleton<hkHardwareInfo>::hkSingleton<hkHardwareInfo>();
+template hkSingleton<hkHardwareInfo>::hkSingleton();

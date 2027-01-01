@@ -836,54 +836,6 @@ done:
 }
 }   // namespace f4m_1405f96b0
 
-// @f4 0x1405f9870
-// <lambda_e2870bf5767b4efb5b3bc62b1398f450>::operator()   bgsbasealias.h:166
-namespace f4m_1405f9880 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_e2870bf5_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1405f9880
-
-// @f4 0x1405f98a0
-// <lambda_e2870bf5767b4efb5b3bc62b1398f450>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1405f98b0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_e2870bf5(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1405f98b0
-
 // @f4 0x1405f9920
 // <lambda_aaceff5c3a17c5c7c31aa66c42fb436e>::operator()   tesqueststage.cpp:189
 namespace f4m_1405f9930 {
@@ -1380,63 +1332,6 @@ int BSTArray_ForEach_3(Arr* arr, Args* args)
     return 1;
 }
 }   // namespace f4m_1405fa010
-
-// @f4 0x1405fa110
-// BSStorage::Read<unsigned char>   bsstorage.h:177
-namespace f4m_1405fa120 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSStorage_Read(char* arg0, char* arg1)
-{
-    uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(arg0))[4](arg0, 1, &out1);
-    if (result2 == 0) {
-        uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arg1) = value3;
-    }
-    return result2;
-}
-}   // namespace f4m_1405fa120
-
-// @f4 0x1405fa280
-// BSStorage::Write<unsigned char>   bsstorage.h:244
-namespace f4m_1405fa290 {
-// src: PDB 1.10.155
-struct BSStorageDefs_StreamBuffer
-{
-    char pad0[0x10];
-    unsigned char* pHead;
-};
-
-// src: PDB 1.10.155
-struct BSStorage
-{
-    void** vftable;
-    unsigned int refCount;
-    BSStorageDefs_StreamBuffer* upStreamBuffer;
-    bool UseStreamBuffer;
-};
-
-typedef int (*WriteBytesFn)(BSStorage*, unsigned int, void*);
-
-// src: PDB 1.10.155 -- BSStorage::PrepareStreamBuffer
-extern "C" int BSStorage_PrepareStreamBuffer(BSStorage*, unsigned int);
-
-// src: PDB 1.10.155 -- BSStorage::Write<unsigned char>
-int BSStorage_Write(BSStorage* self, unsigned char akValue)
-{
-    if (!self->UseStreamBuffer || self->upStreamBuffer == nullptr)
-        return ((WriteBytesFn)self->vftable[5])(self, 1u, &akValue);
-
-    int result = BSStorage_PrepareStreamBuffer(self, 1u);
-    if (result == 0)
-    {
-        BSStorageDefs_StreamBuffer* buffer = self->upStreamBuffer;
-        *buffer->pHead++ = akValue;
-    }
-    return result;
-}
-}   // namespace f4m_1405fa290
 
 // @f4 0x1405fa330
 // REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>   tesobjectrefr_events.h:92

@@ -2,9 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpprepare2ndroundnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknppreparenarrowphasetask.h"
@@ -15,6 +17,7 @@
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/thread/task/hktaskgraph.h"
+#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -32,39 +35,37 @@ template hkBlockStreamBase::Range const ** hkAllocateStack<hkBlockStreamBase::Ra
 template hknpCsContactJacRange const ** hkAllocateStack<hknpCsContactJacRange const *>(int, char const *);
 template void hkDeallocateStack<hkBlockStreamBase::Range const *>(hkBlockStreamBase::Range const **, int);
 template void hkDeallocateStack<hknpCsContactJacRange const *>(hknpCsContactJacRange const **, int);
-template hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>();
-template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkBlockStreamBase::Range const *>::hkArrayBase<hkBlockStreamBase::Range const *>();
-template hkArrayBase<hknpCsContactJacRange const *>::hkArrayBase<hknpCsContactJacRange const *>();
-template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>();
+template hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkBlockStreamBase::Range const *>::hkArrayBase();
+template hkArrayBase<hknpCsContactJacRange const *>::hkArrayBase();
+template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::hkHandle();
 template hkLocalArray<hkBlockStreamBase::Range const *>::hkLocalArray(int);
 template hkLocalArray<hknpCsContactJacRange const *>::hkLocalArray(int);
-template hkPadSpu<unsigned int *>::hkPadSpu<unsigned int *>();
-template hkPadSpu<hkBlockStreamBase::Range *>::hkPadSpu<hkBlockStreamBase::Range *>();
-template hkPadSpu<hkBlockStreamAllocator *>::hkPadSpu<hkBlockStreamAllocator *>();
-template hkPadSpu<hknpSolverData *>::hkPadSpu<hknpSolverData *>();
-template hkRefPtr<hknpBuildConstraintJacobiansTask>::hkRefPtr<hknpBuildConstraintJacobiansTask>();
-template hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>();
-template hkRefPtr<hknpPrepareConstraintsTask>::hkRefPtr<hknpPrepareConstraintsTask>();
-template hkRefPtr<hknpPrepareNarrowPhaseTask>::hkRefPtr<hknpPrepareNarrowPhaseTask>();
-template hkRefPtr<hknpSolverTask>::hkRefPtr<hknpSolverTask>();
-template hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::~hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>();
-template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::~hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkBlockStreamBase::Range const *>::~hkArrayBase<hkBlockStreamBase::Range const *>();
-template hkArrayBase<hknpCsContactJacRange const *>::~hkArrayBase<hknpCsContactJacRange const *>();
-template hkLocalArray<hkBlockStreamBase::Range const *>::~hkLocalArray<hkBlockStreamBase::Range const *>();
-template hkLocalArray<hknpCsContactJacRange const *>::~hkLocalArray<hknpCsContactJacRange const *>();
-template hkRefPtr<hknpBuildConstraintJacobiansTask>::~hkRefPtr<hknpBuildConstraintJacobiansTask>();
-template hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::~hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>();
-template hkRefPtr<hknpPrepareConstraintsTask>::~hkRefPtr<hknpPrepareConstraintsTask>();
-template hkRefPtr<hknpPrepareNarrowPhaseTask>::~hkRefPtr<hknpPrepareNarrowPhaseTask>();
-template hkRefPtr<hknpSolverTask>::~hkRefPtr<hknpSolverTask>();
+template hkPadSpu<unsigned int *>::hkPadSpu();
+template hkPadSpu<hkBlockStreamBase::Range *>::hkPadSpu();
+template hkPadSpu<hkBlockStreamAllocator *>::hkPadSpu();
+template hkPadSpu<hknpSolverData *>::hkPadSpu();
+template hkRefPtr<hknpBuildConstraintJacobiansTask>::hkRefPtr();
+template hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::hkRefPtr();
+template hkRefPtr<hknpPrepareConstraintsTask>::hkRefPtr();
+template hkRefPtr<hknpPrepareNarrowPhaseTask>::hkRefPtr();
+template hkRefPtr<hknpSolverTask>::hkRefPtr();
+template hkArray<hkBlockStreamBase::Range const *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkBlockStreamBase::Range const *>::~hkArrayBase();
+template hkArrayBase<hknpCsContactJacRange const *>::~hkArrayBase();
+template hkLocalArray<hkBlockStreamBase::Range const *>::~hkLocalArray();
+template hkLocalArray<hknpCsContactJacRange const *>::~hkLocalArray();
+template hkRefPtr<hknpBuildConstraintJacobiansTask>::~hkRefPtr();
+template hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::~hkRefPtr();
+template hkRefPtr<hknpPrepareConstraintsTask>::~hkRefPtr();
+template hkRefPtr<hknpPrepareNarrowPhaseTask>::~hkRefPtr();
+template hkRefPtr<hknpSolverTask>::~hkRefPtr();
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::operator=(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>);
 template void hkPadSpu<hkBlockStreamBase::Range *>::operator=(hkBlockStreamBase::Range *);
 template void hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::operator=(hknpPrepare2ndRoundNarrowPhaseTask *);
 template void hkRefPtr<hknpSolverTask>::operator=(hknpSolverTask *);
-template hknpPrepare2ndRoundNarrowPhaseTask * hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask>::operator->() const;
-template hknpSolverTask * hkRefPtr<hknpSolverTask>::operator->() const;
 template void hkArrayBase<hkBlockStreamBase::Range const *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpCsContactJacRange const *>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkTaskGraph::Dependency & hkArrayBase<hkTaskGraph::Dependency>::_expandOne(hkMemoryAllocator &);

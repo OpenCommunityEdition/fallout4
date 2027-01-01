@@ -12,10 +12,9 @@ class __declspec(dllexport) NiParticleInfo;
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
-template NiPointer<NiPSysRotationModifier>::NiPointer<NiPSysRotationModifier>();
-template NiPointer<NiPSysRotationModifier>::~NiPointer<NiPSysRotationModifier>();
+template NiPointer<NiPSysRotationModifier>::NiPointer();
+template NiPointer<NiPSysRotationModifier>::~NiPointer();
 template NiPointer<NiPSysRotationModifier> & NiPointer<NiPSysRotationModifier>::operator=(NiPointer<NiPSysRotationModifier> const &);
 template NiPointer<NiPSysRotationModifier> & NiPointer<NiPSysRotationModifier>::operator=(NiPSysRotationModifier *);
-template NiPSysRotationModifier * NiPointer<NiPSysRotationModifier>::operator->() const;
 template NiPSysRotationModifier * NiPointer<NiPSysRotationModifier>::Acquire(NiPSysRotationModifier *);
 template void NiPointer<NiPSysRotationModifier>::Release(NiPSysRotationModifier *);

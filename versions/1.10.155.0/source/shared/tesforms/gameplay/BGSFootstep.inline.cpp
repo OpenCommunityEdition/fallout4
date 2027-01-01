@@ -9,8 +9,8 @@ class __declspec(dllexport) BGSFootstep;
 
 template ConcreteFormFactory<BGSFootstep, 114>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory<BGSFootstep, 114>();
-template ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>::~ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>();
+template ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<BGSFootstep, 114>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSFootstep, 114>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>::GetObjectCategory() const;

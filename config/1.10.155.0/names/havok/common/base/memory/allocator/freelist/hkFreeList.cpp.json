@@ -5,7 +5,6 @@
 "?hkFreeList_compareElements@f4m_1419e9aa0@@YA?AVhkBool@@PEBUElement@hkFreeList@1@0@Z": "?_compareElements@hkFreeList@@KA?AVhkBool@@PEBUElement@1@0@Z"
 },
 "3": {
-"??$quickSortRecursive@PEAUElement@hkFreeList@f4m_1419e9e70@@P6A?AVhkBool@3@PEBU123@0@Z@hkAlgorithm@f4m_1419e9e70@@YAXPEAPEAUElement@hkFreeList@1@HHP6A?AVhkBool@1@PEBU231@1@Z@Z": "??$quickSortRecursive@PEAUElement@hkFreeList@@P6A?AVhkBool@@PEBU12@0@Z@hkAlgorithm@@YAXPEAPEAUElement@hkFreeList@@HHP6A?AVhkBool@@PEBU12@1@Z@Z",
 "??0hkFreeList@f4m_1419e8d00@@QEAA@_K00PEAVhkMemoryAllocator@1@1@Z": "??0hkFreeList@@QEAA@_K00PEAVhkMemoryAllocator@@1@Z",
 "?_calcNumFreeElements@hkFreeList@f4m_1419e99d0@@IEBA_KXZ": "?_calcNumFreeElements@hkFreeList@@IEBA_KXZ",
 "?_calcTotalNumElements@hkFreeList@f4m_1419e9690@@IEBA_KXZ": "?_calcTotalNumElements@hkFreeList@@IEBA_KXZ",

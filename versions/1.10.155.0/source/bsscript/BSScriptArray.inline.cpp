@@ -9,11 +9,9 @@ namespace BSScript { class __declspec(dllexport) Array; }
 template BSScript::Variable && std::move<BSScript::Variable &>(BSScript::Variable &);
 template BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayIterator<BSScript::Variable>::BSTArrayIterator(BSScript::Variable *);
-template BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::~BSTArray<BSScript::Variable, BSTArrayHeapAllocator>();
-template BSTArrayIterator<BSScript::Variable>::~BSTArrayIterator<BSScript::Variable>();
+template BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayIterator<BSScript::Variable>::~BSTArrayIterator();
 template BSScript::Variable const & BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSScript::Variable & BSTArrayIterator<BSScript::Variable>::operator*() const;
-template BSTArrayIterator<BSScript::Variable> & BSTArrayIterator<BSScript::Variable>::operator++();
 template unsigned int BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Add(BSScript::Variable &&);
 template unsigned int BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Clear(bool);

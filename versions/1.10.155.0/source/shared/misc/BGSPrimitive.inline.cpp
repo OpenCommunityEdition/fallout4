@@ -21,19 +21,18 @@ class __declspec(dllexport) NiColorA;
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif
 
-template NiPointer<BSFadeNode>::NiPointer<BSFadeNode>();
-template NiPointer<BSPortalSharedNode>::NiPointer<BSPortalSharedNode>();
-template NiPointer<BSPortalSharedNode>::~NiPointer<BSPortalSharedNode>();
+template NiPointer<BSFadeNode>::NiPointer();
+template NiPointer<BSPortalSharedNode>::NiPointer();
+template NiPointer<BSPortalSharedNode>::~NiPointer();
 template NiPointer<BSPortalSharedNode> & NiPointer<BSPortalSharedNode>::operator=(BSPortalSharedNode *);
 template BSPortalSharedNode * NiPointer<BSPortalSharedNode>::Acquire(BSPortalSharedNode *);
 template void NiPointer<BSPortalSharedNode>::Release(BSPortalSharedNode *);
 
 #ifdef BETAVERSION
-template NiPointer<BSGeometry>::NiPointer<BSGeometry>();
-template NiPointer<BSGeometry>::~NiPointer<BSGeometry>();
+template NiPointer<BSGeometry>::NiPointer();
+template NiPointer<BSGeometry>::~NiPointer();
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(BSGeometry *);
 template NiPointer<NiAlphaProperty> & NiPointer<NiAlphaProperty>::operator=(NiAlphaProperty *);
-template BSGeometry * NiPointer<BSGeometry>::operator->() const;
 template BSGeometry * NiPointer<BSGeometry>::Acquire(BSGeometry *);
 template void NiPointer<BSGeometry>::Release(BSGeometry *);
 #endif

@@ -10,8 +10,8 @@ class __declspec(dllexport) hkbEventPayloadList;
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::destruct<hkbEventPayload *>(hkbEventPayload **, int, hkTrait::TraitBool<1>);
-template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::~hkArray<hkbEventPayload *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbEventPayload *>::~hkArrayBase<hkbEventPayload *>();
+template hkArray<hkbEventPayload *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbEventPayload *>::~hkArrayBase();
 template hkbEventPayload *& hkArrayBase<hkbEventPayload *>::operator[](int);
 template void hkArrayBase<hkbEventPayload *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbEventPayload *>::clear();

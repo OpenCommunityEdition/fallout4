@@ -4,10 +4,10 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkFixedArray<hkBool>::hkFixedArray<hkBool>();
+template hkFixedArray<hkBool>::hkFixedArray();
 template hkLocalBuffer<hkBool>::hkLocalBuffer(int, char const *);
-template hkPadSpu<hkBool *>::hkPadSpu<hkBool *>();
-template hkLocalBuffer<hkBool>::~hkLocalBuffer<hkBool>();
+template hkPadSpu<hkBool *>::hkPadSpu();
+template hkLocalBuffer<hkBool>::~hkLocalBuffer();
 template void hkPadSpu<hkBool *>::operator=(hkBool *);
 template hkBool & hkFixedArray<hkBool>::operator[](int);
 template hkPadSpu<hkBool *>::operator hkBool *() const;

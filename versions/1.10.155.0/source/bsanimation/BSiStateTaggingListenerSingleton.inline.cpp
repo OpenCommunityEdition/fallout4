@@ -6,9 +6,9 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "bscore/bstsingleton.h"
 #include "havok/source/behavior/custom/generator/bsistatetagging/iistatetagginglistenersingleton.h"
 
-template BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>();
-template BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>();
-template BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>();
-template BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::~BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>();
+template BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::~BSTSingletonSDMOpStaticBuffer();

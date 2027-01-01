@@ -1811,22 +1811,6 @@ bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t mask)
 }
 }   // namespace f4m_1409bbc20
 
-// @f4 0x1409bbc20
-// CombatPathStartedEvent::QPath   combatevents.h:114
-namespace f4m_1409bbc30 {
-// src: reasoned name. An owner with an embedded member at +0x8.
-struct MemberOwner8 {
-    char unk00[0x8];
-    char member[1];  // 8
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_1409bbc30
-
 // @f4 0x1409bbc30
 // bhkCharacterController::QSupportLayer   bhkcharactercontroller.h:721
 namespace f4m_1409bbc40 {

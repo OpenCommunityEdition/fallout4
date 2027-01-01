@@ -4524,51 +4524,6 @@ void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::Clear(bool f
 }
 }   // namespace f4m_141274cb0
 
-// @f4 0x141275100
-// BSTSetBase<BSTSetTraits<BGSConstructibleObject const *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_141275110 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_141275110 { uint64_t key; ScatterEntry_141275110* next; };
-
-struct ScatterTable_141275110 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_141275110* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_141275110* entries;
-
-    __forceinline ScatterEntry_141275110* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_141275110* result = 0;
-        if (entries) {
-            ScatterEntry_141275110* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_141275110 {
-    uint8_t pad0[0x8];
-    ScatterTable_141275110 table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains_141275110(Owner_141275110* owner, const uint64_t& key)
-{
-    return owner->table.find(key) ? true : false;
-}
-}   // namespace f4m_141275110
-
 // @f4 0x141275440
 // BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>::Notify   bstevent.h:207
 namespace f4m_141275450 {

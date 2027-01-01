@@ -4,5 +4,3 @@
 #include "scaleform/render/render_filters.h"
 
 template Scaleform::Ptr<Scaleform::Render::Filter> const & Scaleform::Ptr<Scaleform::Render::Filter>::operator=<Scaleform::Render::ColorMatrixFilter>(Scaleform::Ptr<Scaleform::Render::ColorMatrixFilter> const &);
-template Scaleform::Render::ColorMatrixFilter * Scaleform::Ptr<Scaleform::Render::ColorMatrixFilter>::operator->() const;
-template Scaleform::Render::ColorMatrixFilter & Scaleform::Ptr<Scaleform::Render::ColorMatrixFilter>::operator*() const;

@@ -434,49 +434,6 @@ int SetCullMarkersMultiBoundFunctor_op_call(Functor_140108730* self, RefHolder_1
 }
 }   // namespace f4m_140108730
 
-// @f4 0x140108820
-// BSSimpleList<NiPointer<ImageSpaceModifierInstance> >::`scalar deleting destructor'
-namespace f4m_140108830 {
-struct MemoryManager;
-struct ReferenceList;
-struct ReferencedObject;
-struct ReferenceLink;
-
-typedef void (*ReferenceLinkCleanup)(ReferenceLink* link, void* context);
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSSimpleList_RemoveAll(ReferenceList* list, ReferenceLinkCleanup cleanup, void* context);
-void NiPointer_dtor(ReferenceList* list);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct ReferenceList
-{
-    ReferencedObject* reference;
-    ReferenceLink* head;
-
-    ReferenceList* BSSimpleList_scalar_deleting_destructor(uint32_t flags);
-};
-
-ReferenceList* ReferenceList::BSSimpleList_scalar_deleting_destructor(uint32_t flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    NiPointer_dtor(this);
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140108830
-
 // @f4 0x140108890
 // BSTArray<BGSDefaultObject *,BSTArrayHeapAllocator>::`scalar deleting destructor'
 namespace f4m_1401088a0 {
@@ -512,40 +469,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1401088a0
-
-// @f4 0x140108960
-// BSTEventSink<BSResource::Archive2::StreamOpenedEvent>::`scalar deleting destructor'
-namespace f4m_140108970 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c55778;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTEventSink_scalar_deleting_destructor_2(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c55778;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140108970
 
 // @f4 0x140108ad0
 // NiPointer<TESObjectREFR>::`scalar deleting destructor'

@@ -4,8 +4,8 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator>::hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator>();
-template hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>();
+template hkArray<hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::hkArrayBase();
 template hclUpdateSomeVertexFramesOperator::Triangle const & hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::operator[](int) const;
 template hclUpdateSomeVertexFramesOperator::Triangle const * hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::begin() const;
 template int hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::getSize() const;

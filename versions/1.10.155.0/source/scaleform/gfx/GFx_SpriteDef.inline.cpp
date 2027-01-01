@@ -1,15 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_SpriteDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) TimelineSnapshot; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) SpriteDef; } }
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharPosInfoFlags; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) CharPosInfo; } }
+
 #include "scaleform/gfx/gfx_characterdef.h"
+#include "scaleform/gfx/gfx_charposinfo.h"
 #include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_spritedef.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_listalloc.h"
+#include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 #include "scaleform/kernel/sf_stringhash.h"
+#include "scaleform/render/imagefiles/jpeg_imagefile.h"
+#include "scaleform/render/render_filters.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -18,6 +29,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template Scaleform::Ptr<Scaleform::Render::FilterSet>::Ptr(Scaleform::Ptr<Scaleform::Render::FilterSet> &);
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef const &) const;
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::String>(Scaleform::String const &) const;
 template unsigned __int64 Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF::operator()<Scaleform::String>(Scaleform::String const &) const;
@@ -33,13 +45,15 @@ template unsigned __int64 Scaleform::Alg::UpperBoundSliced<Scaleform::ArrayDH_PO
 template __int64 Scaleform::HashSetBase<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::findIndexAlt<Scaleform::String>(Scaleform::String const &) const;
 template __int64 Scaleform::HashSetBase<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::findIndexCore<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef const &, unsigned __int64) const;
 template __int64 Scaleform::HashSetBase<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::findIndexCore<Scaleform::String>(Scaleform::String const &, unsigned __int64) const;
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::GFx::TimelineDef::Frame, 264, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::GFx::TimelineDef::Frame, 264, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::GFx::TimelineDef::Frame, 264, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::GFx::TimelineDef::Frame, 264, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
 template Scaleform::GFx::TimelineDef::Frame & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::TimelineDef::Frame const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement *& Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);

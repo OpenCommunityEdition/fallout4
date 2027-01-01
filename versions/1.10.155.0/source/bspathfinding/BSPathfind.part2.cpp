@@ -1455,47 +1455,6 @@ ForEachEdgeWithinRadius<SelectEdge>(SelectEdge &, BSPathingLocation &, float,
 } // namespace
 }   // namespace f4m_142498480
 
-// @f4 0x14249b1e0
-// BSTArray<TrianglePathSegment,BSScrapArrayAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_14249b1f0 {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned, unsigned);
-public:
-    BSTArray() { BSTArrayBase_ctor(this); }
-};
-
-struct PathEndpoint {
-    unsigned char triangleLocation[32];
-    void* pathData;
-    PathEndpoint() : pathData(nullptr) {}
-};
-struct SegmentTriangle;
-struct SegmentEdge;
-struct TrianglePathSegment {
-    PathEndpoint start, end;
-    BSTArray<SegmentTriangle, BSScrapArrayAllocator> triangles;
-    BSTArray<SegmentEdge, BSScrapArrayAllocator> edges;
-};
-template<>
-// src: PC_PDB_2019 0x14249b1f0
-void BSTArray<TrianglePathSegment, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    TrianglePathSegment* next = static_cast<TrianglePathSegment*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) TrianglePathSegment;
-}
-}   // namespace f4m_14249b1f0
-
 // @f4 0x14249b400
 // `anonymous namespace'::GatherOpenEdges   bspathfind.cpp:2039
 namespace f4m_14249b410 {

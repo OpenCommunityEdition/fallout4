@@ -13,11 +13,11 @@ class __declspec(dllexport) hkProcessFactory;
 
 template void hkArrayUtil::construct<hkProcessFactory::ProcessIdPair>(hkProcessFactory::ProcessIdPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkProcessFactory::ProcessIdPair>(hkProcessFactory::ProcessIdPair *, int, hkTrait::TraitBool<0>);
-template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>();
-template hkArrayBase<hkProcessFactory::ProcessIdPair>::hkArrayBase<hkProcessFactory::ProcessIdPair>();
-template hkSingleton<hkProcessFactory>::hkSingleton<hkProcessFactory>();
-template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::~hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>();
-template hkArrayBase<hkProcessFactory::ProcessIdPair>::~hkArrayBase<hkProcessFactory::ProcessIdPair>();
+template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkProcessFactory::ProcessIdPair>::hkArrayBase();
+template hkSingleton<hkProcessFactory>::hkSingleton();
+template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkProcessFactory::ProcessIdPair>::~hkArrayBase();
 template hkProcessFactory::ProcessIdPair & hkArrayBase<hkProcessFactory::ProcessIdPair>::operator[](int);
 template void hkArrayBase<hkProcessFactory::ProcessIdPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkProcessFactory::ProcessIdPair>::_reserve(hkMemoryAllocator &, int);

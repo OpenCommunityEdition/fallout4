@@ -1,11 +1,9 @@
 {
 "2": {
-"??$UsesBSGFXFunctionHandler_AddFunction@VHUDPerkVaultBoy@f4m_140a76cb0@@@UsesBSGFXFunctionHandler@f4m_140a76cb0@@QEAAXAEAVHUDPerkVaultBoy@1@P821@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@1@@ZAEBVBSFixedStringCS@1@@Z": "??$AddFunction@VHUDPerkVaultBoy@@@UsesBSGFXFunctionHandler@@QEAAXAEAVHUDPerkVaultBoy@@P81@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@ZAEBVBSFixedStringCS@@@Z",
 "??0BSFixedString@f4m_140a766a0@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "??0BSFixedString@f4m_140a76900@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "??0BSFixedString@f4m_140a76900@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??0BSFixedString@f4m_140a79310@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"??0BSGFxFunctionBase@f4m_140a76cb0@@QEAA@AEAVUsesBSGFXFunctionHandler@1@AEBVBSFixedStringCS@1@AEBVValue@GFx@Scaleform@1@@Z": "??0BSGFxFunctionBase@@QEAA@AEAVUsesBSGFXFunctionHandler@@AEBVBSFixedStringCS@@AEBVValue@GFx@Scaleform@@@Z",
 "??1?$BSTValueEventSource@VShowingPerkVaultBoyState@f4m_140a76600@@@f4m_140a76600@@UEAA@XZ": "??1?$BSTValueEventSource@VShowingPerkVaultBoyState@@@@UEAA@XZ",
 "??1BSFixedString@f4m_140a76600@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??1BSFixedString@f4m_140a766a0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
@@ -13,17 +11,13 @@
 "??1HUDComponentBase@f4m_140a76600@@UEAA@XZ": "??1HUDComponentBase@@UEAA@XZ",
 "??1HUDPerkVaultBoy@f4m_140a76600@@UEAA@XZ": "??1HUDPerkVaultBoy@@UEAA@XZ",
 "??_7?$BSTEventSink@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a76600@@@f4m_140a76600@@6B@": "??_7?$BSTEventSink@VHUDPerkVaultBoySwfDisplayEvent@@@@6B@",
-"??_7?$BSTFunction@VHUDPerkVaultBoy@f4m_140a76cb0@@@f4m_140a76cb0@@6B@": "??_7?$BSTFunction@VHUDPerkVaultBoy@@@@6B@",
 "??_7?$BSTValueEventSink@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a76600@@@f4m_140a76600@@6B@": "??_7?$BSTValueEventSink@VHUDPerkVaultBoySwfDisplayEvent@@@@6B@",
 "??_7HUDPerkVaultBoy@f4m_140a76600@@6B?$BSTEventSink@UApplyColorUpdateEvent@f4m_140a76600@@@1@@": "??_7HUDPerkVaultBoy@@6B?$BSTEventSink@UApplyColorUpdateEvent@@@@@",
 "??_7HUDPerkVaultBoy@f4m_140a76600@@6BBSGFxDisplayObject@1@@": "??_7HUDPerkVaultBoy@@6BBSGFxDisplayObject@@@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@f4m_140a76cb0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSFixedString_dtor@f4m_140a76900@@YAXPEAVBSFixedString@1@@Z": "??1BSFixedString@@QEAA@XZ",
 "?BroadcastEvent@?$BSTValueEventSource@VShowingPerkVaultBoyState@f4m_140a766a0@@@f4m_140a766a0@@QEAAXXZ": "?BroadcastEvent@?$BSTValueEventSource@VShowingPerkVaultBoyState@@@@QEAAXXZ",
 "?CopyEventData@?$BSTValueEventSink@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a79310@@@f4m_140a79310@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VHUDPerkVaultBoySwfDisplayEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
-"?DAT_1438cc980@f4m_140a76cb0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140a76cb0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145a65198@f4m_140a76600@@3PEAV?$EventSource@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a76600@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@VHUDPerkVaultBoySwfDisplayEvent@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@VHUDPerkVaultBoySwfDisplayEvent@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@VHUDPerkVaultBoySwfDisplayEvent@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
 "?HUDComponentBase_DisableWidgetDisplay@f4m_140a76900@@YAXPEAVHUDPerkVaultBoy@1@@Z": "?DisableWidgetDisplay@HUDComponentBase@@QEAAXXZ",
 "?HUDComponentBase_EnableWidgetDisplay@f4m_140a766a0@@YAXPEAVHUDComponentBase@1@@Z": "?EnableWidgetDisplay@HUDComponentBase@@QEAAXXZ",
@@ -36,7 +30,6 @@
 "?UnregisterSink@?$BSTEventSource@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a76600@@@f4m_140a76600@@QEAAXPEAV?$BSTEventSink@VHUDPerkVaultBoySwfDisplayEvent@f4m_140a76600@@@2@@Z": "?UnregisterSink@?$BSTEventSource@VHUDPerkVaultBoySwfDisplayEvent@@@@QEAAXPEAV?$BSTEventSink@VHUDPerkVaultBoySwfDisplayEvent@@@@@Z",
 "?UpdateDisplayObject@HUDComponentBase@f4m_140a766a0@@UEAAXXZ": "?UpdateDisplayObject@HUDComponentBase@@UEAAXXZ",
 "?UpdateDisplayObject@HUDPerkVaultBoy@f4m_140a766a0@@EEAAXXZ": "?UpdateDisplayObject@HUDPerkVaultBoy@@EEAAXXZ",
-"?UpdateInitState@MemoryManager@f4m_140a76cb0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?onLastFrame@HUDPerkVaultBoy@f4m_140a76900@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@2@@Z": "?onLastFrame@HUDPerkVaultBoy@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@Z"
 },
 "5": {

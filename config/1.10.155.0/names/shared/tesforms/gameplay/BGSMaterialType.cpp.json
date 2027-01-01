@@ -111,5 +111,33 @@
 "TESForm_ctor": "??0TESForm@@QEAA@XZ",
 "TESModel_ctor": "??0TESModel@@QEAA@XZ",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"?BSCRC32_GenerateCRC@f4m_1404b4160@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?BSCRC32_GenerateCRC@f4m_1404b46c0@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_1404b4160@@YA_NPEAUHashTable@1@PEBIPEA_K@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBIAEAPEAVBGSMaterialType@@@Z",
+"?BSTScatterTableBase_Rehash@f4m_1404b46c0@@YAXPEAUHashMap_1404b46c0@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"?BSTScatterTableBase_SetAtImpl_2@f4m_1404b46c0@@YAXPEAUHashMap_1404b46c0@1@PEBIPEAX@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBIAEBQEAVBGSMaterialType@@@Z",
+"?BSTScatterTableKernel_SetAt@f4m_1404b46c0@@YA_NPEAUHashMap_1404b46c0@1@PEAXIPEBI1PEA_N@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEBQEAVBGSMaterialType@@AEAUNoOpPreviousValueFunctor@0@@Z",
+"BGSMaterialType_CalcMaterialID": "?CalcMaterialID@BGSMaterialType@@IEAAXXZ",
+"BGSMaterialType_ctor": "??0BGSMaterialType@@QEAA@XZ",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"BSCRC32_GenerateCRC_2": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
+"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
+"BSFixedString_ctor": "??0BSFixedString@@QEAA@XZ",
+"BSTScatterTableKernel_HashToEntry_2": "?HashToEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEBAPEBU?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@PEBU2@I@Z",
+"BSTScatterTableKernel_SetAt_2": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IPEAVBGSMaterialType@@UBSTScatterTableDefaultKVStorage@@@@I0@Z",
+"DAT_142c90218": "??_7BGSMaterialType@@6B@",
+"DAT_143848c24": "?WHITE@NiColor@@2V1@B+0x4",
+"DAT_143848c28": "?WHITE@NiColor@@2V1@B+0x8",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiColor_WHITE": "?WHITE@NiColor@@2V1@B",
+"TESForm_ctor": "??0TESForm@@QEAA@XZ",
+"TESModel_ctor": "??0TESModel@@QEAA@XZ",
+"__ImageBase": "_sub_140000000"
 }
 }

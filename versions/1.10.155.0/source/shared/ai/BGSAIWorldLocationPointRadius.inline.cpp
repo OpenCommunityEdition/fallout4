@@ -15,11 +15,12 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationpointradius.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesworldspace.h"
 
 template bool BGSLoadGameBuffer::LoadFormID<TESWorldSpace>(TESWorldSpace *&);
 template void BGSSaveGameBuffer::SaveSimpleData<float>(float);
-template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>();
-template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::~BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>();
+template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::BGSTypedItem();
+template BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::~BGSTypedItem();
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationPointRadius, BGSAIWorldLocation>::QType() const;

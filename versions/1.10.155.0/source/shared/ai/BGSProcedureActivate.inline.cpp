@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) IMovementQueryPathingState;
+class __declspec(dllexport) CustomActorPackageData;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) ActorState;
@@ -12,6 +13,7 @@ class __declspec(dllexport) ActorState;
 #include "bspathfinding/imovementquerypathingstate.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
+#include "game/ai/custompackages/custompackage.h"
 #include "shared/ai/package.h"
 
 template BSPathingNode const & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::operator[](unsigned int) const;

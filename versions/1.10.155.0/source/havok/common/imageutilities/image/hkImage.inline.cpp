@@ -11,8 +11,8 @@ class __declspec(dllexport) hkImage;
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::constructWithArray<hkImage::ChannelInfo>(hkImage::ChannelInfo *, int, hkImage::ChannelInfo const *, hkTrait::TraitBool<0>);
-template hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>::hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkImage::ChannelInfo>::hkArrayBase<hkImage::ChannelInfo>();
+template hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkImage::ChannelInfo>::hkArrayBase();
 template hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator> & hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator>::operator=(hkArray<hkImage::ChannelInfo, hkContainerHeapAllocator> const &);
 template hkImage::ChannelInfo const & hkArrayBase<hkImage::ChannelInfo>::operator[](int) const;
 template void hkArrayBase<hkImage::ChannelInfo>::_append(hkMemoryAllocator &, hkImage::ChannelInfo const *, int);

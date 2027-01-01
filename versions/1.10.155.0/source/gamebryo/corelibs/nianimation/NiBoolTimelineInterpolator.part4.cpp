@@ -180,44 +180,6 @@ void CreateNS_NiBoolTimelineInterpolator_Create(void)
 }
 }   // namespace f4m_141c34c20
 
-// @f4 0x141c34c20
-// NiBoolTimelineInterpolator::~NiBoolTimelineInterpolator
-namespace f4m_141c34c30 {
-extern "C" {
-    void NiKeyBasedInterpolator_dtor(void* param);
-}
-
-struct RefCounted {
-    void* vtable;
-    int32_t refCount;
-    uint32_t pad;
-};
-
-struct RefCountedVTable {
-    void* unk_0;
-    void (*Release)(RefCounted* self);
-};
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    RefCounted* refCounted;
-};
-
-void NiBoolTimelineInterpolator_dtor(TargetObject* self) {
-    RefCounted* rc = self->refCounted;
-    if (rc != nullptr) {
-        if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
-            RefCountedVTable* vtable = *(RefCountedVTable**)rc;
-            vtable->Release(rc);
-        }
-    }
-    NiKeyBasedInterpolator_dtor(self);
-}
-}   // namespace f4m_141c34c30
-
 // @f4 0x141c34c50
 // NiBoolTimelineInterpolator::`scalar deleting destructor'
 namespace f4m_141c34c60 {
@@ -249,84 +211,6 @@ void* NiBoolTimelineInterpolator_scalar_deleting_destructor(void** self, uint32_
     return self;
 }
 }   // namespace f4m_141c34c60
-
-// @f4 0x141c34cc0
-// NiBoolTimelineInterpolator::GetRTTI   nibooltimelineinterpolator.h:22
-namespace f4m_141c34cd0 {
-struct NiRTTI;
-extern const NiRTTI NiBoolTimelineInterpolator_ms_RTTI;
-
-class NiBoolTimelineInterpolator {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiBoolTimelineInterpolator::GetRTTI() const
-{
-    return &NiBoolTimelineInterpolator_ms_RTTI;
-}
-}   // namespace f4m_141c34cd0
-
-// @f4 0x141c34cd0
-// NiBoolTimelineInterpolator::Update   nibooltimelineinterpolator.h:35
-namespace f4m_141c34ce0 {
-void NiInterpolator_Update();
-
-void NiBoolTimelineInterpolator_Update(void)
-{
-    NiInterpolator_Update();
-    return;
-}
-}   // namespace f4m_141c34ce0
-
-// @f4 0x141c34ce0
-// NiBoolTimelineInterpolator::Update   nibooltimelineinterpolator.h:38
-namespace f4m_141c34cf0 {
-void NiInterpolator_Update_2();
-
-void NiBoolTimelineInterpolator_Update_2(void)
-{
-    NiInterpolator_Update_2();
-    return;
-}
-}   // namespace f4m_141c34cf0
-
-// @f4 0x141c34cf0
-// NiBoolTimelineInterpolator::Update   nibooltimelineinterpolator.h:37
-namespace f4m_141c34d00 {
-void NiInterpolator_Update_3();
-
-void NiBoolTimelineInterpolator_Update_3(void)
-{
-    NiInterpolator_Update_3();
-    return;
-}
-}   // namespace f4m_141c34d00
-
-// @f4 0x141c34d00
-// NiBoolTimelineInterpolator::Update   nibooltimelineinterpolator.h:39
-namespace f4m_141c34d10 {
-void NiInterpolator_Update_4();
-
-void NiBoolTimelineInterpolator_Update_4(void)
-{
-    NiInterpolator_Update_4();
-    return;
-}
-}   // namespace f4m_141c34d10
-
-// @f4 0x141c34d10
-// NiBoolTimelineInterpolator::Update   nibooltimelineinterpolator.h:36
-namespace f4m_141c34d20 {
-void NiInterpolator_Update_5();
-
-void NiBoolTimelineInterpolator_Update_5(void)
-{
-    NiInterpolator_Update_5();
-    return;
-}
-}   // namespace f4m_141c34d20
 
 // @f4 0x142af15a0
 // `dynamic initializer for 'NiBoolTimelineInterpolator::ms_RTTI''   nibooltimelineinterpolator.cpp:20

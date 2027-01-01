@@ -8,7 +8,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2D;
 #include "scaleform/render/renderer2d.h"
 
 template Scaleform::Ptr<Scaleform::Render::FilterPrimitive>::Ptr(Scaleform::Render::FilterPrimitive &);
-template Scaleform::Render::Size<float>::Size<float>();
+template Scaleform::Render::Size<float>::Size();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 67>::operator new(unsigned __int64);
 template Scaleform::Render::Size<float> const Scaleform::Render::Size<float>::operator-(Scaleform::Render::Size<float> const &) const;
 template Scaleform::Render::Size<float> const Scaleform::Render::Size<float>::operator/(float) const;

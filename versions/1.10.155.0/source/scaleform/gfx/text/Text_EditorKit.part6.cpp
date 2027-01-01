@@ -8,52 +8,6 @@
 #include "BSSpinLock.h"
 #include <math.h>
 
-// @f4 0x1423ec000
-// Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::Ptr<Scaleform::GFx::Text::CompositionString><Scaleform::GFx::Text::CompositionString>   sf_refcount.h:409
-namespace f4m_1423ec010 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor(const ObjectPtr& other);
-};
-
-// Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor(const ObjectPtr& other)
-{
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
-    return this;
-}
-}   // namespace f4m_1423ec010
-
-// @f4 0x1423ec170
-// Scaleform::Ptr<Scaleform::Render::Text::DocView>::Ptr<Scaleform::Render::Text::DocView>   sf_refcount.h:397
-namespace f4m_1423ec180 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor_2(Object* other);
-};
-
-// Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor_2(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
-    return this;
-}
-}   // namespace f4m_1423ec180
-
 // @f4 0x1423ec7e0
 // Scaleform::GFx::Text::EditorKit::RestrictParams::RestrictParams
 namespace f4m_1423ec7f0 {
@@ -362,120 +316,6 @@ uint64_t Scaleform_AutoPtr_op_assign(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 }   // namespace f4m_1423ecbb0
-
-// @f4 0x1423ecc30
-// Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::operator=   sf_refcount.h:462
-namespace f4m_1423ecc40 {
-struct Object;
-void Scaleform_RefCountImpl_Release(Object* object);
-
-// An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign(Object* other);
-};
-
-// Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign(Object* other)
-{
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_1423ecc40
-
-// @f4 0x1423ecc70
-// Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::operator=   sf_refcount.h:455
-namespace f4m_1423ecc80 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-void Scaleform_RefCountImpl_Release(Object* object);
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign_2(Object* other);
-};
-
-// Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_2(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_1423ecc80
-
-// @f4 0x1423ece90
-// Scaleform::RefCountBase<Scaleform::Render::Text::CompositionStringBase,74>::`scalar deleting destructor'
-namespace f4m_1423ecea0 {
-struct ScaleformHeap {
-    const void* const* dispatch;
-
-    void Free(void* memory)
-    {
-        enum { FreeSlot = 12 };
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[FreeSlot])(this, memory);
-    }
-};
-
-extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-struct RefCountImplCore {
-    RefCountImplCore* Scaleform_RefCountBase_scalar_deleting_destructor(unsigned deleteFlags);
-};
-}
-
-void Scaleform_RefCountImplCore_dtor(Scaleform::RefCountImplCore* object);
-
-Scaleform::RefCountImplCore* Scaleform::RefCountImplCore::Scaleform_RefCountBase_scalar_deleting_destructor(unsigned deleteFlags)
-{
-    Scaleform_RefCountImplCore_dtor(this);
-    if (deleteFlags & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    return this;
-}
-}   // namespace f4m_1423ecea0
-
-// @f4 0x1423eced0
-// Scaleform::RefCountBase<Scaleform::Render::Text::EditorKitBase,74>::`scalar deleting destructor'
-namespace f4m_1423ecee0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423ecee0
 
 // @f4 0x1423ecf10
 // Scaleform::GFx::Text::CompositionString::`scalar deleting destructor'
@@ -1588,32 +1428,6 @@ void* Text_EditorKit_GetCursorPos(UnkObject* self) {
 }
 }   // namespace f4m_1423ee540
 
-// @f4 0x1423ee540
-// Scaleform::GFx::Text::CompositionString::GetCursorPosition   text_editorkit.h:125
-namespace f4m_1423ee550 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void* Text_CompositionString_GetCursorPosition(UnkObject* self) {
-    return self->unk70;
-}
-}   // namespace f4m_1423ee550
-
 // @f4 0x1423ee550
 // Scaleform::GFx::Text::EditorKit::GetCursorRect   text_editorkit.h:268
 namespace f4m_1423ee560 {
@@ -1818,25 +1632,6 @@ uint16_t ReadWordAt140(const uint16_t* fields) {
 }
 }   // namespace f4m_1423ee660
 
-// @f4 0x1423ee930
-// Scaleform::GFx::Text::CompositionString::GetLength   text_editorkit.h:118
-namespace f4m_1423ee940 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-unsigned __int64 Text_Paragraph_GetLength(void*);
-
-void Text_CompositionString_GetLength(Object* apArg1)
-{
-    Text_Paragraph_GetLength(&apArg1->m28);
-}
-}   // namespace f4m_1423ee940
-
 // @f4 0x1423ee940
 // Scaleform::Render::Text::DocView::GetLineBuffer   text_docview.h:744
 namespace f4m_1423ee950 {
@@ -1981,25 +1776,6 @@ void* Text_CompositionString_GetText(UnkObject* self) {
     return self->unk28;
 }
 }   // namespace f4m_1423ee9f0
-
-// @f4 0x1423ee9f0
-// Scaleform::GFx::Text::CompositionString::GetTextFormat   text_editorkit.h:121
-namespace f4m_1423eea00 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void Text_Paragraph_GetTextFormatPtr(void*);
-
-void Text_CompositionString_GetTextFormat(Object* apArg1)
-{
-    Text_Paragraph_GetTextFormatPtr(&apArg1->m28);
-}
-}   // namespace f4m_1423eea00
 
 // @f4 0x1423eea00
 // Scaleform::GFx::Text::EditorKit::GlyphPos2TextPos   text_editorkit.cpp:1400
@@ -2395,29 +2171,6 @@ uint32_t Flags::Text_EditorKit_IsWideCursor() const
     return (bits >> 8) & 1;
 }
 }   // namespace f4m_1423eee60
-
-// @f4 0x1423eee60
-// Scaleform::Render::Text::Paragraph::MarkToReformat   text_styledtext.h:145
-namespace f4m_1423eee70 {
-// Object whose running count at 0x44 this bumps.
-struct CounterObject {
-    uint64_t unk00;  // 0x00
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-    uint64_t unk20;  // 0x20
-    uint64_t unk28;  // 0x28
-    uint64_t unk30;  // 0x30
-    uint64_t unk38;  // 0x38
-    uint32_t unk40;  // 0x40
-    uint16_t count;  // 0x44
-};
-
-void Text_Paragraph_MarkToReformat(CounterObject* object)
-{
-    object->count++;
-}
-}   // namespace f4m_1423eee70
 
 // @f4 0x1423eee70
 // Scaleform::GFx::Text::EditorKit::OnChar   text_editorkit.cpp:1029

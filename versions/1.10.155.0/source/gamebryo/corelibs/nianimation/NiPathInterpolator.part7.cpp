@@ -1777,40 +1777,6 @@ void* NiPosData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141c237f0
 
-// @f4 0x141c23a80
-// NiQuatTransform::MakeInvalid   niquattransform.inl:177
-namespace f4m_141c23a90 {
-struct Quaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct AnimationTransform
-{
-    Quaternion rotation;
-    Point3 translation;
-    float scale;
-};
-
-void NiQuatTransform_MakeInvalid(AnimationTransform* transform)
-{
-    const float invalid = -FLT_MAX;
-    transform->rotation.w = invalid;
-    transform->translation.x = invalid;
-    transform->scale = invalid;
-}
-}   // namespace f4m_141c23a90
-
 // @f4 0x141c23b70
 // NiPathInterpolator::SetConstVelocity   nipathinterpolator.inl:101
 namespace f4m_141c23b80 {

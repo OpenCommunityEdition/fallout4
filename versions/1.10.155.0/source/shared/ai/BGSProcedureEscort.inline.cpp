@@ -13,17 +13,17 @@ class __declspec(dllexport) BSPathingActorAttributes;
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
 
+template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequest *);
 template bool BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator==<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator==<PathingRequest, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequest *);
-template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>();
-template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(PathingRequest *);
-template bool BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator==(PathingRequest const *) const;
 template bool BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator!=(PathingRequest const *) const;
-template PathingRequest * BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingRequest * BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(PathingRequest *);
 template PathingRequest * BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSTSmartPointerIntrusiveRefCount<PathingRequest>::Release(PathingRequest *);

@@ -1266,49 +1266,6 @@ void PipboyDataManager_ForEachDataGroupReverse(PipboyDataManager* apManager)
 }
 }   // namespace f4m_140c06b70
 
-// @f4 0x140c06f60
-// BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashP   bstscattertable.h:962
-namespace f4m_140c06f70 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_6(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (table != nullptr) {
-        uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
-                fn(table, table + 16);
-                *reinterpret_cast<void**>(table + 24) = nullptr;
-            }
-            table += 32;
-        }
-        if (freeTable) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        }
-    } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
-    }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
-}
-}   // namespace f4m_140c06f70
-
 // @f4 0x140c07020
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<T   bstscattertable.h:962
 namespace f4m_140c07030 {
@@ -1586,45 +1543,6 @@ void BSTScatterTableBase_KillTable_11(Container* container, void (*callback)(Slo
     container->field_0c = container->count;
 }
 }   // namespace f4m_140c07350
-
-// @f4 0x140c07db0
-// BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashP   bstscattertable.h:1024
-namespace f4m_140c07dc0 {
-extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_6(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t DAT_1438cce00;
-extern uint32_t DAT_1438cc980;
-}
-
-void BSTScatterTableBase_dtor(uint8_t* self)
-{
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
-        while (count) {
-            --count;
-            if (*reinterpret_cast<void**>(entries + 24)) {
-                BSTScatterTableKernel_NoOpFunctor_6(entries, entries + 16);
-                *reinterpret_cast<void**>(entries + 24) = nullptr;
-            }
-            entries += 32;
-        }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    }
-}
-}   // namespace f4m_140c07dc0
 
 // @f4 0x140c07e70
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<T   bstscattertable.h:1024
@@ -2665,42 +2583,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerLifeStateChanged::Event>* obje
 }
 }   // namespace f4m_140c092d0
 
-// @f4 0x140c09310
-// BSTEventSink<TESQuestEvent::Event>::`scalar deleting destructor'
-namespace f4m_140c09320 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace TESQuestEvent {
-    struct Event;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UEvent@TESQuestEvent@@@@)
-template <>
-class BSTEventSink<TESQuestEvent::Event> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<TESQuestEvent::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<TESQuestEvent::Event>* object, unsigned int flags)
-{
-    object->BSTEventSink<TESQuestEvent::Event>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c09320
-
 // @f4 0x140c09360
 // BSTEventSink<TravelMarkerStateChange::Event>::`scalar deleting destructor'
 namespace f4m_140c09370 {
@@ -2951,36 +2833,6 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::WorkshopModeEvent>* object
 }
 }   // namespace f4m_140c096e0
 
-// @f4 0x140c098b0
-// BSTScatterTableEntry<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140c098c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* field18;
-};
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_6(Object* apObject, unsigned char apArg2)
-{
-    apObject->field18 = 0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apObject, 0);
-    }
-    return apObject;
-}
-}   // namespace f4m_140c098c0
-
 // @f4 0x140c09900
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
 namespace f4m_140c09910 {
@@ -3105,26 +2957,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor_11(void* apArg1, int apArg
 }
 }   // namespace f4m_140c09aa0
 
-// @f4 0x140c09cb0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
-namespace f4m_140c09cc0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_6(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_140c09cc0
-
 // @f4 0x140c09cf0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
 namespace f4m_140c09d00 {
@@ -3205,15 +3037,6 @@ void BSTScatterTableHeapAllocator_Deallocate_11(void*, void* block)
 }
 }   // namespace f4m_140c09e00
 
-// @f4 0x140c09fb0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHas   bstscattertable.h:148
-namespace f4m_140c09fc0 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_6()
-{
-}
-}   // namespace f4m_140c09fc0
-
 // @f4 0x140c09fc0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle   bstscattertable.h:148
 namespace f4m_140c09fd0 {
@@ -3250,16 +3073,6 @@ void BSTScatterTableKernel_NoOpFunctor_11()
 }
 }   // namespace f4m_140c0a010
 
-// @f4 0x140c0a060
-// BSTScatterTableDefaultKVStorage<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *>::QKey   bstscattertable.h:1615
-namespace f4m_140c0a070 {
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_5(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140c0a070
-
 // @f4 0x140c0a070
 // BSTScatterTableDefaultKVStorage<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,PipboyObject *>::QKey   bstscattertable.h:1615
 namespace f4m_140c0a080 {
@@ -3290,16 +3103,6 @@ void* BSTScatterTableDefaultKVStorage_QKey_9(void* object)
 }
 }   // namespace f4m_140c0a0b0
 
-// @f4 0x140c0a0f0
-// BSTScatterTableEntry<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage>::QKey   bstscattertable.h:77
-namespace f4m_140c0a100 {
-// Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_4(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140c0a100
-
 // @f4 0x140c0a100
 // BSTScatterTableEntry<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,PipboyObject *,BSTScatterTableDefaultKVStorage>::QKey   bstscattertable.h:77
 namespace f4m_140c0a110 {
@@ -3329,20 +3132,6 @@ void *BSTScatterTableEntry_QKey_8(void *value)
     return value;
 }
 }   // namespace f4m_140c0a140
-
-// @f4 0x140c0a1a0
-// BSTScatterTableDefaultKVStorage<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *>::QValue   bstscattertable.h:1616
-namespace f4m_140c0a1b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_5(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_140c0a1b0
 
 // @f4 0x140c0a1b0
 // BSTScatterTableDefaultKVStorage<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,PipboyObject *>::QValue   bstscattertable.h:1616
@@ -3382,20 +3171,6 @@ void* BSTScatterTableDefaultKVStorage_QValue_9(UnkObject* self) {
     return &self->unk08;
 }
 }   // namespace f4m_140c0a1f0
-
-// @f4 0x140c0a230
-// BSTScatterTableEntry<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage>::QValue   bstscattertable.h:78
-namespace f4m_140c0a240 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void* BSTScatterTableEntry_QValue_5(UnkObject* self) {
-    return &self->unk10;
-}
-}   // namespace f4m_140c0a240
 
 // @f4 0x140c0a240
 // BSTScatterTableEntry<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,PipboyObject *,BSTScatterTableDefaultKVStorage>::QValue   bstscattertable.h:78

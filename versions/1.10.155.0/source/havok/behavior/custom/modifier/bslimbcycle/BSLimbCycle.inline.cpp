@@ -11,12 +11,12 @@
 
 template void hkArrayUtil::construct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<short, hkContainerHeapAllocator>>(hkArray<short, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
-template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::hkArrayBase<hkArray<short, hkContainerHeapAllocator>>();
+template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::hkArrayBase();
 template hkRefPtr<hkbBoneIndexArray>::hkRefPtr(hkRefPtr<hkbBoneIndexArray> const &);
 template hkRefPtr<hkbBoneIndexArray>::hkRefPtr(hkbBoneIndexArray *);
-template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<short, hkContainerHeapAllocator>>();
+template hkArray<hkArray<short, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<short>::operator delete(void *, unsigned __int64);
 template hkArray<short, hkContainerHeapAllocator> & hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::operator[](int);
 template void hkArrayBase<hkArray<short, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);

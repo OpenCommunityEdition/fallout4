@@ -4,12 +4,12 @@
 #include "game/ai/actormediator.h"
 #include "game/ai/animation/animationgraph.h"
 
-template BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpStaticBuffer<ActorMediator>>>::BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpStaticBuffer<ActorMediator>>>();
-template BSTSingletonSDMOpStaticBuffer<ActorMediator>::BSTSingletonSDMOpStaticBuffer<ActorMediator>();
-template BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<ActorMediator>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpStaticBuffer<ActorMediator>>>::~BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpStaticBuffer<ActorMediator>>>();
-template BSTSingletonSDMOpStaticBuffer<ActorMediator>::~BSTSingletonSDMOpStaticBuffer<ActorMediator>();
+template BSTSingletonSDMOpStaticBuffer<ActorMediator>::~BSTSingletonSDMOpStaticBuffer();
 template AnimationGraph & BSTSingletonSDM<AnimationGraph, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template AnimationGraph & BSTSingletonSDMBase<BSTSDMTraits<AnimationGraph, BSTSingletonSDMOpStaticBuffer<AnimationGraph>>>::QInstance();
 template AnimationGraph *& BSTSingletonSDMBase<BSTSDMTraits<AnimationGraph, BSTSingletonSDMOpStaticBuffer<AnimationGraph>>>::QInstancePtr();

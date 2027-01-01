@@ -726,7 +726,6 @@
 "?BSScript_Variable_Cleanup@f4m_1413cccc0@@YAXPEAVVariable@BSScript@1@@Z": "?Cleanup@Variable@BSScript@@AEAAXXZ",
 "?BSScript_Variable_FromObject@f4m_1413c5e10@@YAXPEAUVariable@1@PEBUObjectPointer@1@@Z": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?BSScript_Variable_FromObject@f4m_1413c6270@@YAXPEAUVariable@1@PEBUObjectPointer@1@@Z": "?FromObject@Variable@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSStorage_Read@f4m_1413c74c0@@YAIPEAD0@Z": "??$Read@_N@BSStorage@@QEBA?AW4ErrorCode@BSStorageDefs@@AEA_N@Z",
 "?BSTArrayBase_AddUninitialized@f4m_1413c07c0@@YAIPEAE0II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@f4m_1413c7560@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_ctor@f4m_1413c7600@@YAPEAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",

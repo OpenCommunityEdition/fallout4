@@ -8,13 +8,13 @@
 
 template BSScrapArray<char>::BSScrapArray(unsigned int, unsigned int);
 template BSScrapArray<ShortVert>::BSScrapArray(unsigned int, unsigned int);
-template BSScrapArray<FR2Vect3TC<float>>::BSScrapArray<FR2Vect3TC<float>>();
+template BSScrapArray<FR2Vect3TC<float>>::BSScrapArray();
 template BSTArray<char, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<short, BSTArrayHeapAllocator>::BSTArray<short, BSTArrayHeapAllocator>();
+template BSTArray<short, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<ShortVert, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>();
-template BSTArray<ShortVert, BSScrapArrayAllocator>::~BSTArray<ShortVert, BSScrapArrayAllocator>();
-template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::~BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>();
+template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<ShortVert, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::~BSTArray();
 template FffTriDiffMorphS const & BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template FffTriStatMorphS const & BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ShortVert & BSTArray<ShortVert, BSScrapArrayAllocator>::operator[](unsigned int);

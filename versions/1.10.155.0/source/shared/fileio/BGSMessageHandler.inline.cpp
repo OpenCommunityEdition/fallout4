@@ -14,5 +14,5 @@ namespace BSCoreMessage { struct __declspec(dllexport) Event; }
 #endif
 
 #ifdef BETAVERSION
-template BSTEventSink<BSCoreMessage::Event>::~BSTEventSink<BSCoreMessage::Event>();
+template BSTEventSink<BSCoreMessage::Event>::~BSTEventSink();
 #endif

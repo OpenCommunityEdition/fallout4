@@ -8,6 +8,6 @@
 
 #ifdef BETAVERSION
 template hkPadSpu<bool>::hkPadSpu(bool);
-template hkInplaceArray<unsigned char, 8, hkContainerHeapAllocator>::~hkInplaceArray<unsigned char, 8, hkContainerHeapAllocator>();
+template hkInplaceArray<unsigned char, 8, hkContainerHeapAllocator>::~hkInplaceArray();
 template bool hkPadSpu<bool>::val() const;
 #endif

@@ -1391,19 +1391,6 @@ void* FixedStrings_QHitFrame()
 }
 }   // namespace f4m_1406a6510
 
-// @f4 0x1406a65a0
-// BoundAnimationData::QTranslation   animationclipdatasingleton.h:351
-namespace f4m_1406a65b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BoundAnimationData_QTranslation(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1406a65b0
-
 // @f4 0x142a55fa0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_142a55fb0 {

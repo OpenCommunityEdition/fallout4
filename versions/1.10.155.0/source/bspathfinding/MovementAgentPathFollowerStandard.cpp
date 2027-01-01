@@ -7,8 +7,10 @@ SettingT<INISettingCollection> fTeleportNodeAngleToleranceSC("fTeleportNodeAngle
 SettingT<INISettingCollection> uiMaxFailedUpdatesWaitingForPath("uiMaxFailedUpdatesWaitingForPath:Pathfinding", 60u);
 
 namespace {
+
 SettingT<INISettingCollection> fAvoidanceDistanceRadiusMultS("fAvoidanceDistanceRadiusMult:Pathfinding", 1.0f);
 SettingT<INISettingCollection> fPathEndIdlePickLocationDistanceMultS("fPathEndIdlePickLocationDistanceMult:Pathfinding", 2.0f);
 SettingT<INISettingCollection> bShouldTurnBackToPathDuringFollowS("bShouldTurnBackToPathDuringFollow:Pathfinding", true);
 SettingT<INISettingCollection> bShouldTryPathEndIdlesS("bShouldTryPathEndIdles:Pathfinding", true);
+
 }  // namespace

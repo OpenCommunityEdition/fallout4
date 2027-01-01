@@ -13,7 +13,7 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiLightColorController
 template void NiBinaryStreamSave<NiTFlags<unsigned short, NiLightColorController>>(NiBinaryStream &, NiTFlags<unsigned short, NiLightColorController> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, NiLightColorController>>(NiStream &, NiTFlags<unsigned short, NiLightColorController> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiLightColorController>>(NiStream &, NiTFlags<unsigned short, NiLightColorController> const &);
-template NiTFlags<unsigned short, NiLightColorController>::NiTFlags<unsigned short, NiLightColorController>();
+template NiTFlags<unsigned short, NiLightColorController>::NiTFlags();
 template NiTFlags<unsigned short, NiLightColorController> & NiTFlags<unsigned short, NiLightColorController>::operator=(unsigned short const &);
 template bool NiTFlags<unsigned short, NiLightColorController>::GetBit(unsigned short) const;
 template void NiTFlags<unsigned short, NiLightColorController>::SetBit(bool, unsigned short);

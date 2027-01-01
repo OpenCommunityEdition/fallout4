@@ -390,37 +390,6 @@ const char* DescriptionReplaceTagsFunc_op_call(BSString* self, const char* text)
 }
 }   // namespace f4m_140150300
 
-// @f4 0x140150360
-// TESDescription::`scalar deleting destructor'
-#pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-namespace f4m_140150370 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BaseFormComponent_DESTRUCTOR_DECLARED
-#define BaseFormComponent_DESTRUCTOR_DECLARED
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-#endif
-
-BaseFormComponent* TESDescription_scalar_deleting_destructor(BaseFormComponent* object, unsigned int flags)
-{
-    object->BaseFormComponent::~BaseFormComponent();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140150370
-#pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-
 // @f4 0x1429abd90
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429abda0 {

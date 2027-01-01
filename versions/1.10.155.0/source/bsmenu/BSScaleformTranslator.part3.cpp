@@ -81,34 +81,6 @@ bool BSStreamParser<wchar_t>::BufferStream()
 }
 }   // namespace f4m_1422e7870
 
-// @f4 0x1422e7930
-// BSStreamParser<wchar_t>::EndParse   bsstreamparser.h:54
-namespace f4m_1422e7940 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x200];
-    void* m200; // +0x200
-    Object2* m208; // +0x208
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-
-void BSStreamParser_EndParse(Object* apArg1)
-{
-    apArg1->m208->vf2();
-    apArg1->m200 = 0;
-}
-}   // namespace f4m_1422e7940
-
 // @f4 0x1422e79c0
 // BSStreamParser<wchar_t>::GetToken   bsstreamparser.inl:100
 namespace f4m_1422e79d0 {

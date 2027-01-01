@@ -1324,17 +1324,6 @@ extern "C" void IOManager_Resume(Cls_141ca4100* self)
 }
 }   // namespace f4m_141ca4100
 
-// @f4 0x141ca4140
-// IOManager::GetThreadID   iomanager.cpp:1677
-namespace f4m_141ca4150 {
-struct Obj {
-    char m_pad[0x1420];
-    int m_value;
-};
-
-int IOManager_GetThreadID(Obj* self) { return self->m_value; }
-}   // namespace f4m_141ca4150
-
 // @f4 0x141ca4150
 // IOManager::GetCumulativeBucketCount   iomanager.cpp:1489
 namespace f4m_141ca4160 {
@@ -4205,23 +4194,6 @@ void RotateTreeRightWithParentTagAt28_141ca5b70(uintptr_t* root, uintptr_t* node
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
 }   // namespace f4m_141ca5b70
-
-// @f4 0x141ca5e00
-// BSTaskManagerTaskCycleComleteEvent::BSTaskManagerTaskCycleComleteEvent   iomanager.h:185
-namespace f4m_141ca5e10 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-struct Owner_141ca5e10 {
-    unsigned long thread;  // 00
-};
-
-// src: Windows import (GetCurrentThreadId); records the calling thread and returns the object. Name unknown.
-Owner_141ca5e10* BSTaskManagerTaskCycleComleteEvent_ctor(Owner_141ca5e10* owner)
-{
-    owner->thread = GetCurrentThreadId();
-    return owner;
-}
-}   // namespace f4m_141ca5e10
 
 // @f4 0x141ca5e20
 // IOManagerThread::IOManagerThread   iomanager.cpp:152

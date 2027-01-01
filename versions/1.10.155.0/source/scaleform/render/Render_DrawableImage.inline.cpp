@@ -17,6 +17,7 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
 
+template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Ptr<Scaleform::Render::ImageBase> &);
 template Scaleform::Render::DICommand_ApplyFilter * Scaleform::Construct<Scaleform::Render::DICommand_ApplyFilter>(void *, Scaleform::Render::DICommand_ApplyFilter const &);
 template Scaleform::Render::DICommand_Compare * Scaleform::Construct<Scaleform::Render::DICommand_Compare>(void *, Scaleform::Render::DICommand_Compare const &);
 template Scaleform::Render::DICommand_CopyChannel * Scaleform::Construct<Scaleform::Render::DICommand_CopyChannel>(void *, Scaleform::Render::DICommand_CopyChannel const &);
@@ -39,10 +40,10 @@ template Scaleform::Render::DICommand_SetPixel32 * Scaleform::Construct<Scalefor
 template Scaleform::Render::DICommand_SetPixels * Scaleform::Construct<Scaleform::Render::DICommand_SetPixels>(void *, Scaleform::Render::DICommand_SetPixels const &);
 template Scaleform::Render::DICommand_Threshold * Scaleform::Construct<Scaleform::Render::DICommand_Threshold>(void *, Scaleform::Render::DICommand_Threshold const &);
 template unsigned long const Scaleform::Alg::UpperPowerOfTwo<unsigned long>(unsigned long);
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand> const &);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand> const &);
 template Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand>::DICommandImpl(Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand> const &);
@@ -69,13 +70,13 @@ template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DIComman
 template Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold>::DICommand_SourceRectImpl(Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold> const &);
 template Scaleform::Render::Point<long>::Point(Scaleform::Render::Point<long> const &);
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Ptr(Scaleform::Render::DICommandQueue *);
-template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Ptr<Scaleform::Render::DICommandQueue>();
+template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::DestroyDrawableImageThreadCommand>::Ptr(Scaleform::Render::DestroyDrawableImageThreadCommand &);
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr(Scaleform::Ptr<Scaleform::Render::DrawableImage> const &);
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr(Scaleform::Render::DrawableImage *);
-template Scaleform::Ptr<Scaleform::Render::DrawableImageContext>::Ptr<Scaleform::Render::DrawableImageContext>();
+template Scaleform::Ptr<Scaleform::Render::DrawableImageContext>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::Fence>::Ptr(Scaleform::Render::Fence *);
-template Scaleform::Ptr<Scaleform::Render::Fence>::Ptr<Scaleform::Render::Fence>();
+template Scaleform::Ptr<Scaleform::Render::Fence>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::Filter>::Ptr(Scaleform::Ptr<Scaleform::Render::Filter> const &);
 template Scaleform::Ptr<Scaleform::Render::Filter>::Ptr(Scaleform::Render::Filter *);
 template Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr(Scaleform::Render::ImageBase *);
@@ -84,18 +85,18 @@ template Scaleform::Ptr<Scaleform::Render::TreeRoot>::Ptr(Scaleform::Render::Tre
 template Scaleform::Render::Rect<int>::Rect(int, int, int, int);
 template Scaleform::Render::Rect<long>::Rect(Scaleform::Render::Rect<long> const &);
 template Scaleform::Render::Rect<long>::Rect(Scaleform::Render::Size<long> const &);
-template Scaleform::RefCountBase<Scaleform::Render::DrawableImageContext, 2>::RefCountBase<Scaleform::Render::DrawableImageContext, 2>();
+template Scaleform::RefCountBase<Scaleform::Render::DrawableImageContext, 2>::RefCountBase();
 template Scaleform::Render::Size<float>::Size(Scaleform::Render::Size<float> const &);
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::~Ptr<Scaleform::Render::DICommandQueue>();
-template Scaleform::Ptr<Scaleform::Render::DestroyDrawableImageThreadCommand>::~Ptr<Scaleform::Render::DestroyDrawableImageThreadCommand>();
-template Scaleform::Ptr<Scaleform::Render::DrawableImage>::~Ptr<Scaleform::Render::DrawableImage>();
-template Scaleform::Ptr<Scaleform::Render::Fence>::~Ptr<Scaleform::Render::Fence>();
-template Scaleform::Ptr<Scaleform::Render::ShapeDataFloatMP>::~Ptr<Scaleform::Render::ShapeDataFloatMP>();
-template Scaleform::RefCountBase<Scaleform::Render::DrawableImageContext, 2>::~RefCountBase<Scaleform::Render::DrawableImageContext, 2>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::TreeRoot *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::DestroyDrawableImageThreadCommand>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::DrawableImage>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::Fence>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::ShapeDataFloatMP>::~Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::DrawableImageContext, 2>::~RefCountBase();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 71>::operator new(unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue> const & Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator=(Scaleform::Render::DICommandQueue &);
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue> const & Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator=(Scaleform::Ptr<Scaleform::Render::DICommandQueue> const &);
@@ -110,10 +111,6 @@ template Scaleform::Render::TreeRoot *& Scaleform::ArrayBase<Scaleform::ArrayDat
 template Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator Scaleform::Render::DICommandQueue *() const;
 template Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator Scaleform::Render::DrawableImage *() const;
 template Scaleform::Ptr<Scaleform::Render::Fence>::operator Scaleform::Render::Fence *() const;
-template Scaleform::Render::DICommandQueue * Scaleform::Ptr<Scaleform::Render::DICommandQueue>::operator->() const;
-template Scaleform::Render::DrawableImage * Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator->() const;
-template Scaleform::Render::Fence * Scaleform::Ptr<Scaleform::Render::Fence>::operator->() const;
-template Scaleform::Render::ShapeDataFloatMP * Scaleform::Ptr<Scaleform::Render::ShapeDataFloatMP>::operator->() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TreeRoot *, Scaleform::AllocatorLH<Scaleform::Render::TreeRoot *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::DICommandQueue>::Clear();
 template void Scaleform::Ptr<Scaleform::Render::ImageBase>::Clear();

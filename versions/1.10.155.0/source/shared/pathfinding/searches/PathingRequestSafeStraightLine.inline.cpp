@@ -8,12 +8,12 @@ class __declspec(dllexport) PathingRequestSafeStraightLine;
 #include "bssystem/bstfactory.h"
 #include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 
-template AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+template AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>(unsigned int const &);
 template AutoRegisterSmartPtrDerivedPathingType<PathingRequestSafeStraightLine, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
-template BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>::BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>();
+template BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>::BSTDerivedCreator();
 template AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>();
-template AutoRegisterSmartPtrDerivedPathingType<PathingRequestSafeStraightLine, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType<PathingRequestSafeStraightLine, BSPathingRequest, 64>();
-template BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>::~BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>();
+template AutoRegisterSmartPtrDerivedPathingType<PathingRequestSafeStraightLine, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
+template BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>::~BSTDerivedCreator();
 template void BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

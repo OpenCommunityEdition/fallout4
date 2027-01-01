@@ -11,16 +11,15 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceDataOwner; }
 
 template unsigned int BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::Add<NVFlex::DebrisInstanceData *>(NVFlex::DebrisInstanceData *);
 template void BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::ConstructItems<NVFlex::DebrisInstanceData *>(unsigned int, unsigned int, NVFlex::DebrisInstanceData *);
-template BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray(unsigned int);
-template BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>();
+template BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>(unsigned int);
+template BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::BSTArray();
 template NiPointer<NVFlex::DebrisInstanceData>::NiPointer(NVFlex::DebrisInstanceData *);
 template NiPointer<NVFlex::DebrisInstanceDataOwner>::NiPointer(NiPointer<NVFlex::DebrisInstanceDataOwner> const &);
-template NiPointer<NVFlex::DebrisInstanceDataOwner>::NiPointer<NVFlex::DebrisInstanceDataOwner>();
+template NiPointer<NVFlex::DebrisInstanceDataOwner>::NiPointer();
 template BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::~BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>();
-template BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>();
-template NiPointer<NVFlex::DebrisInstanceDataOwner>::~NiPointer<NVFlex::DebrisInstanceDataOwner>();
+template BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator>::~BSTArray();
+template NiPointer<NVFlex::DebrisInstanceDataOwner>::~NiPointer();
 template NiPointer<NVFlex::DebrisInstanceDataOwner> & NiPointer<NVFlex::DebrisInstanceDataOwner>::operator=(NVFlex::DebrisInstanceDataOwner *);
-template NVFlex::DebrisInstanceDataOwner * NiPointer<NVFlex::DebrisInstanceDataOwner>::operator->() const;
 template void std::_Func_class<void, BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator> &) const;
 template void std::_Func_class<void, BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator> const &) const;
 template NVFlex::DebrisInstanceDataOwner * NiPointer<NVFlex::DebrisInstanceDataOwner>::Acquire(NVFlex::DebrisInstanceDataOwner *);

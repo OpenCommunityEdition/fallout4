@@ -7,8 +7,8 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/cachedvalues.h"
 #include "shared/ai/actorvalue.h"
 
-template BSTArray<CachedValueData, BSTArrayHeapAllocator>::BSTArray<CachedValueData, BSTArrayHeapAllocator>();
-template BSTArray<CachedValueData, BSTArrayHeapAllocator>::~BSTArray<CachedValueData, BSTArrayHeapAllocator>();
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<CachedValueData, BSTArrayHeapAllocator>::~BSTArray();
 template CachedValueData & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CachedValueData const & BSTArray<CachedValueData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::Clear(bool);

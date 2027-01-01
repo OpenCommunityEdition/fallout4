@@ -7,21 +7,22 @@ struct __declspec(dllexport) SubtitleInfo;
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
 #include "game/interface/subtitlemanager.h"
+#include "shared/tesforms/character/tesactorbase.h"
+#include "shared/tesforms/character/tesnpc.h"
 
 template void ArrayQuickSortRecursive<SubtitleInfo, SubtitleManager, BSTArrayHeapAllocator>(BSTArray<SubtitleInfo, BSTArrayHeapAllocator> &, SubtitleManager const &, unsigned int, unsigned int);
+template TESNPC * BSBetaDyncast<TESNPC *, TESActorBase *>(TESActorBase *);
 template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::ConstructItems<SubtitleInfo const &>(unsigned int, unsigned int, SubtitleInfo const &);
 template void QuickSort<SubtitleInfo, SubtitleManager, BSTArrayHeapAllocator>(BSTArray<SubtitleInfo, BSTArrayHeapAllocator> &, SubtitleManager const &);
 template BSTArrayConstIterator<SubtitleInfo>::BSTArrayConstIterator(SubtitleInfo const *);
 template BSTArrayConstIterator<SubtitleInfo>::BSTArrayConstIterator(BSTArrayConstIterator<SubtitleInfo> const &);
 template BSTArrayIterator<SubtitleInfo>::BSTArrayIterator(SubtitleInfo *);
 template BSTArrayIterator<SubtitleInfo>::BSTArrayIterator(BSTArrayIterator<SubtitleInfo> const &);
-template BSTArrayConstIterator<SubtitleInfo>::~BSTArrayConstIterator<SubtitleInfo>();
-template BSTArrayIterator<SubtitleInfo>::~BSTArrayIterator<SubtitleInfo>();
+template BSTArrayConstIterator<SubtitleInfo>::~BSTArrayConstIterator();
+template BSTArrayIterator<SubtitleInfo>::~BSTArrayIterator();
 template BSTArrayIterator<SubtitleInfo> const & BSTArrayIterator<SubtitleInfo>::operator=(BSTArrayIterator<SubtitleInfo> const &);
 template bool BSTArrayConstIterator<SubtitleInfo>::operator!=(BSTArrayConstIterator<SubtitleInfo> const &) const;
 template SubtitleInfo & BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
-template SubtitleInfo & BSTArrayIterator<SubtitleInfo>::operator*() const;
-template BSTArrayIterator<SubtitleInfo> & BSTArrayIterator<SubtitleInfo>::operator++();
 template unsigned int BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::Add(SubtitleInfo const &);
 template unsigned int BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValueIfHasValue();

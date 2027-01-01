@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for NiPSysEmitterCtlr.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiParticleSystem;
+class __declspec(dllexport) NiPSysEmitter;
+class __declspec(dllexport) NiPSysModifierCtlr;
+class __declspec(dllexport) NiTimeController;
+class __declspec(dllexport) NiPSysEmitterCtlr;
+
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
+#include "gamebryo/corelibs/niparticle/nipsysemitter.h"
+#include "gamebryo/corelibs/niparticle/nipsysemitterctlr.h"
+#include "gamebryo/corelibs/niparticle/nipsysemitterctlrdata.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
+
+template NiPointer<NiPSysEmitterCtlrData>::NiPointer(NiPSysEmitterCtlrData *);
+template NiPointer<NiPSysEmitterCtlrData>::~NiPointer();
+template NiPSysEmitterCtlrData * NiPointer<NiPSysEmitterCtlrData>::Acquire(NiPSysEmitterCtlrData *);
+template void NiPointer<NiPSysEmitterCtlrData>::Release(NiPSysEmitterCtlrData *);

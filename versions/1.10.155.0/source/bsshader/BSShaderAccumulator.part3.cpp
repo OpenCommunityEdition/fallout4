@@ -3487,13 +3487,6 @@ bool BSBatchRenderer_IsGroupingAlphas()
 }
 }   // namespace f4m_14282fa20
 
-// @f4 0x14282fa40
-// BSMultiIndexTriShape::QAdditionalShaderProperty   bsmultiindextrishape.h:71
-namespace f4m_14282fa50 {
-struct Obj { char m_pad[1]; };
-Obj* BSMultiIndexTriShape_QAdditionalShaderProperty(Obj* self) { return (Obj*)((char*)self + 0x1c0); }
-}   // namespace f4m_14282fa50
-
 // @f4 0x14282fa50
 // BSBatchRenderer::QAutoClearPasses   bsbatchrenderer.h:460
 namespace f4m_14282fa60 {

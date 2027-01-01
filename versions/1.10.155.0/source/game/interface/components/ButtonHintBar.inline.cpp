@@ -15,11 +15,12 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 #include "scaleform/gfx/gfx_player.h"
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<ButtonHintBar> *>(BSTFunction<ButtonHintBar> *);
+template void UsesBSGFXFunctionHandler::AddFunction<ButtonHintBar>(ButtonHintBar &, void (ButtonHintBar::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &);
 template void BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::ConstructItems<BSTFunction<ButtonHintBar> *>(unsigned int, unsigned int, BSTFunction<ButtonHintBar> *);
 template BSTFunction<ButtonHintBar>::BSTFunction(ButtonHintBar &, void (ButtonHintBar::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &, Scaleform::GFx::Value const &);
 template std::_Unique_ptr_base<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>, 1>::_Unique_ptr_base(BSGFxFunctionBase *);
-template std::default_delete<BSGFxFunctionBase>::default_delete<BSGFxFunctionBase>();
+template std::default_delete<BSGFxFunctionBase>::default_delete();
 template std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>::unique_ptr(BSGFxFunctionBase *);
-template BSTFunction<ButtonHintBar>::~BSTFunction<ButtonHintBar>();
+template BSTFunction<ButtonHintBar>::~BSTFunction();
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTFunction<ButtonHintBar>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);

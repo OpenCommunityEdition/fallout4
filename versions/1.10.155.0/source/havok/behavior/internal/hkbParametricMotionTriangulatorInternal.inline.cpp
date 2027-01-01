@@ -13,12 +13,12 @@ template void hkArrayUtil::construct<hkVector2f>(hkVector2f *, int, hkTrait::Tra
 template void hkArrayUtil::destruct<hkVector2f>(hkVector2f *, int, hkTrait::TraitBool<1>);
 template hkVector2f * hkAllocateStack<hkVector2f>(int, char const *);
 template void hkDeallocateStack<hkVector2f>(hkVector2f *, int);
-template hkArray<hkVector2f, hkContainerHeapAllocator>::hkArray<hkVector2f, hkContainerHeapAllocator>();
-template hkArrayBase<hkVector2f>::hkArrayBase<hkVector2f>();
+template hkArray<hkVector2f, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkVector2f>::hkArrayBase();
 template hkLocalArray<hkVector2f>::hkLocalArray(int);
-template hkArray<hkVector2f, hkContainerHeapAllocator>::~hkArray<hkVector2f, hkContainerHeapAllocator>();
-template hkArrayBase<hkVector2f>::~hkArrayBase<hkVector2f>();
-template hkLocalArray<hkVector2f>::~hkLocalArray<hkVector2f>();
+template hkArray<hkVector2f, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkVector2f>::~hkArrayBase();
+template hkLocalArray<hkVector2f>::~hkLocalArray();
 template hkVector2f & hkArrayBase<hkVector2f>::operator[](int);
 template void hkArrayBase<hkVector2f>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkVector2f>::clear();

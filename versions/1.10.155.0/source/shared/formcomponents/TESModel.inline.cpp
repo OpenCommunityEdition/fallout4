@@ -15,9 +15,9 @@ class __declspec(dllexport) TESModel;
 
 template void BSTArray<BSResource::ID, BSScrapArrayAllocator>::ConstructItems<BSResource::ID const &>(unsigned int, unsigned int, BSResource::ID const &);
 template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::ConstructItems<BSResource::ID const &>(unsigned int, unsigned int, BSResource::ID const &);
-template BSScrapArray<BSResource::ID>::BSScrapArray<BSResource::ID>();
-template BSTArray<BSResource::ID, BSScrapArrayAllocator>::BSTArray<BSResource::ID, BSScrapArrayAllocator>();
-template BSTArray<BSResource::ID, BSScrapArrayAllocator>::~BSTArray<BSResource::ID, BSScrapArrayAllocator>();
+template BSScrapArray<BSResource::ID>::BSScrapArray();
+template BSTArray<BSResource::ID, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<BSResource::ID, BSScrapArrayAllocator>::~BSTArray();
 template BSResource::ID & BSTArray<BSResource::ID, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSResource::ID, BSScrapArrayAllocator>::Add(BSResource::ID const &);
 template unsigned int BSTArray<BSResource::ID, BSTArrayHeapAllocator>::Add(BSResource::ID const &);

@@ -3,7 +3,4 @@
 class __declspec(dllexport) hkbDelayedModifier;
 
 #include "havok/behavior/behavior/modifier/delayed/hkbdelayedmodifier.h"
-#include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
-template hkbModifier * hkRefPtr<hkbModifier>::operator->() const;

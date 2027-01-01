@@ -746,18 +746,6 @@ bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index
 }
 }   // namespace f4m_140054080
 
-// @f4 0x1400540b0
-// TESDataHandler::GetSaveLoad   tesdatahandler.h:623
-namespace f4m_1400540b0 {
-extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
-
-// src: reasoned name; reads the thread-local instance flag.
-uint8_t GetThreadLocalInstanceFlag()
-{
-    return TESDataHandler_bSaveLoad;
-}
-}   // namespace f4m_1400540b0
-
 // @f4 0x1400540d0
 // TESForm::GetTemporary   tesform.h:521
 namespace f4m_1400540d0 {

@@ -30337,43 +30337,6 @@ void NiCamera::BSTArray_Clear_2(bool enable)
 }
 }   // namespace f4m_140e6bff0
 
-// @f4 0x140e6c310
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140e6c320 {
-void BGSObjectInstance_ctor(void* item, uint32_t zero0, uint32_t zero1);
-
-struct Slot_140e6c320
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t unk18;
-    uint32_t pad1C;
-    uint64_t unk20;
-};
-
-struct SlotTable_140e6c320
-{
-    Slot_140e6c320* slots;
-};
-
-void BSTArray_ConstructDefaultItems_2(SlotTable_140e6c320* table, uint32_t startIndex, uint32_t count)
-{
-    Slot_140e6c320* slot = &table->slots[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        if (slot != nullptr)
-        {
-            BGSObjectInstance_ctor(slot, 0, 0);
-            slot->unk10 = 0;
-            slot->unk18 = -1;
-            slot->unk20 = 0;
-        }
-        ++slot;
-    }
-}
-}   // namespace f4m_140e6c320
-
 // @f4 0x140e6c500
 // `anonymous namespace'::StandardDetectionListener::DetectionListenerAdded   aiprocess_high.cpp:492
 namespace f4m_140e6c510 {

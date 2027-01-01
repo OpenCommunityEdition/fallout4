@@ -9,7 +9,7 @@
 #endif
 
 #ifdef BETAVERSION
-template BSTEventSink<DeferredDeleter::QueueStatusEvent>::~BSTEventSink<DeferredDeleter::QueueStatusEvent>();
+template BSTEventSink<DeferredDeleter::QueueStatusEvent>::~BSTEventSink();
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template float & BSTPoint2<float, BSTPointDefaultOps<float>>::operator[](unsigned int);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

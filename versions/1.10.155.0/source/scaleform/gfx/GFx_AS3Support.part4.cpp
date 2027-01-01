@@ -3,26 +3,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1422ed760
-// Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::Ptr<Scaleform::GFx::ASIMEManager><Scaleform::GFx::ASIMEManager>   sf_refcount.h:409
-namespace f4m_1422ed770 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* destination, ObjectSlot* source)
-{
-    void* object = source->object;
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
-    return destination;
-}
-}   // namespace f4m_1422ed770
-
 // @f4 0x1422ed7a0
 // Scaleform::GFx::LoadProcess::AllocTag<Scaleform::GFx::AS3::DoAbc>   gfx_loadprocess.h:296
 namespace f4m_1422ed7b0 {
@@ -118,58 +98,6 @@ void* AS3_AvmMovieClip_ctor(Object* apArg1)
 }
 }   // namespace f4m_1422ed9f0
 
-// @f4 0x1422edb90
-// Scaleform::GFx::AS3::AbcDataBuffer::~AbcDataBuffer
-namespace f4m_1422edba0 {
-struct RefCountedBlock_1422edba0
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    long refCount;
-};
-
-struct Owner_1422edba0
-{
-    uint8_t unk00[0x10];
-    RefCountedBlock_1422edba0* block10;
-    uint8_t unk18[0x08];
-    RefCountedBlock_1422edba0* block20;
-};
-
-struct Allocator_1422edba0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern void* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*);
-
-void AS3_AbcDataBuffer_dtor(Owner_1422edba0* owner)
-{
-    RefCountedBlock_1422edba0* block20 = (RefCountedBlock_1422edba0*)((uintptr_t)owner->block20 & ~(uintptr_t)3);
-    if (_InterlockedDecrement(&block20->refCount) == 0)
-        (*reinterpret_cast<Allocator_1422edba0**>(&Scaleform_Memory_pGlobalHeap))->unk60(block20);
-
-    RefCountedBlock_1422edba0* block10 = (RefCountedBlock_1422edba0*)((uintptr_t)owner->block10 & ~(uintptr_t)3);
-    if (_InterlockedDecrement(&block10->refCount) == 0)
-        (*reinterpret_cast<Allocator_1422edba0**>(&Scaleform_Memory_pGlobalHeap))->unk60(block10);
-
-    Scaleform_RefCountImplCore_dtor(owner);
-}
-}   // namespace f4m_1422edba0
-
 // @f4 0x1422edbf0
 // Scaleform::GFx::AS3::DoAbc::~DoAbc
 namespace f4m_1422edc00 {
@@ -246,210 +174,6 @@ void AS3_MemoryContextImpl_dtor(State_1422edc60* state)
     return Scaleform_RefCountImplCore_dtor(state);
 }
 }   // namespace f4m_1422edc60
-
-// @f4 0x1422eddd0
-// Scaleform::Ptr<Scaleform::GFx::AS3::ASRefCountCollector>::operator=   sf_refcount.h:462
-namespace f4m_1422edde0 {
-// src: PC_PDB_2019 0x1422edde0
-namespace Scaleform
-{
-	class Unnamed_1422edde0;
-	void Scaleform_RefCountImpl_Release(void* apObject);
-
-	template <typename T>
-	class Ptr
-	{
-	public:
-		T* m_p;
-
-		const Ptr& operator=(T& arObject);
-	};
-
-	template <typename T>
-	const Ptr<T>& Ptr<T>::operator=(T& arObject)
-	{
-		if (m_p != 0)
-			Scaleform_RefCountImpl_Release(m_p);
-		m_p = &arObject;
-		return *this;
-	}
-
-	template class Ptr<Unnamed_1422edde0>;
-}
-}   // namespace f4m_1422edde0
-
-// @f4 0x1422ede10
-// Scaleform::Ptr<Scaleform::GFx::ASStringManager>::operator=   sf_refcount.h:462
-namespace f4m_1422ede20 {
-// src: PC_PDB_2019 0x1422ede20
-namespace Scaleform
-{
-	class Unnamed_1422ede20;
-	void Scaleform_RefCountImpl_Release(void* apObject);
-
-	template <typename T>
-	class Ptr
-	{
-	public:
-		T* m_p;
-
-		const Ptr& operator=(T& arObject);
-	};
-
-	template <typename T>
-	const Ptr<T>& Ptr<T>::operator=(T& arObject)
-	{
-		if (m_p != 0)
-			Scaleform_RefCountImpl_Release(m_p);
-		m_p = &arObject;
-		return *this;
-	}
-
-	template class Ptr<Unnamed_1422ede20>;
-}
-}   // namespace f4m_1422ede20
-
-// @f4 0x1422ede50
-// Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator=   sf_refcount.h:447
-namespace f4m_1422ede60 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
-void Scaleform_RefCountImpl_Release(void*);
-
-void* Scaleform_Ptr_op_assign(Object2* apArg1, Object* apArg2)
-{
-    if (apArg2->m0 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
-    }
-    if (apArg1->m0 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
-    }
-    apArg1->m0 = apArg2->m0;
-    return apArg1;
-}
-}   // namespace f4m_1422ede60
-
-// @f4 0x1422edec0
-// Scaleform::RefCountBase<Scaleform::GFx::AS3::AbcDataBuffer,263>::`scalar deleting destructor'
-namespace f4m_1422eded0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*, int);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422eded0
-
-// @f4 0x1422edf00
-// Scaleform::RefCountBase<Scaleform::GFx::MemoryContext,2>::`scalar deleting destructor'
-namespace f4m_1422edf10 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*, int);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422edf10
-
-// @f4 0x1422edf40
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,263>::`scalar deleting destructor'
-namespace f4m_1422edf50 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*, int);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422edf50
 
 // @f4 0x1422edf80
 // Scaleform::GFx::AS3Support::`scalar deleting destructor'
@@ -1207,14 +931,6 @@ void* GFx_AS3Support_CreateMovie(void* self, Holder1422ee910_1422ee910* holder)
 }
 }   // namespace f4m_1422ee910
 
-// @f4 0x1422eebd0
-// Scaleform::GFx::AS3Support::DoActionLoader   gfx_as3support.h:86
-namespace f4m_1422eebe0 {
-// Empty stub: returns immediately without touching any state.
-void GFx_AS3Support_DoActionLoader() {
-}
-}   // namespace f4m_1422eebe0
-
 // @f4 0x1422eebe0
 // Scaleform::GFx::AS3Support::DoActions   gfx_as3support.cpp:368
 namespace f4m_1422eebf0 {
@@ -1222,14 +938,6 @@ namespace f4m_1422eebf0 {
 void GFx_AS3Support_DoActions() {
 }
 }   // namespace f4m_1422eebf0
-
-// @f4 0x1422eebf0
-// Scaleform::GFx::AS3Support::DoInitActionLoader   gfx_as3support.h:87
-namespace f4m_1422eec00 {
-// Empty stub: returns immediately without touching any state.
-void GFx_AS3Support_DoInitActionLoader() {
-}
-}   // namespace f4m_1422eec00
 
 // @f4 0x1422eece0
 // Scaleform::GFx::AS3::DoAbc::ExecuteWithPriority   gfx_as3support.cpp:71
@@ -1261,15 +969,6 @@ uint32_t GFx_LoadProcess_GetASInitActionTagsNum(SettingHolder* holder)
     return holder->value;
 }
 }   // namespace f4m_1422eed00
-
-// @f4 0x1422eed00
-// Scaleform::GFx::AS3Support::GetAVMVersion   gfx_as3support.h:79
-namespace f4m_1422eed10 {
-char GFx_AS3Support_GetAVMVersion()
-{
-    return 2;
-}
-}   // namespace f4m_1422eed10
 
 // @f4 0x1422eed10
 // Scaleform::GFx::LoadProcess::IncASInitActionTagsNum   gfx_loadprocess.h:487
@@ -1309,22 +1008,6 @@ bool AS3_DoAbc_IsActionTag()
     return true;
 }
 }   // namespace f4m_1422eed30
-
-// @f4 0x1422eed30
-// Scaleform::GFx::AS3Support::ReadButton2ActionConditions   gfx_as3support.h:92
-namespace f4m_1422eed40 {
-// Empty stub: returns immediately without touching any state.
-void GFx_AS3Support_ReadButton2ActionConditions() {
-}
-}   // namespace f4m_1422eed40
-
-// @f4 0x1422eed40
-// Scaleform::GFx::AS3Support::ReadButtonActions   gfx_as3support.h:90
-namespace f4m_1422eed50 {
-// Empty stub: returns immediately without touching any state.
-void GFx_AS3Support_ReadButtonActions() {
-}
-}   // namespace f4m_1422eed50
 
 // @f4 0x1422eef40
 // Scaleform::GFx::AS3::DoAbc::Trace   gfx_as3support.cpp:84

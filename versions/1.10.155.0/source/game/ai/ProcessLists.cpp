@@ -16,8 +16,10 @@ SettingT<INISettingCollection> bTaskletActorSceneGraphUpdates("bTaskletActorScen
 SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
 
 namespace {
+
 SettingT<INISettingCollection> fClothLODDistanceSqr("fClothLODDistanceSqr:Cloth", 5000000.0f);
 SettingT<INISettingCollection> fClothTimingBudget("fClothTimingBudget:Cloth", 0.01f);
 SettingT<INISettingCollection> uMaxSimulatedClothCount("uMaxClothCount:Cloth", 100u);
 SettingT<INISettingCollection> uMaxAnimatedClothCount("uMaxClothCount:Cloth", 200u);
+
 }  // namespace

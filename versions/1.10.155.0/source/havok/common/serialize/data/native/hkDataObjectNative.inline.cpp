@@ -18,17 +18,15 @@ class __declspec(dllexport) hkDataWorldNative;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkClassNameRegistry const>::hkRefPtr<hkClassNameRegistry const>();
-template hkRefPtr<hkTypeInfoRegistry const>::hkRefPtr<hkTypeInfoRegistry const>();
-template hkRefPtr<hkVtableClassRegistry const>::hkRefPtr<hkVtableClassRegistry const>();
-template hkStringMap<hkDataClassNative *, hkContainerHeapAllocator>::hkStringMap<hkDataClassNative *, hkContainerHeapAllocator>();
-template hkRefPtr<hkTypeInfoRegistry const>::~hkRefPtr<hkTypeInfoRegistry const>();
-template hkRefPtr<hkVtableClassRegistry const>::~hkRefPtr<hkVtableClassRegistry const>();
+template hkRefPtr<hkClassNameRegistry const>::hkRefPtr();
+template hkRefPtr<hkTypeInfoRegistry const>::hkRefPtr();
+template hkRefPtr<hkVtableClassRegistry const>::hkRefPtr();
+template hkStringMap<hkDataClassNative *, hkContainerHeapAllocator>::hkStringMap();
+template hkRefPtr<hkTypeInfoRegistry const>::~hkRefPtr();
+template hkRefPtr<hkVtableClassRegistry const>::~hkRefPtr();
 template void hkRefPtr<hkClassNameRegistry const>::operator=(hkClassNameRegistry const *);
 template void hkRefPtr<hkTypeInfoRegistry const>::operator=(hkTypeInfoRegistry const *);
 template void hkRefPtr<hkVtableClassRegistry const>::operator=(hkVtableClassRegistry const *);
-template hkClassNameRegistry const * hkRefPtr<hkClassNameRegistry const>::operator->() const;
-template hkVtableClassRegistry const * hkRefPtr<hkVtableClassRegistry const>::operator->() const;
 template void hkArrayBase<hkDataClassImpl *>::_pushBack(hkMemoryAllocator &, hkDataClassImpl *const &);
 template bool hkFlags<hkClass::FlagValues, unsigned int>::allAreSet(unsigned int) const;
 template char * hkRelArray<char>::begin();

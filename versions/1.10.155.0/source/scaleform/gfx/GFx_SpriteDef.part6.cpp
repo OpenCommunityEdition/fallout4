@@ -4,26 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x142314020
-// Scaleform::Ptr<Scaleform::Render::FilterSet>::Ptr<Scaleform::Render::FilterSet><Scaleform::Render::FilterSet>   sf_refcount.h:409
-namespace f4m_142314030 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* destination, ObjectSlot* source)
-{
-    void* object = source->object;
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
-    return destination;
-}
-}   // namespace f4m_142314030
-
 // @f4 0x1423145f0
 // Scaleform::GFx::PlaceObjectTag::PlaceObjectTag   gfx_spritedef.cpp:539
 namespace f4m_142314600 {
@@ -383,49 +363,6 @@ UnkObject *GFx_PlaceObjectTag_scalar_deleting_destructor(UnkObject *object, unsi
     return object;
 }
 }   // namespace f4m_142314970
-
-// @f4 0x142314990
-// Scaleform::GFx::SpriteDef::`scalar deleting destructor'
-namespace f4m_1423149a0 {
-// The global memory heap interface.
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* memory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-struct HeapObject;
-void GFx_SpriteDef_dtor(HeapObject* object);
-
-// Object allocated from the global heap.
-struct HeapObject
-{
-    HeapObject* GFx_SpriteDef_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Deleting destructor: destroys the object, then returns it to the global heap when asked to.
-HeapObject* HeapObject::GFx_SpriteDef_scalar_deleting_destructor(uint32_t flags)
-{
-    GFx_SpriteDef_dtor(this);
-    if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-    return this;
-}
-}   // namespace f4m_1423149a0
 
 // @f4 0x1423149d0
 // Scaleform::GFx::TimelineIODef::`scalar deleting destructor'
@@ -2472,19 +2409,6 @@ bool GFx_SpriteDef_DefPointTestLocal()
 }
 }   // namespace f4m_142315890
 
-// @f4 0x142315890
-// Scaleform::GFx::TimelineSnapshot::DepthLess   gfx_spritedef.h:302
-namespace f4m_1423158a0 {
-struct Obj_1423158a0 {
-    char pad[0x14];
-    int value;
-};
-
-int GFx_TimelineSnapshot_DepthLess(int x, const Obj_1423158a0* o) {
-    return x < o->value;
-}
-}   // namespace f4m_1423158a0
-
 // @f4 0x1423158b0
 // Scaleform::GFx::LoadProcess::EnterSpriteDef   gfx_loadprocess.h:402
 namespace f4m_1423158c0 {
@@ -3106,50 +3030,6 @@ uint16_t* GFx_PlaceObjectTag_GetFlags(Settings* settings, uint16_t* result)
 }
 }   // namespace f4m_142316580
 
-// @f4 0x142316590
-// Scaleform::GFx::SpriteDef::GetFrameCount   gfx_spritedef.h:110
-namespace f4m_1423165a0 {
-struct Record_1423165a0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int GFx_SpriteDef_GetFrameCount(const Record_1423165a0* record)
-{
-    return record->unk30;
-}
-}   // namespace f4m_1423165a0
-
-// @f4 0x1423165a0
-// Scaleform::GFx::SpriteDef::GetFrameLabel   gfx_spritedef.h:127
-namespace f4m_1423165b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void GFx_MovieDataDef_TranslateNumberToFrameString(void*);
-
-void GFx_SpriteDef_GetFrameLabel(Object* apArg1)
-{
-    GFx_MovieDataDef_TranslateNumberToFrameString(&apArg1->m28);
-}
-}   // namespace f4m_1423165b0
-
 // @f4 0x142316700
 // Scaleform::GFx::SpriteDef::GetFrameRate   gfx_spritedef.h:111
 namespace f4m_142316710 {
@@ -3203,70 +3083,6 @@ Point2_142316720* GFx_SpriteDef_GetFrameRect(Point2_142316720* point, Point2_142
     return result;
 }
 }   // namespace f4m_142316720
-
-// @f4 0x142316730
-// Scaleform::GFx::SpriteDef::GetHeight   gfx_spritedef.h:107
-namespace f4m_142316740 {
-float GFx_SpriteDef_GetHeight()
-{
-    return 1.0f;
-}
-}   // namespace f4m_142316740
-
-// @f4 0x142316740
-// Scaleform::GFx::SpriteDef::GetInitActions   gfx_spritedef.h:158
-namespace f4m_142316750 {
-// Always false (a trivial override).
-bool GFx_SpriteDef_GetInitActions()
-{
-    return false;
-}
-}   // namespace f4m_142316750
-
-// @f4 0x142316750
-// Scaleform::GFx::SpriteDef::GetLabeledFrame   gfx_spritedef.h:123
-namespace f4m_142316760 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void GFx_MovieDataDef_TranslateFrameString(void*);
-
-void GFx_SpriteDef_GetLabeledFrame(Object* apArg1)
-{
-    GFx_MovieDataDef_TranslateFrameString(&apArg1->m28);
-}
-}   // namespace f4m_142316760
-
-// @f4 0x142316760
-// Scaleform::GFx::SpriteDef::GetLoadingFrame   gfx_spritedef.h:113
-namespace f4m_142316770 {
-struct Record_142316770
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-int GFx_SpriteDef_GetLoadingFrame(const Record_142316770* record)
-{
-    return record->unk34;
-}
-}   // namespace f4m_142316770
 
 // @f4 0x142316780
 // Scaleform::GFx::PlaceObject2Tag::GetPlaceType   gfx_spritedef.cpp:763
@@ -3395,12 +3211,6 @@ Entry* GFx_SpriteDef_GetPlaylist(Object* object, Entry* result, int32_t index)
 }
 }   // namespace f4m_1423167f0
 
-// @f4 0x142316800
-// Scaleform::GFx::SpriteDef::GetResourceTypeCode   gfx_spritedef.h:173
-namespace f4m_142316810 {
-int GFx_SpriteDef_GetResourceTypeCode(void* self) { return 33792; }
-}   // namespace f4m_142316810
-
 // @f4 0x142316810
 // Scaleform::GFx::SpriteDef::GetSWFFlags   gfx_spritedef.h:115
 namespace f4m_142316820 {
@@ -3431,19 +3241,6 @@ struct Obj {
 
 void GFx_SpriteDef_GetSWFFlags(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_142316820
-
-// @f4 0x142316840
-// Scaleform::GFx::SpriteDef::GetTagCount   gfx_spritedef.h:116
-namespace f4m_142316850 {
-// Returns zero.
-int GFx_SpriteDef_GetTagCount() { return 0; }
-}   // namespace f4m_142316850
-
-// @f4 0x142316850
-// Scaleform::GFx::SpriteDef::GetType   gfx_spritedef.h:98
-namespace f4m_142316860 {
-int GFx_SpriteDef_GetType(void* self) { return 3; }
-}   // namespace f4m_142316860
 
 // @f4 0x142316860
 // Scaleform::GFx::SpriteDef::GetVersion   gfx_spritedef.h:114
@@ -3479,53 +3276,6 @@ void Object_142316870::GFx_SpriteDef_GetVersion()
     inner->Unk09();
 }
 }   // namespace f4m_142316870
-
-// @f4 0x142316870
-// Scaleform::GFx::SpriteDef::GetWidth   gfx_spritedef.h:106
-namespace f4m_142316880 {
-float GFx_SpriteDef_GetWidth()
-{
-    return 1.0f;
-}
-}   // namespace f4m_142316880
-
-// @f4 0x142316880
-// Scaleform::GFx::CharPosInfoFlags::HasCharacterId   gfx_charposinfo.h:69
-namespace f4m_142316890 {
-// src: reasoned - extracts bit one from a 16-bit flag value.
-unsigned int GetWordSecondFlag(const unsigned short* flags)
-{
-    return (*flags >> 1) & 1;
-}
-}   // namespace f4m_142316890
-
-// @f4 0x142316890
-// Scaleform::GFx::CharPosInfoFlags::HasClipDepth   gfx_charposinfo.h:67
-namespace f4m_1423168a0 {
-struct Object;
-
-struct Object
-{
-	unsigned short u0;
-};
-
-
-
-unsigned int GFx_CharPosInfoFlags_HasClipDepth(Object* apThis)
-{
-
-	return (apThis->u0 >> 6) & 1;
-}
-}   // namespace f4m_1423168a0
-
-// @f4 0x1423168a0
-// Scaleform::GFx::CharPosInfoFlags::HasDepth   gfx_charposinfo.h:66
-namespace f4m_1423168b0 {
-unsigned int GFx_CharPosInfoFlags_HasDepth(const unsigned short* value)
-{
-    return static_cast<unsigned int>(*value) & 0x1u;
-}
-}   // namespace f4m_1423168b0
 
 // @f4 0x1423168b0
 // Scaleform::GFx::PlaceObject2Tag::HasEventHandlers   gfx_spritedef.cpp:831

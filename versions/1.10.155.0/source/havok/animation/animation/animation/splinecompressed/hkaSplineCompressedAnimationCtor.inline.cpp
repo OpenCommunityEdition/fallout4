@@ -11,12 +11,12 @@
 template void hkArrayUtil::constructWithCopy<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams *, int, hkaSplineCompressedAnimation::TrackCompressionParams const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams *, int, hkTrait::TraitBool<0>);
 template hkaSplineCompressedAnimation::TrackCompressionParams const * hkAddByteOffsetConst<hkaSplineCompressedAnimation::TrackCompressionParams>(hkaSplineCompressedAnimation::TrackCompressionParams const *, __int64);
-template hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>();
-template hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>();
-template hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, unsigned char>::hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, unsigned char>();
-template hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, unsigned char>::hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, unsigned char>();
-template hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::~hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>();
-template hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::~hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>();
+template hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::hkArrayBase();
+template hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, unsigned char>::hkEnum();
+template hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, unsigned char>::hkEnum();
+template hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::~hkArrayBase();
 template void hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization, unsigned char>::operator=(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization);
 template void hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, unsigned char>::operator=(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization);
 template void hkArrayBase<hkaSplineCompressedAnimation::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator &);

@@ -17,14 +17,14 @@ class __declspec(dllexport) hkMeshShape;
 
 template void hkArrayUtil::destruct<hkMemoryMeshShape::Section>(hkMemoryMeshShape::Section *, int, hkTrait::TraitBool<0>);
 template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>();
+template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkMemoryMeshShape::Section>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkMemoryMeshShape::Section>::hkArrayBase<hkMemoryMeshShape::Section>();
+template hkArrayBase<hkMemoryMeshShape::Section>::hkArrayBase();
 template hkRefPtr<hkMeshMaterial>::hkRefPtr(hkMeshMaterial *);
 template hkRefPtr<hkMeshVertexBuffer>::hkRefPtr(hkRefPtr<hkMeshVertexBuffer> const &);
 template hkRefPtr<hkMeshVertexBuffer>::hkRefPtr(hkMeshVertexBuffer *);
-template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::~hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>();
-template hkArrayBase<hkMemoryMeshShape::Section>::~hkArrayBase<hkMemoryMeshShape::Section>();
+template hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkMemoryMeshShape::Section>::~hkArrayBase();
 template void hkRefPtr<hkMeshMaterial>::operator=(hkMeshMaterial *);
 template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkMeshVertexBuffer *);
 template hkBool hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::operator!=(hkMeshSection::MeshSectionIndexType) const;

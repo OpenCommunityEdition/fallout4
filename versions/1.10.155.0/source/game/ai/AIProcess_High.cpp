@@ -12,5 +12,7 @@ SettingT<INISettingCollection> fFlightLandingSearchStartDist("fFlightLandingSear
 SettingT<INISettingCollection> iFlightLandingSearchMaxAttempts("iFlightLandingSearchMaxAttempts:Pathfinding", 5);
 
 namespace {
+
 SettingT<INISettingCollection> fSpecialIdlePickTime("fSpecialIdlePickTime:Animation", 250.0f);
+
 }  // namespace

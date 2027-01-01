@@ -14,6 +14,13 @@ class __declspec(dllexport) BSPathingStreamWrite;
 #include "game/ai/movement/movementcontrollernpcsetdescriptions.h"
 #include "game/ai/movement/movementhandleragentsprintactiontrigger.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
@@ -27,7 +34,6 @@ template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 5>>(BSTSm
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorState::FACE_TARGET_PRIORITY>(MovementAgentActorState::FACE_TARGET_PRIORITY);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE>(MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE);
-template MovementControllerActiveSetDescription::Description && std::move<MovementControllerActiveSetDescription::Description &>(MovementControllerActiveSetDescription::Description &);
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>();
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>();
@@ -36,42 +42,42 @@ template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::BSTArray<BSFix
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<256> *);
-template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription>::BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForDirectControlActorDescription>::BSTSingletonExplicit<ActiveSetForDirectControlActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription>();
-template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription>::BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenActorDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenControlsActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenControlsActorDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenControlsWithTweenerActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenControlsWithTweenerActorDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenFlightActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenFlightActorDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenFlightLowActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenFlightLowActorDescription>();
-template BSTSingletonExplicit<ActiveSetForMotionDrivenLandLowActorDescription>::BSTSingletonExplicit<ActiveSetForMotionDrivenLandLowActorDescription>();
-template BSTSingletonExplicit<ActiveSetForNodeFollowingActorDescription>::BSTSingletonExplicit<ActiveSetForNodeFollowingActorDescription>();
-template BSTSingletonExplicit<ActiveSetForPlannerDirectControlActorDescription>::BSTSingletonExplicit<ActiveSetForPlannerDirectControlActorDescription>();
-template BSTSingletonExplicit<ActiveSetForStaticPathDescription>::BSTSingletonExplicit<ActiveSetForStaticPathDescription>();
-template BSTSingletonExplicit<LoadedSetForHighActorDescription>::BSTSingletonExplicit<LoadedSetForHighActorDescription>();
-template BSTSingletonExplicit<LoadedSetForHighActorWithFlightDescription>::BSTSingletonExplicit<LoadedSetForHighActorWithFlightDescription>();
-template BSTSingletonExplicit<LoadedSetForLowActorDescription>::BSTSingletonExplicit<LoadedSetForLowActorDescription>();
-template BSTSingletonExplicit<LoadedSetForLowActorWithFlightDescription>::BSTSingletonExplicit<LoadedSetForLowActorWithFlightDescription>();
-template BSTSmallArray<MovementControllerActiveSetDescription::Description, 8>::BSTSmallArray<MovementControllerActiveSetDescription::Description, 8>();
-template BSTSmallArray<MovementControllerActiveSetDescription::Description, 32>::BSTSmallArray<MovementControllerActiveSetDescription::Description, 32>();
-template BSTSmallArray<BSFixedString, 2>::BSTSmallArray<BSFixedString, 2>();
-template BSTSmallArray<BSFixedString, 3>::BSTSmallArray<BSFixedString, 3>();
-template BSTSmallArray<BSFixedString, 5>::BSTSmallArray<BSFixedString, 5>();
-template BSTSmallArray<BSFixedString, 8>::BSTSmallArray<BSFixedString, 8>();
-template BSTSmallArray<BSFixedString, 32>::BSTSmallArray<BSFixedString, 32>();
-template BSTSmallArrayHeapAllocator<256>::BSTSmallArrayHeapAllocator<256>();
+template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForDirectControlActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenControlsActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenControlsWithTweenerActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenFlightActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenFlightLowActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForMotionDrivenLandLowActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForNodeFollowingActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForPlannerDirectControlActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<ActiveSetForStaticPathDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<LoadedSetForHighActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<LoadedSetForHighActorWithFlightDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<LoadedSetForLowActorDescription>::BSTSingletonExplicit();
+template BSTSingletonExplicit<LoadedSetForLowActorWithFlightDescription>::BSTSingletonExplicit();
+template BSTSmallArray<MovementControllerActiveSetDescription::Description, 8>::BSTSmallArray();
+template BSTSmallArray<MovementControllerActiveSetDescription::Description, 32>::BSTSmallArray();
+template BSTSmallArray<BSFixedString, 2>::BSTSmallArray();
+template BSTSmallArray<BSFixedString, 3>::BSTSmallArray();
+template BSTSmallArray<BSFixedString, 5>::BSTSmallArray();
+template BSTSmallArray<BSFixedString, 8>::BSTSmallArray();
+template BSTSmallArray<BSFixedString, 32>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<256>::BSTSmallArrayHeapAllocator();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::~BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::~BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>::~BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>>::~BSTArrayAllocatorFunctor();
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int) const;
@@ -111,3 +117,4 @@ template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 2>>::Write(BSP
 template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 3>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 3> const &);
 template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 4>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 4> const &);
 template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 5>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 5> const &);
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSFixedString &), &BSPathingStream::Trait<BSFixedString>::Write>;

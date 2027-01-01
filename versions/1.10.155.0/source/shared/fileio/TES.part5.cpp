@@ -31,71 +31,6 @@ void TESObjectCELLPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_140106130
 
-// @f4 0x140106160
-// BSSimpleList<NiPointer<ImageSpaceModifierInstance> >::~BSSimpleList<NiPointer<ImageSpaceModifierInstance> >   bssimplelist.inl:40
-namespace f4m_140106170 {
-extern "C" char DAT_1438cc980[];
-extern "C" int32_t DAT_1438cce00;
-
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
-struct RefCounted {
-    virtual void slot0();
-    virtual void DeleteThis();   // +0x08
-    int32_t refCount;            // +0x08
-};
-
-// A node of the intrusive list.  src: reasoned name
-struct Node {
-    char pad00[8];
-    Node* next;      // +0x08
-};
-
-// The owner destroyed here.  src: reasoned name
-struct Owner {
-    RefCounted* object;   // +0x00
-    Node* head;           // +0x08
-};
-
-// Frees one node block through the memory manager.  src: reasoned name
-static __forceinline void FreeNode(void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    ((MemoryManager*)DAT_1438cc980)->Deallocate(block, false);
-}
-
-// Destroys the node list and releases the reference-counted object.  src: reasoned name
-void BSSimpleList_dtor(Owner* self)
-{
-    while (self->head != NULL) {
-        Node* next = self->head->next;
-        self->head->next = NULL;
-
-        Node* node = self->head;
-        if (node != NULL) {
-            BSSimpleList_dtor((Owner*)node);
-            FreeNode(node);
-        }
-
-        self->head = next;
-    }
-
-    if (self->object != NULL) {
-        RefCounted* object = self->object;
-        self->object = NULL;
-        long count = _InterlockedDecrement((long*)&object->refCount);
-        if (count == 0)
-            object->DeleteThis();
-    }
-
-    RefCounted* remaining = self->object;
-    if (remaining != NULL && _InterlockedDecrement((long*)&remaining->refCount) == 0)
-        remaining->DeleteThis();
-}
-}   // namespace f4m_140106170
-
 // @f4 0x140106350
 // BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::~BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_140106360 {
@@ -437,38 +372,6 @@ RefCell42a* NiPointer_op_assign_3(RefCell42a* self, RefCounted42a* next)
     return self;
 }
 }   // namespace f4m_140106a60
-
-// @f4 0x140106b10
-// SettingT<INIPrefSettingCollection>::operator=   setting.h:1055
-namespace f4m_140106b20 {
-void SettingHandlerMap_SettingUpdated(void* object);
-
-struct Object
-{
-    uint8_t unknown000[8];
-    uint32_t value;
-};
-
-Object* SettingT_op_assign(Object* object, uint32_t value)
-{
-    object->value = value;
-    SettingHandlerMap_SettingUpdated(object);
-    return object;
-}
-}   // namespace f4m_140106b20
-
-// @f4 0x140106b60
-// Setting::operator=   setting.h:207
-namespace f4m_140106b70 {
-void SettingHandlerMap_SettingUpdated(void*, int);
-
-void* Setting_op_assign(void* apArg1, int aArg2)
-{
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
-    return apArg1;
-}
-}   // namespace f4m_140106b70
 
 // @f4 0x140106da0
 // BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::operator->   bsqueuedresourcecollection.h:291

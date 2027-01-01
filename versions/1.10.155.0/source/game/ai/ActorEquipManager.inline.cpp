@@ -21,11 +21,9 @@ template bool BGSLoadGameBuffer::LoadFormID<BGSEquipSlot const>(BGSEquipSlot con
 template BGSObjectInstanceT<TESBoundObject>::BGSObjectInstanceT(TESBoundObject *, TBO_InstanceData *);
 template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::BSTArrayConstIterator(BSTEventSink<ActorEquipManagerEvent::Event> *const *);
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::BSTArrayIterator(BSTEventSink<ActorEquipManagerEvent::Event> **);
-template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>();
-template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>();
+template BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> const &) const;
-template BSTEventSink<ActorEquipManagerEvent::Event> *& BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> & BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *>::operator++();
 template void BSTEventSource<ActorEquipManagerEvent::Event>::Notify(ActorEquipManagerEvent::Event const &);
 template TESBoundObject::InstanceData const * BGSObjectInstanceT<TESBoundObject>::QInstanceData() const;
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::begin();

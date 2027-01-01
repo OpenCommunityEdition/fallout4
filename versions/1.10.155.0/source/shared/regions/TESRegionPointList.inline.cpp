@@ -7,8 +7,8 @@ class __declspec(dllexport) TESRegionPointList;
 #include "shared/regions/tesregionpointlist.h"
 
 template BSSimpleList<TESRegionPoint *>::BSSimpleList(TESRegionPoint *const &);
-template BSSimpleList<TESRegionPoint *>::BSSimpleList<TESRegionPoint *>();
-template BSSimpleList<TESRegionPoint *>::~BSSimpleList<TESRegionPoint *>();
+template BSSimpleList<TESRegionPoint *>::BSSimpleList();
+template BSSimpleList<TESRegionPoint *>::~BSSimpleList();
 template void BSSimpleList<TESRegionPoint *>::AddHead(TESRegionPoint *const &, BSSimpleList<TESRegionPoint *> * (*)(TESRegionPoint *, void *), void *);
 template TESRegionPoint *const & BSSimpleList<TESRegionPoint *>::GetItem() const;
 template BSSimpleList<TESRegionPoint *> * BSSimpleList<TESRegionPoint *>::GetNext() const;

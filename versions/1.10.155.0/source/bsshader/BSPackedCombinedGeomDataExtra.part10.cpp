@@ -1657,67 +1657,6 @@ bool lambda_992ea5f0_op_call(int64_t* a1, uint64_t a2, int64_t a3)
 }
 }   // namespace f4m_142847b80
 
-// @f4 0x142847c30
-// BSScrapArray<bool>::BSScrapArray<bool><bool>   bsscraparray.inl:62
-namespace f4m_142847c40 {
-void BSTArray_ctor(void* apThis);
-
-void* BSScrapArray_ctor(void* apThis)
-{
-	BSTArray_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_142847c40
-
-// @f4 0x142847c50
-// BSTArray<bool,BSScrapArrayAllocator>::BSTArray<bool,BSScrapArrayAllocator><bool>   bstarray.inl:89
-namespace f4m_142847c60 {
-struct Object;
-struct Localm18;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	char pad14[0x4];
-	Member18_Object k18;
-};
-
-struct Localm18
-{
-	void** pVtable;
-	Object* p8;
-};
-
-extern void* DAT_142c49db8[];
-void BSTArrayBase_ctor(void*);
-unsigned char BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);
-void BSTArray_AddN(Object*, void*, unsigned int);
-
-Object* BSTArray_ctor(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
-{
-	Localm18 kLocalm18;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	BSTArrayBase_ctor(&apThis->k18);
-	kLocalm18.p8 = apThis;
-	kLocalm18.pVtable = DAT_142c49db8;
-	unsigned char r1 = BSTArrayBase_InitialReserve(&apThis->k18, &kLocalm18, (unsigned int)auiArg1, 1);
-	if ((unsigned char)r1)
-	{
-	BSTArray_AddN(apThis, &auiArg3, (unsigned int)auiArg2);
-	}
-	return apThis;
-}
-}   // namespace f4m_142847c60
-
 // @f4 0x142847fc0
 // BSTScatterTableBase<BSTScatterTableTraits<BSGraphics::TriShape *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSGraphics::TriShape *>,BSTScatterTableHeapAllocator<BSTS   bstscattertable.h:1505
 namespace f4m_142847fd0 {

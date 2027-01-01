@@ -22,7 +22,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, BSTS
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::CopyKV<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>> *);
 template NiPointer<NiCollisionObject>::NiPointer(NiCollisionObject *);
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(int *);
-template NiPointer<NiCollisionObject>::~NiPointer<NiCollisionObject>();
+template NiPointer<NiCollisionObject>::~NiPointer();
 template BSContainer::ForEachResult BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::CopyKV<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::operator()(BSFixedString const &, int const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSFixedString const &, int const &) const;
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::Clear(bool);

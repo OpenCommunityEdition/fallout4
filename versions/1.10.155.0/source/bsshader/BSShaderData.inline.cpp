@@ -14,18 +14,27 @@ class __declspec(dllexport) NiAVObject;
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiAlphaProperty::AlphaFunction>(NiAlphaProperty::AlphaFunction &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><BSGraphics::TextureAddressMode>(BSGraphics::TextureAddressMode &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<char>(char);
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<NiAlphaProperty::AlphaFunction>(NiAlphaProperty::AlphaFunction);
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<BSGraphics::TextureAddressMode>(BSGraphics::TextureAddressMode);
-template BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>();
-template BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>();
+template BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::BSTArray();
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>>(BSFixedString &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<(BSFixedString const &);
 template bool NiPointer<BSShaderTextureSet>::operator!=(BSShaderTextureSet *) const;
@@ -34,4 +43,4 @@ template BSEffectShaderPropertyFloatController *& BSTArray<BSEffectShaderPropert
 template BSLightingShaderPropertyColorController *& BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyFloatController *& BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyUShortController *& BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSShaderTextureSet & NiPointer<BSShaderTextureSet>::operator*() const;
+template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometryData::*)(), &NiGeometryData::GetColors>;

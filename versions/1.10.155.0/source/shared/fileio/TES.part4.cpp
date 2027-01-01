@@ -63,31 +63,6 @@ uint32_t* CopyDword70To0And74To4And78To8(const uint32_t* src, uint32_t* dest) {
 }
 }   // namespace f4m_14010a050
 
-// @f4 0x14010a070
-// TESObjectLAND::HasVertices   tesland.h:535
-namespace f4m_14010a080 {
-// TESObjectLAND_HasVertices: whether the pointer at +0x40 is set.
-// src: reasoned (name unknown)
-struct Object_14010a080 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    void*    value;  // 40
-
-    bool TESObjectLAND_HasVertices();
-};
-
-bool Object_14010a080::TESObjectLAND_HasVertices()
-{
-    return value != 0;
-}
-}   // namespace f4m_14010a080
-
 // @f4 0x14010a080
 // TESObjectCELL::HasWater   tesobjectcell.h:736
 namespace f4m_14010a090 {

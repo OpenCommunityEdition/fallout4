@@ -2,14 +2,28 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefvariant.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarrayutil.h"
+#endif
 
 template hkbVariableValue * hkMemoryAllocator::_bufAlloc<hkbVariableValue>(int &);
 template void hkMemoryAllocator::_bufFree<hkbVariableValue>(void *, int);
 template hkRefVariant const * hkAddByteOffsetConst<hkRefVariant>(hkRefVariant const *, __int64);
 template hkArray<hkbVariableValue, hkContainerHeapAllocator> & hkArray<hkbVariableValue, hkContainerHeapAllocator>::operator=(hkArray<hkbVariableValue, hkContainerHeapAllocator> const &);
+template hkResult hkArrayBase<hkRefVariant>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbVariableValue>::copy(hkbVariableValue *, hkbVariableValue const *, int);
 template hkArrayBase<hkbVariableValue> & hkArrayBase<hkbVariableValue>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbVariableValue> const &, hkTrait::TraitBool<1>);
+
+#ifdef BETAVERSION
+template void hkArrayUtil::constructWithCopy<hkbVariableValue>(hkbVariableValue *, int, hkbVariableValue const &, hkTrait::TraitBool<1>);
+template hkRefVariant & hkArrayBase<hkRefVariant>::operator[](int);
+template void hkArrayBase<hkbVariableValue>::_pushBack(hkMemoryAllocator &, hkbVariableValue const &);
+template int hkArrayBase<hkRefVariant>::getSize() const;
+template void hkArray<hkbVariableValue, hkContainerHeapAllocator>::pushBack(hkbVariableValue const &);
+#endif

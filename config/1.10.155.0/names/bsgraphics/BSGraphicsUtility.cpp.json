@@ -393,7 +393,6 @@
 "?ScrapHeap_Allocate@f4m_141d2dd50@@YAPEAXPEAVScrapHeap@1@_K1@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
 "?ScrapHeap_Deallocate@ScrapHeap@f4m_141d2a7f0@@QEAAXPEAX@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
 "?Set@BoneData@BSSkin@f4m_141d2f810@@QEAAXIAEBVNiBound@3@AEBVNiTransform@3@@Z": "?Set@BoneData@BSSkin@@QEAAXIAEBVNiBound@@AEBVNiTransform@@@Z",
-"?Set@BoneData@BSSkin@f4m_141d30590@@QEAAXIAEBVNiBound@3@AEBVNiTransform@3@@Z": "?Set@BoneData@BSSkin@@QEAAXIAEBVNiBound@@AEBVNiTransform@@@Z",
 "?SetNumBones@Instance@BSSkin@f4m_141d2f810@@IEAAXI@Z": "?SetNumBones@Instance@BSSkin@@IEAAXI@Z",
 "?SetSkinInstance@BSGeometry@f4m_141d28150@@QEAAXPEAVInstance@BSSkin@2@@Z": "?SetSkinInstance@BSGeometry@@QEAAXPEAVInstance@BSSkin@@@Z",
 "?SkinVertex@Utility@BSGraphics@f4m_141d2b8b0@@YAXAEAT__m128@@AEBT4@PEAEPEAUXMMATRIX@DirectX@@_N@Z": "?SkinVertex@Utility@BSGraphics@@YAXAEAT__m128@@AEBT3@PEAEPEAUXMMATRIX@DirectX@@_N@Z",

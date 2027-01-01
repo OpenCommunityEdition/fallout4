@@ -15,12 +15,16 @@
 #ifdef BETAVERSION
 template unsigned int Find<NiPointer<NiNode>, ArrayEqualFunctor<NiPointer<NiNode>, NiPointer<NiNode>>, BSTArrayHeapAllocator, NiPointer<NiNode>>(BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> const &, NiPointer<NiNode> const &, unsigned int, ArrayEqualFunctor<NiPointer<NiNode>, NiPointer<NiNode>> const &);
 template unsigned int Find<NiPointer<NiNode>, BSTArrayHeapAllocator, NiPointer<NiNode>>(BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> const &, NiPointer<NiNode> const &);
-template BSScrapArray<BSPathingLocation>::BSScrapArray<BSPathingLocation>();
-template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::BSTArray<BSPathingLocation, BSScrapArrayAllocator>();
-template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>();
-template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::~BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>();
+template BSScrapArray<BSPathingLocation>::BSScrapArray();
+template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::BSTArray();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>();
+template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>();
+template BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::~BSTSingletonSDMOpStaticBuffer();
 template NiPointer<NiNode> & BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template bool ArrayEqualFunctor<NiPointer<NiNode>, NiPointer<NiNode>>::operator()(NiPointer<NiNode> const &, NiPointer<NiNode> const &) const;
 template bool BSTSingletonExplicit<IMovementFormIDManager>::QInitialized();
+template IMovementFormIDManager & BSTSingletonExplicit<IMovementFormIDManager>::QInstance();
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 #endif

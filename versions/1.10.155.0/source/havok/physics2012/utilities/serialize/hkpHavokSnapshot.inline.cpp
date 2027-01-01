@@ -11,10 +11,10 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>();
-template hkArrayBase<hkRootLevelContainer::NamedVariant>::hkArrayBase<hkRootLevelContainer::NamedVariant>();
-template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::~hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>();
-template hkArrayBase<hkRootLevelContainer::NamedVariant>::~hkArrayBase<hkRootLevelContainer::NamedVariant>();
+template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkRootLevelContainer::NamedVariant>::hkArrayBase();
+template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRootLevelContainer::NamedVariant>::~hkArrayBase();
 template hkReferencedObject *& hkArrayBase<hkReferencedObject *>::operator[](int);
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkFlags<hkSerializeUtil::SaveOptionBits, int>::andWith(int);

@@ -7,8 +7,8 @@
 
 #ifdef BETAVERSION
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::ConstructItems<BSGUIWidget *const &>(unsigned int, unsigned int, BSGUIWidget *const &);
-template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>();
-template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::~BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>();
+template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::Add(BSGUIWidget *const &);
 template unsigned int BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::Clear(bool);

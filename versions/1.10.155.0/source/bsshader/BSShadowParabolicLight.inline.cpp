@@ -2,5 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSShadowParabolicLight;
 
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadowparaboliclight.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+template NiPointer<BSShaderAccumulator>::NiPointer(NiPointer<BSShaderAccumulator> const &);

@@ -89,8 +89,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_1428cd090@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSShaderAccumulator_SetDepthPassIndex@f4m_1428cd250@@YAXPEAUObj@1@H@Z": "?SetDepthPassIndex@BSShaderAccumulator@@QEAAXI@Z",
 "?BSShadowDirectionalLight_Accumulate@f4m_1428ca700@@YAXPEAVBSShadowDirectionalLight@1@@Z": "?Accumulate@BSShadowDirectionalLight@@UEAAXPEAVBSCullingGroup@@@Z",
-"?BSShadowDirectionalLight_GetIsDirectionalLight@f4m_1428cd230@@YA_NPEBVBSShadowDirectionalLight@1@@Z": "?GetIsDirectionalLight@BSShadowDirectionalLight@@UEBA_NXZ",
-"?BSShadowDirectionalLight_GetNeedsClipPlanes@f4m_1428cd240@@YA_NPEBVBSShadowDirectionalLight@1@@Z": "?GetNeedsClipPlanes@BSShadowDirectionalLight@@UEBA_NXZ",
 "?BSShadowDirectionalLight_GetPassExtraParam@f4m_1428ca780@@YAHHH@Z": "?GetPassExtraParam@BSShadowDirectionalLight@@UEBAII@Z",
 "?BSShadowDirectionalLight_Render@f4m_1428ca710@@YAXPEAUBSShadowDirectionalLightView@1@I@Z": "?Render@BSShadowDirectionalLight@@UEAAXI@Z",
 "?BSShadowDirectionalLight_ResetShadowMapScale@f4m_1428ca790@@YAXPEAUObject_1428ca790@1@@Z": "?ResetShadowMapScale@BSShadowDirectionalLight@@UEAAXXZ",
@@ -125,8 +123,5 @@
 "?lambda_1a5743d2@f4m_1428cd140@@YA_NPEAX@Z": "<lambda_1a5743d27a555a5769ebc2dac664bd28>::<helper_func_cdecl>",
 "?lambda_1a5743d2_op_call@f4m_1428cd120@@YA_NPEAXPEAPEAX@Z": "<lambda_1a5743d27a555a5769ebc2dac664bd28>::operator()",
 "?lambda_4c3908ae_op_call@f4m_1428cd090@@YA_NPEAIPEAPEAX@Z": "<lambda_4c3908ae0f61b754a2215d8ff47edece>::operator()"
-},
-"2": {
-"?NiCullingProcess_SetIgnorePreprocess@f4m_1428cd260@@YAXPEAUObj@1@E@Z": "?SetIgnorePreprocess@NiCullingProcess@@QEAAX_N@Z"
 }
 }

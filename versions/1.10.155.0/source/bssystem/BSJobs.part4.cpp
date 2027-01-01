@@ -1322,56 +1322,6 @@ void BSJobs_JobThread_ForEachThread(SetupBlock_141b51cb0* block)
 }
 }   // namespace f4m_141b51cb0
 
-// @f4 0x141b51d90
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141b51da0 {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor(PointerEntryArray* array, uint32_t capacity)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace f4m_141b51da0
-
-// @f4 0x141b51df0
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141b51e00 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries_141b51e00(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x18);
-    return fields;
-}
-}   // namespace f4m_141b51e00
-
 // @f4 0x141b51e50
 // BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>   bstarray.inl:56
 namespace f4m_141b51e60 {
@@ -2468,48 +2418,6 @@ void BSJobs_JobThread_InitThreads(Triple* entries, uint32_t count, uint32_t tota
     }
 }
 }   // namespace f4m_141b53120
-
-// @f4 0x141b531b0
-// BSTArray<BSJobs::JobList *,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141b531c0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
-}
-}   // namespace f4m_141b531c0
-
-// @f4 0x141b531f0
-// BSTArray<BSJobs::JobListLocal::JobInstance,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141b53200 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_2(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_2(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 24);
-}
-}   // namespace f4m_141b53200
 
 // @f4 0x141b53230
 // BSTArray<BSTAtomicValue<unsigned int>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486

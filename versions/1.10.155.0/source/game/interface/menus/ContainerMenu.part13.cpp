@@ -598,54 +598,6 @@ int32_t lambda_70d75085_op_call(void** owner)
 }
 }   // namespace f4m_141266d80
 
-// @f4 0x141266d90
-// <lambda_5d929b74ffda3c5f7383cedf6fe1d73d>::operator()   bgsbasealias.h:166
-namespace f4m_141266da0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_5d929b74_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_141266da0
-
-// @f4 0x141266dc0
-// <lambda_5d929b74ffda3c5f7383cedf6fe1d73d>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_141266dd0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_5d929b74(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_141266dd0
-
 // @f4 0x141266e10
 // <lambda_6085cf3ec6c5e37589c68431c2573278>::operator()   containermenu.cpp:644
 namespace f4m_141266e20 {
@@ -2473,66 +2425,6 @@ int List_141268a90::BGSInventoryItem_ForEachStack_2(Target_141268a90* t)
 }
 }   // namespace f4m_141268a90
 
-// @f4 0x141268ae0
-// IsInArray<TESQuest *,ArrayEqualFunctor<TESQuest *,TESQuest *>,BSScrapArrayAllocator,TESQuest *>   bstarrayalg.h:305
-namespace f4m_141268af0 {
-// A holder with a pointer array at +0x08 (BSTArray<T*> layout).
-struct PointerArrayHolder_141268af0 {
-    void* header;
-    BSTArrayHeapAllocator items;
-    BSTArrayBase count;
-
-    bool IsInArray_f(void* const& item);
-};
-
-// src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder_141268af0::IsInArray_f(void* const& item)
-{
-    uint32_t size = count.size;
-    int32_t index = -1;
-    for (uint32_t i = 0; i < size && index == -1; ++i) {
-        if (static_cast<void**>(items.data)[i] == item) {
-            index = i;
-        }
-    }
-    return index != -1;
-}
-}   // namespace f4m_141268af0
-
-// @f4 0x141268b40
-// IsInArray<TESQuest *,BSScrapArrayAllocator,TESQuest *>   bstarrayalg.h:310
-namespace f4m_141268b50 {
-struct Listener;
-
-struct ListenerArray
-{
-    void* policy;
-    BSTArrayHeapAllocator storage;
-    BSTArrayBase elements;
-
-    bool IsInArray_2(Listener* const& listener) const;
-};
-
-bool ListenerArray::IsInArray_2(Listener* const& listener) const
-{
-    const uint32_t count = elements.size;
-    uint32_t found = UINT32_MAX;
-    uint32_t index = 0;
-    if (count)
-    {
-        do
-        {
-            if (found != UINT32_MAX)
-                break;
-            if (static_cast<Listener* const*>(storage.data)[index] == listener)
-                found = index;
-            ++index;
-        } while (index < count);
-    }
-    return found != UINT32_MAX;
-}
-}   // namespace f4m_141268b50
-
 // @f4 0x141268ba0
 // BSTGlobalEvent::Notify<OpenContainerMenuEventData>   bstglobalevent.h:86
 namespace f4m_141268bb0 {
@@ -3497,36 +3389,6 @@ void DestroyNiPtrArray_142bf0f10() {
     }
 }
 }   // namespace f4m_142bf0f10
-
-// @f4 0x142bf0fc0
-// `dynamic atexit destructor for 'fPackratRatio''
-namespace f4m_142bf0fd0 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-extern void* fPackratRatio_f;
-extern unsigned char DAT_142c4a930[];
-void SettingT_InitCollection();
-void Setting_dtor(void* apSetting);
-
-// src: STRING "fPackratRatio:Interface" (the key of the setting at fPackratRatio_f)
-void DestroyINISetting_fPackratRatio_Interface()
-{
-	fPackratRatio_f = DAT_142c4a930;
-	SettingT_InitCollection();
-	SettingT_pCollection->Remove(reinterpret_cast<Setting*>(&fPackratRatio_f));
-	Setting_dtor(&fPackratRatio_f);
-}
-}   // namespace f4m_142bf0fd0
 
 // @f4 0x142bf1000
 // nsContainerMenu::`dynamic atexit destructor for 'strSwitchLeft''

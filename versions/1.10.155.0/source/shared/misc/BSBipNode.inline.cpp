@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSBipNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiQuatTransform;
 class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiMultiTargetTransformController;
-class __declspec(dllexport) NiQuatTransform;
 class __declspec(dllexport) NiAVObject;
 
 #include "gamebryo/corelibs/nianimation/nimultitargettransformcontroller.h"

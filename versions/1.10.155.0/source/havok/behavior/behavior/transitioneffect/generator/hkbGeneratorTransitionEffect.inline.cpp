@@ -10,15 +10,15 @@ class __declspec(dllexport) hkbTransitionEffect;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkEnum<hkbGeneratorTransitionEffect::ChildState, signed char>::hkEnum<hkbGeneratorTransitionEffect::ChildState, signed char>();
-template hkEnum<hkbTransitionEffect::EventMode, signed char>::hkEnum<hkbTransitionEffect::EventMode, signed char>();
+template hkEnum<hkbGeneratorTransitionEffect::ChildState, signed char>::hkEnum();
+template hkEnum<hkbTransitionEffect::EventMode, signed char>::hkEnum();
 template hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>::hkEnum(hkbTransitionEffect::SelfTransitionMode);
-template hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>::hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>();
+template hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>::hkEnum();
 template hkEnum<hkbGeneratorTransitionEffect::Stage, signed char>::hkEnum(hkbGeneratorTransitionEffect::Stage);
-template hkEnum<hkbGeneratorTransitionEffect::Stage, signed char>::hkEnum<hkbGeneratorTransitionEffect::Stage, signed char>();
+template hkEnum<hkbGeneratorTransitionEffect::Stage, signed char>::hkEnum();
 template hkEnum<hkbGeneratorTransitionEffect::ToGeneratorState, signed char>::hkEnum(hkbGeneratorTransitionEffect::ToGeneratorState);
-template hkEnum<hkbGeneratorTransitionEffect::ToGeneratorState, signed char>::hkEnum<hkbGeneratorTransitionEffect::ToGeneratorState, signed char>();
-template hkRefPtr<hkbGenerator>::hkRefPtr<hkbGenerator>();
+template hkEnum<hkbGeneratorTransitionEffect::ToGeneratorState, signed char>::hkEnum();
+template hkRefPtr<hkbGenerator>::hkRefPtr();
 template void hkEnum<hkbGeneratorTransitionEffect::ChildState, signed char>::operator=(hkbGeneratorTransitionEffect::ChildState);
 template void hkEnum<hkbGeneratorTransitionEffect::Stage, signed char>::operator=(hkbGeneratorTransitionEffect::Stage);
 template void hkEnum<hkbGeneratorTransitionEffect::ToGeneratorState, signed char>::operator=(hkbGeneratorTransitionEffect::ToGeneratorState);

@@ -3,8 +3,15 @@
 #ifdef BETAVERSION
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bsmain/bsmultiboundnode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/exteriorcellloader.h"
 #endif
 
 #ifdef BETAVERSION
 template BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>::BSAutoLock(BSReadWriteLock *);
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>>>::Begin() const;
+template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CellLoaderTask>, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable<unsigned int, NiPointer<CellLoaderTask>>>>::End() const;
 #endif

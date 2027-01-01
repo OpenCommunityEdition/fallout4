@@ -12,10 +12,10 @@ template hkArray<float *, hkContainerHeapAllocator>::hkArray(float **, int, int)
 template hkArrayBase<float *>::hkArrayBase(float **, int, int);
 template hkInplaceArray<unsigned char, 4, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<float *, 32, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkArray<float *, hkContainerHeapAllocator>::~hkArray<float *, hkContainerHeapAllocator>();
-template hkArrayBase<float *>::~hkArrayBase<float *>();
-template hkInplaceArray<unsigned char, 4, hkContainerHeapAllocator>::~hkInplaceArray<unsigned char, 4, hkContainerHeapAllocator>();
-template hkInplaceArray<float *, 32, hkContainerHeapAllocator>::~hkInplaceArray<float *, 32, hkContainerHeapAllocator>();
+template hkArray<float *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<float *>::~hkArrayBase();
+template hkInplaceArray<unsigned char, 4, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkInplaceArray<float *, 32, hkContainerHeapAllocator>::~hkInplaceArray();
 template float *& hkArrayBase<float *>::operator[](int);
 template void hkArrayBase<float *>::clear();
 template void hkArray<float *, hkContainerHeapAllocator>::clearAndDeallocate();

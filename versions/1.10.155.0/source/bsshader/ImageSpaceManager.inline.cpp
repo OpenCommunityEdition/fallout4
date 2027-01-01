@@ -23,10 +23,10 @@ class __declspec(dllexport) NiPoint4;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char const *const &>(unsigned int, unsigned int, char const *const &);
-template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceEffect *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::~NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>();
-template NiTPrimitiveArray<ImageSpaceEffect *>::~NiTPrimitiveArray<ImageSpaceEffect *>();
+template NiTPrimitiveArray<ImageSpaceEffect *>::~NiTPrimitiveArray();
 template BSShadowLight::ShadowMapData const & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<char const *, BSTArrayHeapAllocator>::Add(char const *const &);
 template ImageSpaceEffect ** NiTMallocInterface<ImageSpaceEffect *>::Allocate(unsigned int);

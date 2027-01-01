@@ -4,4 +4,4 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<NVFlex::DebrisInstanceGroupPass>::NiPointer(NVFlex::DebrisInstanceGroupPass *);
-template NiPointer<NVFlex::DebrisInstanceGroupPass>::~NiPointer<NVFlex::DebrisInstanceGroupPass>();
+template NiPointer<NVFlex::DebrisInstanceGroupPass>::~NiPointer();

@@ -6,8 +6,8 @@
 
 template hknpBodyId * hkAllocateChunk<hknpBodyId>(int, int);
 template void hkDeallocateChunk<hknpBodyId>(hknpBodyId *, int, int);
-template hkQueue<hknpBodyId>::hkQueue<hknpBodyId>();
-template hkQueue<hknpBodyId>::~hkQueue<hknpBodyId>();
+template hkQueue<hknpBodyId>::hkQueue();
+template hkQueue<hknpBodyId>::~hkQueue();
 template void * hkQueue<hknpBodyId>::operator new(unsigned __int64);
 template void hkQueue<hknpBodyId>::operator delete(void *, unsigned __int64);
 template void hkQueue<hknpBodyId>::enqueue(hknpBodyId const &);

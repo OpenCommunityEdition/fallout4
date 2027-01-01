@@ -11,6 +11,6 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned char, BSValueNode>>(NiBinaryS
 template void NiBinaryStreamSave<NiTFlags<unsigned char, BSValueNode>>(NiBinaryStream &, NiTFlags<unsigned char, BSValueNode> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned char, BSValueNode>>(NiStream &, NiTFlags<unsigned char, BSValueNode> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned char, BSValueNode>>(NiStream &, NiTFlags<unsigned char, BSValueNode> const &);
-template NiTFlags<unsigned char, BSValueNode>::NiTFlags<unsigned char, BSValueNode>();
+template NiTFlags<unsigned char, BSValueNode>::NiTFlags();
 template NiTFlags<unsigned char, BSValueNode> & NiTFlags<unsigned char, BSValueNode>::operator=(unsigned char const &);
 template bool NiTFlags<unsigned char, BSValueNode>::GetBit(unsigned char) const;

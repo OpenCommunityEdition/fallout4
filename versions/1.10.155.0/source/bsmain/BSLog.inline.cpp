@@ -7,8 +7,8 @@
 template void BSTArray<BSLog *, BSTArrayHeapAllocator>::ConstructItems<BSLog *const &>(unsigned int, unsigned int, BSLog *const &);
 template unsigned int Find<BSLog *, ArrayEqualFunctor<BSLog *, BSLog *>, BSTArrayHeapAllocator, BSLog *>(BSTArray<BSLog *, BSTArrayHeapAllocator> const &, BSLog *const &, unsigned int, ArrayEqualFunctor<BSLog *, BSLog *> const &);
 template unsigned int Find<BSLog *, BSTArrayHeapAllocator, BSLog *>(BSTArray<BSLog *, BSTArrayHeapAllocator> const &, BSLog *const &);
-template BSTArray<BSLog *, BSTArrayHeapAllocator>::BSTArray<BSLog *, BSTArrayHeapAllocator>();
-template BSTArray<BSLog *, BSTArrayHeapAllocator>::~BSTArray<BSLog *, BSTArrayHeapAllocator>();
+template BSTArray<BSLog *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSLog *, BSTArrayHeapAllocator>::~BSTArray();
 template BSLog *& BSTArray<BSLog *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLog *const & BSTArray<BSLog *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BSLog *, BSLog *>::operator()(BSLog *const &, BSLog *const &) const;

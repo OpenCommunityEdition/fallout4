@@ -14,12 +14,12 @@ class __declspec(dllexport) hkaAnimationControl;
 
 template void hkArrayUtil::constructWithCopy<hkaAnimationControlListener *>(hkaAnimationControlListener **, int, hkaAnimationControlListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkaAnimationControlListener *>(hkaAnimationControlListener **, int, hkTrait::TraitBool<1>);
-template hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>::hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkaAnimationControlListener *>::hkArrayBase<hkaAnimationControlListener *>();
+template hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkaAnimationControlListener *>::hkArrayBase();
 template hkRefPtr<hkaAnimationBinding const>::hkRefPtr(hkaAnimationBinding const *);
-template hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>::~hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkaAnimationControlListener *>::~hkArrayBase<hkaAnimationControlListener *>();
-template hkRefPtr<hkaAnimationBinding const>::~hkRefPtr<hkaAnimationBinding const>();
+template hkArray<hkaAnimationControlListener *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkaAnimationControlListener *>::~hkArrayBase();
+template hkRefPtr<hkaAnimationBinding const>::~hkRefPtr();
 template hkaAnimationControlListener *& hkArrayBase<hkaAnimationControlListener *>::operator[](int);
 template void hkArrayBase<hkaAnimationControlListener *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkaAnimationControlListener *>::_pushBack(hkMemoryAllocator &, hkaAnimationControlListener *const &);

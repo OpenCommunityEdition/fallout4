@@ -7,6 +7,6 @@ class __declspec(dllexport) hkMeshTexture;
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshtexture.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hkMeshTexture::FilterMode, signed char>::hkEnum<hkMeshTexture::FilterMode, signed char>();
-template hkEnum<hkMeshTexture::Format, signed char>::hkEnum<hkMeshTexture::Format, signed char>();
-template hkEnum<hkMeshTexture::TextureUsageType, signed char>::hkEnum<hkMeshTexture::TextureUsageType, signed char>();
+template hkEnum<hkMeshTexture::FilterMode, signed char>::hkEnum();
+template hkEnum<hkMeshTexture::Format, signed char>::hkEnum();
+template hkEnum<hkMeshTexture::TextureUsageType, signed char>::hkEnum();

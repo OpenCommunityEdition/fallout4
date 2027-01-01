@@ -83,5 +83,24 @@
 "hkbnpSerializedRagdollInterface_scaleBy": "?scaleBy@hkbnpSerializedRagdollInterface@@UEAAXM@Z",
 "hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize": "?setDisabledRigidBodiesSize@hkbnpSerializedRagdollInterface@@UEAAXF@Z",
 "lambda_8ecb477d_op_call": "<lambda_8ecb477d8725a578874f83be5429c01e>::operator()"
+},
+"4": {
+"?SetAtImpl@ScatterBaseNode@f4m_141735e90@@QEAA_NPEBGPEBX@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@FFUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@F@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBF0@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"BSTScatterTableBase_Rehash": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@FFUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@F@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"BSTScatterTableKernel_NoOpFunctor": "?NoOpFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@FFUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@F@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXAEBF0@Z",
+"BSTScatterTableKernel_SetAt": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@FFUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@F@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@FFUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@F@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@FFUBSTScatterTableDefaultKVStorage@@@@IAEBF1AEAUNoOpPreviousValueFunctor@0@@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbnpSerializedRagdollInterface_isBoneDisabled": "?isBoneDisabled@hkbnpSerializedRagdollInterface@@UEBA_NH@Z",
+"hkbnpSerializedRagdollInterface_isInWorld": "?isInWorld@hkbnpSerializedRagdollInterface@@UEBA_NXZ",
+"hkbnpSerializedRagdollInterface_isRigidBodyDisabled": "?isRigidBodyDisabled@hkbnpSerializedRagdollInterface@@UEBA_NPEAVhkReferencedObject@@@Z",
+"hkbnpSerializedRagdollInterface_scaleBy": "?scaleBy@hkbnpSerializedRagdollInterface@@UEAAXM@Z",
+"hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize": "?setDisabledRigidBodiesSize@hkbnpSerializedRagdollInterface@@UEAAXF@Z",
+"lambda_8ecb477d_op_call": "<lambda_8ecb477d8725a578874f83be5429c01e>::operator()"
 }
 }

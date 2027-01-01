@@ -329,8 +329,6 @@
 "?init_MaxKeyValue_2@f4m_142a7fdc0@@YAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
 "?lambda_00dd95b4_op_call@f4m_140a67460@@YA_NPEAUObject@1@@Z": "<lambda_00dd95b4c8ca7c0a63aa535d2008ac6e>::operator()",
 "?lambda_00dd95b4_op_call@f4m_140a6ded0@@YAEPEAE@Z": "<lambda_00dd95b4c8ca7c0a63aa535d2008ac6e>::operator()",
-"?lambda_1a1336f5@f4m_140a67080@@YAIPEAVSlotSixObject@1@@Z": "<lambda_1a1336f5ced5e766448e1a580771345b>::<helper_func_cdecl>",
-"?lambda_1a1336f5_op_call@SlotSixVisitor@f4m_140a67050@@QEBAIPEAVSlotSixObject@2@@Z": "<lambda_1a1336f5ced5e766448e1a580771345b>::operator()",
 "?lambda_1beeb77a_op_call@Calculation1beeb77a8f08ad88852ac5bdc70d1e9a@f4m_140a6df50@@QEAA_NXZ": "<lambda_1beeb77a8f08ad88852ac5bdc70d1e9a>::operator()",
 "?lambda_1beeb77a_op_call@f4m_140a673b0@@YA_NPEAULockedStateReader_19c_199_198@1@@Z": "<lambda_1beeb77a8f08ad88852ac5bdc70d1e9a>::operator()",
 "?lambda_1beeb77a_op_call@f4m_140a67460@@YAEPEAX@Z": "<lambda_1beeb77a8f08ad88852ac5bdc70d1e9a>::operator()",

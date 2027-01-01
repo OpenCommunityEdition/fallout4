@@ -194,7 +194,6 @@
 "?VCCS_Price_IsOnSale@f4m_142570e90@@YAEPEBUFlagByteView142570e90@1@@Z": "?IsOnSale@Price@VCCS@bnet@@QEBA_NXZ",
 "?bnet_UgcContent_GetAuthorId@Slots@f4m_1425707c0@@QEAAPEAUItem@2@XZ": "?GetAuthorId@UgcContent@bnet@@QEBAPEBDXZ",
 "?bnet_UgcContent_GetBranchId@Object_1425707e0@f4m_1425707e0@@QEBAIXZ": "?GetBranchId@UgcContent@bnet@@QEBAHXZ",
-"?bnet_UgcContent_GetCategories@f4m_1425707f0@@YAPEAUObj@1@PEAU21@@Z": "?GetCategories@UgcContent@bnet@@QEBAAEBV?$FixedVector@V?$FixedString@$0EA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@$0CI@$00V?$StdAllocator@V?$FixedString@$0EA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@23@@_impl@2@XZ",
 "?bnet_UgcContent_GetContentId@f4m_142570800@@YAPEAXPEAUStandInStruct@1@@Z": "?GetContentId@UgcContent@bnet@@QEBAPEBDXZ",
 "?bnet_UgcContent_GetCreationClubCatalogItemId@f4m_142570810@@YAHPEAUObj@1@@Z": "?GetCreationClubCatalogItemId@UgcContent@bnet@@QEBAHXZ",
 "?bnet_UgcContent_IsCreationClubContent@f4m_142570e80@@YAIPEBX@Z": "?IsCreationClubContent@UgcContent@bnet@@QEBA_NXZ",

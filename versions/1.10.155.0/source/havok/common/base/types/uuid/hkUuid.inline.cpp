@@ -3,5 +3,5 @@
 #include "havok/common/base/types/uuid/hkuuid.local.h"
 #include "havok/source/common/base/object/hksingleton.h"
 
-template hkSingleton<hkUuidPseudoRandomGenerator>::hkSingleton<hkUuidPseudoRandomGenerator>();
+template hkSingleton<hkUuidPseudoRandomGenerator>::hkSingleton();
 template hkUuidPseudoRandomGenerator & hkSingleton<hkUuidPseudoRandomGenerator>::getInstance();

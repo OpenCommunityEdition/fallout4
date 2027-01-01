@@ -9,12 +9,12 @@
 
 template bool BSPathingStreamRead::ReadEnum<MovementHandlerAgentGraphDrivenAnimationDriven::StateData::TRANSITION_STATE>(MovementHandlerAgentGraphDrivenAnimationDriven::StateData::TRANSITION_STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentGraphDrivenAnimationDriven::StateData::TRANSITION_STATE>(MovementHandlerAgentGraphDrivenAnimationDriven::StateData::TRANSITION_STATE);
-template AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentGraphDrivenAnimationDriven>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>();
+template BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementHandlerAgentGraphDrivenAnimationDriven>::~AutoRegisterMovementAgentCreator<MovementHandlerAgentGraphDrivenAnimationDriven>();
-template BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::~BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>();
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentGraphDrivenAnimationDriven>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::Destroy(MovementAgent const *) const;

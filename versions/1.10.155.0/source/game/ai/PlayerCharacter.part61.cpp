@@ -28231,53 +28231,6 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed()
 }
 }   // namespace f4m_140ec2200
 
-// @f4 0x140ec2420
-// <lambda_831ba88decf9ab0357ea6a753e2af9c7>::operator()   bgsbasealias.h:166
-namespace f4m_140ec2430 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_831ba88d_op_call: notify the optional object, then report success.
-int lambda_831ba88d_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140ec2430
-
-// @f4 0x140ec2450
-// <lambda_831ba88decf9ab0357ea6a753e2af9c7>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140ec2460 {
-// lambda_831ba88d: calls slot 6 of the object when there is one; always reports success.
-
-class SlotSixObject
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Update();
-};
-
-unsigned int lambda_831ba88d(SlotSixObject* a_object)
-{
-    if (a_object) {
-        a_object->Update();
-    }
-    return 1;
-}
-}   // namespace f4m_140ec2460
-
 // @f4 0x140ec2490
 // <lambda_d835c3fda7142fcfb55bbca4eac380fd>::operator()   aiprocess.h:1380
 namespace f4m_140ec24a0 {
@@ -34455,61 +34408,6 @@ uint32_t BSTArray_Add_16(ElementArray* array, const PointerHandle& value, float 
 }
 }   // namespace f4m_140ec9fb0
 
-// @f4 0x140eca1c0
-// AddUnique<TESQuest *,BSScrapArrayAllocator>   bstarrayalg.h:351
-namespace f4m_140eca1d0 {
-// The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;      // 0x00
-    void* items;          // 0x08
-    uint32_t capacity;    // 0x10
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-// One script functor the array keeps.  src: reasoned name
-class ScriptFunctor;
-
-// The array of script functors whose storage comes from a scrap heap.  src: reasoned name
-class FunctorArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;    // 0x18
-
-    inline uint32_t Find(ScriptFunctor* const& entry) const
-    {
-        uint32_t found = UINT32_MAX;
-        for (uint32_t index = 0; index < base.size && found == UINT32_MAX; ++index)
-        {
-            if (static_cast<ScriptFunctor**>(items)[index] == entry)
-                found = index;
-        }
-        return found;
-    }
-
-    inline uint32_t Append(ScriptFunctor* const& entry)
-    {
-        ScrapArrayAllocatorFunctor allocator(this);
-        uint32_t index = base.AddUninitialized(allocator, capacity, sizeof(ScriptFunctor*));
-        if (index != UINT32_MAX)
-        {
-            ScriptFunctor** slot = static_cast<ScriptFunctor**>(items) + index;
-            if (slot)
-                *slot = entry;
-        }
-        return index;
-    }
-};
-
-uint32_t AddUnique_2(FunctorArray* array, ScriptFunctor* const& entry)
-{
-    uint32_t found = array->Find(entry);
-    if (found == UINT32_MAX)
-        found = array->Append(entry);
-    return found;
-}
-}   // namespace f4m_140eca1d0
-
 // @f4 0x140eca350
 // CombatUtilities::CheckBoundDistance<PlayerCharacter,TESObjectREFR>   combatutilities.h:212
 namespace f4m_140eca360 {
@@ -34816,59 +34714,6 @@ bool ScatterTable_Remove_140ecac60(ScatterTable140ecac60* table, ScatterTableEnt
     return removed;
 }
 }   // namespace f4m_140ecac60
-
-// @f4 0x140ecad20
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:606
-namespace f4m_140ecad30 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_140ecad30(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140ecad30
 
 // @f4 0x140ecadf0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStor   bstscattertable.h:606
@@ -36707,55 +36552,6 @@ int32_t Find_76(PointerArray* array, void* const& item)
     return index;
 }
 }   // namespace f4m_140ecd600
-
-// @f4 0x140ecd700
-// Find<TESQuest *,ArrayEqualFunctor<TESQuest *,TESQuest *>,BSScrapArrayAllocator,TESQuest *>   bstarrayalg.h:197
-namespace f4m_140ecd710 {
-int32_t Find_78(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
-    int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
-        const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
-            idx = static_cast<int32_t>(i);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_140ecd710
-
-// @f4 0x140ecd750
-// Find<TESQuest *,BSScrapArrayAllocator,TESQuest *>   bstarrayalg.h:220
-namespace f4m_140ecd760 {
-struct ScrapHeap;
-
-struct ScratchPointerArray
-{
-    ScrapHeap* heap;
-    void** entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t count;
-
-    uint32_t Find_79(void* const& key) const;
-};
-
-uint32_t ScratchPointerArray::Find_79(void* const& key) const
-{
-    uint32_t position = UINT32_MAX;
-    const uint32_t length = count;
-    for (uint32_t index = 0; index < length; ++index)
-    {
-        if (position != UINT32_MAX)
-            break;
-        if (entries[index] == key)
-            position = index;
-    }
-    return position;
-}
-}   // namespace f4m_140ecd760
 
 // @f4 0x140ecd7a0
 // Find<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,<lambda_7864a3a78b7564ed4b5c1c2048ad3876>,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<2   bstarrayalg.h:197
@@ -40466,50 +40262,6 @@ void PlayerCharacter::ForEachRune(F& aFunctor) const
 template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindReplacementSlotFunctor&) const;
 }   // namespace f4m_140ed0f00
 
-// @f4 0x140ed0fa0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:342
-namespace f4m_140ed0fb0 {
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct HashEntry {
-    void* key;        // 0x00
-    void* value;      // 0x08
-    HashEntry* next;  // 0x10
-};
-
-struct HashTable {
-    uint32_t unk00;       // 0x00
-    uint32_t bucketCount; // 0x04
-    uint32_t unk08;       // 0x08
-    uint32_t unk0c;       // 0x0c
-    HashEntry* end;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
-{
-    HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
-        if (entry != 0 && entry->next != 0) {
-            void* wanted = *key;
-            do {
-                if (entry->key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry != 0 && entry != table->end);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *out = found->value;
-    return ok;
-}
-}   // namespace f4m_140ed0fb0
-
 // @f4 0x140ed1080
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,FriendshipFactionsStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocato   bstscattertable.h:342
 namespace f4m_140ed1090 {
@@ -43021,62 +42773,6 @@ void BSTScatterTableBase_KillTable_2(uint8_t* self, void (*fn)(void*, void*), bo
 }
 }   // namespace f4m_140ed34e0
 
-// @f4 0x140ed3590
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:962
-namespace f4m_140ed35a0 {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
-struct PoolAllocator;
-
-extern int DAT_1438cce00;
-extern PoolAllocator DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_3(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
-{
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
-            if (entry->handle != 0) {
-                release(entry, entry->payload);
-                entry->handle = 0;
-            }
-            entry++;
-        }
-        if (freeEntries) {
-            PoolEntry* block = owner->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace f4m_140ed35a0
-
 // @f4 0x140ed3650
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:962
 namespace f4m_140ed3660 {
@@ -43444,80 +43140,6 @@ void BSTScatterTableBase_KillTable(
     pTableBase->uiLastFree = uiSize;
 }
 }   // namespace f4m_140ed39b0
-
-// @f4 0x140ed3a90
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:962
-namespace f4m_140ed3aa0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct ArrayHolder {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct TableEntry {
-    uint64_t field_00;
-    ArrayHolder* holder;
-    void* field_10;
-};
-
-struct Table {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
-    TableEntry* entries;
-};
-
-// Releases the arrays owned by the table's entries and optionally the entry storage.
-void BSTScatterTableBase_KillTable_7(Table* table, int unused, bool freeEntries) {
-    TableEntry* entries = table->entries;
-    if (entries) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
-            TableEntry* entry = entries;
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    ArrayHolder* holder = entry->holder;
-                    if (holder) {
-                        if (holder->allocator.data) {
-                            holder->allocator.Deallocate();
-                            holder->base.size = 0;
-                        }
-                        BSTArrayBase_dtor(&holder->base);
-                        BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        if (DAT_1438cce00 != 2)
-                            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                        MemoryManager_Deallocate(&DAT_1438cc980, holder, false);
-                    }
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
-        }
-        if (freeEntries) {
-            void* memory = table->entries;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
-    }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
-}
-}   // namespace f4m_140ed3aa0
 
 // @f4 0x140ed3c10
 // BSTGlobalEvent::Notify<PerkPointIncreaseEvent>   bstglobalevent.h:86
@@ -51106,60 +50728,6 @@ void BSTScatterTableBase_dtor(uint8_t* self)
 }
 }   // namespace f4m_140edbea0
 
-// @f4 0x140edbf50
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1024
-namespace f4m_140edbf60 {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_4(Entry* entry, void** owner);
-extern char DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_2(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_4(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace f4m_140edbf60
-
 // @f4 0x140edc010
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1024
 namespace f4m_140edc020 {
@@ -51668,24 +51236,6 @@ void BSBezierCurve_dtor(FUN_140edc770_ArrayPair_140125010_140edc770* pair)
 }
 }   // namespace f4m_140edc770
 
-// @f4 0x140edc8b0
-// QuestTargetArray::~QuestTargetArray
-namespace f4m_140edc8c0 {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void QuestTargetArray_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace f4m_140edc8c0
-
 // @f4 0x140edc910
 // hknpBSMouseSpringAction::operator new   hknpbsmousespringaction.h:59
 namespace f4m_140edc920 {
@@ -51990,43 +51540,6 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_op_call_2(uint64_t a
     return 1;
 }
 }   // namespace f4m_140edddd0
-
-// @f4 0x140edddf0
-// BSContainer::HashMapDeleter<TESQuest *,QuestTargetArray *>::operator()   bsthashmaputils.h:36
-namespace f4m_140edde00 {
-extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
-extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Alloc_1403774c0 {
-    void* data;
-    uint32_t capacity;
-    uint32_t pad0c;
-    BSTArrayBase base;
-    uint32_t unk14;
-};
-
-extern "C" int BSContainer_HashMapDeleter_op_call(Alloc_1403774c0* self, void* unused, Alloc_1403774c0* obj)
-{
-    if (obj != nullptr) {
-        if (obj->data != nullptr) {
-            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(obj));
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x10) = 0;
-        }
-        BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
-        BSTArrayHeapAllocator_dtor(obj);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, obj, false);
-    }
-    return 1;
-}
-}   // namespace f4m_140edde00
 
 // @f4 0x140edde60
 // AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::ResetGraphJigglerModifiersFunctor>::operator()   animationsystemutils_visitor.h:38
@@ -53051,32 +52564,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor_2(OwnedObject* object, uin
 }
 }   // namespace f4m_140ede920
 
-// @f4 0x140ede960
-// BSTScatterTableEntry<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140ede970 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_3(void** self, uint32_t flags) {
-    self[2] = nullptr;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140ede970
-
 // @f4 0x140ede9b0
 // BSTScatterTableEntry<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
 namespace f4m_140ede9c0 {
@@ -53347,42 +52834,6 @@ void* ScalarDeletingDestructor(PlayerCharacter* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140edeea0
-
-// @f4 0x140edeef0
-// QuestTargetArray::`scalar deleting destructor'
-namespace f4m_140edef00 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void BSTArrayBase_dtor(void* object);
-void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
-
-// Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
-    BSTArrayHeapAllocator allocator;
-    uint32_t size;
-};
-
-// Releases the array contents, then frees the object itself when the
-// destructor flags ask for deallocation.
-void* QuestTargetArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
-{
-    if (object->allocator.data != 0) {
-        object->allocator.Deallocate();
-        object->size = 0;
-    }
-    BSTArrayBase_dtor(&object->size);
-    BSTArrayHeapAllocator_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140edef00
 
 // @f4 0x140edef70
 // `anonymous namespace'::ResetJigglerWSModifiersFunctor::`scalar deleting destructor'
@@ -55162,28 +54613,6 @@ void* BSTScatterTableHeapAllocator_Allocate(ArrayAllocator*, uint32_t count)
 }
 }   // namespace f4m_140ee0cb0
 
-// @f4 0x140ee0cf0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
-namespace f4m_140ee0d00 {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_2(ArrayAllocator*, uint32_t count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
-}
-}   // namespace f4m_140ee0d00
-
 // @f4 0x140ee0d40
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
 namespace f4m_140ee0d50 {
@@ -56308,40 +55737,6 @@ void BSTValueEventSource_ClearValue_2(ValueSourceFieldsFCL10* source)
 }
 }   // namespace f4m_140ee1f40
 
-// @f4 0x140ee1ff0
-// BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140ee2000 {
-struct Entry
-{
-    uint64_t value0;
-    uint64_t value1;
-};
-
-struct EntryArray
-{
-    Entry* entries;
-};
-
-void BSTArray_ConstructDefaultItems_4(EntryArray* object, uint32_t index, uint32_t count)
-{
-    Entry* entry = &object->entries[index];
-    if (count != 0)
-    {
-        uint64_t remaining = count;
-        uint64_t zero = 0;
-        do
-        {
-            if (entry != nullptr)
-            {
-                entry->value0 = zero;
-                entry->value1 = zero;
-            }
-            ++entry;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace f4m_140ee2000
-
 // @f4 0x140ee2020
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,SayOnceTimeStampStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTa   bstscattertable.h:209
 namespace f4m_140ee2030 {
@@ -56554,26 +55949,6 @@ void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, false);
 }
 }   // namespace f4m_140ee2180
-
-// @f4 0x140ee21b0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
-namespace f4m_140ee21c0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_2(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_140ee21c0
 
 // @f4 0x140ee21f0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
@@ -57099,38 +56474,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_2(TargetObject* this_ptr, void** ou
 }
 }   // namespace f4m_140ee28a0
 
-// @f4 0x140ee28c0
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1354
-namespace f4m_140ee28d0 {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_3(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-        
-        
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-        
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace f4m_140ee28d0
-
 // @f4 0x140ee28f0
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:1340
 namespace f4m_140ee2900 {
@@ -57434,48 +56777,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_6(TableEntry* table, uint32_t
     return res;
 }
 }   // namespace f4m_140ee2a60
-
-// @f4 0x140ee2ab0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:301
-namespace f4m_140ee2ac0 {
-// src: reasoned name unknown; kept as the placeholder.
-
-struct Entry140ee2ac0
-{
-    uint64_t key;              // 00
-    uint64_t value;            // 08
-    Entry140ee2ac0* next;      // 10
-};
-
-struct Table140ee2ac0
-{
-    uint32_t unk00;            // 00
-    uint32_t capacity;         // 04
-    uint64_t unk08;            // 08
-    Entry140ee2ac0* sentinel;  // 10
-
-    Entry140ee2ac0* BSTScatterTableKernel_GetAt_7(Entry140ee2ac0* entries, uint32_t hash, const uint64_t* key);
-};
-
-// Looks up the entry whose key equals *key in the bucket chain selected by hash.
-Entry140ee2ac0* Table140ee2ac0::BSTScatterTableKernel_GetAt_7(Entry140ee2ac0* entries, uint32_t hash, const uint64_t* key)
-{
-    Entry140ee2ac0* result = nullptr;
-    if (entries) {
-        Entry140ee2ac0* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140ee2ac0
 
 // @f4 0x140ee2b60
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,FriendshipFactionsStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocato   bstscattertable.h:301
@@ -58053,45 +57354,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
     return entry;
 }
 }   // namespace f4m_140ee3310
-
-// @f4 0x140ee3360
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:236
-namespace f4m_140ee3370 {
-// BSTScatterTableEntry<TESQuest*, QuestTargetArray*>: one slot of the hash table.
-struct TESQuestQuestTargetArrayEntry {
-    void* key;
-    void* value;
-    TESQuestQuestTargetArrayEntry* next;
-};
-
-// BSTScatterTableKernel for keys TESQuest* and values QuestTargetArray*: the counts of a hash table.
-struct TESQuestQuestTargetArrayEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESQuestQuestTargetArrayEntry* GetNewEntry(TESQuestQuestTargetArrayEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESQuestQuestTargetArrayEntry* TESQuestQuestTargetArrayEntryKernel::GetNewEntry(TESQuestQuestTargetArrayEntry* entries)
-{
-    TESQuestQuestTargetArrayEntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace f4m_140ee3370
 
 // @f4 0x140ee33c0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:236
@@ -59347,15 +58609,6 @@ void BSTScatterTableKernel_NoOpFunctor_3()
 {
 }
 }   // namespace f4m_140ee4680
-
-// @f4 0x140ee4680
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:148
-namespace f4m_140ee4690 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_4()
-{
-}
-}   // namespace f4m_140ee4690
 
 // @f4 0x140ee4690
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:148
@@ -66815,21 +66068,6 @@ int FindReplacementSlotFunctor_QReplacementIndex(const int* value)
 }
 }   // namespace f4m_140eeda70
 
-// @f4 0x140eeda70
-// BSBezierCurve::QSamples   bsbeziercurve.h:114
-namespace f4m_140eeda80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void* BSBezierCurve_QSamples(UnkObject* self) {
-    return &self->unk18;
-}
-}   // namespace f4m_140eeda80
-
 // @f4 0x140eeda80
 // BSTHashMapBase<BSTHashMapTraits<unsigned int,SayOnceTimeStampStruct,BSTDefaultScatterTable<unsigned int,SayOnceTimeStampStruct> > >::QSize   bsthashmap.h:309
 namespace f4m_140eeda90 {
@@ -67084,23 +66322,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr() 
     return &DAT_1437962fc;
 }
 }   // namespace f4m_140eedbc0
-
-// @f4 0x140eedbc0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:163
-namespace f4m_140eedbd0 {
-extern char DAT_1437962f8;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_2() const
-{
-    return &DAT_1437962f8;
-}
-}   // namespace f4m_140eedbd0
 
 // @f4 0x140eedbd0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:163
@@ -70662,106 +69883,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash() {
 }
 }   // namespace f4m_140ef2070
 
-// @f4 0x140ef2170
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:916
-namespace f4m_140ef2180 {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager DAT_1438cc980;
-// src: reasoned
-extern "C" uint32_t DAT_1438cce00;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        return &DAT_1438cc980;
-    }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_9(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_3();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_3() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
-    entries = newEntries;
-    lastFree = newCapacity;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (oldEntries) {
-        ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_9(this, entries, hash, entry);
-            }
-            ++entry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
-    }
-}
-}   // namespace f4m_140ef2180
-
 // @f4 0x140ef2280
 // BSTScatterTableBase<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:916
 namespace f4m_140ef2290 {
@@ -71260,37 +70381,6 @@ bool BSTHashMapBase_Remove(UnkOwner_140ef2a90* a_this, const uint32_t* a_key)
 }
 }   // namespace f4m_140ef2a90
 
-// @f4 0x140ef2ad0
-// BSTHashMapBase<BSTHashMapTraits<TESQuest *,QuestTargetArray *,BSTDefaultScatterTable<TESQuest *,QuestTargetArray *> > >::Remove   bsthashmap.h:238
-namespace f4m_140ef2ae0 {
-struct UnkTable_140ef2ae0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_140ef2ae0
-{
-    uint64_t unk00;
-    UnkTable_140ef2ae0 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_3(UnkTable_140ef2ae0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_2(UnkOwner_140ef2ae0* owner, uint64_t* key)
-{
-    UnkTable_140ef2ae0* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_3(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_140ef2ae0
-
 // @f4 0x140ef2b20
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSPointerHandle<T   bsthashmap.h:238
 namespace f4m_140ef2b30 {
@@ -71390,28 +70480,6 @@ bool BSTScatterTableKernel_Remove(ScatterTable64* table, ScatterTableEntry64* en
 }
 }   // namespace f4m_140ef2bd0
 
-// @f4 0x140ef2be0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:691
-namespace f4m_140ef2bf0 {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_3(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
-{
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_3(table, entries, count, key, &removed);
-}
-}   // namespace f4m_140ef2bf0
-
 // @f4 0x140ef2c00
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStor   bstscattertable.h:691
 namespace f4m_140ef2c10 {
@@ -71455,71 +70523,6 @@ bool BSTScatterTableKernel_Remove_4(ScatterTable64* table, ScatterTableEntry64* 
     return BSTScatterTableKernel_ConditionalRemoveAt_4(table, entries, count, key, &removed);
 }
 }   // namespace f4m_140ef2c30
-
-// @f4 0x140ef2de0
-// BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_140ef2df0 {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class BGSInstancedQuestObjective
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    ~BSTArrayIterator() {}
-
-    T* ptr;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // Destroys count elements from index and closes the gap.
-    void Remove(uint32_t index, uint32_t count)
-    {
-        T* items = static_cast<T*>(this->data);
-        if (count == size) {
-            if (items) {
-                for (uint32_t i = 0; i < size; ++i) {
-                    items[i].~T();
-                }
-                size = 0;
-            }
-        } else {
-            for (uint32_t i = 0; i < count; ++i) {
-                items[index + i].~T();
-            }
-            MoveItems(items, index, index + count, size - index - count, sizeof(T));
-            size -= count;
-        }
-    }
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x140ef2df0
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
-{
-    uint32_t index = IndexOf(it);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
-}
-
-template BSTArrayIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BGSInstancedQuestObjective>);
-}   // namespace f4m_140ef2df0
 
 // @f4 0x140ef2e80
 // BSTHashMapBase<BSTHashMapTraits<unsigned int,SayOnceTimeStampStruct,BSTDefaultScatterTable<unsigned int,SayOnceTimeStampStruct> > >::RemoveAt   bsthashmap.h:410
@@ -72315,24 +71318,6 @@ void BSTArray_RemoveFast_38(void* storage, uint32_t first, uint32_t count)
 }
 }   // namespace f4m_140ef3d90
 
-// @f4 0x140ef40d0
-// BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_140ef40e0 {
-void BSTArray_RemoveFast_42(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 16);
-    array->elements.size -= count;
-}
-}   // namespace f4m_140ef40e0
-
 // @f4 0x140ef41b0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,SayOnceTimeStampStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTabl   bstscattertable.h:1159
 namespace f4m_140ef41c0 {
@@ -72356,40 +71341,6 @@ void* BSTScatterTableBase_RemoveImpl(UnkMap_140ef41c0* map, const uint32_t* key)
     return BSTScatterTableKernel_ConditionalRemoveAt_2(map, map->entries, hash, key, &found);
 }
 }   // namespace f4m_140ef41c0
-
-// @f4 0x140ef4200
-// BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:1159
-namespace f4m_140ef4210 {
-void BSCRC32_GenerateCRC(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
-
-inline uint32_t CalculateCRC_140ef4210(uint64_t data)
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC(crc, data, 0);
-    return crc;
-}
-
-struct Entry_140ef4210;
-
-class ScatterTable_140ef4210
-{
-public:
-    void BSTScatterTableBase_RemoveImpl_2(const uint64_t* key);
-    void BSTScatterTableKernel_ConditionalRemoveAt_3(Entry_140ef4210* entries, uint32_t hash, const uint64_t* key, bool* removed);
-
-    char pad00[0x20];
-    Entry_140ef4210* entries;   // 0x20
-};
-
-// Looks the key up (removing it) via BSTScatterTableKernel_ConditionalRemoveAt_3.
-void ScatterTable_140ef4210::BSTScatterTableBase_RemoveImpl_2(const uint64_t* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(hash, *key, 0);
-    bool removed;
-    BSTScatterTableKernel_ConditionalRemoveAt_3(entries, hash, key, &removed);
-}
-}   // namespace f4m_140ef4210
 
 // @f4 0x140ef4250
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorag   bstscattertable.h:1159
@@ -72895,64 +71846,6 @@ bool BSTScatterTableKernel_SetAt_8(ScatterTable* table, ScatterEntry* entries, u
     return inserted;
 }
 }   // namespace f4m_140ef45c0
-
-// @f4 0x140ef4700
-// BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:370
-namespace f4m_140ef4710 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
-struct ScatterTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
-            bucket->next = table->chainEnd;
-            --table->freeCount;
-            inserted = true;
-        } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_2(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
-            } else {
-                while (home->next != bucket) {
-                    home = home->next;
-                }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
-                bucket->next = table->chainEnd;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_140ef4710
 
 // @f4 0x140ef4850
 // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *,CrimeGoldStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESFaction const *>,BSTScatterTableHeapAllocator<BSTScat   bstscattertable.h:370
@@ -73687,91 +72580,6 @@ void TESObjectREFR_SetPlayerRefr(void* self) {
 }
 }   // namespace f4m_140ef5590
 
-// @f4 0x140ef5850
-// BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140ef5860 {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* pAllocator, unsigned int auiCount, unsigned int auiItemSize);  // BSTArrayHeapAllocator::Allocate
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* pAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
-                   unsigned int auiShiftCount, unsigned int auiBackCount, unsigned int auiItemSize);  // BSTArrayHeapAllocator::Reallocate
-
-
-// src: PC_PDB_2019 (BGSInstancedQuestObjective, 16 bytes)
-class BGSInstancedQuestObjective
-{
-public:
-    BGSInstancedQuestObjective() : pObjective(0), uiInstanceID(0) {}
-
-    void* pObjective;            // +0x00
-    unsigned __int64 uiInstanceID; // +0x08
-};
-
-// src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int aiNewSize);
-
-private:
-    void ConstructItems(unsigned int auiStart, unsigned int auiCount)
-    {
-        T* pItems = (T*)this->data + auiStart;
-        for (unsigned int i = 0; i < auiCount; ++i)
-            new (&pItems[i]) T();
-    }
-
-    void DestructItems(unsigned int auiStart, unsigned int auiCount)
-    {
-        T* pItems = (T*)this->data + auiStart;
-        while (auiCount--)
-        {
-            pItems->~T();
-            ++pItems;
-        }
-    }
-};
-
-// src: PC_PDB_2019 0x140ef5860
-template <>
-bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
-{
-    typedef BGSInstancedQuestObjective T;
-    bool bResult = true;
-    if (!aiNewSize)
-    {
-        if (this->data)
-        {
-            DestructItems(0, size);
-            size = 0;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bResult = true;
-    }
-    else if (aiNewSize > this->capacity)
-    {
-        if (!this->capacity)
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        else
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        if (bResult)
-            ConstructItems(size, aiNewSize - size);
-    }
-    else if (aiNewSize < size)
-    {
-        DestructItems(aiNewSize, size - aiNewSize);
-    }
-    else
-    {
-        ConstructItems(size, aiNewSize - size);
-    }
-    if (bResult)
-        size = aiNewSize;
-    return bResult;
-}
-}   // namespace f4m_140ef5860
-
 // @f4 0x140ef5b40
 // BSTOptional<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >::SetValueIfDifferent   bstoptional.h:275
 namespace f4m_140ef5b50 {
@@ -74116,27 +72924,6 @@ void PlayerCharacter_StopCombat(void)
     return;
 }
 }   // namespace f4m_140ef5d20
-
-// @f4 0x140ef5d20
-// BSStringT<char,260,FixedLengthMemoryManagementPol>::StrCmp   bsstring.h:527
-namespace f4m_140ef5d30 {
-struct Obj0ef5 {
-    char unk0[0x108];
-    const char* str;
-};
-
-int __fastcall fn_140ef5d30(Obj0ef5* a, Obj0ef5* b, bool caseInsensitive) {
-    const char* sb = b->str ? b->str : "";
-    const char* sa = a->str ? a->str : "";
-    if (sb) {
-        if (caseInsensitive) {
-            return _stricmp(sa, sb);
-        }
-        return strcmp(sa, sb);
-    }
-    return a->str != 0;
-}
-}   // namespace f4m_140ef5d30
 
 // @f4 0x140ef5df0
 // BSTEventSource<BobbleheadCollected::Event>::UnregisterSink   bstevent.h:166

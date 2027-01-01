@@ -10,8 +10,8 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 
-template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>();
-template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::~BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>();
+template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::~BSTArray();
 template void AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::Clear();
 template void BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::Clear(bool);
 template void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::ClearSearchData();

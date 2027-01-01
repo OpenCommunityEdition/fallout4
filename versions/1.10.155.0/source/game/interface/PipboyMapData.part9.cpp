@@ -3604,55 +3604,6 @@ bool BSTScatterTableKernel_GetAt_3(HashTable* table, HashEntry* entries, unsigne
 }
 }   // namespace f4m_140c2a640
 
-// @f4 0x140c2a900
-// PipboyObject::GetPrimitiveMember<unsigned char>   pipboyobject.h:126
-namespace f4m_140c2a910 {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140c2a910 { uint64_t key; void* value; ScatterEntry_140c2a910* next; };
-
-struct ScatterTable_140c2a910 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140c2a910* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140c2a910* entries;
-
-    __forceinline ScatterEntry_140c2a910* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry_140c2a910* result = 0;
-        if (entries) {
-            ScatterEntry_140c2a910* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140c2a910 {
-    uint8_t pad0[0x20];
-    ScatterTable_140c2a910 table;
-};
-
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue_140c2a910(Owner_140c2a910* self, const uint64_t& key)
-{
-    void* value = 0;
-    ScatterEntry_140c2a910* e = self->table.find(key);
-    if (e)
-        value = e->value;
-    return value;
-}
-}   // namespace f4m_140c2a910
-
 // @f4 0x140c2ab70
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSetKeyValuePolicy,BSTScatterTable   bstscattertable.h:962
 namespace f4m_140c2ab80 {

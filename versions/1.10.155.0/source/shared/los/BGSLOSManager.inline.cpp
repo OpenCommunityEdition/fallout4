@@ -5,13 +5,13 @@
 #include "shared/los/bgslosgridarray.h"
 #include "shared/los/bgslosmanager.h"
 
-template BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSLOSManager, BSTSingletonSDMOpStaticBuffer<BGSLOSManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSLOSManager, BSTSingletonSDMOpStaticBuffer<BGSLOSManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSLOSManager>::BSTSingletonSDMOpStaticBuffer<BGSLOSManager>();
-template NiPointer<BGSLOSGridArray>::NiPointer<BGSLOSGridArray>();
-template BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BGSLOSManager>::BSTSingletonSDMOpStaticBuffer();
+template NiPointer<BGSLOSGridArray>::NiPointer();
+template BSTSingletonSDM<BGSLOSManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSLOSManager, BSTSingletonSDMOpStaticBuffer<BGSLOSManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSLOSManager, BSTSingletonSDMOpStaticBuffer<BGSLOSManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSLOSManager>::~BSTSingletonSDMOpStaticBuffer<BGSLOSManager>();
-template NiPointer<BGSLOSGridArray>::~NiPointer<BGSLOSGridArray>();
+template BSTSingletonSDMOpStaticBuffer<BGSLOSManager>::~BSTSingletonSDMOpStaticBuffer();
+template NiPointer<BGSLOSGridArray>::~NiPointer();
 template BGSLOSManager *& BSTSingletonSDMBase<BSTSDMTraits<BGSLOSManager, BSTSingletonSDMOpStaticBuffer<BGSLOSManager>>>::QInstancePtr();
 template void NiPointer<BGSLOSGridArray>::Release(BGSLOSGridArray *);

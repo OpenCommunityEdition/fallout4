@@ -226,33 +226,5 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "TESContainer_ForEachContainerObject": "??$ForEachContainerObject@V<lambda_c66ea436c00c509f4dcd34e0bc47a637>@@@TESContainer@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_c66ea436c00c509f4dcd34e0bc47a637>@@@Z",
 "__ImageBase": "_sub_140000000"
-},
-"7": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSInventoryList_ForEach@Collection14037b7c0@f4m_14037b7c0@@QEAAXPEAX@Z": "??$ForEach@VFindObjectIterator@@@BGSInventoryList@@QEBAXAEAVFindObjectIterator@@@Z",
-"?BSReadWriteLock_LockForRead@f4m_14037b7c0@@YAXPEAUReadWriteLock14037b7c0@1@@Z": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
-"?BSReadWriteLock_UnlockRead@f4m_14037b7c0@@YAXPEAUReadWriteLock14037b7c0@1@@Z": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
-"?BSTArray_ForEach@f4m_14037b7c0@@YAXPEAX0@Z": "??$ForEach@VFindObjectIterator@@@?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAVFindObjectIterator@@@Z",
-"BGSInventoryItem_CanBePickedUp": "?CanBePickedUp@BGSInventoryItem@@QEBA_NXZ",
-"BGSInventoryItem_ForEachStack": "??$ForEachStack@V<lambda_abbeec9d441ff392c3ff81c56f4e4dcc>@@@BGSInventoryItem@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_abbeec9d441ff392c3ff81c56f4e4dcc>@@@Z",
-"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
-"BSPointerHandleManagerInterface_CreateHandle": "?CreateHandle@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@@Z",
-"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
-"BSTScatterTableBase_dtor": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
-"BSTScatterTableKernel_ConditionalRemoveAt": "??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEAUAlwaysMatchFunctor@0@@Z",
-"BSTScatterTableKernel_HashToEntry": "?HashToEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@I@Z",
-"BSTScatterTableKernel_NoOpFunctor": "?NoOpFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXAEBIAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"BSUntypedPointerHandle_hNull": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"FindObjectIterator_ObjectData_scalar_deleting_destructor": "??_GObjectData@FindObjectIterator@@QEAAPEAXI@Z",
-"FindObjectIterator_ctor": "??0FindObjectIterator@@QEAA@W4ENUM_FORM_ID@@PEAVTESObjectREFR@@AEBVNiPoint3@@M@Z",
-"LoadedReferenceMap_dtor": "??1LoadedReferenceMap@@QEAA@XZ",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"TESContainer_ForEachContainerObject": "??$ForEachContainerObject@V<lambda_c66ea436c00c509f4dcd34e0bc47a637>@@@TESContainer@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_c66ea436c00c509f4dcd34e0bc47a637>@@@Z",
-"__ImageBase": "_sub_140000000"
 }
 }

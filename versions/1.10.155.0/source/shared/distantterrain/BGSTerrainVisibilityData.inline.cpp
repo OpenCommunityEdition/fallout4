@@ -8,7 +8,7 @@ class __declspec(dllexport) BGSTerrainNode;
 
 template BSBitField<BSBitFieldHeapAllocator>::BSBitField(BSBitField<BSBitFieldHeapAllocator> const &);
 template BSBitField<BSBitFieldHeapAllocator>::BSBitField(unsigned int);
-template BSBitField<BSBitFieldHeapAllocator>::~BSBitField<BSBitFieldHeapAllocator>();
+template BSBitField<BSBitFieldHeapAllocator>::~BSBitField();
 template void BSBitField<BSBitFieldHeapAllocator>::CopyArray(BSBitField<BSBitFieldHeapAllocator> const &);
 template void BSBitField<BSBitFieldHeapAllocator>::DestroyArray();
 template void BSBitField<BSBitFieldHeapAllocator>::InitArray(unsigned int);

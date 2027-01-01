@@ -17,12 +17,12 @@ template void hkArrayUtil::constructWithCopy<hkbCompiledExpressionSet::Token>(hk
 template void hkArrayUtil::destruct<hkbCompiledExpressionSet::Token>(hkbCompiledExpressionSet::Token *, int, hkTrait::TraitBool<0>);
 template hkbCompiledExpressionSet::Token const * hkAddByteOffsetConst<hkbCompiledExpressionSet::Token>(hkbCompiledExpressionSet::Token const *, __int64);
 template void hkAlgorithm::swap<float>(float &, float &);
-template hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>();
-template hkArrayBase<hkbCompiledExpressionSet::Token>::hkArrayBase<hkbCompiledExpressionSet::Token>();
+template hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbCompiledExpressionSet::Token>::hkArrayBase();
 template hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>::hkEnum(hkbCompiledExpressionSet::Token::Operator);
 template hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>::hkEnum(hkbCompiledExpressionSet::Token::TokenType);
-template hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::~hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>();
-template hkArrayBase<hkbCompiledExpressionSet::Token>::~hkArrayBase<hkbCompiledExpressionSet::Token>();
+template hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbCompiledExpressionSet::Token>::~hkArrayBase();
 template void hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>::operator=(hkbCompiledExpressionSet::Token::Operator);
 template void hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>::operator=(hkbCompiledExpressionSet::Token::TokenType);
 template hkBool hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>::operator==(hkbCompiledExpressionSet::Token::Operator) const;

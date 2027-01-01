@@ -5,4 +5,4 @@ namespace Scaleform { namespace Render { namespace DDS { class __declspec(dllexp
 #include "scaleform/render/imagefiles/dds_imagefile.h"
 #include "scaleform/render/imagefiles/render_imagefile.h"
 
-template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::DDS::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin<Scaleform::Render::DDS::FileReader, Scaleform::Render::ImageFileReader>();
+template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::DDS::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin();

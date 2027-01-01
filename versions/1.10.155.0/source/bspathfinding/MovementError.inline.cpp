@@ -9,9 +9,8 @@ struct __declspec(dllexport) MovementErrorFrame;
 
 template bool BSPathingStreamRead::Read<BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>>(BSTArray<MovementErrorFrame, BSTArrayHeapAllocator> &);
 template bool BSPathingStreamWrite::Write<BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>>(BSTArray<MovementErrorFrame, BSTArrayHeapAllocator> const &);
-template MovementErrorFrame && std::move<MovementErrorFrame &>(MovementErrorFrame &);
-template BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>();
-template BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::~BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>();
+template BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::~BSTArray();
 template MovementErrorFrame & BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::operator[](unsigned int);
 template MovementErrorFrame const & BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::AddUninitialized();

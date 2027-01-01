@@ -10,10 +10,10 @@ template unsigned __int64 Scaleform::Format<int, int, int, int>(Scaleform::MsgFo
 template unsigned __int64 Scaleform::Format<float, float, float, float, float, float>(Scaleform::MsgFormat::Sink const &, char const *, float const &, float const &, float const &, float const &, float const &, float const &);
 template unsigned __int64 Scaleform::Format<float, float, float, float, float, float, float, float>(Scaleform::MsgFormat::Sink const &, char const *, float const &, float const &, float const &, float const &, float const &, float const &, float const &, float const &);
 template void Scaleform::MsgFormat::FormatD1<float>(float const &);
-template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogBase<Scaleform::GFx::LogState>();
+template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogBase();
 template Scaleform::Ptr<Scaleform::Log>::Ptr(Scaleform::Log *);
 template Scaleform::Ptr<Scaleform::GFx::LogState>::Ptr(Scaleform::GFx::LogState &);
-template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::~LogBase<Scaleform::GFx::LogState>();
+template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::~LogBase();
 template bool Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::IsVerboseActionErrors() const;
 template float const & Scaleform::Render::Matrix2x4<float>::Shx() const;
 template float const & Scaleform::Render::Matrix2x4<float>::Shy() const;

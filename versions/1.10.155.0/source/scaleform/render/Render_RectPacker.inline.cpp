@@ -4,10 +4,10 @@
 #include "scaleform/kernel/sf_arraypaged.h"
 #include "scaleform/render/render_rectpacker.h"
 
-template Scaleform::ArrayPagedBase<unsigned int, 6, 64, Scaleform::AllocatorPagedLH_POD<unsigned int, 2>>::ArrayPagedBase<unsigned int, 6, 64, Scaleform::AllocatorPagedLH_POD<unsigned int, 2>>();
-template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>();
-template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::PackType, 4, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::PackType, 2>>::ArrayPagedBase<Scaleform::Render::RectPacker::PackType, 4, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::PackType, 2>>();
-template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::RectType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::RectType, 2>>::ArrayPagedBase<Scaleform::Render::RectPacker::RectType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::RectType, 2>>();
+template Scaleform::ArrayPagedBase<unsigned int, 6, 64, Scaleform::AllocatorPagedLH_POD<unsigned int, 2>>::ArrayPagedBase();
+template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>::ArrayPagedBase();
+template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::PackType, 4, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::PackType, 2>>::ArrayPagedBase();
+template Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::RectType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::RectType, 2>>::ArrayPagedBase();
 template Scaleform::Render::RectPacker::NodeType & Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::NodeType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::NodeType, 2>>::operator[](unsigned __int64);
 template Scaleform::Render::RectPacker::RectType & Scaleform::ArrayPagedBase<Scaleform::Render::RectPacker::RectType, 8, 64, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::RectPacker::RectType, 2>>::operator[](unsigned __int64);
 template void Scaleform::ConstructorPOD<Scaleform::Render::RectPacker::NodeType>::Construct(void *, Scaleform::Render::RectPacker::NodeType const &);

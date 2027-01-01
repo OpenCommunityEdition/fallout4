@@ -6309,35 +6309,6 @@ void* std_Func_impl_scalar_deleting_destructor_20(void** self, uint32_t flags) {
 }
 }   // namespace f4m_1425d54c0
 
-// @f4 0x1425d61f0
-// bnet::VCCS::Catalog::Item::GetFulfillments   catalogtype.h:131
-namespace f4m_1425d6200 {
-// A two-pointer cursor handed back to the caller.
-struct Cursor
-{
-    void* first;
-    void* second;
-};
-
-// A large owner object: a current entry pointer at 0x3BF0, a limit at 0x3BF8,
-// a value pointer at 0x3C08 and an inline sentinel at 0x3C10.
-class CursorOwner;
-
-// Builds a cursor: the first field is the current entry, or the inline
-// sentinel when the current entry is the end marker.
-Cursor* Catalog_Item_GetFulfillments(CursorOwner* self, Cursor* out)
-{
-    unsigned char* base = (unsigned char*)self;
-    void* current = *(void**)(base + 0x3BF0);
-    void* value = *(void**)(base + 0x3C08);
-    if (current == *(void**)(base + 0x3BF8))
-        current = base + 0x3C10;
-    out->first = current;
-    out->second = value;
-    return out;
-}
-}   // namespace f4m_1425d6200
-
 // @f4 0x1425d6290
 // bnet::VCCS::Fulfillment::Details::GetType   fulfillmenttype.h:119
 namespace f4m_1425d62a0 {

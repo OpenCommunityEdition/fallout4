@@ -5,4 +5,4 @@ class __declspec(dllexport) hkpCallbackConstraintMotor;
 #include "havok/physics/constraint/motor/callback/hkpcallbackconstraintmotor.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hkpCallbackConstraintMotor::CallbackType, unsigned int>::hkEnum<hkpCallbackConstraintMotor::CallbackType, unsigned int>();
+template hkEnum<hkpCallbackConstraintMotor::CallbackType, unsigned int>::hkEnum();

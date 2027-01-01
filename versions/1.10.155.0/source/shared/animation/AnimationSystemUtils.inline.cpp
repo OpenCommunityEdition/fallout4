@@ -36,19 +36,26 @@ class __declspec(dllexport) IiStateTaggingListenerSingleton;
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesidleform.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template TESIdleForm * GetFormAsTypeChecked<TESIdleForm>(TESForm *);
-template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::BSTArray(BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>> const &);
+template BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>(BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>> const &);
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>();
 template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
-template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>();
-template BSTScrapSet<SubgraphIdentifier>::BSTScrapSet<SubgraphIdentifier>();
+template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template BSTScrapSet<SubgraphIdentifier>::BSTScrapSet();
 template BSTSmallArray<SubgraphHandle, 2>::BSTSmallArray(BSTSmallArray<SubgraphHandle, 2> const &);
-template BSTSmallArray<BSFixedString, 4>::BSTSmallArray<BSFixedString, 4>();
+template BSTSmallArray<BSFixedString, 4>::BSTSmallArray();
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<BSFixedString, float> *, BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(AnimationGraphData::WeightedClipData *, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -57,17 +64,13 @@ template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::~BSTArray<BSFi
 template BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase<BSTHashMapTraits<SubgraphIdentifier, SubgraphIdentifier, BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
-template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>();
-template BSTScrapSet<SubgraphIdentifier>::~BSTScrapSet<SubgraphIdentifier>();
+template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTScrapSet<SubgraphIdentifier>::~BSTScrapSet();
 template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
-template BSTTuple<BSFixedString, float> * BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
-template AnimationGraphData::WeightedClipData & BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
-template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
-template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSContainer::ForEachResult BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(SubgraphIdentifier const &, SubgraphIdentifier const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();
@@ -150,6 +153,7 @@ template BSLimbIKModifierUtility *& BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKMod
 template BSStateMachineCallbackSingleton *& BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::QInstancePtr();
 template BSiStateTaggingListenerSingleton *& BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::QInstancePtr();
 template char * BSTInterpolatorData<NiQuaternion>::QPtr() const;
+template struct Emit<const BSTInterpolatorData<NiQuaternion> & (BoundAnimationData::*)() const, &BoundAnimationData::QRotation>;
 template unsigned int BSTInterpolatorData<NiPoint3>::QSize() const;
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);

@@ -10,10 +10,10 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
 template void hkArrayUtil::destruct<hkBlockStreamBase::Range>(hkBlockStreamBase::Range *, int, hkTrait::TraitBool<0>);
-template hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>();
-template hkArrayBase<hkBlockStreamBase::Range>::hkArrayBase<hkBlockStreamBase::Range>();
-template hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::~hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>();
-template hkArrayBase<hkBlockStreamBase::Range>::~hkArrayBase<hkBlockStreamBase::Range>();
+template hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkBlockStreamBase::Range>::hkArrayBase();
+template hkArray<hkBlockStreamBase::Range, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkBlockStreamBase::Range>::~hkArrayBase();
 template hknpBodyIdPair const & hkArrayBase<hknpBodyIdPair>::operator[](int) const;
 template void hkArrayBase<hkBlockStreamBase::Range>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkBlockStreamBase::Range>::_reserve(hkMemoryAllocator &, int);

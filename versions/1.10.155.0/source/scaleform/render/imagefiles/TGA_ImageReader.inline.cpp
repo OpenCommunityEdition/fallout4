@@ -7,4 +7,4 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ImageFileRe
 #include "scaleform/render/imagefiles/render_imagefile.h"
 #include "scaleform/render/imagefiles/tga_imagefile.h"
 
-template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::TGA::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin<Scaleform::Render::TGA::FileReader, Scaleform::Render::ImageFileReader>();
+template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::TGA::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin();

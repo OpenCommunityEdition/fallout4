@@ -6,4 +6,4 @@ class __declspec(dllexport) NiPSysColorModifier;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/niparticle/nipsyscolormodifier.h"
 
-template NiPointer<NiColorData>::NiPointer<NiColorData>();
+template NiPointer<NiColorData>::NiPointer();

@@ -14,6 +14,6 @@ class __declspec(dllexport) hkMemoryRouter;
 #include "havok/source/common/base/object/hksingleton.h"
 
 template hkReferencedObject const *const * hkAddByteOffsetConst<hkReferencedObject const *>(hkReferencedObject const *const *, __int64);
-template hkSingleton<hkReferencedObjectLock>::hkSingleton<hkReferencedObjectLock>();
+template hkSingleton<hkReferencedObjectLock>::hkSingleton();
 template hkReferencedObjectLock & hkSingleton<hkReferencedObjectLock>::getInstance();
 template void hkSingleton<hkReferencedObjectLock>::replaceInstance(hkReferencedObjectLock *);

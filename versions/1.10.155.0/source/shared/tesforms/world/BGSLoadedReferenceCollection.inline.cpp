@@ -6,23 +6,23 @@ class __declspec(dllexport) NiPoint3;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 
+template void BGSInventoryList::ForEach<FindObjectIterator>(FindObjectIterator &) const;
 template LoadedReferenceMap *&& std::move<LoadedReferenceMap *&>(LoadedReferenceMap *&);
 template BSScrapArray<LoadedReferenceMap *>::BSScrapArray(unsigned int);
-template BSScrapArray<FindObjectIterator::ObjectData>::BSScrapArray<FindObjectIterator::ObjectData>();
+template BSScrapArray<FindObjectIterator::ObjectData>::BSScrapArray();
 template BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>();
+template BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<LoadedReferenceMap *>::BSTArrayConstIterator(LoadedReferenceMap *const *);
 template BSTArrayIterator<LoadedReferenceMap *>::BSTArrayIterator(LoadedReferenceMap **);
-template BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::~BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>();
-template BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::~BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<LoadedReferenceMap *>::~BSTArrayConstIterator<LoadedReferenceMap *>();
-template BSTArrayIterator<LoadedReferenceMap *>::~BSTArrayIterator<LoadedReferenceMap *>();
+template BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<LoadedReferenceMap *>::~BSTArrayConstIterator();
+template BSTArrayIterator<LoadedReferenceMap *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<LoadedReferenceMap *>::operator!=(BSTArrayConstIterator<LoadedReferenceMap *> const &) const;
 template FindObjectIterator::ObjectData & BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::operator[](unsigned int);
-template LoadedReferenceMap *& BSTArrayIterator<LoadedReferenceMap *>::operator*() const;
-template BSTArrayIterator<LoadedReferenceMap *> & BSTArrayIterator<LoadedReferenceMap *>::operator++();
 template unsigned int BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::Add(LoadedReferenceMap *&&);
 template unsigned int BSTArray<LoadedReferenceMap *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>::AddUninitialized();

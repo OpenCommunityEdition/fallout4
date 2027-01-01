@@ -260,44 +260,6 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefVariant>;
 }   // namespace f4m_1418df1a0
 
-// @f4 0x1418df220
-// hkArrayBase<hkRefVariant>::_reserve   hkarray.inl:76
-namespace f4m_1418df230 {
-struct HashSlot_1418ddd00;
-struct HashTable_1418ddd00;
-
-struct HashSlot_1418df230
-{
-    uint32_t value;
-};
-
-struct HashTable_1418df230
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-void hkArrayUtil_reserve(HashSlot_1418ddd00*,void*,HashTable_1418ddd00*,int,int);
-
-HashSlot_1418df230* hkArrayBase_reserve(HashTable_1418df230* table, HashSlot_1418df230* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1418ddd00*)slot, key, (HashTable_1418ddd00*)table, capacity, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace f4m_1418df230
-
 // @f4 0x1418df270
 // hkArrayBase<hkRefVariant>::_setSize   hkarray.inl:319
 namespace f4m_1418df280 {

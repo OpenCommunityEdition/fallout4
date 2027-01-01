@@ -27,7 +27,7 @@ template void hkVector4fComparison::set<14>();
 template hkArray<unsigned int, hkContainerHeapAllocator>::hkArray(unsigned int *, int, int);
 template hkArrayBase<unsigned int>::hkArrayBase(unsigned int *, int, int);
 template hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>::~hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>();
+template hkInplaceArray<unsigned int, 64, hkContainerHeapAllocator>::~hkInplaceArray();
 template hkArray<unsigned int, hkContainerHeapAllocator> & hkArray<unsigned int, hkContainerHeapAllocator>::operator=(hkArray<unsigned int, hkContainerHeapAllocator> const &);
 template void hkArrayBase<unsigned int>::_append(hkMemoryAllocator &, unsigned int const *, int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::append(unsigned int const *, int);

@@ -4,6 +4,6 @@
 #include "havok/physics/physics/extensions/vehicle/brake/default/hknpvehicledefaultbrake.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<hknpVehicleDefaultBrake::WheelBrakingProperties, hkContainerHeapAllocator>::hkArray<hknpVehicleDefaultBrake::WheelBrakingProperties, hkContainerHeapAllocator>();
-template hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>::hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>();
+template hkArray<hknpVehicleDefaultBrake::WheelBrakingProperties, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>::hkArrayBase();
 template hknpVehicleDefaultBrake::WheelBrakingProperties & hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>::operator[](int);

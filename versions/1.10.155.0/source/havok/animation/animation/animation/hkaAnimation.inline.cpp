@@ -14,7 +14,7 @@
 
 template void hkArrayUtil::constructWithArray<hkaAnnotationTrack::Annotation>(hkaAnnotationTrack::Annotation *, int, hkaAnnotationTrack::Annotation const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hkaAnnotationTrack>(hkaAnnotationTrack *, int, hkaAnnotationTrack const *, hkTrait::TraitBool<0>);
-template hkEnum<hkaAnimation::AnimationType, int>::hkEnum<hkaAnimation::AnimationType, int>();
+template hkEnum<hkaAnimation::AnimationType, int>::hkEnum();
 template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator> & hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::operator=(hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator> const &);
 template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(hkRefPtr<hkaAnimatedReferenceFrame const> const &);
 template hkResult hkArrayBase<hkaAnnotationTrack::Annotation>::_reserve(hkMemoryAllocator &, int);

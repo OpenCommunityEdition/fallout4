@@ -8,29 +8,6 @@
 #include <stddef.h>
 #include <new>
 
-// @f4 0x1423276d0
-// Scaleform::Ptr<Scaleform::Render::Filter>::Ptr<Scaleform::Render::Filter><Scaleform::Render::CacheAsBitmapFilter>   sf_refcount.h:409
-namespace f4m_1423276e0 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor(const ObjectPtr& other);
-};
-
-// Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor(const ObjectPtr& other)
-{
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
-    return this;
-}
-}   // namespace f4m_1423276e0
-
 // @f4 0x142327800
 // Scaleform::Render::BevelFilter::BevelFilter   render_filters.h:247
 namespace f4m_142327810 {

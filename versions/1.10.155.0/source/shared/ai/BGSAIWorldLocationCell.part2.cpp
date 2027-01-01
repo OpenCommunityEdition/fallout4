@@ -458,49 +458,6 @@ bool lambda_99506523(void** handle)
 }
 }   // namespace f4m_1400077e0
 
-// @f4 0x140007920
-// BGSWorldLocation::BGSWorldLocation   bgsworldlocation.h:36
-namespace f4m_140007920 {
-struct A04_7920_S {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    char pad[4];
-    void* p;
-};
-
-A04_7920_S* BGSWorldLocation_ctor(A04_7920_S* dst, A04_7920_S* src, void* p)
-{
-    uint32_t a = src->a;
-    dst->p = p;
-    dst->a = a;
-    dst->b = src->b;
-    dst->c = src->c;
-    return dst;
-}
-}   // namespace f4m_140007920
-
-// @f4 0x1400079c0
-// BGSWorldLocation::operator=
-namespace f4m_1400079c0 {
-struct A04_79c0_S {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    char pad[4];
-    uint64_t q;
-};
-
-A04_79c0_S* BGSWorldLocation_op_assign(A04_79c0_S* dst, A04_79c0_S* src)
-{
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->q = src->q;
-    return dst;
-}
-}   // namespace f4m_1400079c0
-
 // @f4 0x140007ac0
 // BGSAIWorldLocationInteriorCell::`scalar deleting destructor'
 namespace f4m_140007ac0 {

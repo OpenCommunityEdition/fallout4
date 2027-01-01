@@ -344,24 +344,6 @@ void* ScalarDeletingDestructor(NiFloatInterpControllerDtorView* object, unsigned
 }
 }   // namespace f4m_141c56620
 
-// @f4 0x141c56680
-// NiFloatInterpController::GetRTTI   nifloatinterpcontroller.h:23
-namespace f4m_141c56690 {
-struct NiRTTI;
-extern const NiRTTI NiFloatInterpController_ms_RTTI;
-
-class NiFloatInterpController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiFloatInterpController::GetRTTI() const
-{
-    return &NiFloatInterpController_ms_RTTI;
-}
-}   // namespace f4m_141c56690
-
 // @f4 0x142af2340
 // `dynamic initializer for 'NiFloatInterpController::ms_RTTI''   nifloatinterpcontroller.cpp:23
 namespace f4m_142af2350 {

@@ -398,65 +398,6 @@ namespace f4m_141bc4940 {
 extern void* DAT_142e17dd8[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiIntegersExtraData_ctor_2();};Object* Object::NiIntegersExtraData_ctor_2(){NiExtraData_ctor();vtable=DAT_142e17dd8;data=0;count=0;return this;}
 }   // namespace f4m_141bc4940
 
-// @f4 0x141bc4960
-// NiIntegersExtraData::~NiIntegersExtraData   niintegersextradata.inl:24
-namespace f4m_141bc4970 {
-extern "C" void* DAT_142e17dd8;
-extern "C" void NiFree_f(void* ptr);
-extern "C" void NiExtraData_dtor(void* self);
-
-struct NiIntegersExtraData_141bc4970 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-extern "C" void NiIntegersExtraData_dtor(NiIntegersExtraData_141bc4970* self)
-{
-    self->vtable = &DAT_142e17dd8;
-    NiFree_f(self->unk20);
-    self->unk20 = nullptr;
-    NiExtraData_dtor(self);
-}
-}   // namespace f4m_141bc4970
-
-// @f4 0x141bc49a0
-// NiIntegersExtraData::`scalar deleting destructor'
-namespace f4m_141bc49b0 {
-extern "C" void* DAT_142e17dd8;
-extern "C" void NiFree_f(void* ptr);
-extern "C" void NiExtraData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct NiIntegersExtraData_141bc49b0 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-extern "C" NiIntegersExtraData_141bc49b0* NiIntegersExtraData_scalar_deleting_destructor(NiIntegersExtraData_141bc49b0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142e17dd8;
-    NiFree_f(self->unk20);
-    self->unk20 = nullptr;
-    NiExtraData_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141bc49b0
-
 // @f4 0x142aef5e0
 // `dynamic initializer for 'NiIntegersExtraData::ms_RTTI''   niintegersextradata.cpp:19
 namespace f4m_142aef5f0 {

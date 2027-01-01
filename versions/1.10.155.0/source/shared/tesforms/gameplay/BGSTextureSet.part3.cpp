@@ -1390,60 +1390,6 @@ void* BSTextureSet_GetRTTI()
 }
 }   // namespace f4m_1404c4890
 
-// @f4 0x1404c4890
-// BGSTextureSet::SetHasModelSpaceNormalMap   bgstextureset.h:114
-namespace f4m_1404c48a0 {
-// BGSTextureSet_SetHasModelSpaceNormalMap: sets or clears flag 0x4 of the 16-bit flags at +0x108.
-// src: reasoned (name unknown)
-struct Object_1404c48a0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint16_t flags;  // 108
-
-    void BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set);
-};
-
-void Object_1404c48a0::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
-{
-    if (a_set) {
-        flags |= 0x4;
-    } else {
-        flags &= ~0x4;
-    }
-}
-}   // namespace f4m_1404c48a0
-
 // @f4 0x1429d0b70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d0b80 {

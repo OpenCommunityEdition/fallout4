@@ -6752,27 +6752,6 @@ CombatAreaShape::CombatAreaShape(void* ownerArg, void* extraArg, const ShapeData
     : B1(ownerArg), type(1), flagA(1), flagB(1), data(*shape), extra(extraArg) {}
 }   // namespace f4m_1408a70f0
 
-// @f4 0x1408a7210
-// CombatDelegateBase::CombatDelegateBase   combatdelegate.h:30
-namespace f4m_1408a7220 {
-extern "C" {
-    void CombatPtr_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_0;
-    uint64_t unk_field_1;
-    void* unk_field_2;
-    uint64_t unk_field_3;
-};
-
-TargetObject* CombatDelegateBase_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
-    return self;
-}
-}   // namespace f4m_1408a7220
-
 // @f4 0x1408a72f0
 // BSScrapArray<BSPathingStart>::~BSScrapArray<BSPathingStart>
 namespace f4m_1408a7300 {
@@ -7110,15 +7089,6 @@ void BSTArray_Clear_3(Arr* arr, bool freeMem) {
 }
 }   // namespace f4m_1408a8ae0
 
-// @f4 0x1408a8b80
-// CombatArea::ClearCombatController   combatarea.h:76
-namespace f4m_1408a8b90 {
-void CombatArea_ClearCombatController(void* rcx)
-{
-    *(void**)((char*)rcx + 0x10) = nullptr;
-}
-}   // namespace f4m_1408a8b90
-
 // @f4 0x1408a8e50
 // BSTArray<BSPathingStart,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_1408a8e60 {
@@ -7204,22 +7174,6 @@ bool CombatAimController_QActive(const StateHolder* holder)
 }
 }   // namespace f4m_1408a93c0
 
-// @f4 0x1408a93d0
-// CombatArea::QActive   combatarea.h:70
-namespace f4m_1408a93e0 {
-// src: reasoned name. An object with a uint8_t field at +0x2d.
-struct FieldHolder_u8_2d {
-    char unk00[0x2d];
-    uint8_t field;  // 2d
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a93e0
-
 // @f4 0x1408a93e0
 // CombatTargetSelector::QActive   combattargetselector.h:58
 namespace f4m_1408a93f0 {
@@ -7235,38 +7189,6 @@ unsigned CombatViewController_QActive(unsigned* values) {
     return values[11] & 1u;
 }
 }   // namespace f4m_1408a9400
-
-// @f4 0x1408a9400
-// CombatController::QActiveAimController   combatcontroller.h:173
-namespace f4m_1408a9410 {
-// src: reasoned name. An object with a void* field at +0xb0.
-struct FieldHolder_ptr_b0 {
-    char unk00[0xb0];
-    void* field;  // b0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatController_QActiveAimController(const FieldHolder_ptr_b0* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a9410
-
-// @f4 0x1408a9410
-// TESRace::QAimAngleTolerance   tesrace.h:552
-namespace f4m_1408a9420 {
-// src: reasoned name. An object with a float field at +0x1c8.
-struct FieldHolder_f32_1c8 {
-    char unk00[0x1c8];
-    float field;  // 1c8
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a9420
 
 // @f4 0x1408a9420
 // CombatAimController::QAimEnabled   combataimcontroller.h:83
@@ -7306,37 +7228,6 @@ bool CombatAimController_QAimEnabled(RequestFlags34* request)
     return false;
 }
 }   // namespace f4m_1408a9430
-
-// @f4 0x1408a9450
-// CombatAimController::QAimLocation   combataimcontroller.h:68
-namespace f4m_1408a9460 {
-// src: reasoned name. An owner with an embedded member at +0x18.
-struct MemberOwner18 {
-    char unk00[0x18];
-    char member[1];  // 18
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatAimController_QAimLocation(MemberOwner18* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_1408a9460
-
-// @f4 0x1408a9480
-// CombatPathStateChangeEvent::QAttacker   combatevents.h:85
-namespace f4m_1408a9490 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatPathStateChangeEvent_QAttacker(const FieldHolder_ptr_0* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a9490
 
 // @f4 0x1408a9490
 // CombatController::QAttackerHandle   combatcontroller.h:82
@@ -7422,22 +7313,6 @@ void* CombatCluster_QCenter(MemberOwner70* owner)
 }
 }   // namespace f4m_1408a94f0
 
-// @f4 0x1408a94f0
-// CombatArea::QEnabled   combatarea.h:68
-namespace f4m_1408a9500 {
-// src: reasoned name. An object with a uint8_t field at +0x2c.
-struct FieldHolder_u8_2c {
-    char unk00[0x2c];
-    uint8_t field;  // 2c
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatArea_QEnabled(const FieldHolder_u8_2c* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a9500
-
 // @f4 0x1408a9500
 // CombatViewController::QEnabled   combatviewcontroller.h:63
 namespace f4m_1408a9510 {
@@ -7453,22 +7328,6 @@ uint32_t CombatViewController_QEnabled(const FlagsAt2c* object)
     return (uint8_t)~(object->flags >> 1) & 1;
 }
 }   // namespace f4m_1408a9510
-
-// @f4 0x1408a9510
-// AITimer::QEndTime   aitimer.h:40
-namespace f4m_1408a9520 {
-// src: reasoned name. The fields this function touches.
-struct Record_1408a9520 {
-    float first;  // 0
-    float second;  // 4
-};
-
-// src: reasoned name. Returns the sum of the two floats.
-float AITimer_QEndTime(const Record_1408a9520* record)
-{
-    return record->second + record->first;
-}
-}   // namespace f4m_1408a9520
 
 // @f4 0x1408a9520
 // Projectile::QEquipIndex   projectile.h:545
@@ -7575,54 +7434,6 @@ bool CombatViewController_QFlag(unsigned* flags, uint32_t mask)
     return (flags[11] & mask) != 0;
 }
 }   // namespace f4m_1408a9580
-
-// @f4 0x1408a9580
-// CombatState::QFleeing   combatstate.h:157
-namespace f4m_1408a9590 {
-// src: reasoned name. An object with a uint8_t field at +0x6d.
-struct FieldHolder_u8_6d {
-    char unk00[0x6d];
-    uint8_t field;  // 6d
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatState_QFleeing(const FieldHolder_u8_6d* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a9590
-
-// @f4 0x1408a9590
-// CombatMathUtilities::Box::QHalfExtents   combatmathutilities.h:282
-namespace f4m_1408a95a0 {
-// src: reasoned name. An owner with an embedded member at +0x4c.
-struct MemberOwner4c {
-    char unk00[0x4c];
-    char member[1];  // 4c
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatMathUtilities_Box_QHalfExtents(MemberOwner4c* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_1408a95a0
-
-// @f4 0x1408a95a0
-// CombatController::QInactive   combatcontroller.h:161
-namespace f4m_1408a95b0 {
-// src: reasoned name. An object with a uint8_t field at +0x18c.
-struct FieldHolder_u8_18c {
-    char unk00[0x18c];
-    uint8_t field;  // 18c
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatController_QInactive(const FieldHolder_u8_18c* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408a95b0
 
 // @f4 0x142a71c40
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -7769,18 +7580,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a72090
 
-// @f4 0x142a720a0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a720b0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a720b0
-
 // @f4 0x142a720c0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a720d0 {
@@ -7792,30 +7591,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a720d0
-
-// @f4 0x142a720e0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a720f0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a720f0
-
-// @f4 0x142a72100
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a72110 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a72110
 
 // @f4 0x142a72120
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

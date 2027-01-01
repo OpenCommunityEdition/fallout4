@@ -205,7 +205,6 @@
 "?PipboySubMenu_UpdateCSStringDataEntry@f4m_140b9c1b0@@YAXPEAUPipObject@1@PEAUFixedString@1@1PEAUMovieValue@1@@Z": "?UpdateCSStringDataEntry@PipboySubMenu@@SAXPEBVPipboyObject@@AEBVBSFixedString@@AEBVBSFixedStringCS@@AEAVValue@GFx@Scaleform@@@Z",
 "?Render_Matrix3x4_Identity@f4m_142a88dd0@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?ScalarDeletingDestructor@f4m_140b9da20@@YAPEAXPEAVPipboyPlayerInfoMenu@1@I@Z": "??_EPipboyPlayerInfoMenu@@UEAAPEAXI@Z",
-"?ScatterTableFindValue_140b9d7d0@f4m_140b9d7d0@@YAPEAXPEAUOwner_140b9d7d0@1@AEB_K@Z": "??$GetPrimitiveMember@D@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@D@@AEBVBSFixedString@@@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a89310@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142a89310@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?Value_ObjectInterface_GetMember@f4m_140b9c1b0@@YAXPEAUMovieInterface@1@PEAXPEBDPEAUMovieValue@1@_N@Z": "?GetMember@ObjectInterface@Value@GFx@Scaleform@@QEBA_NPEAXPEBDPEAV234@_N@Z",

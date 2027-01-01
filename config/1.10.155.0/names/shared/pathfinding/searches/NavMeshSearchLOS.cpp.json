@@ -37,7 +37,6 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSPathingLOSMap_dtor@f4m_14078bd40@@YAXPEAUBSPathingLOSMap@1@@Z": "??1BSPathingLOSMap@@QEAA@XZ",
 "?BSPathingLOSMap_scalar_deleting_destructor@f4m_14078bd40@@YAPEAUBSPathingLOSMap@1@PEAU21@H@Z": "??_GBSPathingLOSMap@@QEAAPEAXI@Z",
-"?BSTSmartPointer_op_assign_2@SmartPointer14078bcb0@f4m_14078bcb0@@QEAAPEAU12@AEBU12@@Z": "??4?$BSTSmartPointer@VPathingRequestLOS@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "?DAT_1438cc980@f4m_14078bd40@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14078bda0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14078bd40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

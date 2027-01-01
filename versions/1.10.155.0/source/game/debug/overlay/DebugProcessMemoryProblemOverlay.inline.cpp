@@ -6,5 +6,5 @@
 #endif
 
 #ifdef BETAVERSION
-template BSTEventSink<MemoryManagement::PMPEvent>::~BSTEventSink<MemoryManagement::PMPEvent>();
+template BSTEventSink<MemoryManagement::PMPEvent>::~BSTEventSink();
 #endif

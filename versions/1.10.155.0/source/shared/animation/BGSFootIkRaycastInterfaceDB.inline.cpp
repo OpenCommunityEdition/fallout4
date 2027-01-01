@@ -6,12 +6,12 @@ class __declspec(dllexport) BSIFootIkRaycastInterfaceDB;
 #include "havok/behavior/behavior/modifier/footik/bsifootikraycastinterfacedb.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 
-template BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>();
-template BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::~BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>();
+template BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::~BSTSingletonSDMOpStaticBuffer();
 template BGSFootIkRaycastInterfaceDB * BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BGSFootIkRaycastInterfaceDB>::Destroy(BGSFootIkRaycastInterfaceDB *);
 template void BSTSingletonSDM<BGSFootIkRaycastInterfaceDB, BSTSingletonSDMOpStaticBuffer>::InitSDM();

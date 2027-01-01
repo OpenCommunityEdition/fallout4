@@ -64,5 +64,23 @@
 "QSettingEventHandlers_2_destroy_mHandlers": "`SettingHandlerMap::`anonymous namespace'::QSettingEventHandlers'::`2'::`dynamic atexit destructor for 'mHandlers''",
 "Setting_dtor": "??1Setting@@UEAA@XZ",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"?BSCRC32_GenerateCRC@f4m_141c92c60@@YAXPEAIPEBXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSCRC32_GenerateCRC@f4m_141c93160@@YAXPEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_141c92c60@@YA_NPEAUHashTable@1@PEAPEBXPEA_K@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBQEBVSetting@@AEAP6AXAEBV2@@Z@Z",
+"?BSTScatterTableBase_Rehash@f4m_141c93160@@YAXPEAUHashMap_141c93160@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"?BSTScatterTableBase_SetAtImpl_2@f4m_141c93160@@YAXPEAUHashMap_141c93160@1@PEAPEAX1@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBQEBVSetting@@AEBQ6AXAEBV2@@Z@Z",
+"?BSTScatterTableKernel_SetAt@f4m_141c93160@@YA_NPEAUHashMap_141c93160@1@PEAXIPEAPEAX2PEA_N@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@IAEBQEBVSetting@@AEBQ6AXAEBV2@@ZAEAUNoOpPreviousValueFunctor@0@@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSTScatterTableKernel_GetNewEntry": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVSetting@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@PEBVSetting@@P6AXAEBV1@@ZUBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z",
+"DAT_142c4a690": "??_7Setting@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"QSettingEventHandlers_2_destroy_mHandlers": "`SettingHandlerMap::`anonymous namespace'::QSettingEventHandlers'::`2'::`dynamic atexit destructor for 'mHandlers''",
+"Setting_dtor": "??1Setting@@UEAA@XZ",
+"__ImageBase": "_sub_140000000"
 }
 }

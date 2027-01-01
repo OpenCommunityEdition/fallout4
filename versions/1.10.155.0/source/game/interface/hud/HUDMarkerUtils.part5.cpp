@@ -381,62 +381,6 @@ void CalculateCompassMarkersFunctor::ClearParamList()
 }
 }   // namespace f4m_140a3c910
 
-// @f4 0x140a3c9c0
-// <lambda_ac010ba8c96cdab648ece3ca03334491>::operator()   bgsbasealias.h:166
-namespace f4m_140a3c9d0 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
-// is an object, and asks for the next one; the functor itself is unused.
-struct SlotSixVisitor {
-    uint32_t lambda_ac010ba8_op_call(SlotSixObject* object) const;
-};
-
-uint32_t SlotSixVisitor::lambda_ac010ba8_op_call(SlotSixObject* object) const
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_140a3c9d0
-
-// @f4 0x140a3c9f0
-// <lambda_ac010ba8c96cdab648ece3ca03334491>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140a3ca00 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
-// object, and asks for the next one.
-uint32_t lambda_ac010ba8(SlotSixObject* object)
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_140a3ca00
-
 // @f4 0x140a3ccf0
 // <lambda_67e68ebd926fb6a7f16723fd06bb4fee>::operator()   hudmarkerutils.cpp:232
 namespace f4m_140a3cd00 {
@@ -659,77 +603,6 @@ bool lambda_ad717e75(ManagedObject* const& object)
 }
 }   // namespace f4m_140a3cfa0
 
-// @f4 0x140a3cff0
-// ArrayPartitionRecursive<unsigned int,CompassLocationComparator,BSTArrayHeapAllocator>   bstarrayalg.inl:49
-namespace f4m_140a3d000 {
-class CompassLocationComparator;
-extern int CompassLocationComparator_op_call(CompassLocationComparator const* self, unsigned int auiIndex1, unsigned int auiIndex2);
-
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    T* QBuffer() { return static_cast<T*>(this->data); }
-    T& operator[](unsigned index) { return QBuffer()[index]; }
-};
-
-template <class T, class F, class A>
-unsigned ArrayPartitionRecursive(BSTArray<T,A>&, const F&, unsigned, unsigned);
-
-// src: PC_PDB_2019 0x140a3d000
-template <>
-unsigned ArrayPartitionRecursive<unsigned, CompassLocationComparator, BSTArrayHeapAllocator>(
-    BSTArray<unsigned,BSTArrayHeapAllocator>& arArray, const CompassLocationComparator& arFunctor,
-    unsigned aiLowIndex, unsigned aiHighIndex)
-{
-    unsigned left = aiLowIndex;
-    const unsigned& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && CompassLocationComparator_op_call(&arFunctor, arArray[last], pivot) > 0)
-            --last;
-        while (left < last && CompassLocationComparator_op_call(&arFunctor, arArray[left], pivot) <= 0)
-            ++left;
-        if (left < last) {
-            unsigned* buffer = arArray.QBuffer();
-            unsigned* lower = buffer + left;
-            unsigned* upper = buffer + last;
-            unsigned temp = *lower;
-            *lower = *upper;
-            *upper = temp;
-        }
-    }
-    unsigned& first = arArray[aiLowIndex];
-    unsigned& end = arArray[last];
-    unsigned temp = first;
-    first = end;
-    end = temp;
-    return last;
-}
-}   // namespace f4m_140a3d000
-
-// @f4 0x140a3d0e0
-// ArrayQuickSortRecursive<unsigned int,CompassLocationComparator,BSTArrayHeapAllocator>   bstarrayalg.inl:75
-namespace f4m_140a3d0f0 {
-// BSTArray<T, BSTArrayHeapAllocator> with 8-byte items.
-struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-uint32_t ArrayPartitionRecursive_f(SortableArray* array, void* compare, uint32_t first, uint32_t last);
-
-// Quicksort of the items in [first, last]: partitions, then sorts each side.
-void ArrayQuickSortRecursive_f(SortableArray* array, void* compare, uint32_t first, uint32_t last)
-{
-    if (first < last) {
-        uint32_t pivot = ArrayPartitionRecursive_f(array, compare, first, last);
-        if (pivot != 0)
-            ArrayQuickSortRecursive_f(array, compare, first, pivot - 1);
-        if (pivot < array->size - 1)
-            ArrayQuickSortRecursive_f(array, compare, pivot + 1, last);
-    }
-}
-}   // namespace f4m_140a3d0f0
-
 // @f4 0x140a3d170
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_e16ddf2766488de3515c3a6b5dab2970> >   bstarray.h:614
 namespace f4m_140a3d180 {
@@ -917,36 +790,6 @@ void PlayerCharacter_ForEachActorToDisplayOnTheHUD(LockedWorkOwner_628_c80* owne
     BSTArray_ForEach(owner->part, argument);
 }
 }   // namespace f4m_140a3d3e0
-
-// @f4 0x140a3d460
-// QuickSort<unsigned int,CompassLocationComparator,BSTArrayHeapAllocator>   bstarrayalg.inl:99
-namespace f4m_140a3d470 {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-
-void QuickSort_f(CountedList* list, void* key) {
-    uint32_t count = list->count;
-    if (count > 1) {
-        uint32_t last = count - 1;
-        if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_f(list, key, 0, last);
-            if (found != 0) {
-                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
-            }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_f(list, key, found + 1, last);
-            }
-        }
-    }
-}
-}   // namespace f4m_140a3d470
 
 // @f4 0x140a3d7f0
 // BSTObjectArena<HUDMarkerData,BSTObjectArenaHeapAlloc,48>::ClearFront   bstobjectarena.h:346

@@ -2,25 +2,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1422e9ac0
-// Scaleform::Ptr<Scaleform::GFx::ResourceLib>::Ptr<Scaleform::GFx::ResourceLib>   sf_refcount.h:397
-namespace f4m_1422e9ad0 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* slot, void* replacement)
-{
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
-    return slot;
-}
-}   // namespace f4m_1422e9ad0
-
 // @f4 0x1422e9b90
 // Scaleform::GFx::DrawTextImpl::DrawTextImpl   gfx_drawtext.cpp:360
 namespace f4m_1422e9ba0 {
@@ -760,88 +741,6 @@ DrawTextManagerImpl::~DrawTextManagerImpl() throw()
 }
 }   // namespace f4m_1422eaa10
 
-// @f4 0x1422eabb0
-// Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::operator=   sf_refcount.h:462
-namespace f4m_1422eabc0 {
-// src: PC_PDB_2019 0x1422eabc0
-namespace Scaleform
-{
-	namespace GFx
-	{
-		class ResourceWeakLib;
-	}
-	void Scaleform_RefCountImpl_Release(void* apObject);
-
-	template <typename T>
-	class Ptr
-	{
-	public:
-		T* m_p;
-
-		const Ptr& operator=(T& arObject);
-	};
-
-	template <typename T>
-	const Ptr<T>& Ptr<T>::operator=(T& arObject)
-	{
-		if (m_p != 0)
-			Scaleform_RefCountImpl_Release(m_p);
-		m_p = &arObject;
-		return *this;
-	}
-
-	template class Ptr<GFx::ResourceWeakLib>;
-}
-}   // namespace f4m_1422eabc0
-
-// @f4 0x1422eabf0
-// Scaleform::Ptr<Scaleform::Render::TreeText>::operator=   sf_refcount.h:462
-namespace f4m_1422eac00 {
-// Scaleform::Ptr<Scaleform::Render::TreeText> const& Scaleform::Ptr<Scaleform::Render::TreeText>::operator=(Scaleform::Render::TreeText& src)
-// src: PC_PDB_2019 0x1422eac00
-namespace Scaleform { namespace Render {
-
-class ContextImpl
-{
-public:
-    class Entry
-    {
-    public:
-        void* pad;
-        __int64 RefCount;
-        void Release()
-        {
-            if (--RefCount == 0)
-                destroyHelper();
-        }
-    protected:
-        void destroyHelper();
-    };
-};
-
-class TreeText : public ContextImpl::Entry
-{
-};
-
-}
-
-struct Ptr_1422eac00
-{
-    Render::TreeText* pObject;
-    const Ptr_1422eac00& Scaleform_Ptr_op_assign(Render::TreeText& src);
-};
-
-const Ptr_1422eac00& Ptr_1422eac00::Scaleform_Ptr_op_assign(Render::TreeText& src)
-{
-    if (pObject)
-        pObject->Release();
-    pObject = &src;
-    return *this;
-}
-
-}
-}   // namespace f4m_1422eac00
-
 // @f4 0x1422eac40
 // Scaleform::GFx::DrawTextManager::TextParams::operator=
 namespace f4m_1422eac50 {
@@ -965,78 +864,6 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_1422eacd0
-
-// @f4 0x1422ead00
-// Scaleform::RefCountBaseNTS<Scaleform::GFx::DrawTextManager,2>::`scalar deleting destructor'
-namespace f4m_1422ead10 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(void*, int);
-
-void* Scaleform_RefCountBaseNTS_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422ead10
-
-// @f4 0x1422ead40
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,325>::`scalar deleting destructor'
-namespace f4m_1422ead50 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(void*, int);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422ead50
 
 // @f4 0x1422ead80
 // Scaleform::GFx::DrawText::`scalar deleting destructor'
@@ -1229,34 +1056,6 @@ void GFx_DrawTextImpl_ClearFilters(Object* apArg1)
     Render_TreeText_ClearFilters(apArg1->m18);
 }
 }   // namespace f4m_1422eafc0
-
-// @f4 0x1422eafc0
-// Scaleform::MemoryHeap::CreateHeap   sf_memoryheap.h:368
-namespace f4m_1422eafd0 {
-namespace Scaleform {
-class MemoryHeap {
-public:
-    struct HeapDesc {
-        HeapDesc(unsigned flags, size_t minAlign, size_t granularity, size_t reserve, size_t threshold, size_t limit, size_t heapId, size_t arena)
-            : Flags(flags), MinAlign(minAlign), Granularity(granularity), Reserve(reserve), Threshold(threshold), Limit(limit), HeapId(heapId), Arena(arena) {}
-        unsigned Flags;
-        size_t MinAlign, Granularity, Reserve, Threshold, Limit, HeapId, Arena;
-    };
-    virtual ~MemoryHeap();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc);
-    MemoryHeap* CreateHeap(const char* name, unsigned flags, size_t minAlign, size_t granularity, size_t reserve, size_t threshold, size_t limit, size_t heapId, size_t arena);
-};
-}
-
-// src: PC_PDB_2019 0x1422eafd0
-Scaleform::MemoryHeap* Scaleform::MemoryHeap::CreateHeap(const char* name, unsigned flags, size_t minAlign, size_t granularity, size_t reserve, size_t threshold, size_t limit, size_t heapId, size_t arena) {
-    HeapDesc desc(flags, minAlign, granularity, reserve, threshold, limit, heapId, arena);
-    return CreateHeap(name, desc);
-}
-}   // namespace f4m_1422eafd0
 
 // @f4 0x1422eb110
 // Scaleform::GFx::DrawTextManager::CreateHtmlText   gfx_drawtext.cpp:761
@@ -1878,23 +1677,6 @@ void GFx_DrawTextImpl_GetDocView(Object* apArg1)
     Render_TreeText_GetDocView(apArg1->m18);
 }
 }   // namespace f4m_1422eb970
-
-// @f4 0x1422eb970
-// Scaleform::MemoryHeap::GetFlags   sf_memoryheap.h:382
-namespace f4m_1422eb980 {
-// src: PC_PDB_2019 0x1422eb980
-namespace Scaleform {
-class MemoryHeap {
-public:
-    unsigned int GetFlags() const;
-};
-}
-
-unsigned int Scaleform::MemoryHeap::GetFlags() const
-{
-    return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0x38);
-}
-}   // namespace f4m_1422eb980
 
 // @f4 0x1422eb980
 // Scaleform::GFx::DrawTextManager::GetFontManager   gfx_drawtext.cpp:945

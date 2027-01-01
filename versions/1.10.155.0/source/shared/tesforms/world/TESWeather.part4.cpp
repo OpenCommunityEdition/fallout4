@@ -1323,26 +1323,6 @@ Obj_14048e8b0* ImageSpaceLUTData_ctor(Obj_14048e8b0* self)
 }
 }   // namespace f4m_14048e8b0
 
-// @f4 0x14048e940
-// TESTexture1024::TESTexture1024
-namespace f4m_14048e950 {
-extern char DAT_142c8a3c8;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void TESTexture_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* TESTexture1024_ctor(VtableObject* object)
-{
-    TESTexture_ctor(object);
-    object->vtable = &DAT_142c8a3c8;
-    return object;
-}
-}   // namespace f4m_14048e950
-
 // @f4 0x14048ebd0
 // SkyStaticFunctors::InitSkyStaticFunctor::operator()   tesweather.cpp:87
 namespace f4m_14048ebe0 {
@@ -1395,31 +1375,6 @@ int SkyStaticFunctors_InitSkyStaticFunctor_op_call(FormHolder_14048ebe0* holder,
 }
 }   // namespace f4m_14048ebe0
 
-// @f4 0x14048edb0
-// TESTexture1024::`scalar deleting destructor'
-namespace f4m_14048edc0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESTexture_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESTexture1024_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESTexture_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14048edc0
-
 // @f4 0x14048ee10
 // TESWeather::`scalar deleting destructor'
 namespace f4m_14048ee20 {
@@ -1444,17 +1399,6 @@ void* TESWeather_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14048ee20
-
-// @f4 0x14048f0c0
-// TESTexture1024::GetMaxAllowedSize   testexture1024.h:27
-namespace f4m_14048f0d0 {
-class TESTexture1024;
-
-unsigned int TESTexture1024_GetMaxAllowedSize(const TESTexture1024*)
-{
-    return 0x400u;
-}
-}   // namespace f4m_14048f0d0
 
 // @f4 0x1429ce950
 // `dynamic initializer for 'TESWeather::kImageSpaceBaseData''   tesweather.cpp:63

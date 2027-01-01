@@ -7,8 +7,8 @@
 
 template ConcreteFormFactory<TESWordOfPower, 122>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESWordOfPower, 122>::~ConcreteFormFactory<TESWordOfPower, 122>();
-template ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::~ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>();
+template ConcreteFormFactory<TESWordOfPower, 122>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<TESWordOfPower, 122>::GetFormID() const;
 template char const * ConcreteFormFactory<TESWordOfPower, 122>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::GetObjectCategory() const;

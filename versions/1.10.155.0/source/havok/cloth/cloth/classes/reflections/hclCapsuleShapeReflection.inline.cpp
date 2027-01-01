@@ -6,5 +6,5 @@ class __declspec(dllexport) hclShape;
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hclShapeType, int>::hkEnum<hclShapeType, int>();
+template hkEnum<hclShapeType, int>::hkEnum();
 template void hkEnum<hclShapeType, int>::operator=(hclShapeType);

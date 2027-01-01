@@ -9,12 +9,14 @@ class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BGSEquipType;
 class __declspec(dllexport) TESTexture;
 class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) BGSDefaultObjectManager;
 class __declspec(dllexport) BGSModelMaterialSwap;
 class __declspec(dllexport) BGSPickupPutdownSounds;
 
 #include "bscore/bstsingleton.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsequiptype.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/bgspickupputdownsounds.h"
@@ -38,13 +40,15 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><int>(int &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><float>(float &) const;
+template bool TESFile::GetChunkDataStructStream<AlchemyItem::Data>(AlchemyItem::Data &);
+template bool TESFile::GetChunkFormID<BGSSoundDescriptorForm>(BGSSoundDescriptorForm *&);
 template bool TESForm::InitItemT<SpellItem>(SpellItem *&, unsigned int &);
 template bool TESForm::InitItemT<SpellItem>(SpellItem *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<SpellItem, TESForm::DefaultFormIDResolver<SpellItem>>(SpellItem *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<AlchemyItem, 48>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory<AlchemyItem, 48>();
-template ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::~ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>();
+template ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::~ConcreteObjectFormFactory();
 template struct Emit<AlchemyItem::Data & (AlchemyItem::Data::*)(const AlchemyItem::Data &), &AlchemyItem::Data::operator=>;
 template struct Emit<MagicItem::Data & (MagicItem::Data::*)(const MagicItem::Data &), &MagicItem::Data::operator=>;
 template SpellItem * TESForm::DefaultFormIDResolver<SpellItem>::operator()(unsigned int &);
@@ -57,6 +61,7 @@ template OBJECT_TYPE ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::GetObjec
 template struct Emit<void (AlchemyItem::Data::*)(), &AlchemyItem::Data::Initialize>;
 template struct Emit<void (MagicItem::Data::*)(), &MagicItem::Data::Initialize>;
 template struct Emit<bool (MagicItem::Data::*)(unsigned int) const, &MagicItem::Data::IsFlagSet>;
+template struct Emit<void (AlchemyItem::Data::*)(TESFile &), &AlchemyItem::Data::LoadAddictionName>;
 template struct Emit<unsigned __int64 (MagicItem::Data::*)() const, &MagicItem::Data::NumFlagsAvailable>;
 template struct Emit<SpellItem * (AlchemyItem::Data::*)() const, &AlchemyItem::Data::QAddictionItem>;
 template struct Emit<BGSSoundDescriptorForm * (AlchemyItem::Data::*)() const, &AlchemyItem::Data::QConsumptionSound>;

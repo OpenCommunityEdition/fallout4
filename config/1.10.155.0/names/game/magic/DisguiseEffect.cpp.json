@@ -71,7 +71,6 @@
 "?DEG_1_f@f4m_142a95980@@3MA": "DEG_1",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyNiPtrArray_142bd4ed0@f4m_142bd4ed0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?DetectionCollector_QFlag@f4m_140c5bf50@@YA_NPEBURecord_140c5bf50@1@I@Z": "?QFlag@DetectionCollector@@QEBA_NH@Z",
 "?DetectionCollector_Start@f4m_140c5b3f0@@YAXPEAVResult2@1@@Z": "?Start@DetectionCollector@@QEAAXXZ",
 "?DetectionCollector_dtor@f4m_140c5be60@@YAXPEAXH@Z": "??1DetectionCollector@@UEAA@XZ",
 "?DisguiseEffect_CheckTarget@f4m_142a958f0@@YAXXZ": "?CheckTarget@DisguiseEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",

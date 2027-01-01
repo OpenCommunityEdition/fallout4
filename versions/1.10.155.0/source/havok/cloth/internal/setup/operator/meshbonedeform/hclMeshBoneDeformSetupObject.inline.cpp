@@ -6,7 +6,7 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<bool, hkContainerTempAllocator>::hkArray<bool, hkContainerTempAllocator>();
-template hkArray<bool, hkContainerTempAllocator>::~hkArray<bool, hkContainerTempAllocator>();
+template hkArray<bool, hkContainerTempAllocator>::hkArray();
+template hkArray<bool, hkContainerTempAllocator>::~hkArray();
 template void hkArray<bool, hkContainerTempAllocator>::clearAndDeallocate();
 #endif

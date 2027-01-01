@@ -21,5 +21,5 @@ template NiPointer<BSGeometry> && std::move<NiPointer<BSGeometry> &>(NiPointer<B
 template NiPointer<NiAVObject> && std::move<NiPointer<NiAVObject> &>(NiPointer<NiAVObject> &);
 template NiPoint2 && std::move<NiPoint2 &>(NiPoint2 &);
 template NiPointer<BSFaceGenAnimationData>::NiPointer(NiPointer<BSFaceGenAnimationData> const &);
-template NiPointer<BSFaceGenAnimationData>::NiPointer<BSFaceGenAnimationData>();
+template NiPointer<BSFaceGenAnimationData>::NiPointer();
 template bool NiPointer<BSFaceGenAnimationData>::operator!=(BSFaceGenAnimationData *) const;

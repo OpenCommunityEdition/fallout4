@@ -2946,18 +2946,6 @@ void IProcedureTreeVisitor_EndVisitTreeNode()
 }
 }   // namespace f4m_140722630
 
-// @f4 0x140722630
-// TESCustomPackageData::GetNameMap   packagedatacustom.h:73
-namespace f4m_140722640 {
-struct Obj {
-    char m_pad_0[0x28];
-    char m_arr[1];
-};
-
-extern "C" void BSTSmartPointer_op_assign(unsigned __int64, void*);
-void TESCustomPackageData_GetNameMap(Obj* self, unsigned __int64 a) { BSTSmartPointer_op_assign(a, self->m_arr); }
-}   // namespace f4m_140722640
-
 // @f4 0x140722640
 // CustomUtils::HasForceGreetVisitor::IsDone   packagedatacustom.cpp:328
 namespace f4m_140722650 {

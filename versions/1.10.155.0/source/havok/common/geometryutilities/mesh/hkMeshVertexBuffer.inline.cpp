@@ -5,6 +5,7 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkAlgorithm::quickSort<hkVertexFormat::Element, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &)>(hkVertexFormat::Element *, int, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &));
+template void hkAlgorithm::quickSortRecursive<hkVertexFormat::Element, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &)>(hkVertexFormat::Element *, int, int, bool (*)(hkVertexFormat::Element const &, hkVertexFormat::Element const &));
 template hkFlags<hkVertexFormat::HintFlags, unsigned char>::hkFlags(unsigned char);
 template void hkEnum<hkVertexFormat::ComponentType, unsigned char>::operator=(hkVertexFormat::ComponentType);
 template void hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::operator=(hkVertexFormat::ComponentUsage);

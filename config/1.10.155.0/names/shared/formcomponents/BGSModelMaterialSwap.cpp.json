@@ -93,7 +93,6 @@
 "?DAT_1438ccfd8@f4m_140053970@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@XZ@4PEAV34@EA",
 "?EmptyIdentifierSC_f@f4m_1429a2910@@3PAEA": "EmptyIdentifierSC",
 "?GetChunkData@TESFile@f4m_140052d90@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?GetThreadLocalInstanceFlag@f4m_1400540b0@@YAEXZ": "?GetSaveLoad@TESDataHandler@@QEAA_NXZ",
 "?HasSelectedRuntimeMaskBit@f4m_140054080@@YA_NPEBURuntimeBitMaskOwner@1@I@Z": "?GetFlag@BSShaderProperty@@QEBA_NI@Z",
 "?IRendererResourceManager_pInstance@f4m_140053080@@3PEAUMaterialSwapManager@1@EA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
 "?LoadModelMaterialSwapChunk@BGSModelMaterialSwap@f4m_140052d90@@SAXPEAV12@PEAVTESFile@2@@Z": "?LoadModelMaterialSwapChunk@BGSModelMaterialSwap@@SAXPEAV1@PEAVTESFile@@@Z",
@@ -103,7 +102,6 @@
 "?TESBipedModelForm_GetWorldTESModel@f4m_140053010@@YAPEAXPEAX@Z": "?GetWorldTESModel@TESBipedModelForm@@SAPEAVBGSModelMaterialSwap@@PEAVTESForm@@PEAVTESObjectREFR@@@Z",
 "?TESDataHandler_bSaveLoad@f4m_140052c90@@3EA": "?bSaveLoad@TESDataHandler@@1_NA",
 "?TESDataHandler_bSaveLoad@f4m_140052d30@@3EA": "?bSaveLoad@TESDataHandler@@1_NA",
-"?TESDataHandler_bSaveLoad@f4m_1400540b0@@3EA": "?bSaveLoad@TESDataHandler@@1_NA",
 "?TESForm_GetTemporary@f4m_1400540d0@@YAEPEBURecord_1400540d0@1@@Z": "?GetTemporary@TESForm@@QEBA_NXZ",
 "?TESModel_ClearDataComponent@f4m_140052c90@@YA_KXZ": "?ClearDataComponent@TESModel@@UEAAXXZ",
 "?TESModel_ClearDataComponent@f4m_140052d30@@YA_KXZ": "?ClearDataComponent@TESModel@@UEAAXXZ",
@@ -118,6 +116,15 @@
 "?lambda_d1d776fa@f4m_140053a10@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_d1d776fa581ec3ea2e3723d1da0bed30>::<helper_func_cdecl>",
 "?lambda_d1d776fa_op_call@f4m_1400539c0@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_d1d776fa581ec3ea2e3723d1da0bed30>::operator()",
 "?lambda_d3f6a713_op_call@f4m_1400538c0@@YA_NAEBIAEBQEAX@Z": "<lambda_d3f6a713af65e96854ba47754cb99923>::operator()",
+"DAT_142c4c2c8": "??_7BGSModelMaterialSwap@@6B@",
+"TESModel_InitializeDataComponent": "?InitializeDataComponent@TESModel@@UEAAXXZ",
+"TESModel_ctor": "??0TESModel@@QEAA@XZ"
+},
+"8": {
+"?atexit_f@f4m_1429a2900@@YAHP6AXXZ@Z": "atexit",
+"?destroy_MaxKeyValue_2@f4m_1429a2900@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
+"?destroy_MaxKeyValue_4@f4m_142b52880@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
+"?init_MaxKeyValue_2@f4m_1429a2900@@YAHXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData * __ptr64,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >,1024>::MaxKeyValue''",
 "DAT_142c4c2c8": "??_7BGSModelMaterialSwap@@6B@",
 "TESModel_InitializeDataComponent": "?InitializeDataComponent@TESModel@@UEAAXXZ",
 "TESModel_ctor": "??0TESModel@@QEAA@XZ"

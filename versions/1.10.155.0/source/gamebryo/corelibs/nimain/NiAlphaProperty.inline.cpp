@@ -15,5 +15,5 @@ template void NiStreamLoadBinary<unsigned char>(NiStream &, unsigned char &);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, NiProperty>>(NiStream &, NiTFlags<unsigned short, NiProperty> &);
 template void NiStreamSaveBinary<unsigned char>(NiStream &, unsigned char const &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiProperty>>(NiStream &, NiTFlags<unsigned short, NiProperty> const &);
-template NiPointer<NiAlphaProperty>::NiPointer<NiAlphaProperty>();
+template NiPointer<NiAlphaProperty>::NiPointer();
 template unsigned short NiTFlags<unsigned short, NiProperty>::GetField(unsigned short, unsigned short) const;

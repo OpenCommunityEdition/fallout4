@@ -4,5 +4,5 @@
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
-template hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>();
-template hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::~hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>();
+template hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::~hkPointerMap();

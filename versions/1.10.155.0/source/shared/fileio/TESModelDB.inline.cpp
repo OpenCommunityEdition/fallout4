@@ -14,26 +14,17 @@ class __declspec(dllexport) NiControllerManager;
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#ifdef BETAVERSION
-#include "gamebryo/corelibs/nimain/ninode.h"
-#endif
 
 template BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
-template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::BSTSingletonExplicit<BSModelDB::BSModelProcessor>();
+template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::BSTSingletonExplicit();
 template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(BSMaterialDB::QueuedHandles *);
-template BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::~BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>();
-template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::~BSTSingletonExplicit<BSModelDB::BSModelProcessor>();
-template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>();
+template BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::~BSAutoQueuedResourceCollection();
+template BSTSingletonExplicit<BSModelDB::BSModelProcessor>::~BSTSingletonExplicit();
+template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::operator=(BSMaterialDB::QueuedHandles *);
-template bool BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::operator!() const;
 template NiPointer<NiAVObjectPalette>::operator NiAVObjectPalette *() const;
-template BSMaterialDB::QueuedHandles * BSTSmartPointer<BSMaterialDB::QueuedHandles, BSTSmartPointerGamebryoRefCount>::operator->() const;
 template BSMaterialDB::QueuedHandles * BSTSmartPointerGamebryoRefCount<BSMaterialDB::QueuedHandles>::Acquire(BSMaterialDB::QueuedHandles *);
 template bool BSTSingletonExplicit<BSModelDB::BSModelProcessor>::QInitialized();
 template BSModelDB::BSModelProcessor & BSTSingletonExplicit<BSModelDB::BSModelProcessor>::QInstance();
 template BSModelDB::BSModelProcessor *& BSTSingletonExplicit<BSModelDB::BSModelProcessor>::QinstancePtr();
 template void BSTSmartPointerGamebryoRefCount<BSMaterialDB::QueuedHandles>::Release(BSMaterialDB::QueuedHandles *);
-
-#ifdef BETAVERSION
-template NiNode & NiPointer<NiNode>::operator*() const;
-#endif

@@ -23,7 +23,6 @@
 "?NiAVObject_ms_RTTI@f4m_140e91b70@@3UNode@1@A": "?ms_RTTI@NiAVObject@@2VNiRTTI@@B",
 "?NiTimeController_CopyMembers@f4m_140e919a0@@YAXPEAVBSSimpleScaleController@1@0PEAX@Z": "?CopyMembers@NiTimeController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiTimeController_SetAnimType@f4m_140e91c40@@YAX_K0@Z": "?SetAnimType@NiTimeController@@QEAAXW4AnimType@1@@Z",
-"?NiTimeController_SetField@f4m_140e91c90@@YAPEAUObject_141bd23d0@1@PEAU21@GGE@Z": "?SetField@NiTimeController@@IEAAXGGG@Z",
 "?NiTimeController_ctor@f4m_140e91a80@@YA_K_K@Z": "??0NiTimeController@@QEAA@XZ",
 "?NiTimeController_dtor@f4m_140e91bb0@@YAXPEAX@Z": "??1NiTimeController@@UEAA@XZ",
 "?RegisterType_BSSimpleScaleController@f4m_142aa9650@@YAXXZ": "`dynamic initializer for 'BSSimpleScaleController::ms_RTTI''",

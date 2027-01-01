@@ -495,29 +495,5 @@
 "bhkPhysicsSystem_accessWorld": "?accessWorld@bhkPhysicsSystem@@QEAAPEAVhknpBSWorld@@XZ",
 "bhkPhysicsSystem_getWorld": "?getWorld@bhkPhysicsSystem@@QEBAPEBVhknpBSWorld@@XZ",
 "hknpBSWorld_setBodyLinearVelocity": "?setBodyLinearVelocity@hknpBSWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@@Z"
-},
-"14": {
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?bhkNPCollisionProxyObject_dtor@f4m_141d82bf0@@YAXPEAUTargetObject@1@@Z": "??1bhkNPCollisionProxyObject@@UEAA@XZ",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"NiCollisionObject_dtor": "??1NiCollisionObject@@UEAA@XZ",
-"bhkNPCollisionObject_AccessBody": "?AccessBody@bhkNPCollisionObject@@QEAAPEAVhknpBody@@XZ",
-"bhkNPCollisionObject_GetBody": "?GetBody@bhkNPCollisionObject@@QEBAPEBVhknpBody@@XZ",
-"lambda_d0384080": "<lambda_d03840807b42757dc47c0247dac6f857>::<helper_func_cdecl>"
-},
-"15": {
-"?bhkNPCollisionObjectBase_GetRTTI@f4m_141d83160@@YAPEBVNiRTTI@1@PEBVbhkNPCollisionObjectBase@1@@Z": "?GetRTTI@bhkNPCollisionObjectBase@@UEBAPEBVNiRTTI@@XZ",
-"?bhkNPCollisionObjectBase_ms_RTTI@f4m_141d83160@@3VNiRTTI@1@B": "?ms_RTTI@bhkNPCollisionObjectBase@@2VNiRTTI@@B",
-"?bhkNPCollisionObjectUnlinked_GetRTTI@BGSProcedureRangeExecState@f4m_141d83170@@QEBAPEBXXZ": "?GetRTTI@bhkNPCollisionObjectUnlinked@@UEBAPEBVNiRTTI@@XZ",
-"?bhkNPCollisionObjectUnlinked_ms_RTTI@f4m_141d83170@@3DA": "?ms_RTTI@bhkNPCollisionObjectUnlinked@@2VNiRTTI@@B",
-"?bhkNPCollisionObject_GetRTTI@f4m_141d83150@@YAPEBVNiRTTI@1@PEBVbhkNPCollisionObject@1@@Z": "?GetRTTI@bhkNPCollisionObject@@UEBAPEBVNiRTTI@@XZ",
-"?bhkNPCollisionObject_ms_RTTI@f4m_141d83150@@3VNiRTTI@1@B": "?ms_RTTI@bhkNPCollisionObject@@2VNiRTTI@@B",
-"?bhkNPCollisionProxyObject_GetRTTI@f4m_141d83180@@YAPEBVNiRTTI@1@PEBVbhkNPCollisionProxyObject@1@@Z": "?GetRTTI@bhkNPCollisionProxyObject@@UEBAPEBVNiRTTI@@XZ",
-"?bhkNPCollisionProxyObject_ms_RTTI@f4m_141d83180@@3VNiRTTI@1@B": "?ms_RTTI@bhkNPCollisionProxyObject@@2VNiRTTI@@B",
-"bhkNPCollisionObjectBase_NotifyTransChange": "?NotifyTransChange@bhkNPCollisionObjectBase@@IEAAXI@Z",
-"bhkNPCollisionObjectBase_pTransChangeFunc": "?pTransChangeFunc@bhkNPCollisionObjectBase@@1P6AXPEAV1@I@ZEA"
 }
 }

@@ -4235,39 +4235,6 @@ Obj* BSTArray_ctor_3(Obj* self)
 }
 }   // namespace f4m_14001eb40
 
-// @f4 0x14001ed30
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapA   bstobjectarena.h:145
-namespace f4m_14001ed30 {
-struct Node;
-
-struct NodeList
-{
-    uint8_t unknown000[0x8];
-    Node* headNode;
-    Node** headLink;
-    void* tailNode;
-    void* owner;
-    void* allocator;
-    void* storage;
-    uint32_t count;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(NodeList* object);
-
-NodeList* BSTObjectArena_ctor(NodeList* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->tailNode = 0;
-    object->owner = 0;
-    object->headNode = 0;
-    object->headLink = &object->headNode;
-    object->allocator = 0;
-    object->storage = 0;
-    object->count = 0;
-    return object;
-}
-}   // namespace f4m_14001ed30
-
 // @f4 0x14001f3a0
 // hknpCollisionResult::BodyInfo::BodyInfo
 namespace f4m_14001f3a0 {
@@ -5044,91 +5011,6 @@ void BSTArrayIterator_dtor_3()
 }
 }   // namespace f4m_14001fd50
 
-// @f4 0x14001fe60
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::~BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrap   bstobjectarena.h:149
-namespace f4m_14001fe60 {
-class RefCountedItem
-{
-public:
-    virtual void Destroy(uint32_t flags);
-
-    long refCount;  // 08
-
-    void DecRef()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            Destroy(1);
-        }
-    }
-};
-
-class ItemQueue;
-
-// A block holds 32 item slots followed by the link to the next block.
-void BSTObjectArenaScrapAlloc_Deallocate(ItemQueue* queue, void** block);
-void BSTObjectArenaScrapAllocBase_dtor(ItemQueue* queue);
-
-class ItemQueue
-{
-public:
-    enum { kBlockItems = 32 };
-
-    uint64_t unk00;     // 00
-    void** head;        // 08
-    void*** tailLink;   // 10
-    void** tail;        // 18
-    void** freeBlocks;  // 20
-    uint64_t unk28;     // 28
-    void** front;       // 30
-    uint32_t count;     // 38
-
-    void PopBlock()
-    {
-        void** next = static_cast<void**>(head[kBlockItems]);
-        if (head == tail) {
-            unk28 = 0;
-            front = 0;
-            tailLink = &head;
-            tail = 0;
-        } else {
-            front = next;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head);
-        head = next;
-    }
-
-    void BSTObjectArena_dtor();
-};
-
-void ItemQueue::BSTObjectArena_dtor()
-{
-    while (count != 0) {
-        RefCountedItem* item = static_cast<RefCountedItem*>(*front);
-        if (item) {
-            item->DecRef();
-        }
-        ++front;
-        if (front >= head + kBlockItems) {
-            PopBlock();
-        }
-        --count;
-    }
-    while (head) {
-        PopBlock();
-    }
-    tail = 0;
-    unk28 = 0;
-    front = 0;
-    tailLink = &head;
-    while (freeBlocks) {
-        void** next = static_cast<void**>(freeBlocks[kBlockItems]);
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeBlocks);
-        freeBlocks = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace f4m_14001fe60
-
 // @f4 0x140020260
 // hkRefPtr<hknpBSWorld const >::~hkRefPtr<hknpBSWorld const >   hkrefptr.inl:61
 namespace f4m_140020260 {
@@ -5288,82 +5170,6 @@ void bhkPickData_dtor(Self* self)
     self->ptr = nullptr;
 }
 }   // namespace f4m_1400203f0
-
-// @f4 0x140020560
-// BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140020560 {
-extern "C" void BSPathingSolution_dtor(void*);
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, int c);
-
-struct Ref { long refs; };
-struct Holder { Ref* ptr; };
-
-Holder* BSTSmartPointer_op_assign(Holder* self, Ref* p)
-{
-    Ref* old = self->ptr;
-    if (p == old) return self;
-    if (p) _InterlockedIncrement(&p->refs);
-    self->ptr = p;
-    if (!old) return self;
-    if (_InterlockedDecrement(&old->refs) != 0) return self;
-    BSPathingSolution_dtor(old);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, old, 0);
-    return self;
-}
-}   // namespace f4m_140020560
-
-// @f4 0x1400205d0
-// BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_1400205d0 {
-struct Ref { void** vtbl; long refs; };
-struct Holder { Ref* ptr; };
-struct Src { Ref* p; };
-
-Holder* BSTSmartPointer_op_assign_2(Holder* self, Src* src)
-{
-    Ref* p = src->p;
-    Ref* old = self->ptr;
-    if (p == old) return self;
-    if (p) _InterlockedIncrement(&p->refs);
-    self->ptr = p;
-    if (old) {
-        long r = _InterlockedDecrement(&old->refs);
-        if (r == 0) {
-            void** vt = old->vtbl;
-            ((void (*)(Ref*, int))vt[0])(old, 1);
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1400205d0
-
-// @f4 0x140020610
-// BSTSmartPointer<MovementParameters,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140020610 {
-struct Ref { void** vtbl; long refs; };
-struct Holder { Ref* ptr; };
-
-Holder* BSTSmartPointer_op_assign_3(Holder* self, Ref* p)
-{
-    Ref* old = self->ptr;
-    if (p == old) return self;
-    if (p) _InterlockedIncrement(&p->refs);
-    self->ptr = p;
-    if (old) {
-        long r = _InterlockedDecrement(&old->refs);
-        if (r == 0) {
-            void** vt = old->vtbl;
-            ((void (*)(Ref*, int))vt[0])(old, 1);
-        }
-    }
-    return self;
-}
-}   // namespace f4m_140020610
 
 // @f4 0x140020650
 // NiPointer<Actor>::operator=   nismartpointer.h:155
@@ -5570,81 +5376,6 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
     return Continue;
 }
 }   // namespace f4m_140020f40
-
-// @f4 0x140021080
-// NiPointer<NiAVObject>::`vector deleting destructor'
-namespace f4m_140021080 {
-// src: PC_PDB_2019 0x140021080
-
-extern "C" char DAT_1438cc980[];        // cbuffer
-extern unsigned int DAT_1438cce00;      // uiinitFence
-
-struct NiAVObject
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-struct NiPointerArrayCookie
-{
-    int count;
-    uint32_t alignment;
-};
-
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* buf, unsigned int* fence);
-
-public:
-    void Deallocate(void* p, bool b);
-
-    static void FreeBlock(void* block)
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)DAT_1438cc980)->Deallocate(block, false);
-    }
-};
-
-static inline void Release(NiAVObject* o)
-{
-    if (o)
-    {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiAVObject*))vt[1])(o);
-        }
-    }
-}
-
-void* DestroyNiAVObjectPointers(NiPointer<NiAVObject>* self, unsigned int flags)
-{
-    if (flags & 2)
-    {
-        NiPointerArrayCookie* header = reinterpret_cast<NiPointerArrayCookie*>(self) - 1;
-        int count = header->count;
-        NiPointer<NiAVObject>* p = self + count;
-        while (--count >= 0)
-            Release((--p)->m_pObject);
-        if (flags & 1)
-            MemoryManager::FreeBlock(header);
-        return header;
-    }
-    Release(self->m_pObject);
-    if (flags & 1)
-        MemoryManager::FreeBlock(self);
-    return self;
-}
-}   // namespace f4m_140021080
 
 // @f4 0x140021180
 // AutoRegisterCreator<BGSProcedureRange,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'
@@ -5916,50 +5647,6 @@ BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* BSPointerHand
     return this;
 }
 }   // namespace f4m_1400214c0
-
-// @f4 0x140021510
-// BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140021510 {
-// Destroys a holder of one counted reference (releasing it) and, when bit 0 of the flags is set, frees the holder to
-// the game heap; returns the holder.
-
-class CountedObject
-{
-public:
-	virtual void* DeleteThis(uint32_t a_flags);  // slot 0: deleting destructor
-
-	long refCount;  // 08
-};
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-struct RefHolder
-{
-	RefHolder* BSTSmartPointer_scalar_deleting_destructor(uint32_t a_flags);
-
-	CountedObject* object;  // 00
-};
-
-RefHolder* RefHolder::BSTSmartPointer_scalar_deleting_destructor(uint32_t a_flags)
-{
-	CountedObject* held = object;
-	if (held && _InterlockedDecrement(&held->refCount) == 0)
-		held->DeleteThis(1);
-	if (a_flags & 1) {
-		if (DAT_1438cce00 != 2)
-			DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-		DAT_1438cc980.MemoryManager_Deallocate(this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140021510
 
 // @f4 0x1400217b0
 // BGSProcedureRange::`scalar deleting destructor'
@@ -6404,54 +6091,6 @@ void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator
 }
 }   // namespace f4m_140022330
 
-// @f4 0x1400224a0
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_1400224a0 {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-class PagedBuffer
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin() const;
-
-    unsigned char unknown000[8];
-    void* owner;
-    unsigned char unknown010[8];
-    Page* page;
-    unsigned char unknown020[8];
-    unsigned char* start;
-    unsigned char* current;
-};
-
-Position PagedBuffer::BSTObjectArena_Begin() const
-{
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
-}
-}   // namespace f4m_1400224a0
-
 // @f4 0x1400225e0
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1400225e0 {
@@ -6495,139 +6134,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_140022610
-
-// @f4 0x140022640
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
-namespace f4m_140022640 {
-// Reference-counted object with a virtual destructor.
-class RefObject_140022640 {
-public:
-    virtual ~RefObject_140022640() throw();
-
-    volatile long refCount;
-};
-
-struct DequeEntry_140022640 {
-    RefObject_140022640* object;
-
-    ~DequeEntry_140022640() throw() {
-        RefObject_140022640* o = object;
-        if (o && _InterlockedDecrement(&o->refCount) == 0)
-            delete o;
-    }
-};
-
-struct DequeBlock_140022640 {
-    DequeEntry_140022640 entries[32];
-    DequeBlock_140022640* next;
-};
-
-// Paged deque of entries (blocks of 32, spare blocks kept for reuse).
-struct BlockDeque_140022640 {
-    typedef DequeBlock_140022640 Block;
-
-    void* allocator;
-    Block* firstBlock;          // 0x08
-    Block** lastLink;           // 0x10
-    Block* lastBlock;           // 0x18
-    Block* spareBlocks;         // 0x20
-    DequeEntry_140022640* back; // 0x28
-    DequeEntry_140022640* front;// 0x30
-    uint32_t count;             // 0x38
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block* block) throw();
-    void BSTObjectArena_Clear(bool release);
-};
-
-void BlockDeque_140022640::BSTObjectArena_Clear(bool release) {
-    while (count != 0) {
-        front->~DequeEntry_140022640();
-        Block* first = firstBlock;
-        ++front;
-        if (front >= first->entries + 32) {
-            Block* next = first->next;
-            if (first == lastBlock) {
-                back = 0;
-                front = 0;
-                lastLink = &firstBlock;
-                lastBlock = 0;
-            } else {
-                front = next->entries;
-            }
-            if (release) {
-                BSTObjectArenaScrapAlloc_Deallocate(first);
-            } else {
-                first->next = spareBlocks;
-                spareBlocks = firstBlock;
-            }
-            firstBlock = next;
-        }
-        --count;
-    }
-
-    while (firstBlock != 0) {
-        Block* next = firstBlock->next;
-        if (firstBlock == lastBlock) {
-            back = 0;
-            front = 0;
-            lastLink = &firstBlock;
-            lastBlock = 0;
-        } else {
-            front = next->entries;
-        }
-        if (release) {
-            BSTObjectArenaScrapAlloc_Deallocate(firstBlock);
-        } else {
-            firstBlock->next = spareBlocks;
-            spareBlocks = firstBlock;
-        }
-        firstBlock = next;
-    }
-
-    lastBlock = 0;
-    back = 0;
-    front = 0;
-    lastLink = &firstBlock;
-    if (release) {
-        while (spareBlocks != 0) {
-            Block* next = spareBlocks->next;
-            BSTObjectArenaScrapAlloc_Deallocate(spareBlocks);
-            spareBlocks = next;
-        }
-    }
-}
-}   // namespace f4m_140022640
-
-// @f4 0x1400227d0
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
-namespace f4m_1400227d0 {
-extern "C" {
-    void BSTObjectArena_RemoveHeadPage(void* self, uint32_t b);
-}
-
-struct S {
-    uint64_t f0;
-    uint64_t base;
-    char pad[0x20];
-    uint64_t cur;
-    uint32_t count;
-};
-
-void BSTObjectArena_ClearFront(S* self, uint8_t b)
-{
-    void* p = *(void**)self->cur;
-    if (p) {
-        if (_InterlockedDecrement((long*)((char*)p + 8)) == 0) {
-            void** vt = *(void***)p;
-            ((void(*)(void*, int))vt[0])(p, 1);
-        }
-    }
-    uint64_t limit = self->base + 0x100;
-    self->cur += 8;
-    if (self->cur >= limit) BSTObjectArena_RemoveHeadPage(self, b);
-    self->count--;
-}
-}   // namespace f4m_1400227d0
 
 // @f4 0x1400228a0
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
@@ -6899,46 +6405,6 @@ void BSTArray_DestructItems_3()
 }
 }   // namespace f4m_140022d10
 
-// @f4 0x140022d20
-// NiPoint3::Dot   nipoint3.h:505
-namespace f4m_140022d20 {
-struct Vec3_140022d20
-{
-    float x, y, z;
-    float NiPoint3_Dot(const Vec3_140022d20* o) const;
-    float Dot(const Vec3_140022d20& o) const { return y * o.y + x * o.x + z * o.z; }
-    float DotR(const Vec3_140022d20& o) const { return o.y * y + o.x * x + o.z * z; }
-};
-
-float Vec3_140022d20::NiPoint3_Dot(const Vec3_140022d20* o) const
-{
-    return Dot(*o);
-}
-}   // namespace f4m_140022d20
-
-// @f4 0x140022d50
-// NiPoint3A::Dot   nipoint3.h:302
-namespace f4m_140022d50 {
-struct Vec4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-    float NiPoint3A_Dot(Vec4* b);
-};
-
-float Vec4::NiPoint3A_Dot(Vec4* b)
-{
-    __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)b));
-    __m128 u = _mm_shuffle_ps(t, t, 0x99);
-    t = _mm_add_ss(t, u);
-    u = _mm_shuffle_ps(u, u, 0x55);
-    t = _mm_add_ss(t, u);
-    return _mm_cvtss_f32(t);
-}
-}   // namespace f4m_140022d50
-
 // @f4 0x140022d70
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTDefaultScatterTable<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *   bsthashmap.h:369
 namespace f4m_140022d70 {
@@ -7013,42 +6479,6 @@ void** BSTHashMapBase_End_3(char* apThis, void** apOut)
 	return apOut;
 }
 }   // namespace f4m_140022dd0
-
-// @f4 0x140022e00
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::End   bstobjectarena.h:535
-namespace f4m_140022e00 {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-struct PagedBuffer
-{
-    uint8_t unknown000[0x18];
-    Page* page;
-    uint8_t unknown020[0x8];
-    unsigned char* start;
-
-    Position BSTObjectArena_End() const;
-};
-
-Position PagedBuffer::BSTObjectArena_End() const
-{
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
-    return Position(where, 0);
-}
-}   // namespace f4m_140022e00
 
 // @f4 0x140022e40
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:1340
@@ -7171,18 +6601,6 @@ bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arg3, void* arg4)
 }
 }   // namespace f4m_140022ed0
 
-// @f4 0x140022f10
-// MovementParameters::GetAcceleration   movementparameters.h:94
-namespace f4m_140022f10 {
-// MovementParameters_GetAcceleration: float getter at offset 0x20.
-// src: reasoned â€” movss getter shape.
-struct Self140022f10 {
-    void* f00; void* f08; void* f10; void* f18;
-    float value;
-};
-float MovementParameters_GetAcceleration(Self140022f10* self) { return self->value; }
-}   // namespace f4m_140022f10
-
 // @f4 0x140022f20
 // BGSProcedureRange::GetAllowPreferredSpeed   bgsprocedurerange.h:82
 namespace f4m_140022f20 {
@@ -7192,18 +6610,6 @@ bool BGSProcedureRange_GetAllowPreferredSpeed()
     return false;
 }
 }   // namespace f4m_140022f20
-
-// @f4 0x140022f30
-// MovementParameters::GetAngleAcceleration   movementparameters.h:106
-namespace f4m_140022f30 {
-class MovementParameters;
-
-float MovementParameters_GetAngleAcceleration(const MovementParameters* parameters)
-{
-    const char* fields = reinterpret_cast<const char*>(parameters);
-    return *reinterpret_cast<const float*>(fields + 0x28);
-}
-}   // namespace f4m_140022f30
 
 // @f4 0x140022f40
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTDefaultScatterTable<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *   bsthashmap.h:388
@@ -7581,19 +6987,6 @@ uint32_t* FUN_Unknown(uint32_t* out, const void* object)
 }
 }   // namespace f4m_1400233e0
 
-// @f4 0x140023420
-// MovementParameters::GetDeceleration   movementparameters.h:98
-namespace f4m_140023420 {
-// MovementParameters_GetDeceleration: float getter at offset 0x24.
-// src: reasoned â€” movss getter shape.
-struct Self140023420 {
-    void* f00; void* f08; void* f10; void* f18;
-    int   f20;
-    float value;
-};
-float MovementParameters_GetDeceleration(Self140023420* self) { return self->value; }
-}   // namespace f4m_140023420
-
 // @f4 0x140023430
 // BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::GetDefaultTypeName   ipackagedata.h:148
 namespace f4m_140023430 {
@@ -7729,28 +7122,6 @@ int* BSPointerHandleManagerInterface_GetHandle(int* out, Arg* arg)
     return out;
 }
 }   // namespace f4m_1400234e0
-
-// @f4 0x140023560
-// MovementParameters::GetMaxSpeed   movementparameters.h:90
-namespace f4m_140023560 {
-// Pathing movement parameter block (RTTI: MovementParameters).
-class MovementParameters {
-public:
-    virtual float MovementParameters_GetMaxSpeed();
-
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    float unk1C;
-};
-
-// Read-only accessor for the float stored at +0x1c.
-float MovementParameters::MovementParameters_GetMaxSpeed() {
-    return unk1C;
-}
-}   // namespace f4m_140023560
 
 // @f4 0x140023570
 // IMovementState::GetMovementSpeed   imovementstate.h:95
@@ -7893,36 +7264,6 @@ void IMovementState_GetPathingLocation(__int64 a0)
 }
 }   // namespace f4m_1400236e0
 
-// @f4 0x1400236f0
-// BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount>::GetPtr   bstsmartpointer.h:76
-namespace f4m_1400236f0 {
-// Object read by this accessor: the pointer it holds sits at 0.
-struct Source00
-{
-    void* unk00;
-};
-
-void* BSTSmartPointer_GetPtr(Source00* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_1400236f0
-
-// @f4 0x140023700
-// BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>::GetPtr   bstsmartpointer.h:76
-namespace f4m_140023700 {
-// Object read by this accessor: the pointer it holds sits at 0.
-struct RawHolder
-{
-    void* unk00;
-};
-
-void* BSTSmartPointer_GetPtr_2(RawHolder* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140023700
-
 // @f4 0x140023710
 // GetPtr   bstsmartpointer.h:74
 namespace f4m_140023710 {
@@ -7937,26 +7278,6 @@ void* GetPtr_f(PointerField* self)
     return self->unk00;
 }
 }   // namespace f4m_140023710
-
-// @f4 0x140023720
-// MovementParameters::GetRotationSpeedMult   movementparameters.h:102
-namespace f4m_140023720 {
-struct Value
-{
-    uint32_t elements[3];
-};
-
-struct Source
-{
-    char prefix[16];
-    Value value;
-};
-
-void MovementParameters_GetRotationSpeedMult(const Source* source, Value* destination)
-{
-    *destination = source->value;
-}
-}   // namespace f4m_140023720
 
 // @f4 0x140023740
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer   bspointerhandlemanager.h:460
@@ -8256,19 +7577,6 @@ int* BSNavmesh_GetVertex(TriplesOwner* self, unsigned short index)
     return &self->records[index][0];
 }
 }   // namespace f4m_140023a90
-
-// @f4 0x140023aa0
-// Main::GetWorldSceneGraph   main.h:228
-namespace f4m_140023aa0 {
-// Global pointer this accessor returns.
-extern void* Main_spWorldRoot;
-
-// Returns the global pointer.
-void* Main_GetWorldSceneGraph()
-{
-    return Main_spWorldRoot;
-}
-}   // namespace f4m_140023aa0
 
 // @f4 0x140023ab0
 // BSTBTreePolicy<BSFixedString,Setting *,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>::HandleUnderflow   bstbtree.h:800
@@ -8657,40 +7965,6 @@ typedef BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTOb
 template class BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTObjectArenaHeapAlloc, 128, 0>;
 }   // namespace f4m_140024650
 
-// @f4 0x1400248a0
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::PageEnd   bstobjectarena.h:66
-namespace f4m_1400248a0 {
-struct Owner1400248a0 {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEnd();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner1400248a0::BSTObjectArena_PageEnd()
-{
-    return unk100;
-}
-}   // namespace f4m_1400248a0
-
-// @f4 0x1400248b0
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::PageEndT   bstobjectarena.h:68
-namespace f4m_1400248b0 {
-struct Owner1400248b0 {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEndT();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner1400248b0::BSTObjectArena_PageEndT()
-{
-    return unk100;
-}
-}   // namespace f4m_1400248b0
-
 // @f4 0x1400248c0
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
 namespace f4m_1400248c0 {
@@ -8706,17 +7980,6 @@ uint32_t BSTArray_QAllocSize(DwordAt08* self)
     return self->unk08;
 }
 }   // namespace f4m_1400248c0
-
-// @f4 0x1400248e0
-// TESRace::QAngleTolerance   tesrace.h:542
-namespace f4m_1400248e0 {
-struct Obj {
-    char m_pad_0x0[0x1d4];
-    float m_value;
-};
-
-float TESRace_QAngleTolerance(Obj* self) { return self->m_value; }
-}   // namespace f4m_1400248e0
 
 // @f4 0x1400249a0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::QExpectedParamName   bgsprocedure.h:342
@@ -8794,22 +8057,6 @@ void* Owner140024a00::TESObjectREFR_QExtra()
     return unk100;
 }
 }   // namespace f4m_140024a00
-
-// @f4 0x140024a10
-// BSPathingRequest::QGoal   bspathingrequest.h:281
-namespace f4m_140024a10 {
-struct Object_140024a10
-{
-    uint8_t unk00[0x48];
-    uint8_t value; // 0x48
-};
-
-// Returns the address of the member at offset 0x48.
-uint8_t* BSPathingRequest_QGoal(Object_140024a10* object)
-{
-    return &object->value;
-}
-}   // namespace f4m_140024a10
 
 // @f4 0x140024a30
 // BSTSingletonSDM<BGSRangeFormationsSingleton,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
@@ -9017,35 +8264,6 @@ float RandomFloatTwoPi()
     return BSRandom::FloatTwoPi();
 }
 }   // namespace f4m_140024d90
-
-// @f4 0x140024db0
-// BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> >::Read   bspathingstream.h:326
-namespace f4m_140024db0 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-};
-
-
-void BSPathingStream_Trait_Read_2(__int64 a0)
-{
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
-    return;
-}
-}   // namespace f4m_140024db0
 
 // @f4 0x1400251f0
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:916
@@ -9724,59 +8942,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_RemoveFast_2(u
 }
 }   // namespace f4m_140025be0
 
-// @f4 0x140025c40
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_140025c40 {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace f4m_140025c40
-
 // @f4 0x140025d50
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:1159
 namespace f4m_140025d50 {
@@ -9807,29 +8972,6 @@ bool BSTScatterTableBase_RemoveImpl(ScatterTable* self, const uint32_t* aKey)
     return BSTScatterTableKernel_ConditionalRemoveAt(self, self->pTable, aiCRC, aKey, &functor);
 }
 }   // namespace f4m_140025d50
-
-// @f4 0x140025db0
-// BGSSaveGameBuffer::SaveData   bgssavegamebuffer.h:87
-namespace f4m_140025db0 {
-struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
-
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
-
-void BGSSaveGameBuffer_SaveData(Arr* self, void* arg2, uint32_t type, uint32_t arg5)
-{
-    if (type == 4) {
-        uint32_t value = *(uint32_t*)arg2;
-        uint32_t n = self->pos + type;
-        if (n > self->cap)
-            BGSSaveGameBuffer_ExpandBuffer(self, n);
-        *(uint32_t*)(self->data + self->pos) = value;
-        self->pos = n;
-    } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, arg2, type, 4, arg5);
-    }
-}
-}   // namespace f4m_140025db0
 
 // @f4 0x140025e50
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
@@ -10205,31 +9347,6 @@ void bhkPickData::SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
 }
 }   // namespace f4m_1400266c0
 
-// @f4 0x140026a20
-// NiPoint3A::Unitize   nipoint3.h:272
-namespace f4m_140026a20 {
-extern __m128 DirectX_g_XMInfinity;
-
-void NiPoint3A_Unitize(void* p)
-{
-    float* pf = (float*)p;
-    __m128 v = _mm_load_ps(pf);
-    __m128 s = _mm_mul_ps(v, v);
-    __m128 t = _mm_shuffle_ps(s, s, 0x99);
-    s = _mm_add_ss(s, t);
-    t = _mm_shuffle_ps(t, t, 0x55);
-    s = _mm_add_ss(s, t);
-    __m128 len = _mm_sqrt_ps(_mm_shuffle_ps(s, s, 0));
-    __m128 zero = _mm_setzero_ps();
-    __m128 cd = _mm_load_ps((float*)&DirectX_g_XMInfinity);
-    __m128 m1 = _mm_cmpneq_ps(len, zero);
-    __m128 m2 = _mm_cmpneq_ps(cd, len);
-    __m128 r = _mm_and_ps(_mm_div_ps(v, len), m1);
-    r = _mm_and_ps(r, m2);
-    _mm_store_ps(pf, r);
-}
-}   // namespace f4m_140026a20
-
 // @f4 0x140026ca0
 // MovementParameters::Write   movementparameters.h:146
 namespace f4m_140026ca0 {
@@ -10384,54 +9501,6 @@ Object2* BSTArray_begin_4(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_140026fc0
-
-// @f4 0x140026fe0
-// BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
-namespace f4m_140026fe0 {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
-class PagedBuffer
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_begin() const;
-
-    unsigned char unknown000[8];
-    void* owner;
-    unsigned char unknown010[8];
-    Page* page;
-    unsigned char unknown020[8];
-    unsigned char* start;
-    unsigned char* current;
-};
-
-Position PagedBuffer::BSTObjectArena_begin() const
-{
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
-}
-}   // namespace f4m_140026fe0
 
 // @f4 0x140027230
 // hknpClosestHitCollector::getNumHits   hknpclosesthitcollector.inl:33
@@ -10992,18 +10061,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429a0df0
 
-// @f4 0x1429a0e00
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a0e10 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a0e10
-
 // @f4 0x1429a0e20
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429a0e30 {
@@ -11015,30 +10072,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429a0e30
-
-// @f4 0x1429a15b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a15c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a15c0
-
-// @f4 0x1429a15d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a15e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a15e0
 
 // @f4 0x1429a15f0
 // `dynamic initializer for 'kProcedureRangeParamTypes''   bgsprocedurerange.cpp:418

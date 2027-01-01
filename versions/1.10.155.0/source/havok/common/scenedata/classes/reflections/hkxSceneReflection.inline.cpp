@@ -15,8 +15,8 @@
 template void hkArrayUtil::destruct<hkRefPtr<hkxMesh>>(hkRefPtr<hkxMesh> *, int, hkTrait::TraitBool<0>);
 template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkxMesh>>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkxMesh>>::~hkArrayBase<hkRefPtr<hkxMesh>>();
+template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRefPtr<hkxMesh>>::~hkArrayBase();
 template void hkRefPtr<hkxMesh>::operator delete(void *, unsigned __int64);
 template void hkArrayBase<hkRefPtr<hkxMesh>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRefPtr<hkxMesh>>::clear();

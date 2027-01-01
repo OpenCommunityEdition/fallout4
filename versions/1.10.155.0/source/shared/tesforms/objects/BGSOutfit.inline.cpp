@@ -9,8 +9,8 @@
 template TESForm *&& std::move<TESForm *&>(TESForm *&);
 template ConcreteFormFactory<BGSOutfit, 128>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory<BGSOutfit, 128>();
-template ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::~ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>();
+template ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::~ConcreteObjectFormFactory();
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::Add(TESForm *&&);
 template ENUM_FORM_ID ConcreteFormFactory<BGSOutfit, 128>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSOutfit, 128>::GetFormName() const;

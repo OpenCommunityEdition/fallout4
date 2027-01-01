@@ -7,6 +7,6 @@ struct __declspec(dllexport) hkContainerDebugAllocator;
 #include "havok/common/base/system/io/writer/vdbcommand/hkvdbcommandwriter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<char, hkContainerDebugAllocator>::~hkArray<char, hkContainerDebugAllocator>();
+template hkArray<char, hkContainerDebugAllocator>::~hkArray();
 template void hkArrayBase<char>::_setDataUnchecked(char *, int, int);
 template void hkArray<char, hkContainerDebugAllocator>::clearAndDeallocate();

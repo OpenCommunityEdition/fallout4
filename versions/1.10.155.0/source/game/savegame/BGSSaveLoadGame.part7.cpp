@@ -5959,51 +5959,6 @@ HashEntry_140ce35d0* BSTScatterTableKernel_GetNewEntry(HashTable_140ce35d0* tabl
 }
 }   // namespace f4m_140ce35d0
 
-// @f4 0x140ce3640
-// BGSLoadFormData::GetSkipForm   bgsloadformbuffer.h:79
-namespace f4m_140ce3650 {
-struct Record_140ce3650
-{
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char unk18;
-    unsigned char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    unsigned char unk1c;
-    unsigned char unk1d;
-    unsigned char unk1e;
-    unsigned char unk1f;
-    bool flag : 1;
-};
-bool BGSLoadFormData_GetSkipForm(const Record_140ce3650* record)
-{
-    return record->flag;
-}
-}   // namespace f4m_140ce3650
-
 // @f4 0x140ce3650
 // TESFileCollection::GetSmallFile   tesfile.h:788
 namespace f4m_140ce3660 {

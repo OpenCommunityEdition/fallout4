@@ -26,7 +26,18 @@ class __declspec(dllexport) LipSynchAnim;
 #include "shared/misc/lipsynchanimdb.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
+template std::allocator<Json::Value **>::allocator(std::allocator<Json::Value *> const &);
+template std::_Wrap_alloc<std::allocator<Json::Value **>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Value *>> const &);
+template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo *>>::_Wrap_alloc(std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>> const &);
+template std::allocator<Json::Reader::ErrorInfo *>::allocator(std::allocator<Json::Reader::ErrorInfo> const &);
 template void BSSwap<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *>(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&, BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&);
 template char * std::addressof<char>(char &);
 template void std::_Wrap_alloc<std::allocator<char>>::destroy<char *>(char **);
@@ -48,30 +59,29 @@ template void std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>>::destroy
 template void std::allocator<Json::Reader::ErrorInfo>::destroy<Json::Reader::ErrorInfo>(Json::Reader::ErrorInfo *);
 template void std::allocator_traits<std::allocator<Json::Reader::ErrorInfo>>::destroy<Json::Reader::ErrorInfo>(std::allocator<Json::Reader::ErrorInfo> &, Json::Reader::ErrorInfo *);
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&& std::move<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&>(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *&);
-template Scaleform::Render::Matrix2x4<float>::Matrix2x4<float>();
-template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>();
-template Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>();
-template std::_Wrap_alloc<std::allocator<char>>::_Wrap_alloc<std::allocator<char>>();
-template std::_Wrap_alloc<std::allocator<Json::Value *>>::_Wrap_alloc<std::allocator<Json::Value *>>();
-template std::_Wrap_alloc<std::allocator<std::_Container_proxy>>::_Wrap_alloc<std::allocator<std::_Container_proxy>>();
-template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>>::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>>();
-template std::allocator<char>::allocator<char>();
-template std::allocator<Json::Value *>::allocator<Json::Value *>();
-template std::allocator<std::_Container_proxy>::allocator<std::_Container_proxy>();
-template std::allocator<Json::Reader::ErrorInfo>::allocator<Json::Reader::ErrorInfo>();
+template Scaleform::Render::Matrix2x4<float>::Matrix2x4();
+template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::RHandleType();
+template Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::SysAllocBase_SingletonSupport();
+template std::_Wrap_alloc<std::allocator<char>>::_Wrap_alloc();
+template std::_Wrap_alloc<std::allocator<Json::Value *>>::_Wrap_alloc();
+template std::_Wrap_alloc<std::allocator<std::_Container_proxy>>::_Wrap_alloc();
+template std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo>>::_Wrap_alloc();
+template std::allocator<char>::allocator();
+template std::allocator<Json::Value *>::allocator();
+template std::allocator<std::_Container_proxy>::allocator();
+template std::allocator<Json::Reader::ErrorInfo>::allocator();
 template Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::SysAllocContainer::SysAllocContainer();
-template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::~RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>();
-template Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::~SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>();
-template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::~basic_string<char, std::char_traits<char>, std::allocator<char>>();
+template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::~RHandleType();
+template Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::~SysAllocBase_SingletonSupport();
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::~basic_string();
 template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator=(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> &&);
 template BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator=(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>> const &);
-template bool BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator!() const;
-template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::operator->() const;
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::Acquire(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *const &);
 template Scaleform::SysAlloc * Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::InitSystemSingleton();
 template void BSResource::EntryBucketQueue<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, 2>::Push(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::QueueRelease(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::Release(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *);
+template void BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::Release(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *);
 template void Scaleform::Render::Matrix2x4<float>::SetIdentity();
 template void std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Eos(unsigned __int64);
 template std::_Wrap_alloc<std::allocator<Json::Value *>> std::_Deque_alloc<0, std::_Deque_base_types<Json::Value *, std::allocator<Json::Value *>>>::_Getal() const;
@@ -83,6 +93,8 @@ template char * std::_String_val<std::_Simple_types<char>>::_Myptr();
 template void std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Tidy(bool, unsigned __int64);
 template void std::deque<Json::Value *, std::allocator<Json::Value *>>::_Tidy();
 template void std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>>::_Tidy();
+template struct Emit<void (*)(char &, const char &), &std::char_traits<char>::assign>;
+template struct Emit<char * (*)(char *, const char *, unsigned __int64), &std::char_traits<char>::copy>;
 template void std::_Wrap_alloc<std::allocator<char>>::deallocate(char *, unsigned __int64);
 template void std::_Wrap_alloc<std::allocator<Json::Value **>>::deallocate(Json::Value ***, unsigned __int64);
 template void std::_Wrap_alloc<std::allocator<Json::Reader::ErrorInfo *>>::deallocate(Json::Reader::ErrorInfo **, unsigned __int64);

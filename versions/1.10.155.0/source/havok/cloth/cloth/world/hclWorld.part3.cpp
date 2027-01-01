@@ -1706,50 +1706,6 @@ namespace f4m_141dd0be0 {
 int finishClothJob_2(void* self) { return 1; }
 }   // namespace f4m_141dd0be0
 
-// @f4 0x141dd0d60
-// hkAlgorithm::quickSortRecursive<hclClothInstance *,bool (__cdecl*)(hclClothInstance *,hclClothInstance *)>   hksort.inl:92
-namespace f4m_141dd0d70 {
-// src: PDB 1.10.155
-
-void quickSortRecursive_141dd0d70(
-    void** pArr,
-    int d,
-    int h,
-    bool (*cmpLess)(void*, void*))
-{
-    int i, j;
-    __declspec(align(16)) void* str;
-
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
-
-        if (i >= j) {
-            if (i != j) {
-                void* zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
-            }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-
-    if (d < i) {
-        quickSortRecursive_141dd0d70(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
-        d = j;
-        goto begin;
-    }
-}
-}   // namespace f4m_141dd0d70
-
 // @f4 0x141dd1300
 // hclWorld::`scalar deleting destructor'
 namespace f4m_141dd1310 {

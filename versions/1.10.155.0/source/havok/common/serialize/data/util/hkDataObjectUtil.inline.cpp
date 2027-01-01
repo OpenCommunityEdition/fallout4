@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkDataObjectUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkObjectResource;
+class __declspec(dllexport) hkPackfileData;
+class __declspec(dllexport) hkReferencedObject;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
@@ -10,8 +15,10 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
+#include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/packfile/hkpackfiledata.h"
+#include "havok/source/common/serialize/resource/hkobjectresource.h"
 
 template unsigned __int64 hkPointerMap<void *, char const *, hkContainerHeapAllocator>::StoreCast<void *>(void *);
 template unsigned __int64 hkPointerMap<void *, char const *, hkContainerHeapAllocator>::StoreCast<char const *>(char const *);
@@ -23,26 +30,25 @@ template void hkArrayUtil::destruct<hkDataObjectToNative::PointerInfo>(hkDataObj
 template void hkArrayUtil::destruct<hkDataObject_Handle>(hkDataObject_Handle *, int, hkTrait::TraitBool<0>);
 template hkPackfileData::Chunk const * hkAddByteOffsetConst<hkPackfileData::Chunk>(hkPackfileData::Chunk const *, __int64);
 template hkDataObject_Handle const * hkAddByteOffsetConst<hkDataObject_Handle>(hkDataObject_Handle const *, __int64);
-template hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>();
-template hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>();
-template hkArray<hkDataObject_Handle, hkContainerHeapAllocator>::hkArray<hkDataObject_Handle, hkContainerHeapAllocator>();
-template hkArrayBase<hkDataObjectToNative::Alloc>::hkArrayBase<hkDataObjectToNative::Alloc>();
-template hkArrayBase<hkDataObjectToNative::PointerInfo>::hkArrayBase<hkDataObjectToNative::PointerInfo>();
-template hkArrayBase<hkDataObject_Handle>::hkArrayBase<hkDataObject_Handle>();
+template hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::hkArray();
+template hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::hkArray();
+template hkArray<hkDataObject_Handle, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkDataObjectToNative::Alloc>::hkArrayBase();
+template hkArrayBase<hkDataObjectToNative::PointerInfo>::hkArrayBase();
+template hkArrayBase<hkDataObject_Handle>::hkArrayBase();
 template hkRefPtr<hkClassNameRegistry const>::hkRefPtr(hkClassNameRegistry const *);
-template hkRefPtr<hkPackfileData>::hkRefPtr<hkPackfileData>();
-template hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::~hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>();
-template hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::~hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>();
-template hkArray<hkDataObject_Handle, hkContainerHeapAllocator>::~hkArray<hkDataObject_Handle, hkContainerHeapAllocator>();
-template hkArrayBase<hkDataObjectToNative::Alloc>::~hkArrayBase<hkDataObjectToNative::Alloc>();
-template hkArrayBase<hkDataObjectToNative::PointerInfo>::~hkArrayBase<hkDataObjectToNative::PointerInfo>();
-template hkArrayBase<hkDataObject_Handle>::~hkArrayBase<hkDataObject_Handle>();
-template hkRefPtr<hkPackfileData>::~hkRefPtr<hkPackfileData>();
+template hkRefPtr<hkPackfileData>::hkRefPtr();
+template hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::~hkArray();
+template hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::~hkArray();
+template hkArray<hkDataObject_Handle, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkDataObjectToNative::Alloc>::~hkArrayBase();
+template hkArrayBase<hkDataObjectToNative::PointerInfo>::~hkArrayBase();
+template hkArrayBase<hkDataObject_Handle>::~hkArrayBase();
+template hkRefPtr<hkPackfileData>::~hkRefPtr();
 template void hkRefPtr<hkPackfileData>::operator=(hkPackfileData *);
 template hkDataObjectToNative::Alloc & hkArrayBase<hkDataObjectToNative::Alloc>::operator[](int);
 template hkDataObjectToNative::Alloc const & hkArrayBase<hkDataObjectToNative::Alloc>::operator[](int) const;
 template hkDataObjectToNative::PointerInfo const & hkArrayBase<hkDataObjectToNative::PointerInfo>::operator[](int) const;
-template hkPackfileData * hkRefPtr<hkPackfileData>::operator->() const;
 template unsigned __int64 hkPointerMapCast<void *, unsigned __int64>::StoreCast(void *);
 template void hkArrayBase<hkDataObjectToNative::Alloc>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkDataObjectToNative::PointerInfo>::_clearAndDeallocate(hkMemoryAllocator &);

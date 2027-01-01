@@ -1776,66 +1776,6 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
 }
 }   // namespace f4m_1401cd900
 
-// @f4 0x1401cdaa0
-// NiExtraDataContainer::NiExtraDataContainer   niextradata.h:111
-namespace f4m_1401cdab0 {
-void BSTArrayHeapAllocator_ctor(void* self) throw();
-void BSTArrayBase_ctor(void* self) throw();
-
-// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-// BSSpinLock constructed out of line (BSReadWriteLock_ctor).
-struct BSSpinLock_FUN_141b10910 : BSSpinLock
-{
-    BSSpinLock_FUN_141b10910() throw();
-};
-
-
-class ArrayOwner_1401cdab0
-{
-public:
-    ArrayOwner_1401cdab0* NiExtraDataContainer_ctor(uint32_t count);
-
-    BSTArrayHeapAllocator allocator;      // 0x00
-    BSTArrayBase base;                    // 0x10
-    char pad14[4];
-    BSSpinLock_FUN_141b10910 lock;        // 0x18
-};
-
-ArrayOwner_1401cdab0* ArrayOwner_1401cdab0::NiExtraDataContainer_ctor(uint32_t count)
-{
-    BSTArrayHeapAllocator_ctor(&allocator);
-    BSTArrayBase_ctor(&base);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
-    lock.BSSpinLock_FUN_141b10910::BSSpinLock_FUN_141b10910();
-    return this;
-}
-}   // namespace f4m_1401cdab0
-
-// @f4 0x1401cdc00
-// NiExtraDataContainer::~NiExtraDataContainer   niextradata.h:114
-namespace f4m_1401cdc10 {
-extern "C" void BSReadWriteLock_LockForWrite(void* self);
-extern "C" void BSReadWriteLock_UnlockWrite(void* self);
-extern "C" void BSTArray_dtor(void* self);
-
-struct Cls_1401cdc10 {
-    uint8_t unk00[0x18];
-    uint8_t lock[0x10];
-};
-
-extern "C" void NiExtraDataContainer_dtor(Cls_1401cdc10* self)
-{
-    uint8_t* lock = self->unk00 + 0x18;
-    BSReadWriteLock_LockForWrite(lock);
-    if (lock != nullptr) {
-        BSReadWriteLock_UnlockWrite(lock);
-    }
-    BSTArray_dtor(self);
-}
-}   // namespace f4m_1401cdc10
-
 // @f4 0x1401ce1a0
 // NiPSysMeshEmitter::RemoveAllGeometryEmitters   nipsysmeshemitter.inl:26
 namespace f4m_1401ce1b0 {

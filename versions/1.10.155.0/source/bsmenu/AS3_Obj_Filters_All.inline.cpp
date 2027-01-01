@@ -22,6 +22,12 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_filters.h"
 
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter> const &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> const &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> const &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter> const &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DropShadowFilter> const &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter> const &);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter>);
@@ -93,13 +99,6 @@ template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::GlowFil
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::SPtr(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> const &);
 template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
 template Scaleform::Ptr<Scaleform::Render::Filter> const & Scaleform::Ptr<Scaleform::Render::Filter>::operator=(Scaleform::Render::Filter &);
-template Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_filters::DropShadowFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DropShadowFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_geom::Point * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Point>::operator->() const;
 template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter, 1, Scaleform::GFx::AS3::Value const, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter, 3, Scaleform::GFx::AS3::Value const, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter, 5, Scaleform::GFx::AS3::Value const, double>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
@@ -155,5 +154,5 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::B
 
 #ifdef BETAVERSION
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>::UnboxArgV1(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs1<Scaleform::GFx::AS3::Instances::fl_geom::Point *> const &);
-template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>::~UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>();
+template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Point *>::~UnboxArgV1();
 #endif

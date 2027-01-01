@@ -1352,54 +1352,6 @@ void BGSInventoryList::RemoveQuestAlias(
 }
 }   // namespace f4m_1401ad4a0
 
-// @f4 0x1401ad940
-// <lambda_43104165bf068dec8f504e4640bfb8cc>::operator()   bgsbasealias.h:166
-namespace f4m_1401ad950 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_43104165_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1401ad950
-
-// @f4 0x1401ad970
-// <lambda_43104165bf068dec8f504e4640bfb8cc>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1401ad980 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_43104165(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1401ad980
-
 // @f4 0x1401ad9b0
 // <lambda_3e19872cdd7ba1f74cc79c25dd728fb9>::operator()   bgsinventorylist.cpp:48
 namespace f4m_1401ad9c0 {
@@ -4541,71 +4493,6 @@ bool RefMatchFunctor::IsMatch(MatchArgument* argument)
     return *found == this->id;
 }
 }   // namespace f4m_1401b0930
-
-// @f4 0x1401b0eb0
-// BGSRefAlias::QDisplayName   bgsrefalias.h:270
-namespace f4m_1401b0ec0 {
-// Anonymous-namespace hash map lookup: opens with a bucket scan.
-// src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
-
-struct HashEntry_1401b0ec0
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry_1401b0ec0* next;
-};
-
-struct HashMap_1401b0ec0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeOffset;
-    HashEntry_1401b0ec0* eolPtr;
-    unsigned long long unk20;
-    HashEntry_1401b0ec0* entries;
-
-    HashEntry_1401b0ec0* Find(unsigned long long key)
-    {
-        if (!entries)
-            return 0;
-        HashEntry_1401b0ec0* entry = &entries[(unsigned int)(key >> 3) & (capacity - 1)];
-        if (!entry || !entry->next)
-            return 0;
-        HashEntry_1401b0ec0* result = 0;
-        do
-        {
-            if (entry->key == key)
-            {
-                result = entry;
-                break;
-            }
-            entry = entry->next;
-        } while (entry && entry != eolPtr);
-        return result;
-    }
-
-    bool GetAt(unsigned long long key, unsigned long long& value)
-    {
-        HashEntry_1401b0ec0* entry = Find(key);
-        if (!entry)
-            return false;
-        value = entry->value;
-        return true;
-    }
-};
-
-extern HashMap_1401b0ec0 BGSRefAlias_AllDisplayNamesMap;
-
-unsigned long long BGSRefAlias_QDisplayName(unsigned long long key)
-{
-    unsigned long long value = 0;
-    BGSRefAlias_AllDisplayNamesMap.GetAt(key, value);
-    return value;
-}
-}   // namespace f4m_1401b0ec0
 
 // @f4 0x1401b0f10
 // ProcessWeaponStrikeMagicFunctor::QFoundEnchantment   bgsinventorylist.cpp:711

@@ -4,8 +4,8 @@
 #include "shared/tesforms/gameplay/genericstack.h"
 #include "shared/tesforms/gameplay/tesscriptshared.h"
 
-template Stack<ExpressionOperand, 32>::Stack<ExpressionOperand, 32>();
-template Stack<EXPRESSION_OPERATORS, 64>::Stack<EXPRESSION_OPERATORS, 64>();
+template Stack<ExpressionOperand, 32>::Stack();
+template Stack<EXPRESSION_OPERATORS, 64>::Stack();
 template int Stack<ExpressionOperand, 32>::empty();
 template int Stack<EXPRESSION_OPERATORS, 64>::empty();
 template ExpressionOperand Stack<ExpressionOperand, 32>::pop();

@@ -5,7 +5,7 @@ class __declspec(dllexport) hkbBoneIndexArray;
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkbBoneIndexArray>::hkRefPtr<hkbBoneIndexArray>();
+template hkRefPtr<hkbBoneIndexArray>::hkRefPtr();
 template void hkRefPtr<hkbBoneIndexArray>::operator=(hkRefPtr<hkbBoneIndexArray> const &);
 template void hkRefPtr<hkbBoneIndexArray>::setAndDontIncrementRefCount(hkbBoneIndexArray *);
 template hkbBoneIndexArray * hkRefPtr<hkbBoneIndexArray>::val() const;

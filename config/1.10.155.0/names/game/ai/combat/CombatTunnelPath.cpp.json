@@ -137,7 +137,6 @@
 "?CombatObjectBase_GenerateClassType@f4m_1409ba210@@YAIPEBX@Z": "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z",
 "?CombatObjectBase_GenerateClassType@f4m_1409bb2b0@@YAIPEBD@Z": "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z",
 "?CombatObjectBase_GenerateClassType@f4m_1409bbb30@@YAIPEBX@Z": "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z",
-"?CombatPathStartedEvent_QPath@f4m_1409bbc30@@YAPEAXPEAUMemberOwner8@1@@Z": "?QPath@CombatPathStartedEvent@@QEBAAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
 "?CombatPathingRequest_SetFlag@FlaggedObject144@f4m_1409bbc70@@QEAAXI_N@Z": "?SetFlag@CombatPathingRequest@@QEAAXH_N@Z",
 "?CombatPathingRequest_SetSearchType@f4m_1409bbca0@@YAXPEAURecord_1409bbca0@1@I@Z": "?SetSearchType@CombatPathingRequest@@QEAAXW4SEARCH_TYPE@1@@Z",
 "?CombatPtr_GetObjectA@f4m_1409bae80@@YAPEAXPEAX0@Z": "?GetObjectA@CombatPtr@@IEBAPEAXXZ",

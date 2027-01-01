@@ -667,61 +667,6 @@ int compareAllocations_2(const Entry_141a7d020* left, const Entry_141a7d020* rig
 }
 }   // namespace f4m_141a7d020
 
-// @f4 0x141a7d140
-// hkAlgorithm::quickSortRecursive<hkMemorySnapshot::Allocation,unsigned int (__cdecl*)(hkMemorySnapshot::Allocation const &,hkMemorySnapshot::Allocation const &)>   hksort.inl:92
-namespace f4m_141a7d150 {
-// src: PDB 1.10.155
-
-struct Alloc_141a7d150 { uint64_t a; uint64_t b; uint64_t c; };
-
-template <class T>
-static __forceinline void hkSwapB(T& a, T& b) {
-    __declspec(align(16)) T t = b;
-    b = a;
-    a = t;
-}
-
-void quickSortRecursive_141a7d150(
-    Alloc_141a7d150* pArr,
-    int d,
-    int h,
-    uint32_t (*cmpLess)(const Alloc_141a7d150&, const Alloc_141a7d150&))
-{
-    int i, j;
-    __declspec(align(16)) Alloc_141a7d150 str;
-
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
-
-        if (i >= j) {
-            if (i != j) {
-                Alloc_141a7d150& a = pArr[i];
-                Alloc_141a7d150& b = pArr[j];
-                __declspec(align(16)) Alloc_141a7d150 t = a;
-                a = b;
-                b = t;
-            }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-
-    if (d < i) {
-        quickSortRecursive_141a7d150(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
-        d = j;
-        goto begin;
-    }
-}
-}   // namespace f4m_141a7d150
-
 // @f4 0x141a7d3f0
 // hkMemorySnapshot::Provider::operator delete   hkmemorysnapshot.h:120
 namespace f4m_141a7d400 {

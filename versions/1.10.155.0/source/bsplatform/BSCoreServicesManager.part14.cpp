@@ -513,36 +513,6 @@ void* std_Func_impl_scalar_deleting_destructor_2(void** self, uint32_t flags) {
 }
 }   // namespace f4m_1425dd110
 
-// @f4 0x1425dd530
-// bnet::Status::ExtServerStatusResult::GetStatuses   extserverstatusresult.h:55
-namespace f4m_1425dd540 {
-struct Object
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint8_t unknown010[8];
-    uint64_t unknown018;
-    uint8_t unknown020;
-};
-
-struct Result
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-};
-
-Result* Status_ExtServerStatusResult_GetStatuses(Object* object, Result* result)
-{
-    uint64_t first = object->unknown000;
-    uint64_t third = object->unknown018;
-    Result value = { first, third };
-    if (first == object->unknown008)
-        value.unknown000 = (uint64_t)&object->unknown020;
-    *result = value;
-    return result;
-}
-}   // namespace f4m_1425dd540
-
 // @f4 0x1425dd770
 // std::_Func_impl<std::_Callable_obj<<lambda_b868380e375d6a4b1a942c4a999c5d04>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::   functional:239
 namespace f4m_1425dd780 {

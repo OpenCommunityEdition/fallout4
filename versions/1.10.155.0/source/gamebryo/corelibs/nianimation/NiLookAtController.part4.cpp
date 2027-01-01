@@ -766,39 +766,6 @@ void* NiLookAtController_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141c3de50
 
-// @f4 0x141c3dec0
-// NiLookAtController::SetAxis   nilookatcontroller.inl:36
-namespace f4m_141c3ded0 {
-// NiLookAtController::SetAxis  // src: PDB 1.10.155
-struct NiLookAtController
-{
-    char reserved[0x48];
-    unsigned short flags;
-};
-
-void NiLookAtController_SetAxis(NiLookAtController *controller, unsigned short axis)
-{
-    controller->flags &= 0xfff9u;
-    controller->flags |= (unsigned short)(axis * 2u);
-}
-}   // namespace f4m_141c3ded0
-
-// @f4 0x141c3df40
-// NiLookAtController::SetField   nilookatcontroller.h:40
-namespace f4m_141c3df50 {
-struct Object_141c3df50 {
-    char unk00[0x48];
-    unsigned short flags;  // 48
-};
-
-// src: reasoned; replaces the masked bits of the +0x48 flags with value << shift, returning the object. Name unknown.
-Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned short value, unsigned short mask, unsigned char shift)
-{
-    object->flags = (value << shift) | (object->flags & ~mask);
-    return object;
-}
-}   // namespace f4m_141c3df50
-
 // @f4 0x141c3df90
 // NiLookAtController::TargetIsRequiredType   nilookatcontroller.inl:56
 namespace f4m_141c3dfa0 {

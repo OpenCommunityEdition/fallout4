@@ -3,6 +3,7 @@
 class __declspec(dllexport) BGSExplosion;
 
 #include "bssystem/bsbasicstreamer.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
@@ -11,11 +12,12 @@ class __declspec(dllexport) BGSExplosion;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><SOUND_LEVEL>(SOUND_LEVEL &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><STAGGER_MAGNITUDE>(STAGGER_MAGNITUDE &) const;
+template bool TESFile::GetChunkDataStructStream<BGSExplosionData>(BGSExplosionData &);
 template bool TESForm::InitItemT<TESBoundObject>(TESBoundObject *&, unsigned int &);
 template ConcreteFormFactory<BGSExplosion, 90>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory<BGSExplosion, 90>();
-template ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>::~ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>();
+template ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSExplosion, 90>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSExplosion, 90>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSExplosion, 90>::GetFormName() const;

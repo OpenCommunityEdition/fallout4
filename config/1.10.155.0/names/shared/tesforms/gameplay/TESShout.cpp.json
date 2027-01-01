@@ -82,7 +82,6 @@
 "?TESShout_Preload@f4m_140558c00@@YAX_K@Z": "?Preload@TESShout@@QEAAXXZ",
 "?TESShout_SetEquipSlot@TESShout@f4m_140558bf0@@UEAAXXZ": "?SetEquipSlot@TESShout@@UEAAXPEAVBGSEquipSlot@@@Z",
 "?TESShout_Unload@f4m_140558c40@@YAX_K@Z": "?Unload@TESShout@@QEAAXXZ",
-"?TESShout_Variation_IsValid@PointerPair@f4m_1405597c0@@QEBA_NXZ": "?IsValid@Variation@TESShout@@QEBA_NXZ",
 "?TESShout_dtor@f4m_140558540@@YAXPEAUObject@1@@Z": "??1TESShout@@UEAA@XZ",
 "?TESShout_scalar_deleting_destructor@f4m_140559640@@YAPEAXPEAUTESShout@1@I@Z": "??_ETESShout@@UEAAPEAXI@Z",
 "?Template_Items_Load@BGSObjectTemplate@f4m_1405585b0@@QEAAXPEAVTESFile@2@@Z": "?Load@Items@Template@BGSMod@@QEAAXPEAVTESFile@@@Z",

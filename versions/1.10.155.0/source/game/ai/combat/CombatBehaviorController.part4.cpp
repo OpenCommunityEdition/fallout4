@@ -2447,18 +2447,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_1410c1e70
 
-// @f4 0x1410c2cd0
-// CombatBehaviorController::QUpdating   combatbehaviorcontroller.h:68
-namespace f4m_1410c2ce0 {
-extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
-
-bool CombatBehaviorController_QUpdating()
-{
-    const uint64_t value261 = CombatBehaviorController_pCurrentThread;
-    return value261 != static_cast<uint64_t>(0);
-}
-}   // namespace f4m_1410c2ce0
-
 // @f4 0x142abb9a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142abb9b0 {

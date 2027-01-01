@@ -15,18 +15,6 @@ void Scaleform_Alg_LowerBound(int64_t argument1,uint64_t argument2,uint64_t argu
 }
 }   // namespace f4m_142204cc0
 
-// @f4 0x142204cd0
-// Scaleform::Alg::LowerBound<Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DisplayEntry,2,Scaleform::ArrayDefaultPolicy>,int,int (__cdecl*)(Scaleform::GFx::DisplayList::DisplayEntry const &,int)>   sf_alg.h:564
-namespace f4m_142204ce0 {
-extern void Scaleform_Alg_LowerBoundSliced_2(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void Scaleform_Alg_LowerBound_2(int64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  Scaleform_Alg_LowerBoundSliced_2((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
-  return;
-}
-}   // namespace f4m_142204ce0
-
 // @f4 0x142204cf0
 // Scaleform::Alg::LowerBoundSliced<Scaleform::GFx::DisplayList::DepthToIndexContainer,int,int (__cdecl*)(Scaleform::GFx::DisplayList::DepthToIndexMapElem const &,int)>   sf_alg.h:515
 namespace f4m_142204d00 {
@@ -62,76 +50,6 @@ int64_t Scaleform_Alg_LowerBoundSliced(Container_142204d00* container, int64_t l
     return low;
 }
 }   // namespace f4m_142204d00
-
-// @f4 0x142204d90
-// Scaleform::Alg::LowerBoundSliced<Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DisplayEntry,2,Scaleform::ArrayDefaultPolicy>,int,int (__cdecl*)(Scaleform::GFx::DisplayList::DisplayEntry const &,int)   sf_alg.h:515
-namespace f4m_142204da0 {
-namespace Scaleform {
-
-typedef unsigned __int64 UPInt;
-typedef __int64 SPInt;
-
-template <class T, int Stat>
-struct AllocatorLH {};
-
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayData {
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-
-template <class Data>
-class ArrayBase : public Data
-{
-public:
-};
-
-template <class T, int Stat, class SizePolicy>
-class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, Stat>, SizePolicy> >
-{
-public:
-    const T& operator[](UPInt index) const { return this->Data[index]; }
-};
-
-namespace GFx {
-class DisplayList { public: class DisplayEntry { public: char pad[16]; }; };
-}
-
-namespace Alg {
-
-// src: PC_PDB_2019 0x142204da0
-template <class Array, class Value, class Less>
-UPInt LowerBoundSliced(const Array& arr, UPInt start, UPInt end, const Value& val, Less less)
-{
-    SPInt len = end - start;
-    SPInt half;
-    SPInt middle;
-    while (len > 0)
-    {
-        half = len >> 1;
-        middle = start + half;
-        if (less(arr[middle], val))
-        {
-            start = middle + 1;
-            len = len - half - 1;
-        }
-        else
-        {
-            len = half;
-        }
-    }
-    return start;
-}
-
-template UPInt LowerBoundSliced<ArrayLH<GFx::DisplayList::DisplayEntry, 2, ArrayDefaultPolicy>, int, int (*)(const GFx::DisplayList::DisplayEntry&, int)>(const ArrayLH<GFx::DisplayList::DisplayEntry, 2, ArrayDefaultPolicy>&, UPInt, UPInt, const int&, int (*)(const GFx::DisplayList::DisplayEntry&, int));
-
-} }
-}   // namespace f4m_142204da0
 
 // @f4 0x142204e40
 // Scaleform::Alg::Swap<Scaleform::GFx::DisplayList::DisplayEntry>   sf_alg.h:31
@@ -246,42 +164,6 @@ Object* GFx_DisplayList_ctor(Object* apArg1)
 }
 }   // namespace f4m_142205070
 
-// @f4 0x142205080
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::DisplayList::DepthToIndexMapElem,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem,2>,Scaleform::ArrayDefaultPolicy> >::
-namespace f4m_142205090 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ArrayBase_dtor(Object* apArg1)
-{
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-}
-}   // namespace f4m_142205090
-
 // @f4 0x1422050a0
 // Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::DisplayList::DisplayEntry,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry,2>,Scaleform::ArrayDefaultPolicy> >::~ArrayBase<Sca
 namespace f4m_1422050b0 {
@@ -294,42 +176,6 @@ void Scaleform_ArrayBase_dtor_2(void)
 }
 }   // namespace f4m_1422050b0
 
-// @f4 0x1422050b0
-// Scaleform::ArrayData<Scaleform::GFx::DisplayList::DepthToIndexMapElem,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem,2>,Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::G
-namespace f4m_1422050c0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ArrayData_dtor(Object* apArg1)
-{
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-}
-}   // namespace f4m_1422050c0
-
 // @f4 0x1422050d0
 // Scaleform::ArrayData<Scaleform::GFx::DisplayList::DisplayEntry,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry,2>,Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::GFx::DisplayLis
 namespace f4m_1422050e0 {
@@ -341,42 +187,6 @@ void Scaleform_ArrayData_dtor_2(void)
     return;
 }
 }   // namespace f4m_1422050e0
-
-// @f4 0x1422050e0
-// Scaleform::ArrayDataBase<Scaleform::GFx::DisplayList::DepthToIndexMapElem,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem,2>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scal   sf_array.h:94
-namespace f4m_1422050f0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ArrayDataBase_dtor_2(Object* apArg1)
-{
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
-}
-}   // namespace f4m_1422050f0
 
 // @f4 0x142205100
 // Scaleform::ArrayDataBase<Scaleform::GFx::DisplayList::DisplayEntry,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry,2>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::Di   sf_array.h:94
@@ -991,92 +801,6 @@ void DisplayList::Clear(Object_1422054c0* owner)
 }
 }
 }   // namespace f4m_1422054c0
-
-// @f4 0x1422055a0
-// Scaleform::GFx::ASConstString::Compare_CaseInsensitive_Resolved   gfx_asstring.h:338
-namespace f4m_1422055b0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-struct Object3
-{
-    Object4* __restrict m0; // +0x0
-    bool GFx_ASConstString_Compare_CaseInsensitive_Resolved(Object* apArg2);
-};
-
-struct Object4
-{
-    bool pad0[0x10];
-    void* m10; // +0x10
-};
-
-void GFx_ASStringNode_ResolveLowercase_Impl(void*, Object*);
-
-bool Object3::GFx_ASConstString_Compare_CaseInsensitive_Resolved(Object* apArg2)
-{
-    if (apArg2->m0->m10 == 0)
-    {
-        GFx_ASStringNode_ResolveLowercase_Impl((apArg2->m0), apArg2);
-    }
-    return (this->m0->m10 == apArg2->m0->m10);
-}
-}   // namespace f4m_1422055b0
-
-// @f4 0x1422055e0
-// Scaleform::GFx::ASString::Compare_CaseInsensitive_Resolved   gfx_asstring.h:564
-namespace f4m_1422055f0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-struct Object3
-{
-    Object4* __restrict m0; // +0x0
-    bool GFx_ASString_Compare_CaseInsensitive_Resolved(Object* apArg2);
-};
-
-struct Object4
-{
-    bool pad0[0x10];
-    void* m10; // +0x10
-};
-
-void GFx_ASStringNode_ResolveLowercase_Impl(void*, Object*);
-
-bool Object3::GFx_ASString_Compare_CaseInsensitive_Resolved(Object* apArg2)
-{
-    if (apArg2->m0->m10 == 0)
-    {
-        GFx_ASStringNode_ResolveLowercase_Impl((apArg2->m0), apArg2);
-    }
-    return (this->m0->m10 == apArg2->m0->m10);
-}
-}   // namespace f4m_1422055f0
 
 // @f4 0x142205750
 // Scaleform::ConstructorMov<Scaleform::GFx::DisplayList::DisplayEntry>::DestructArray   sf_allocator.h:365
@@ -3980,126 +3704,6 @@ void ArrayDataBase<Scaleform::GFx::DisplayList::DepthToIndexMapElem, AllocatorLH
 }
 }
 }   // namespace f4m_1422077d0
-
-// @f4 0x142207860
-// Scaleform::ArrayDataBase<Scaleform::GFx::DisplayList::DisplayEntry,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry,2>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_142207870 {
-namespace Scaleform {
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo
-{
-    AllocInfo(unsigned statId) : StatId(statId) {}
-    unsigned StatId;
-};
-
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
-
-}
-
-// Scaleform::Memory::pGlobalHeap (no symbol in the shared map)
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, UPInt newCapacity);
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-}
-
-namespace Scaleform {
-template <class T, int SID>
-struct AllocatorLH
-{
-    static void* Alloc(const void* pheapAddr, UPInt size)
-    {
-        AllocInfo info(SID);
-        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &info);
-    }
-    static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-}
-
-namespace Scaleform {
-namespace GFx {
-class DisplayObjectBase;
-
-class DisplayList
-{
-public:
-    class DisplayEntry
-    {
-    public:
-        Scaleform::GFx::DisplayObjectBase* pCharacter;
-        unsigned int TreeIndex;
-        unsigned int MaskTreeIndex;
-    };
-};
-}
-}
-
-namespace Scaleform {
-// src: PC_PDB_2019 0x142207870
-template <>
-void ArrayDataBase<Scaleform::GFx::DisplayList::DisplayEntry, AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity)
-{
-    typedef AllocatorLH<Scaleform::GFx::DisplayList::DisplayEntry, 2> Allocator;
-    if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-        return;
-    if (newCapacity == 0) {
-        if (Data) {
-            Allocator::Free(Data);
-            Data = 0;
-        }
-        Policy.SetCapacity(0);
-    } else {
-        UPInt gran = Policy.GetGranularity();
-        newCapacity = (newCapacity + gran - 1) / gran * gran;
-        if (Data) {
-            Data = (Scaleform::GFx::DisplayList::DisplayEntry*)Allocator::Realloc(Data, sizeof(Scaleform::GFx::DisplayList::DisplayEntry) * newCapacity);
-        } else {
-            Data = (Scaleform::GFx::DisplayList::DisplayEntry*)Allocator::Alloc(pheapAddr, sizeof(Scaleform::GFx::DisplayList::DisplayEntry) * newCapacity);
-        }
-        Policy.SetCapacity(newCapacity);
-    }
-}
-}
-}   // namespace f4m_142207870
 
 // @f4 0x142207910
 // Scaleform::ArrayData<Scaleform::GFx::DisplayList::DepthToIndexMapElem,Scaleform::AllocatorLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234

@@ -1,10 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESQuestStage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) QUEST_STAGE_DATA;
+class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) TESQuestStageItem;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bssystem/bsstorage.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesqueststage.h"
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
@@ -12,16 +16,18 @@ class __declspec(dllexport) TESQuestStageItem;
 
 template void BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::ConstructItems<TESQuestStageItem *const &>(unsigned int, unsigned int, TESQuestStageItem *const &);
 template unsigned int Find<TESQuestStageItem *, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> const &, TESQuestStageItem *const &, unsigned int, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *> const &);
+template bool TESFile::GetChunkDataStruct<QUEST_STAGE_DATA>(QUEST_STAGE_DATA &);
+template BSStorageDefs::ErrorCode BSStorage::Read<unsigned char>(unsigned char &) const;
 template bool RemoveFirstEqual<TESQuestStageItem *, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> &, TESQuestStageItem *const &, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *> const &);
 template bool RemoveFirstEqual<TESQuestStageItem *, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> &, TESQuestStageItem *const &);
-template BSContainer::ArrayElementDeleter<TESQuestStageItem>::ArrayElementDeleter<TESQuestStageItem>();
-template BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>();
+template BSStorageDefs::ErrorCode BSStorage::Write<unsigned char>(unsigned char);
+template void BSStorageDefs::StreamBuffer::Write<unsigned char>(unsigned char);
+template BSContainer::ArrayElementDeleter<TESQuestStageItem>::ArrayElementDeleter();
+template BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayIterator<TESQuestStageItem *>::BSTArrayIterator(TESQuestStageItem **);
-template BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::~BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>();
-template BSTArrayIterator<TESQuestStageItem *>::~BSTArrayIterator<TESQuestStageItem *>();
+template BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayIterator<TESQuestStageItem *>::~BSTArrayIterator();
 template TESQuestStageItem *const & BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template TESQuestStageItem *& BSTArrayIterator<TESQuestStageItem *>::operator*() const;
-template BSTArrayIterator<TESQuestStageItem *> & BSTArrayIterator<TESQuestStageItem *>::operator++();
 template bool ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>::operator()(TESQuestStageItem *const &, TESQuestStageItem *const &) const;
 template unsigned int BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::Add(TESQuestStageItem *const &);
 template unsigned int BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::AddUninitialized();

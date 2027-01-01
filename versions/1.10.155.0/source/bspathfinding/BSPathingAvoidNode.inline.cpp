@@ -6,8 +6,6 @@
 
 template bool BSPathingStreamRead::ReadEnum<BSPathingAvoidNode::AVOID_NODE_TYPE>(BSPathingAvoidNode::AVOID_NODE_TYPE &);
 template bool BSPathingStreamWrite::WriteEnum<BSPathingAvoidNode::AVOID_NODE_TYPE>(BSPathingAvoidNode::AVOID_NODE_TYPE);
-template BSPathingAvoidNode const & BSTArrayConstIterator<BSPathingAvoidNode>::operator*() const;
-template BSTArrayConstIterator<BSPathingAvoidNode> & BSTArrayConstIterator<BSPathingAvoidNode>::operator++();
 template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::QAllocSize() const;
 template BSTArrayConstIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::end() const;

@@ -14,7 +14,7 @@
 template void hkArrayUtil::construct<char const *>(char const **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<signed char>(signed char *, int, signed char const &, hkTrait::TraitBool<1>);
 template hkLocalArray<bool>::hkLocalArray(int);
-template hkLocalArray<bool>::~hkLocalArray<bool>();
+template hkLocalArray<bool>::~hkLocalArray();
 template void hkArrayBase<signed char>::_setSize(hkMemoryAllocator &, int, signed char const &);
 template void hkArray<signed char, hkContainerHeapAllocator>::setSize(int, signed char const &);
 template void hkArrayBase<unsigned short>::setSizeUnchecked(int);

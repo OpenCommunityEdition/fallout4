@@ -33,8 +33,6 @@
 "?ResetTimeExtrema@NiMultiTargetTransformController@f4m_141c1c920@@UEAAXXZ": "?ResetTimeExtrema@NiMultiTargetTransformController@@UEAAXXZ",
 "?ToRotation@NiQuaternion@f4m_141c1c5f0@@QEBAXAEAVNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
 "?Update@NiMultiTargetTransformController@f4m_141c1c5f0@@UEAAXAEAVNiUpdateData@2@@Z": "?Update@NiMultiTargetTransformController@@UEAAXAEAVNiUpdateData@@@Z",
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af09d0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af09f0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
 "DAT_142c5d278": "__real@bf000000",
 "DAT_142d055b0": "__real@3f758559",
 "DAT_142d055b4": "__real@3f800a31",

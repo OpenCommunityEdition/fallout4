@@ -11,9 +11,17 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/stdallocator.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/media/mediaimage.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugccontent.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/ugc/ugcreleasenote.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h"
 #include "sdk/sdkenums.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::Add<char const *>(char const *);
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructItems<char const *>(unsigned int, unsigned int, char const *);
@@ -27,10 +35,10 @@ template BSPlatform::BNetImage && std::move<BSPlatform::BNetImage &>(BSPlatform:
 template BSPlatform::BNetPlatform && std::move<BSPlatform::BNetPlatform &>(BSPlatform::BNetPlatform &);
 template unsigned __int64 bnet::_impl::size<bnet::_impl::FixedVector<bnet::VCCS::Price, 8, 1, bnet::_impl::StdAllocator<bnet::VCCS::Price>> const &>(bnet::_impl::FixedVector<bnet::VCCS::Price, 8, 1, bnet::_impl::StdAllocator<bnet::VCCS::Price>> const &);
 template bnet::ArrayView<bnet::VCCS::Price>::ArrayView(bnet::VCCS::Price const *, unsigned __int64);
-template BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>();
-template BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>();
-template BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>();
-template BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>();
+template BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::BSTArrayConstIterator(BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> const &);
 template BSTArrayConstIterator<BSPlatform::BNetPlatform>::BSTArrayConstIterator(BSTArrayConstIterator<BSPlatform::BNetPlatform> const &);
 template BSTArrayConstIterator<BSPlatform::BSUserContent::DLC>::BSTArrayConstIterator(BSTArrayConstIterator<BSPlatform::BSUserContent::DLC> const &);
@@ -38,23 +46,25 @@ template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::BSTA
 template BSTArrayIterator<BSPlatform::BNetPlatform>::BSTArrayIterator(BSPlatform::BNetPlatform *);
 template BSTArrayIterator<BSPlatform::BNetPlatform>::BSTArrayIterator(BSTArrayIterator<BSPlatform::BNetPlatform> const &);
 template BSTArrayIterator<BSPlatform::BSUserContent::DLC>::BSTArrayIterator(BSTArrayIterator<BSPlatform::BSUserContent::DLC> const &);
-template BSTArrayIterator<BSPlatform::BNetPlatform>::~BSTArrayIterator<BSPlatform::BNetPlatform>();
+template BSTArrayIterator<BSPlatform::BNetPlatform>::~BSTArrayIterator();
 template BSPlatform::BNetImage & BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BNetImage const & BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPlatform::BSUserContent::ReleaseNote & BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSUserContent::ReleaseNote const & BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSPlatform::BNetPlatform & BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSUserContent::DLC & BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSPlatform::BNetPlatform & BSTArrayIterator<BSPlatform::BNetPlatform>::operator*() const;
-template BSTArrayIterator<BSPlatform::BNetPlatform> & BSTArrayIterator<BSPlatform::BNetPlatform>::operator++();
 template unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatform::BNetImage &&);
 template unsigned int BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatform::BNetPlatform &&);
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template struct Emit<const bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > > > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetCategories>;
 template unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>);
 template unsigned int BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSPlatform::BNetPlatform>);
 template unsigned int BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSPlatform::BSUserContent::DLC>);
+template struct Emit<const bnet::_impl::FixedVector<bnet::MediaImage, 10, 1, bnet::_impl::StdAllocator<bnet::MediaImage> > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetMediaImages>;
+template struct Emit<const bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform> > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetPlatforms>;
+template struct Emit<bnet::ArrayView<bnet::VCCS::Price> (bnet::UgcContent::*)() const, &bnet::UgcContent::GetPrices>;
 template std::vector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>> const & bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char>>>>::GetRefDynamicBuffer() const;
 template std::vector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char>>, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char>>>> const & bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char>>, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char>>>>::GetRefDynamicBuffer() const;
 template std::vector<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char>>, bnet::_impl::StdAllocator<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char>>>> const & bnet::_impl::FixedVector<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char>>, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char>>>>::GetRefDynamicBuffer() const;
@@ -62,6 +72,9 @@ template std::vector<bnet::MediaImage, bnet::_impl::StdAllocator<bnet::MediaImag
 template std::vector<bnet::VCCS::Price, bnet::_impl::StdAllocator<bnet::VCCS::Price>> const & bnet::_impl::FixedVector<bnet::VCCS::Price, 8, 1, bnet::_impl::StdAllocator<bnet::VCCS::Price>>::GetRefDynamicBuffer() const;
 template std::vector<bnet::UgcReleaseNote, bnet::_impl::StdAllocator<bnet::UgcReleaseNote>> const & bnet::_impl::FixedVector<bnet::UgcReleaseNote, 10, 1, bnet::_impl::StdAllocator<bnet::UgcReleaseNote>>::GetRefDynamicBuffer() const;
 template std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform>> const & bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform>>::GetRefDynamicBuffer() const;
+template struct Emit<const bnet::_impl::FixedVector<bnet::UgcReleaseNote, 10, 1, bnet::_impl::StdAllocator<bnet::UgcReleaseNote> > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetReleaseNotes>;
+template struct Emit<const bnet::_impl::FixedVector<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> >, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > > > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetRequiredDlc>;
+template struct Emit<const bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> >, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> > > > & (bnet::UgcContent::*)() const, &bnet::UgcContent::GetRequiredMods>;
 template bool bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
 template bool bnet::_impl::_detail::FixedString<char, 256, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
 template bool bnet::_impl::_detail::FixedString<char, 300, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;

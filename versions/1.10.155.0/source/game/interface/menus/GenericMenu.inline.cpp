@@ -7,4 +7,14 @@ class __declspec(dllexport) ConsoleLog;
 #include "game/interface/menus/consolelog.h"
 #include "game/interface/menus/genericmenu.h"
 #include "scaleform/kernel/sf_string.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/gameplay/tesscript.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<void (Script::*)(TESQuest *), &Script::SetParentQuest>;

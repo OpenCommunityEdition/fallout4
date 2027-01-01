@@ -9,13 +9,13 @@ class __declspec(dllexport) NiPoint3;
 #include "game/ai/movement/movementhandleragentdirectcontrol.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
-template AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>();
+template BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::~AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>();
-template BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::~BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>();
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Destroy(MovementAgent const *) const;

@@ -1357,40 +1357,6 @@ uint64_t TESForm_DefaultFormIDResolver_op_call(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140322e70
 
-// @f4 0x140323000
-// BGSOpenCloseForm::`scalar deleting destructor'
-namespace f4m_140323010 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c790c8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSOpenCloseForm_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c790c8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140323010
-
 // @f4 0x140323050
 // TESObjectLIGH::`scalar deleting destructor'
 namespace f4m_140323060 {
@@ -1448,26 +1414,6 @@ unsigned char TESObjectREFR_GetNoWaterLighting(const Record_140323260* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace f4m_140323260
-
-// @f4 0x1403232d0
-// TESObjectLIGH::GetSpecular   teslight.h:300
-namespace f4m_1403232e0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x154];
-	unsigned int u154;
-};
-
-
-
-unsigned int TESObjectLIGH_GetSpecular(Object* apThis)
-{
-
-	return ~(apThis->u154 >> 0xf) & 1;
-}
-}   // namespace f4m_1403232e0
 
 // @f4 0x140323300
 // NiSinCosQ   nimath.h:106
@@ -1552,70 +1498,6 @@ void NiPointLight_SetAnimOffsets(Object* apThis, float afArg1, float afArg2, flo
 	apThis->f184 = afArg3;
 }
 }   // namespace f4m_1403233f0
-
-// @f4 0x140323440
-// TESObjectLIGH::SetDynamic   teslight.h:253
-namespace f4m_140323450 {
-// TESObjectLIGH_SetDynamic: sets or clears flag 0x1 of the flags at +0x154.
-// src: reasoned (name unknown)
-struct Object_140323450 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint32_t unk150;  // 150
-    uint32_t flags;  // 154
-
-    void TESObjectLIGH_SetDynamic(bool a_set);
-};
-
-void Object_140323450::TESObjectLIGH_SetDynamic(bool a_set)
-{
-    if (a_set) {
-        flags |= 0x1;
-    } else {
-        flags &= ~0x1u;
-    }
-}
-}   // namespace f4m_140323450
 
 // @f4 0x140323460
 // NiTexture::SetFlag   nitexture.h:118

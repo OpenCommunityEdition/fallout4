@@ -11,14 +11,13 @@ class __declspec(dllexport) hkbAttachmentSetup;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkEnum<hkbRigidBodySetup::Type, unsigned char>::hkEnum(hkbRigidBodySetup::Type);
-template hkEnum<hkbRigidBodySetup::Type, unsigned char>::hkEnum<hkbRigidBodySetup::Type, unsigned char>();
+template hkEnum<hkbRigidBodySetup::Type, unsigned char>::hkEnum();
 template hkRefPtr<hkbAttachmentSetup>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbAttachmentSetup>::hkRefPtr<hkbAttachmentSetup>();
-template hkRefPtr<hkbAttachmentSetup>::~hkRefPtr<hkbAttachmentSetup>();
+template hkRefPtr<hkbAttachmentSetup>::hkRefPtr();
+template hkRefPtr<hkbAttachmentSetup>::~hkRefPtr();
 template void hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator=(hkbRigidBodySetup::Type);
 template void hkRefPtr<hkbAttachmentSetup>::operator=(hkbAttachmentSetup *);
 template hkBool hkEnum<hkbAttachmentSetup::AttachmentType, signed char>::operator==(hkbAttachmentSetup::AttachmentType) const;
 template hkBool hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator!=(hkbRigidBodySetup::Type) const;
-template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::operator->() const;
 template void hkRefPtr<hkbAttachmentSetup>::setAndDontIncrementRefCount(hkbAttachmentSetup *);
 template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::val() const;

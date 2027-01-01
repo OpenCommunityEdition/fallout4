@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for JobListManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSystemUtility;
+class __declspec(dllexport) PipboyDataManager;
 
 #include <memory>
 #include <xmemory0>
@@ -18,6 +19,7 @@ class __declspec(dllexport) BSSystemUtility;
 #include "bssystemutilities/bssystemutility.h"
 #include "game/ai/attractionobjectlos.h"
 #include "game/ai/movement/movementavoidancemanager.h"
+#include "game/interface/pipboydatamanager.h"
 #include "game/misc/joblistmanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -28,30 +30,26 @@ template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Cons
 template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BSShaderData *const &)>(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BSShaderData *const &), bool);
 template JobListManager::ManagerJL * std::addressof<JobListManager::ManagerJL>(JobListManager::ManagerJL &);
 template JobListManager::ManagerJL *&& std::move<JobListManager::ManagerJL *&>(JobListManager::ManagerJL *&);
-template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>();
+template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<JobListManager::ManagerJL *>::BSTArrayConstIterator(JobListManager::ManagerJL *const *);
 template BSTArrayIterator<JobListManager::ManagerJL *>::BSTArrayIterator(JobListManager::ManagerJL **);
-template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>();
-template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>();
+template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::BSTSingletonSDMOpStaticBuffer();
 template std::_Unique_ptr_base<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>, 1>::_Unique_ptr_base(JobListManager::ManagerJL *);
-template std::default_delete<JobListManager::ManagerJL>::default_delete<JobListManager::ManagerJL>();
-template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>();
-template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::~BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<JobListManager::ManagerJL *>::~BSTArrayConstIterator<JobListManager::ManagerJL *>();
-template BSTArrayIterator<JobListManager::ManagerJL *>::~BSTArrayIterator<JobListManager::ManagerJL *>();
-template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>();
+template std::default_delete<JobListManager::ManagerJL>::default_delete();
+template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::unique_ptr();
+template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<JobListManager::ManagerJL *>::~BSTArrayConstIterator();
+template BSTArrayIterator<JobListManager::ManagerJL *>::~BSTArrayIterator();
+template BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::~BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>();
-template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::~BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>();
-template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::~Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>();
-template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::~unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>();
+template BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::~BSTSingletonSDMOpStaticBuffer();
+template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::~Entry();
+template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::~unique_ptr();
 template std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>> & std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator=(std::nullptr_t);
 template bool BSTArrayConstIterator<JobListManager::ManagerJL *>::operator!=(BSTArrayConstIterator<JobListManager::ManagerJL *> const &) const;
 template JobListManager::ManagerJL *& BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template JobListManager::ManagerJL * std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator->() const;
-template JobListManager::ManagerJL *& BSTArrayIterator<JobListManager::ManagerJL *>::operator*() const;
-template JobListManager::ManagerJL & std::unique_ptr<JobListManager::ManagerJL, std::default_delete<JobListManager::ManagerJL>>::operator*() const;
-template BSTArrayIterator<JobListManager::ManagerJL *> & BSTArrayIterator<JobListManager::ManagerJL *>::operator++();
 template void std::default_delete<JobListManager::ManagerJL>::operator()(JobListManager::ManagerJL *) const;
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *&&);
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *const &);

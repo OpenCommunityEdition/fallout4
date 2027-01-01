@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> bStaticAvoidanceTriggerMovementBlockedSC("bStaticAvoidanceTriggerMovementBlocked:Pathfinding", false);
 SettingT<INISettingCollection> fTotalTimeThresholdC("fTotalTimeThreshold:Pathfinding", 1.0f);
 SettingT<INISettingCollection> fTotalTimePaddingC("fTotalTimePadding:Pathfinding", 0.5f);
@@ -8,4 +9,5 @@ SettingT<INISettingCollection> fTotalDisplacementThresholdRadiusMultC("fTotalDis
 SettingT<INISettingCollection> fAcceptableErrorRatioC("fAcceptableErrorRatio:Pathfinding", 0.9f);
 SettingT<INISettingCollection> fDefaultAvoidNodeCostC("fDefaultAvoidNodeCost:Pathfinding", 32.0f);
 SettingT<INISettingCollection> fDefaultStaticAvoidNodeRadiusSC("fDefaultStaticAvoidNodeRadius:Pathfinding", 32.0f);
+
 }  // namespace

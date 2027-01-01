@@ -5027,70 +5027,6 @@ void ObjectStub::std_function_dtor()
 }
 }   // namespace f4m_14130f660
 
-// @f4 0x14130f730
-// GameScript::SingleSimpleArgument<unsigned int>::operator()   bgsgamescriptargumenthelpers.h:51
-namespace f4m_14130f740 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-void __fastcall BSTArray_SetSize(void* arr, uint32_t newSize);
-uint32_t __fastcall BSScript_TypeInfo_GetRawType(const void* var);
-void __fastcall BSScript_Variable_Cleanup(void* var);
-}
-
-struct MemCtx_14130f740 {
-    uint32_t saved;
-    MemCtx_14130f740(uint32_t ctx) : saved(etMemContextS) { etMemContextS = ctx; }
-    ~MemCtx_14130f740() { etMemContextS = saved; }
-};
-
-struct TypeInfo_14130f740 {
-    uint64_t raw;
-    TypeInfo_14130f740() {}
-    TypeInfo_14130f740(uint32_t ty) : raw(0) { *reinterpret_cast<uint32_t*>(&raw) = ty; }
-};
-
-struct Variable_14130f740 {
-    TypeInfo_14130f740 type;
-    uint64_t value;
-    Variable_14130f740() {}
-    Variable_14130f740(TypeInfo_14130f740 ty) : type(ty), value(0) {}
-    ~Variable_14130f740() { BSScript_Variable_Cleanup(this); }
-    void Swap(Variable_14130f740& other) {
-        TypeInfo_14130f740 ty = type;
-        type = other.type;
-        other.type = ty;
-        uint64_t v = value;
-        value = other.value;
-        other.value = v;
-    }
-};
-
-struct VarArray_14130f740 {
-    uint64_t pad;
-    Variable_14130f740* data;
-};
-
-struct Src_14130f740 {
-    uint32_t f0;
-};
-
-// Packs a single native integer field into a Papyrus variable array.
-// src: PC_PDB_2019 0x14130f740
-bool PackStruct_14130f740(const Src_14130f740& src, VarArray_14130f740& outArr) {
-    MemCtx_14130f740 ctx(0x12);
-    BSTArray_SetSize(&outArr, 1);
-    {
-        uint32_t v0 = src.f0;
-        Variable_14130f740 tmp(TypeInfo_14130f740(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v0;
-        }
-        tmp.Swap(outArr.data[0]);
-    }
-    return true;
-}
-}   // namespace f4m_14130f740
-
 // @f4 0x14130f850
 // BSTEventSink<TESPackageEvent>::`scalar deleting destructor'
 namespace f4m_14130f860 {
@@ -5708,33 +5644,6 @@ ScriptArgumentCallable* ScriptArgumentCallable::std_Func_impl_scalar_deleting_de
 }
 }   // namespace f4m_14130fe50
 
-// @f4 0x14130fe90
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st
-namespace f4m_14130fea0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142ca2068[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* std_Func_impl_scalar_deleting_destructor_13(void** self, uint32_t flags) {
-    *self = DAT_142ca2068;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14130fea0
-
 // @f4 0x14130fee0
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
 namespace f4m_14130fef0 {
@@ -5935,34 +5844,6 @@ void* GameScript_FragmentEventHandler_scalar_deleting_destructor(void* apArg1, i
     return apArg1;
 }
 }   // namespace f4m_1413100a0
-
-// @f4 0x1413100f0
-// BSScript::TypeTraits<unsigned int>::CreateVarFromValue   bsscripttypetraitsint.inl:211
-namespace f4m_141310100 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-int BSScript_TypeInfo_GetRawType(void*, int);
-
-void* BSScript_TypeTraits_CreateVarFromValue(Object* apArg1, int apArg2)
-{
-    void* tmp;
-    tmp = 0;
-    (*(int*)&tmp) = 3;
-    apArg1->m0 = tmp;
-    (&apArg1->m8)[0] = 0;
-    if (BSScript_TypeInfo_GetRawType(apArg1, apArg2) == 3)
-    {
-        apArg1->m8 = (void*)(unsigned __int64)(unsigned int)apArg2;
-    }
-    return apArg1;
-}
-}   // namespace f4m_141310100
 
 // @f4 0x141310140
 // BSScript::TypeTraits<BGSRefAlias const *>::CreateVarFromValue   bsscripttypetraitsobject.inl:433
@@ -6689,49 +6570,6 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eaa26a7c_Copy(const ScriptArrayCal
     return copy;
 }
 }   // namespace f4m_141310850
-
-// @f4 0x1413108c0
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st   functional:239
-namespace f4m_1413108d0 {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
-extern void* DAT_142d8f3d8[];
-inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate(apHeap, static_cast<unsigned int>(auiSize), 8); }
-void operator delete(void*, ScrapHeap*);
-inline void* operator new(unsigned __int64, void* p) { return p; }
-inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (DAT_1438cce00 != 2) MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00); return DAT_1438cc980.GetThreadScrapHeap(); }
-struct Allocator
-{
-	Allocator() {}
-	~Allocator() {}
-};
-struct Lambda
-{
-	int f0;
-	void* f8;
-	Lambda(const Lambda& o) : f0(o.f0), f8(o.f8) {}
-};
-struct FuncImpl
-{
-	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(DAT_142d8f3d8), kCallable(a) {}
-};
-
-void* std_Func_impl_Copy_2(FuncImpl* apThis, void* apWhere)
-{
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
-}
-}   // namespace f4m_1413108d0
 
 // @f4 0x141310940
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
@@ -7500,57 +7338,6 @@ void Lambdaeaa26a7cFuncImpl::_Delete_this(bool deallocate)
 }
 }   // namespace f4m_141310f30
 
-// @f4 0x141310f80
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st   functional:239
-namespace f4m_141310f90 {
-// src: RTTI. std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>, 0>,
-// BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>, virtual slot 4: _Delete_this
-// (VS2012 <functional>: destroy through the virtual destructor, then hand the block back to the thread scrap heap).
-
-extern int DAT_1438cce00;           // MemoryManager singleton init state
-extern char DAT_1438cc980;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
-void ScrapHeap_Deallocate(void* heap, void* block);
-
-struct BSTThreadScrapSTLAllocator
-{
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
-    template <class T> void destroy(T* object) { object->~T(); }
-    void deallocate(void* block, size_t)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&DAT_1438cc980), block);
-    }
-    int state;   // set by the default constructor; copies leave it unset
-};
-
-struct SingleSimpleArgumentFuncImpl
-{
-    virtual SingleSimpleArgumentFuncImpl* _Copy(void* where) = 0;
-    virtual SingleSimpleArgumentFuncImpl* _Move(void* where) = 0;
-    virtual bool _Do_call(void* array) = 0;
-    virtual const void* _Target_type() const = 0;
-    virtual void _Delete_this(bool deallocate);
-    virtual ~SingleSimpleArgumentFuncImpl() {}
-
-    unsigned int argument;   // the wrapped SingleSimpleArgument<unsigned int>
-    BSTThreadScrapSTLAllocator allocator;
-};
-
-void SingleSimpleArgumentFuncImpl::_Delete_this(bool deallocate)
-{
-    BSTThreadScrapSTLAllocator al = allocator;
-    al.destroy(this);
-    if (deallocate)
-        al.deallocate(this, 1);
-}
-}   // namespace f4m_141310f90
-
 // @f4 0x141310fe0
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_141310ff0 {
@@ -7922,25 +7709,6 @@ void std_Func_impl_Do_call_12(Object* apArg1)
 }
 }   // namespace f4m_1413111c0
 
-// @f4 0x1413111c0
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st   functional:239
-namespace f4m_1413111d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void GameScript_SingleSimpleArgument_op_call(void*);
-
-void std_Func_impl_Do_call_13(Object* apArg1)
-{
-    GameScript_SingleSimpleArgument_op_call(&apArg1->m8);
-}
-}   // namespace f4m_1413111d0
-
 // @f4 0x1413111d0
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_1413111e0 {
@@ -8214,24 +7982,6 @@ void* std_Callable_base_Get_24(void* value)
 }
 }   // namespace f4m_141311380
 
-// @f4 0x141311380
-// std::_Callable_base<GameScript::SingleSimpleArgument<unsigned int>,0>::_Get   xrefwrap:326
-namespace f4m_141311390 {
-void* std_Callable_base_Get_25(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141311390
-
-// @f4 0x141311390
-// std::_Callable_base<GameScript::SingleSimpleArgument<unsigned int>,0>::_Get   xrefwrap:321
-namespace f4m_1413113a0 {
-void* std_Callable_base_Get_26(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1413113a0
-
 // @f4 0x1413113a0
 // std::_Callable_base<GameScript::SingleActorArgument,0>::_Get   xrefwrap:326
 namespace f4m_1413113b0 {
@@ -8441,19 +8191,6 @@ void* std_Func_impl_Get_12(UnkObject* self) {
     return &self->unk08;
 }
 }   // namespace f4m_1413114c0
-
-// @f4 0x1413114c0
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st   functional:239
-namespace f4m_1413114d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* std_Func_impl_Get_13(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1413114d0
 
 // @f4 0x1413114d0
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
@@ -9428,19 +9165,6 @@ void* std_Func_impl_Target_type_12()
 }
 }   // namespace f4m_141311e40
 
-// @f4 0x141311e40
-// std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,st   functional:239
-namespace f4m_141311e50 {
-// src: reasoned name
-
-extern unsigned char DAT_14380c830[];
-
-void* std_Func_impl_Target_type_13()
-{
-    return DAT_14380c830;
-}
-}   // namespace f4m_141311e50
-
 // @f4 0x141311e50
 // std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_141311e60 {
@@ -10230,31 +9954,6 @@ void BSTThreadScrapSTLAllocator_deallocate_12(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_141312730
 
-// @f4 0x141312770
-// BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<unsigned int>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::   bstscrapstlallocator.h:114
-namespace f4m_141312780 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-class ScrapAllocator;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-void BSTThreadScrapSTLAllocator_deallocate_13(ScrapAllocator*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    ScrapHeap_Deallocate(heap, block);
-}
-}   // namespace f4m_141312780
-
 // @f4 0x1413127c0
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<GameScript::SingleActorArgument,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,   bstscrapstlallocator.h:114
 namespace f4m_1413127d0 {
@@ -10398,31 +10097,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142ad2e50
-
-// @f4 0x142ad2e50
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142ad2e60 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142ad2e60
-
-// @f4 0x142ad2e70
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142ad2e80 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142ad2e80
 
 // @f4 0x142ad2e90
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -10655,89 +10329,6 @@ void Movement_Constants_init_fSmallAngleSpeedS()
 }
 }   // namespace f4m_142ad30f0
 
-// @f4 0x142ad3100
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad3110 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad3110
-
-// @f4 0x142ad3130
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad3140 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad3140
-
-// @f4 0x142ad3160
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad3170 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad3170
-
-// @f4 0x142ad3190
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad31a0 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad31a0
-
-// @f4 0x142ad31c0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad31d0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad31d0
-
 // @f4 0x142ad31f0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
 namespace f4m_142ad3200 {
@@ -10939,58 +10530,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_OnStartEventC() { BSFixedString_dtor(&OnStartEventC_f); }
 }   // namespace f4m_142bf7370
-
-// @f4 0x142bf7370
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf7380 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bf7380
-
-// @f4 0x142bf7380
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf7390 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bf7390
-
-// @f4 0x142bf7390
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf73a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142bf73a0
-
-// @f4 0x142bf73a0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf73b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142bf73b0
-
-// @f4 0x142bf73b0
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf73c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142bf73c0

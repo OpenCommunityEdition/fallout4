@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ToggleRadioStationCommand.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PipboyDataManager;
 class __declspec(dllexport) PipboyRadioController;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/pipboydatamanager.h"
+#include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyradiocontroller.h"
 #include "game/interface/pipboyvalue.h"
@@ -12,6 +15,8 @@ class __declspec(dllexport) PipboyRadioController;
 template PipboyPrimitiveValue<float> * BSBetaDyncast<PipboyPrimitiveValue<float> *, PipboyValue *>(PipboyValue *);
 template PipboyPrimitiveValue<bool> * BSBetaDyncast<PipboyPrimitiveValue<bool> *, PipboyValue *>(PipboyValue *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<PipboyValue *>(BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, PipboyValue *&) const;
+template PipboyPrimitiveValue<float> const * PipboyObject::GetPrimitiveMember<float>(BSFixedString const &) const;
+template PipboyPrimitiveValue<bool> const * PipboyObject::GetPrimitiveMember<bool>(BSFixedString const &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, PipboyValue *, BSTDefaultScatterTable<BSFixedString, PipboyValue *>>>::GetAt(BSFixedString const &, PipboyValue *&) const;
 template BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyValue *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, PipboyValue *&) const;

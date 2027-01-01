@@ -9,6 +9,6 @@ class __declspec(dllexport) hkbVariableBindingSet;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>();
-template hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase<hkbVariableBindingSet::Binding>();
+template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase();
 template hkBool hkEnum<hkbTransitionEffect::EventMode, signed char>::operator==(hkbTransitionEffect::EventMode) const;

@@ -1046,23 +1046,6 @@ void NiFmod_f(void)
 }
 }   // namespace f4m_141ba7170
 
-// @f4 0x141ba7170
-// NiTimeController::SetCycleType   nitimecontroller.inl:29
-namespace f4m_141ba7180 {
-// src: reasoned layout: 16-bit flags at +0x10
-struct Object_141ba7180 {
-    char unk00[0x10];
-    unsigned short flags;  // 10
-};
-
-// src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiTimeController_SetCycleType(Object_141ba7180* object, unsigned short value)
-{
-    object->flags &= 0xfff9;
-    object->flags |= value << 1;
-}
-}   // namespace f4m_141ba7180
-
 // @f4 0x141ba7190
 // NiTimeController::SetForceUpdate   nitimecontroller.inl:196
 namespace f4m_141ba71a0 {

@@ -9,7 +9,7 @@
 template hkbModifier ** hkAllocateStack<hkbModifier *>(int, char const *);
 template void hkDeallocateStack<hkbModifier *>(hkbModifier **, int);
 template hkLocalArray<hkbModifier *>::hkLocalArray(int);
-template hkLocalArray<hkbModifier *>::~hkLocalArray<hkbModifier *>();
+template hkLocalArray<hkbModifier *>::~hkLocalArray();
 template void hkEnum<hkbNodeType, int>::operator=(hkbNodeType);
 template hkBool hkEnum<hkbNodeType, int>::operator==(hkbNodeType) const;
 template hkBool hkLocalArray<hkbModifier *>::wasReallocated() const;

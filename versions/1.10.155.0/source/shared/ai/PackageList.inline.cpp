@@ -4,8 +4,8 @@
 #include "shared/ai/package.h"
 
 template BSSimpleList<TESPackage *>::BSSimpleList(TESPackage *const &);
-template BSSimpleList<TESPackage *>::BSSimpleList<TESPackage *>();
-template BSSimpleList<TESPackage *>::~BSSimpleList<TESPackage *>();
+template BSSimpleList<TESPackage *>::BSSimpleList();
+template BSSimpleList<TESPackage *>::~BSSimpleList();
 template void BSSimpleList<TESPackage *>::AddHead(TESPackage *const &, BSSimpleList<TESPackage *> * (*)(TESPackage *, void *), void *);
 template void BSSimpleList<TESPackage *>::AddTail(TESPackage *const &, BSSimpleList<TESPackage *> * (*)(TESPackage *, void *), void *);
 template TESPackage *const & BSSimpleList<TESPackage *>::GetItem() const;

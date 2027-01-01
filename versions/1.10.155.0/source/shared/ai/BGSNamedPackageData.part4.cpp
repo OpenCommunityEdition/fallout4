@@ -1507,44 +1507,6 @@ BSFixedString& Registry_1406a80c0::BGSPackageDataNameMap_SetName(uint8_t key, co
 }
 }   // namespace f4m_1406a80c0
 
-// @f4 0x1406a8390
-// Find<BGSPackageDataNameMap::NameMapData,BGSPackageDataNameMap::NameMapData::FindUIDFunctor,BSTArrayHeapAllocator,unsigned char>   bstarrayalg.h:197
-namespace f4m_1406a83a0 {
-struct SearchEntry
-{
-    void* value;
-    uint8_t key;
-    uint8_t unknown009[0x7];
-};
-
-struct SearchObject
-{
-    SearchEntry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    uint8_t key;
-};
-
-int Find_f(SearchObject* object, SearchValue* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    uint64_t offset = (uint64_t)startIndex << 4;
-    for (; startIndex < count; ++startIndex)
-    {
-        if (result != -1)
-            break;
-        if (object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
-    }
-    return result;
-}
-}   // namespace f4m_1406a83a0
-
 // @f4 0x1406a8760
 // BSScrapArray<IPackageData *>::~BSScrapArray<IPackageData *>
 namespace f4m_1406a8770 {

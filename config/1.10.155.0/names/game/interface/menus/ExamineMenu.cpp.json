@@ -1809,7 +1809,6 @@
 "3": {
 "??$ConstructItems@$$TPEAVMod@Attachment@BGSMod@f4m_140b29ff0@@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@f4m_140b29ff0@@VBSTArrayHeapAllocator@@@f4m_140b29ff0@@AEAAXII$$TPEAVMod@Attachment@BGSMod@1@E@Z": "??$ConstructItems@$$TPEAVMod@Attachment@BGSMod@@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@@VBSTArrayHeapAllocator@@@@AEAAXII$$TPEAVMod@Attachment@BGSMod@@E@Z",
 "??$ConstructItems@PEAVBGSConstructibleObject@f4m_140b2a150@@PEAVMod@Attachment@BGSMod@2@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@f4m_140b2a150@@VBSTArrayHeapAllocator@@@f4m_140b2a150@@AEAAXIIPEAVBGSConstructibleObject@1@PEAVMod@Attachment@BGSMod@1@E@Z": "??$ConstructItems@PEAVBGSConstructibleObject@@PEAVMod@Attachment@BGSMod@@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@@VBSTArrayHeapAllocator@@@@AEAAXIIPEAVBGSConstructibleObject@@PEAVMod@Attachment@BGSMod@@E@Z",
-"??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_140b29ac0@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140b17670@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140b27fa0@@YAXPEAXPEAUEntry140b27fa0@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -1824,7 +1823,6 @@
 "?BSTArrayBase_AddUninitialized@f4m_140b29a20@@YAIPEAX0II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArray_Add@f4m_140b29920@@YAIPEAUStruct_140b29920@1@PEAX1E@Z": "??$Add@$$TPEAVMod@Attachment@BGSMod@@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@@VBSTArrayHeapAllocator@@@@QEAAI$$TPEAVMod@Attachment@BGSMod@@E@Z",
 "?BSTArray_Add_5@f4m_140b29a20@@YAIPEAUObj_140b29a20@1@PEAX1E@Z": "??$Add@PEAVBGSConstructibleObject@@PEAVMod@Attachment@BGSMod@@E@?$BSTArray@UModChoiceData@WorkbenchMenuBase@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBGSConstructibleObject@@PEAVMod@Attachment@BGSMod@@E@Z",
-"?BSTArray_Add_6@ScrapPairArray_140b29ac0@f4m_140b29ac0@@QEAAIPEAXI@Z": "??$Add@PEAVBGSInventoryItem@@H@?$BSTArray@U?$BSTTuple@PEBVBGSInventoryItem@@I@@VBSScrapArrayAllocator@@@@QEAAIPEAVBGSInventoryItem@@H@Z",
 "?DAT_142c496c8@f4m_140b29920@@3PEAXEA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c496c8@f4m_140b29a20@@3PEAXEA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c4a948@f4m_140b29920@@3PEAXEA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",

@@ -11,8 +11,8 @@ class __declspec(dllexport) BGSIdleMarker;
 
 template ConcreteFormFactory<BGSIdleMarker, 49>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSIdleMarker, 49, 30, 4>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSIdleMarker, 49>::~ConcreteFormFactory<BGSIdleMarker, 49>();
-template ConcreteObjectFormFactory<BGSIdleMarker, 49, 30, 4>::~ConcreteObjectFormFactory<BGSIdleMarker, 49, 30, 4>();
+template ConcreteFormFactory<BGSIdleMarker, 49>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSIdleMarker, 49, 30, 4>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSIdleMarker, 49>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSIdleMarker, 49>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSIdleMarker, 49>::GetFormName() const;

@@ -2970,21 +2970,6 @@ template <> ArrayWrapper<Variable>::ArrayWrapper(IVirtualMachine&)
 }
 }   // namespace f4m_1413de970
 
-// @f4 0x1413de9c0
-// BSScript::ArrayWrapper<BSScript::Variable>::ArrayWrapper<BSScript::Variable>   bsscriptarraywrapper.h:57
-namespace f4m_1413de9d0 {
-void BSScript_Variable_Assign(void*);
-
-void* BSScript_ArrayWrapper_ctor(void* apArg1)
-{
-    *(uintptr_t*)apArg1 = 0;
-    *(int*)apArg1 = 0;
-    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    BSScript_Variable_Assign(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1413de9d0
-
 // @f4 0x1413de9f0
 // BSScript::ArrayWrapper<BSScript::Variable>::ArrayWrapper<BSScript::Variable>   bsscriptarraywrapper.h:48
 namespace f4m_1413dea00 {

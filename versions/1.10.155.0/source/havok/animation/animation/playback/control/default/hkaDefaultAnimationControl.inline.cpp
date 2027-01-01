@@ -10,10 +10,10 @@
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template void hkArrayUtil::destruct<hkaDefaultAnimationControlListener *>(hkaDefaultAnimationControlListener **, int, hkTrait::TraitBool<1>);
-template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkaDefaultAnimationControlListener *>::hkArrayBase<hkaDefaultAnimationControlListener *>();
-template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::~hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkaDefaultAnimationControlListener *>::~hkArrayBase<hkaDefaultAnimationControlListener *>();
+template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkaDefaultAnimationControlListener *>::hkArrayBase();
+template hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkaDefaultAnimationControlListener *>::~hkArrayBase();
 template void hkRefPtr<hkaAnimationBinding const>::operator=(hkaAnimationBinding const *);
 template hkaDefaultAnimationControlListener *& hkArrayBase<hkaDefaultAnimationControlListener *>::operator[](int);
 template void hkArrayBase<hkaDefaultAnimationControlListener *>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -23,6 +23,5 @@ template int hkArrayBase<hkaDefaultAnimationControlListener *>::getCapacity() co
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getSize() const;
 
 #ifdef BETAVERSION
-template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
 template short * hkArrayBase<short>::begin();
 #endif

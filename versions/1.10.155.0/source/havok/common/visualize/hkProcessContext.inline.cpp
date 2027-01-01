@@ -11,10 +11,10 @@
 
 #ifdef BETAVERSION
 template void hkArrayUtil::destruct<hkTimerData>(hkTimerData *, int, hkTrait::TraitBool<0>);
-template hkArray<hkTimerData, hkContainerTempAllocator>::hkArray<hkTimerData, hkContainerTempAllocator>();
-template hkArrayBase<hkTimerData>::hkArrayBase<hkTimerData>();
-template hkArray<hkTimerData, hkContainerTempAllocator>::~hkArray<hkTimerData, hkContainerTempAllocator>();
-template hkArrayBase<hkTimerData>::~hkArrayBase<hkTimerData>();
+template hkArray<hkTimerData, hkContainerTempAllocator>::hkArray();
+template hkArrayBase<hkTimerData>::hkArrayBase();
+template hkArray<hkTimerData, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<hkTimerData>::~hkArrayBase();
 template hkTimerData & hkArrayBase<hkTimerData>::operator[](int);
 template void hkArrayBase<hkTimerData>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkTimerData>::clear();

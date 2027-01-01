@@ -13,10 +13,9 @@ class __declspec(dllexport) hkbProceduralBlenderGenerator;
 
 template hkRefPtr<hkbBlenderGenerator>::hkRefPtr(hkRefPtr<hkbBlenderGenerator> const &);
 template hkRefPtr<hkbBlenderGenerator>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbBlenderGenerator>::hkRefPtr<hkbBlenderGenerator>();
-template hkRefPtr<hkbBlenderGenerator>::~hkRefPtr<hkbBlenderGenerator>();
+template hkRefPtr<hkbBlenderGenerator>::hkRefPtr();
+template hkRefPtr<hkbBlenderGenerator>::~hkRefPtr();
 template void hkRefPtr<hkbBlenderGenerator>::operator=(hkbBlenderGenerator *);
-template hkbBlenderGenerator * hkRefPtr<hkbBlenderGenerator>::operator->() const;
 template hkbNodeChildInfo & hkArrayBase<hkbNodeChildInfo>::_expandOne(hkMemoryAllocator &);
 template hkbNodeChildInfo & hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne();
 template void hkRefPtr<hkbBlenderGenerator>::setAndDontIncrementRefCount(hkbBlenderGenerator *);

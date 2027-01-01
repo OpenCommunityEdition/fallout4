@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSMovableStatic.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) MOVABLE_STATIC_DATA;
 class __declspec(dllexport) TESObjectSTAT;
 class __declspec(dllexport) BGSMovableStatic;
 
@@ -11,8 +12,8 @@ class __declspec(dllexport) BGSMovableStatic;
 
 template ConcreteFormFactory<BGSMovableStatic, 38>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMovableStatic, 38, 42, 3>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory<BGSMovableStatic, 38>();
-template ConcreteObjectFormFactory<BGSMovableStatic, 38, 42, 3>::~ConcreteObjectFormFactory<BGSMovableStatic, 38, 42, 3>();
+template ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSMovableStatic, 38, 42, 3>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSMovableStatic, 38>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSMovableStatic, 38>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSMovableStatic, 38>::GetFormName() const;

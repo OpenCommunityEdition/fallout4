@@ -2436,12 +2436,6 @@ int InventoryUserUIUtils_GetNumDamagePositions()
 }
 }   // namespace f4m_140af1660
 
-// @f4 0x140af1660
-// <lambda_246f385adda823df93d593a4e2093836>::<lambda_246f385adda823df93d593a4e2093836>   aiprocess.h:1380
-namespace f4m_140af1670 {
-void* lambda_246f385a_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140af1670
-
 // @f4 0x140af1670
 // <lambda_246f385adda823df93d593a4e2093836>::operator()   aiprocess.h:1380
 namespace f4m_140af1680 {

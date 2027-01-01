@@ -155,5 +155,26 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiBound_Merge": "?Merge@NiBound@@QEAAXPEBV1@@Z",
 "NiBound_Update": "?Update@NiBound@@QEAAXAEBV1@AEBVNiTransform@@@Z"
+},
+"7": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSTArrayIterator_op_increment@f4m_141d01db0@@YAPEAUObject@1@PEAU21@@Z": "??E?$BSTArrayIterator@UWorldData@BSCombinedTriShape@@@@QEAAAEAV0@XZ",
+"?BSTArrayIterator_op_times@f4m_141d01d90@@YA_JPEB_J@Z": "??D?$BSTArrayIterator@UWorldData@BSCombinedTriShape@@@@QEBAAEAUWorldData@BSCombinedTriShape@@XZ",
+"?BSTSmartPointer_op_arrow@f4m_141d01d70@@YA_KPEBUObject_141d01d70@1@@Z": "??C?$BSTSmartPointer@VTextureFileNameArray@BSCombinedTriShape@@UBSTSmartPointerIntrusiveRefCount@@@@QEBAPEAVTextureFileNameArray@BSCombinedTriShape@@XZ",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"BSCombinedTriShape_TextureFileNameArray_dtor": "??1TextureFileNameArray@BSCombinedTriShape@@QEAA@XZ",
+"BSCombinedTriShape_UpdateCPUWorldBuffer": "?UpdateCPUWorldBuffer@BSCombinedTriShape@@QEAAXXZ",
+"BSGraphics_Renderer_WriteToStructuredBuffer": "?WriteToStructuredBuffer@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@PEAXII@Z",
+"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
+"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"BSTriShape_ctor": "??0BSTriShape@@QEAA@XZ",
+"DAT_142e34c98": "??_7BSCombinedTriShape@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiBound_Merge": "?Merge@NiBound@@QEAAXPEBV1@@Z",
+"NiBound_Update": "?Update@NiBound@@QEAAXAEBV1@AEBVNiTransform@@@Z"
 }
 }

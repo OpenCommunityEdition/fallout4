@@ -3,6 +3,6 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/imemorymanagerfile.h"
 
-template BSTSingletonExplicit<IMemoryManagerFileFactory>::BSTSingletonExplicit<IMemoryManagerFileFactory>();
-template BSTSingletonExplicit<IMemoryManagerFileFactory>::~BSTSingletonExplicit<IMemoryManagerFileFactory>();
+template BSTSingletonExplicit<IMemoryManagerFileFactory>::BSTSingletonExplicit();
+template BSTSingletonExplicit<IMemoryManagerFileFactory>::~BSTSingletonExplicit();
 template IMemoryManagerFileFactory *& BSTSingletonExplicit<IMemoryManagerFileFactory>::QinstancePtr();

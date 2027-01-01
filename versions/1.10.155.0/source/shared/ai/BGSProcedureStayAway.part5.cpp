@@ -1666,23 +1666,6 @@ IntegerArrayStorage* InitializeIntegerArrayWithCapacity(
 }
 }   // namespace f4m_140029010
 
-// @f4 0x1400290b0
-// BSTArrayRefCounted<BSPathingAvoidNode,BSTArrayHeapAllocator>::BSTArrayRefCounted<BSPathingAvoidNode,BSTArrayHeapAllocator>   bstarrayptr.h:48
-namespace f4m_1400290b0 {
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-
-struct S_1400290b0 { char pad[0x10]; char pad2[8]; int field18; };
-
-S_1400290b0* BSTArrayRefCounted_ctor(S_1400290b0* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor((char*)self + 0x10);
-    self->field18 = 0;
-    return self;
-}
-}   // namespace f4m_1400290b0
-
 // @f4 0x140029110
 // BGSProcedureStayAway::BGSProcedureStayAway   bgsprocedurestayaway.h:57
 namespace f4m_140029110 {

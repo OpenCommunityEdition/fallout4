@@ -7,14 +7,14 @@
 #include "scaleform/render/render_types2d.h"
 
 template unsigned char Scaleform::Alg::Lerp<unsigned char, float>(unsigned char, unsigned char, float);
-template Scaleform::Array<Scaleform::Render::Point<long>, 2, Scaleform::ArrayDefaultPolicy>::Array<Scaleform::Render::Point<long>, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::Array<Scaleform::Render::Point<long>, 2, Scaleform::ArrayDefaultPolicy>::Array();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::Render::Rect<long>::Rect(Scaleform::Render::Point<long> const &, Scaleform::Render::Point<long> const &);
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::Point<long>, Scaleform::AllocatorGH<Scaleform::Render::Point<long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
 template bool Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator!=(Scaleform::Render::DrawableImage *) const;
 template Scaleform::Render::Point<long> const Scaleform::Render::Point<long>::operator-(Scaleform::Render::Point<long> const &) const;
 template long Scaleform::Render::Rect<long>::Area() const;

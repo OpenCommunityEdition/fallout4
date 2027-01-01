@@ -6,5 +6,14 @@ class __declspec(dllexport) BSSegmentDataStorage;
 
 #include "bsmain/bssegmentdatastorage.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<BSTSmartPointer<BSGeometrySegmentSharedData, BSTSmartPointerIntrusiveRefCount> & (BSGeometrySegmentData::*)(), &BSGeometrySegmentData::QSharedData>;

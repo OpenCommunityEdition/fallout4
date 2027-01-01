@@ -492,21 +492,6 @@
 "?DAT_1438ade50@@3PAEA": "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@BSPlatform@@@8",
 "?RTDynamicCast@@YAPEAXPEAXHPEBX1H@Z": "__RTDynamicCast"
 },
-"24": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
-"25": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
-"26": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
 "30": {
 "??$?0USteamExternalAuthInfo@bnet@f4m_1425c07e0@@@bnet_UniquePtr_dtor@bnet@f4m_1425c07e0@@QEAA@$$QEAV?$UniquePtr@USteamExternalAuthInfo@bnet@f4m_1425c07e0@@@12@@Z": "??1?$UniquePtr@UExternalAuthInfo@bnet@@@bnet@@QEAA@XZ",
 "??$CopyTo@VBSEntitlement@BSPlatform@f4m_1425b7510@@VBSTArrayHeapAllocator@3@@?$BSTArray@VBSEntitlement@BSPlatform@f4m_1425b7510@@VBSTArrayHeapAllocator@3@@f4m_1425b7510@@QEBA_NAEAV01@@Z": "??$CopyTo@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",

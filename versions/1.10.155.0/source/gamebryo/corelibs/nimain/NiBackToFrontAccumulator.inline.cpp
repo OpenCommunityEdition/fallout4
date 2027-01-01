@@ -10,9 +10,9 @@ class __declspec(dllexport) NiBackToFrontAccumulator;
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "gamebryo/corelibs/nimain/nivisiblearray.h"
 
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>();
-template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::~NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>();
-template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::~NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::NiTListBase();
+template NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::~NiTListBase();
+template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::~NiTPointerListBase();
 template void NiTListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::AddNodeTail(NiTListItem<BSGeometry *> *);
 template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::AddTail(BSGeometry *const &);
 template void NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSGeometry *>::DeleteItem(NiTListItem<BSGeometry *> *);

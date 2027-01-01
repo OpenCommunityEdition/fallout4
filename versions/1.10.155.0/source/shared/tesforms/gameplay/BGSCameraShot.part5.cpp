@@ -1582,56 +1582,6 @@ bool BGSCameraShot_GetPosFollowsTarget(const Record_1404a6270* record)
 }
 }   // namespace f4m_1404a6270
 
-// @f4 0x1404a6270
-// NiTransformData::GetRotAnim   nitransformdata.inl:25
-namespace f4m_1404a6280 {
-// src: reasoned name
-struct Entry {
-    char unknown000[0x10];
-    uint16_t id;
-    char unknown012[6];
-    uint32_t count;
-    char unknown01c[8];
-    uint8_t kind;
-    char unknown025[3];
-    void* data;
-
-    void* NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uint8_t* outKind) const;
-};
-
-// Reports the id, count and kind, and returns the data.
-void* Entry::NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uint8_t* outKind) const
-{
-    *outId = id;
-    *outCount = count;
-    *outKind = kind;
-    return data;
-}
-}   // namespace f4m_1404a6280
-
-// @f4 0x1404a6290
-// NiTransformInterpolator::GetRotData   nitransforminterpolator.inl:86
-namespace f4m_1404a62a0 {
-uint64_t NiTransformInterpolator_GetRotData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    if (!(value1 == 0)) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value2);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        *reinterpret_cast<uint32_t*>(arg3) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
-        return value8;
-    }
-    *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(arg3) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(value1);
-    return value1;
-}
-}   // namespace f4m_1404a62a0
-
 // @f4 0x1404a62c0
 // BGSCameraShot::GetRotFollowsTarget   bgscamerashot.h:170
 namespace f4m_1404a62d0 {
@@ -1702,57 +1652,6 @@ unsigned char BGSCameraShot_GetStartAtTimeZero(const Record_1404a62e0* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace f4m_1404a62e0
-
-// @f4 0x1404a62f0
-// BSSpring::SpringState<float>::Reset   bsspring.h:50
-namespace f4m_1404a6300 {
-struct Vector_1404a6300
-{
-    float x, y, z;
-};
-
-// src: reasoned - initializes a three-component vector to the positive Z axis.
-void InitializeUnitZ(Vector_1404a6300* value)
-{
-    value->x = 0.0f;
-    value->y = 0.0f;
-    value->z = 1.0f;
-}
-}   // namespace f4m_1404a6300
-
-// @f4 0x1404a6300
-// BSSpring::SpringState<NiPoint3>::Reset   bsspring.h:71
-namespace f4m_1404a6310 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-struct Vector3_1404a6310 
-{
-    float v[3];
-};
-
-struct Vector3Pair_1404a6310
-{
-    Vector3_1404a6310 first;
-    Vector3_1404a6310 second;
-    float scale;
-};
-
-void BSSpring_SpringState_Reset(Vector3Pair_1404a6310* pair)
-{
-    const float* source[3] = { &NiPoint3_ZERO, &DAT_145c08da4, &DAT_145c08da8 };
-    for (int i = 0; i < 3; ++i)
-    {
-        pair->first.v[i] = *source[i];
-    }
-    for (int i = 0; i < 3; ++i)
-    {
-        pair->second.v[i] = *source[i];
-    }
-    pair->scale = 1.0f;
-}
-}   // namespace f4m_1404a6310
 
 // @f4 0x1404a6360
 // BGSCameraShotContext::ResetCamera   bgscamerashot.cpp:81

@@ -8,14 +8,9 @@ template void BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::Construct
 template BSTArrayConstIterator<NiPointer<NiExtraData>>::BSTArrayConstIterator(NiPointer<NiExtraData> const *);
 template BSTArrayIterator<NiPointer<NiExtraData>>::BSTArrayIterator(NiPointer<NiExtraData> *);
 template NiPointer<NiExtraData>::NiPointer(NiPointer<NiExtraData> const &);
-template BSTArrayConstIterator<NiPointer<NiExtraData>>::~BSTArrayConstIterator<NiPointer<NiExtraData>>();
-template BSTArrayIterator<NiPointer<NiExtraData>>::~BSTArrayIterator<NiPointer<NiExtraData>>();
+template BSTArrayConstIterator<NiPointer<NiExtraData>>::~BSTArrayConstIterator();
+template BSTArrayIterator<NiPointer<NiExtraData>>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<NiPointer<NiExtraData>>::operator!=(BSTArrayConstIterator<NiPointer<NiExtraData>> const &) const;
-template NiExtraData * NiPointer<NiExtraData>::operator->() const;
-template NiPointer<NiExtraData> const & BSTArrayConstIterator<NiPointer<NiExtraData>>::operator*() const;
-template NiPointer<NiExtraData> & BSTArrayIterator<NiPointer<NiExtraData>>::operator*() const;
-template BSTArrayConstIterator<NiPointer<NiExtraData>> & BSTArrayConstIterator<NiPointer<NiExtraData>>::operator++();
-template BSTArrayIterator<NiPointer<NiExtraData>> & BSTArrayIterator<NiPointer<NiExtraData>>::operator++();
 template unsigned int BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::Add(NiPointer<NiExtraData> const &);
 template void BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template unsigned int BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::QAllocSize() const;

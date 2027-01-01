@@ -1,28 +1,38 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSceneInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSGeometry;
+class __declspec(dllexport) NiPSysData;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "shared/misc/bgssceneinfo.h"
 #endif
 
 #ifdef BETAVERSION
 template void BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::ConstructItems<SCENE_INFO_DATA_STRUCT const &>(unsigned int, unsigned int, SCENE_INFO_DATA_STRUCT const &);
 template BSSimpleList<unsigned int>::BSSimpleList(unsigned int const &);
-template BSSimpleList<unsigned int>::BSSimpleList<unsigned int>();
+template BSSimpleList<unsigned int>::BSSimpleList();
 template BSSimpleList<BGSSceneInfo *>::BSSimpleList(BGSSceneInfo *const &);
-template BSSimpleList<BGSSceneInfo *>::BSSimpleList<BGSSceneInfo *>();
-template BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>();
+template BSSimpleList<BGSSceneInfo *>::BSSimpleList();
+template BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::BSTArray();
 template NiTMap<NiTexture *, bool>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::NiTMapBase(unsigned int);
-template BSSimpleList<BGSSceneInfo *>::~BSSimpleList<BGSSceneInfo *>();
-template BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::~BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>();
-template NiTMap<NiTexture *, bool>::~NiTMap<NiTexture *, bool>();
-template NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::~NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>();
+template BSSimpleList<BGSSceneInfo *>::~BSSimpleList();
+template BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::~BSTArray();
+template NiTMap<NiTexture *, bool>::~NiTMap();
+template NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::~NiTMapBase();
 template SCENE_INFO_DATA_STRUCT & BSTArray<SCENE_INFO_DATA_STRUCT, BSTArrayHeapAllocator>::operator[](unsigned int);
 template void BSSimpleList<BGSSceneInfo *>::AddHead(BGSSceneInfo *const &, BSSimpleList<BGSSceneInfo *> * (*)(BGSSceneInfo *, void *), void *);
 template void * DFALL<NiTMapItem<NiTexture *, bool>>::Allocate();
@@ -41,4 +51,5 @@ template unsigned int NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture
 template NiTMapItem<NiTexture *, bool> * NiTMap<NiTexture *, bool>::NewItem();
 template void NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::RemoveAll();
 template void NiTMapBase<DFALL<NiTMapItem<NiTexture *, bool>>, NiTexture *, bool>::SetAt(NiTexture *, bool);
+template NiParticlesData * NiPointer<NiParticlesData>::getPtr() const;
 #endif

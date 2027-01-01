@@ -9,8 +9,8 @@
 
 #ifdef BETAVERSION
 template hkArray<hkSimpleProperty, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkSimpleProperty, hkContainerHeapAllocator>::hkArray<hkSimpleProperty, hkContainerHeapAllocator>();
+template hkArray<hkSimpleProperty, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkSimpleProperty>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkSimpleProperty>::hkArrayBase<hkSimpleProperty>();
+template hkArrayBase<hkSimpleProperty>::hkArrayBase();
 template hkSimpleProperty & hkArrayBase<hkSimpleProperty>::operator[](int);
 #endif

@@ -2667,48 +2667,6 @@ uint32_t Find(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& array, 
 }
 }   // namespace f4m_141b73210
 
-// @f4 0x141b73250
-// Find<BSResource::SDirectory2::Cursor *,ArrayEqualFunctor<BSResource::SDirectory2::Cursor *,BSResource::SDirectory2::Cursor *>,BSTArrayHeapAllocator,BSResource::SDirectory2::Cursor *>   bstarrayalg.h:197
-namespace f4m_141b73260 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_141b73260
-
-// @f4 0x141b732a0
-// Find<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator,BSResource::SDirectory2::Cursor *>   bstarrayalg.h:220
-namespace f4m_141b732b0 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find(BSResource_SDirectory2_CursorPtrArray& array, BSResource_SDirectory2_Cursor*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSResource_SDirectory2_Cursor**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_141b732b0
-
 // @f4 0x141b73460
 // IsInArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *>,   bstarrayalg.h:305
 namespace f4m_141b73470 {
@@ -2860,51 +2818,6 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& array,
 }
 }   // namespace f4m_141b73650
 
-// @f4 0x141b73970
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<   bstbtreefile.h:784
-namespace f4m_141b73980 {
-// src: reasoned name
-struct Owner;
-
-// A 0x1000-byte block whose last dword holds flags.  src: reasoned name
-struct Block {
-    char unknown000[0xffc];
-    uint32_t flags;
-};
-
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
-
-// The walk position.  src: reasoned name
-struct WalkState141b73980 {
-    Block* block;
-    void* cursor;
-    WalkState141b73980() : block(0) {}
-};
-
-// Walks an owner's blocks.  src: reasoned name
-struct BlockWalker141b73980 {
-    Owner* owner;
-    WalkState141b73980 state;
-    uint32_t index;
-    uint32_t count;
-
-    BlockWalker141b73980(Owner* owner);
-};
-
-BlockWalker141b73980::BlockWalker141b73980(Owner* owner)
-    : owner(owner), index(0), count(0)
-{
-    state.cursor = 0;
-    Block* first = 0;
-    uint32_t isNew = 0;
-    bool found = BSBTreeFile_MemoryPager_AcquireRoot(this->owner, &first, &state.cursor, &isNew);
-    state.block = first;
-    if (isNew)
-        first->flags = 0x80000000;
-    count += found;
-}
-}   // namespace f4m_141b73980
-
 // @f4 0x141b73a00
 // BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_141b73a10 {
@@ -2955,37 +2868,6 @@ void* BSTArray_ctor_4(void* array)
     return array;
 }
 }   // namespace f4m_141b73a50
-
-// @f4 0x141b73a60
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141b73a70 {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_5(PointerEntryArray* array, uint32_t capacity)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace f4m_141b73a70
 
 // @f4 0x141b73bc0
 // BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::BSTEventSource<BSResource::Archive2::ClearRegistryEvent>   bstevent.h:126
@@ -3118,93 +3000,6 @@ LockedLists141B73CB0::LockedLists141B73CB0() : flag(false)
 {
 }
 }   // namespace f4m_141b73cb0
-
-// @f4 0x141b73d10
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>   bstobjectarena.h:145
-namespace f4m_141b73d20 {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141b73d20
-
-// @f4 0x141b73df0
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSResource::Archive2::Index::NameIDAccess> >::BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSRe   bstsmallindexscattertable.h:207
-namespace f4m_141b73e00 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-extern char BSTSmallIndexScatterTableUtil_uiInvalidTableA;      // shared empty bucket storage
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(void* data, uint32_t count);
-uint32_t RoundUpToPowerOfTwo(uint32_t v);
-
-inline void* Allocate_141b73e00(size_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-inline uint32_t Capacity_141b73e00(uint32_t n)
-{
-    return n > 2 ? RoundUpToPowerOfTwo(n) : 2;
-}
-
-struct Table_141b73e00
-{
-    uint64_t pad0;
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t mask;      // 0x14
-    uint32_t capacity2; // 0x18
-    uint32_t mask2;     // 0x1c
-};
-
-Table_141b73e00* BSTSmallIndexScatterTable_ctor(Table_141b73e00* self, uint16_t count)
-{
-    void* storage;
-    if (count != 0) {
-        uint32_t n = Capacity_141b73e00(count);
-        storage = Allocate_141b73e00((uint64_t)n * 4);
-    } else {
-        storage = &BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-    }
-    self->data = storage;
-    uint32_t cap = Capacity_141b73e00(count);
-    self->capacity = cap;
-    self->mask = cap - 1;
-    self->capacity2 = cap;
-    self->mask2 = cap - 1;
-    if (self->data != &BSTSmallIndexScatterTableUtil_uiInvalidTableA)
-        BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(self->data, cap);
-    return self;
-}
-}   // namespace f4m_141b73e00
 
 // @f4 0x141b73f50
 // BSResource::Archive2::AsyncReaderStream::AsyncReaderStream   bsresourcearchive2.cpp:1225
@@ -4164,32 +3959,6 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::BSTArray_dtor_4(
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_141b74f30
-
-// @f4 0x141b74f60
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::~BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_141b74f70 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSResource_SDirectory2_CursorPtrArray::BSTArray_dtor_5()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_141b74f70
 
 // @f4 0x141b75030
 // BSTEventSource<BSResource::ArchiveRegisteredEvent>::~BSTEventSource<BSResource::ArchiveRegisteredEvent>
@@ -5504,28 +5273,6 @@ uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Add(BSTEvent
 }
 }   // namespace f4m_141b76680
 
-// @f4 0x141b766d0
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141b766e0 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSResource_SDirectory2_Cursor* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSResource_SDirectory2_CursorPtrArray::Add(BSResource_SDirectory2_Cursor* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSResource_SDirectory2_Cursor*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSResource_SDirectory2_Cursor**>(data)[index]) BSResource_SDirectory2_Cursor*(item);
-    }
-    return index;
-}
-}   // namespace f4m_141b766e0
-
 // @f4 0x141b76730
 // BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
 namespace f4m_141b76740 {
@@ -5839,25 +5586,6 @@ uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::AddUninitial
 }
 }   // namespace f4m_141b76e50
 
-// @f4 0x141b76e80
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141b76e90 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSResource_SDirectory2_CursorPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_SDirectory2_Cursor*));
-}
-}   // namespace f4m_141b76e90
-
 // @f4 0x141b772e0
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSResource::Archive2::Index::NameIDAccess> >::BaseInsert   bstsmallindexscattertable.h:115
 namespace f4m_141b772f0 {
@@ -5964,36 +5692,6 @@ typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID
 
 template bool IDScatterTable::BaseInsert(unsigned int, BSResource::ID* const&);
 }   // namespace f4m_141b772f0
-
-// @f4 0x141b77450
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Begin   bstobjectarena.h:554
-namespace f4m_141b77460 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary500_141b77460(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x500) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x500);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_141b77460
 
 // @f4 0x141b774c0
 // BSResource::Archive2::ReaderStream::StandardContext::BeginMultiplexed   bsresourcearchive2.cpp:1341
@@ -6171,28 +5869,6 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Clear(bool freeM
 }
 }   // namespace f4m_141b77610
 
-// @f4 0x141b77630
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141b77640 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSResource_SDirectory2_CursorPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_141b77640
-
 // @f4 0x141b77660
 // BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
 namespace f4m_141b77670 {
@@ -6279,48 +5955,6 @@ void ChunkQueue_141b77670::Clear(bool freePages) {
 }
 }   // namespace f4m_141b77670
 
-// @f4 0x141b777c0
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSResource::Archive2::Index::NameIDAccess> >::Clear   bstsmallindexscattertable.h:226
-namespace f4m_141b777d0 {
-extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-
-void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned char* pointer);
-void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(unsigned char* pointer, int32_t count);
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    unsigned char* unknown008;
-    int32_t unknown010;
-    int32_t unknown014;
-    int32_t unknown018;
-    int32_t unknown01c;
-};
-
-void BSTSmallIndexScatterTable_Clear(Object* object, bool flag)
-{
-    unsigned char* pointer = object->unknown008;
-    if (pointer == BSTSmallIndexScatterTableUtil_uiInvalidTableA)
-        return;
-
-    if (flag)
-    {
-        BSTSmallIndexScatterTableUtil_DeleteTable(pointer);
-        object->unknown008 = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-        object->unknown014 = 1;
-        object->unknown010 = 2;
-        object->unknown018 = 0;
-        object->unknown01c = 1;
-        return;
-    }
-
-    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->unknown010);
-    int32_t value = object->unknown010;
-    object->unknown018 = value;
-    object->unknown01c = value - 1;
-}
-}   // namespace f4m_141b777d0
-
 // @f4 0x141b77840
 // BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
 namespace f4m_141b77850 {
@@ -6383,86 +6017,6 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t arg1, uint64_t arg2, uin
     return static_cast<uint64_t>(2);
 }
 }   // namespace f4m_141b778f0
-
-// @f4 0x141b77920
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorBalancedInsert   bstbtreefile.h:1271
-namespace f4m_141b77930 {
-bool BSBTreeFile_BPTree_CursorTrySiblingOverflow(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
-void BSBTreeFile_BPTree_CursorInsertSplitNonRoot(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
-
-void BSBTreeFile_BPTree_CursorBalancedInsert(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags)
-{
-    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow(object, source, value, context, count, flags))
-        BSBTreeFile_BPTree_CursorInsertSplitNonRoot(object, source, value, context, count, flags);
-}
-}   // namespace f4m_141b77930
-
-// @f4 0x141b779b0
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorGetAt   bstbtreefile.h:859
-namespace f4m_141b779c0 {
-namespace BSResource { namespace Archive2 { namespace Index {
-class Entry
-{
-public:
-    const Entry& operator=(const Entry& other);
-    char data[40];
-};
-} } }
-typedef BSResource::Archive2::Index::Entry Entry_141b779c0;
-
-struct Page_141b779c0
-{
-    Entry_141b779c0 entries[102];           // 0x000
-    char pad[0xffc - 102 * 40];
-    uint32_t pageInfo;                      // 0xffc
-
-    uint32_t Count() const { return pageInfo & 0x7fffffff; }
-    bool GetAt(uint32_t index, Entry_141b779c0& out) const
-    {
-        bool result = index < Count();
-        if (result)
-        {
-            const Entry_141b779c0& src = entries[index];
-            out = src;
-        }
-        return result;
-    }
-};
-
-struct PageEntry_141b779c0
-{
-    Page_141b779c0* pPage;
-    uint64_t uiPageIndex;
-};
-
-struct Cursor_141b779c0
-{
-    PageEntry_141b779c0 PageA[16];          // 0x000
-    uint32_t uiPosA[16];                    // 0x100
-    uint32_t uiDepth;                       // 0x140
-};
-
-struct Tree_141b779c0
-{
-    char pad[0x1c];
-    uint32_t uiDepth;                       // 0x1c
-
-    bool BSBTreeFile_BPTree_CursorGetAt(const Cursor_141b779c0& arCursor, Entry_141b779c0& arEntry) const;
-};
-
-bool Tree_141b779c0::BSBTreeFile_BPTree_CursorGetAt(const Cursor_141b779c0& arCursor, Entry_141b779c0& arEntry) const
-{
-    if (arCursor.uiDepth == uiDepth)
-    {
-        uint32_t last = uiDepth - 1;
-        Page_141b779c0* page = arCursor.PageA[last].pPage;
-        uint32_t index = arCursor.uiPosA[last];
-        if (page->GetAt(index, arEntry))
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b779c0
 
 // @f4 0x141b77a10
 // BSResource::Archive2::Index::CursorGetAt   bsresourcearchive2.cpp:733
@@ -6599,99 +6153,6 @@ bool Index::CursorGetAt(CursorWithEntry& cursor) const {
 }
 }
 }   // namespace f4m_141b77a20
-
-// @f4 0x141b77a80
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorGoto   bstbtreefile.h:809
-namespace f4m_141b77a90 {
-struct ResourceId
-{
-    uint32_t name;
-    uint32_t extension;
-    uint32_t directory;
-};
-
-struct ResourceNode
-{
-    ResourceNode* const& Child(uint32_t index) const
-    {
-        const size_t childrenOffset = 0x990;
-        const char* bytes = reinterpret_cast<const char*>(this);
-        return reinterpret_cast<ResourceNode* const*>(bytes + childrenOffset)[index];
-    }
-
-    ResourceNode* Branch()
-    {
-        const size_t flagsOffset = 0xffc;
-        const uint32_t leafFlag = 0x80000000;
-        const char* bytes = reinterpret_cast<const char*>(this);
-        return (*reinterpret_cast<const uint32_t*>(bytes + flagsOffset) & leafFlag) ? 0 : this;
-    }
-};
-
-uint32_t BSBTreeFile_PageBasics_QPosForKey(ResourceNode* node, const ResourceId& id);
-bool BSBTreeFile_PGFSEDL_Search(ResourceNode* node, const ResourceId& id, uint32_t* index);
-
-struct NodeCursor
-{
-    ResourceNode* node;
-    ResourceNode* cached;
-};
-
-struct ResourcePath
-{
-    NodeCursor levels[16];
-    uint32_t indices[16];
-    uint32_t depth;
-};
-
-struct ResourceTree
-{
-    void* storage;
-    NodeCursor root;
-    uint32_t entryCount;
-    uint32_t height;
-
-    bool BSBTreeFile_BPTree_CursorGoto(ResourcePath& path, const ResourceId& id);
-};
-
-bool ResourceTree::BSBTreeFile_BPTree_CursorGoto(ResourcePath& path, const ResourceId& id)
-{
-    bool found = false;
-    uint32_t depth = 0;
-    if (path.levels[0].node != root.node)
-    {
-        path.levels[0].node = root.node;
-        path.levels[0].cached = root.cached;
-    }
-
-    do
-    {
-        const uint32_t level = depth;
-        ResourceNode* node = path.levels[level].node;
-        ResourceNode* branch = node->Branch();
-        if (branch)
-        {
-            const uint32_t index = BSBTreeFile_PageBasics_QPosForKey(branch, id);
-            ++depth;
-            path.indices[level] = index;
-            ResourceNode* const& child = branch->Child(index);
-            if (path.levels[depth].cached != child)
-            {
-                path.levels[depth].node = child;
-                path.levels[depth].cached = child;
-            }
-        }
-        else
-        {
-            found = BSBTreeFile_PGFSEDL_Search(node, id, &path.indices[level]);
-            ++depth;
-        }
-    } while (depth < height);
-
-    path.depth = depth;
-    return found;
-}
-}   // namespace f4m_141b77a90
 
 // @f4 0x141b77b80
 // BSResource::Archive2::Index::CursorInsert   bsresourcearchive2.cpp:751
@@ -7290,144 +6751,6 @@ bool BPTree<Index::Pager, ArchivePage, 16>::CursorNext(Cursor& arCursor, Index::
 }
 }   // namespace f4m_141b780c0
 
-// @f4 0x141b78300
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::CursorTrySiblingOverflow   bstbtreefile.h:1296
-namespace f4m_141b78310 {
-namespace BSResource
-{
-    struct ID
-    {
-        uint32_t uiFile;
-        uint32_t uiExt;
-        uint32_t uiDir;
-    };
-
-    namespace Archive2
-    {
-        namespace Index
-        {
-            class Pager;
-            class Entry;
-        }
-    }
-}
-
-namespace BSBTreeFile
-{
-    template <class TKey, unsigned int PAGE_SIZE>
-    struct PageBasics
-    {
-        struct InteriorNode
-        {
-            TKey KeyA[204];
-            void* ChildA[205];
-            uint32_t uiReserved;
-            uint32_t uiKeyCount;
-        };
-    };
-
-    template <class TEntry, class TKey, unsigned int PAGE_SIZE>
-    struct PGFSEDL
-    {
-        typedef typename PageBasics<TKey, PAGE_SIZE>::InteriorNode InteriorNode;
-
-        struct LeafNode;
-
-        static bool BalancedInsert(
-            LeafNode* __restrict apLeft,
-            LeafNode* __restrict apRight,
-            LeafNode* __restrict apLeaf,
-            const TEntry& arEntry,
-            unsigned int auiLeafPos,
-            InteriorNode* __restrict apParent,
-            unsigned int auiParentPos,
-            unsigned int& aruiDirtyMask);
-    };
-
-    template <class TPager, class TPageLayout, unsigned int MAX_DEPTH>
-    class BPTree : public TPageLayout
-    {
-    public:
-        typedef typename TPageLayout::LeafNode LeafNode;
-        typedef typename TPageLayout::InteriorNode InteriorNode;
-
-        struct PagePtr
-        {
-            PagePtr() : pPage(0) {}
-            PagePtr(void* apPage) : pPage(apPage) {}
-            void* pPage;
-        };
-
-        struct Cursor
-        {
-            struct PageEntry
-            {
-                InteriorNode* pPage;
-                uint64_t uiPageIndex;
-            };
-
-            PageEntry PageA[MAX_DEPTH];
-            unsigned int uiPosA[MAX_DEPTH];
-            unsigned int uiDepth;
-        };
-
-    private:
-        bool CursorTrySiblingOverflow(
-            const Cursor& arCursor,
-            LeafNode* apLeaf,
-            const BSResource::Archive2::Index::Entry& arEntry,
-            unsigned int auiLeafPos,
-            unsigned int auiParentIndex) const;
-
-        TPager* pFPol;
-        PagePtr pRoot;
-        uint64_t uiRootPageIndex;
-        unsigned int uiActive;
-        unsigned int uiDepth;
-    };
-}
-
-// src: PC_PDB_2019 0x141b78310
-template <>
-bool BSBTreeFile::BPTree<
-    BSResource::Archive2::Index::Pager,
-    BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>,
-    16>::CursorTrySiblingOverflow(
-    const Cursor& arCursor,
-    LeafNode* apLeaf,
-    const BSResource::Archive2::Index::Entry& arEntry,
-    unsigned int auiLeafPos,
-    unsigned int auiParentIndex) const
-{
-    InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
-    PagePtr kLeft;
-    PagePtr kRight;
-    unsigned int uiParentPos = arCursor.uiPosA[auiParentIndex];
-
-    unsigned int uiSiblings = (uiParentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiParentPos - 1], true)
-        : false;
-    uiSiblings += (uiParentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiParentPos + 1], true)
-        : false;
-    if (uiSiblings != 0)
-    {
-        unsigned int uidirtyMask;
-        return BalancedInsert(
-            static_cast<LeafNode*>(kLeft.pPage),
-            static_cast<LeafNode*>(kRight.pPage),
-            apLeaf,
-            arEntry,
-            auiLeafPos,
-            pParent,
-            uiParentPos,
-            uidirtyMask);
-    }
-
-    return false;
-}
-}   // namespace f4m_141b78310
-
 // @f4 0x141b78420
 // BSResource::Archive2::AsyncReaderStream::DoClone   bsresourcearchive2.cpp:1235
 namespace f4m_141b78430 {
@@ -7782,23 +7105,6 @@ ErrorCode AsyncReaderStream::DoWait(uint64_t& transferred, bool block)
 }
 }   // namespace f4m_141b786d0
 
-// @f4 0x141b78710
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::End   bstobjectarena.h:535
-namespace f4m_141b78720 {
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary500(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x500) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x500);
-        current = next ? next : current;
-    }
-    result[0] = current;
-    result[1] = 0;
-    return result;
-}
-}   // namespace f4m_141b78720
-
 // @f4 0x141b78750
 // BSResource::Archive2::DataReader::DataLoader::FillIOBuffer   bsresourcearchive2.cpp:95
 namespace f4m_141b78760 {
@@ -7853,40 +7159,6 @@ ErrorCode DataReader::DataLoader::FillIOBuffer(StreamSmartPtr& arspStream)
 }
 }}
 }   // namespace f4m_141b78760
-
-// @f4 0x141b787b0
-// BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::GetAt   bstbtreefile.h:1798
-namespace f4m_141b787c0 {
-// A 0x28-byte slot.
-struct Slot_141b787c0
-{
-    uint8_t unk00[0x28];
-};
-
-struct Target_141b787c0;
-
-void Index_Entry_op_assign(Target_141b787c0* target, Slot_141b787c0* slot);
-
-struct Table_141b787c0
-{
-    bool BSBTreeFile_PGFSEDL_GetAt(uint32_t index, Target_141b787c0* target);
-
-    Slot_141b787c0 slots[0x66];   // 0x000
-    uint8_t        unkFF0[0xC];
-    uint32_t       countAndFlag;  // 0xFFC, top bit is a flag
-};
-
-// Hands the slot to the target when the index is in range; returns whether it was.
-bool Table_141b787c0::BSBTreeFile_PGFSEDL_GetAt(uint32_t index, Target_141b787c0* target)
-{
-    bool valid = index < (countAndFlag & 0x7FFFFFFF);
-    if (valid)
-    {
-        Index_Entry_op_assign(target, &slots[index]);
-    }
-    return valid;
-}
-}   // namespace f4m_141b787c0
 
 // @f4 0x141b78960
 // BSResource::Archive2::DataReader::DataLoader::GetData   bsresourcearchive2.cpp:110
@@ -8090,215 +7362,6 @@ namespace BSResource
 }
 }   // namespace f4m_141b78af0
 
-// @f4 0x141b78cd0
-// BSTSingletonSDM<BSResource::Archive2::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b78ce0 {
-extern unsigned char DAT_145c06000[];
-extern void* DAT_145c05fe8;
-void* Archive2_Manager_ctor(void*);
-
-void BSTSingletonSDM_InitSDM()
-{
-    if (DAT_145c05fe8 == 0)
-    {
-        DAT_145c05fe8 = Archive2_Manager_ctor(DAT_145c06000);
-    }
-}
-}   // namespace f4m_141b78ce0
-
-// @f4 0x141b78d00
-// BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141b78d10 {
-extern unsigned char DAT_145c07e60[];
-extern void* DAT_145c05ff0;
-void* SDirectory2_ThreadCursor_ctor(void*);
-
-void BSTSingletonSDM_InitSDM_2()
-{
-    if (DAT_145c05ff0 == 0)
-    {
-        DAT_145c05ff0 = SDirectory2_ThreadCursor_ctor(DAT_145c07e60);
-    }
-}
-}   // namespace f4m_141b78d10
-
-// @f4 0x141b78d30
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::Archive2::Manager,BSTSingletonSDMOpStaticBuffer<BSResource::Archive2::Manager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b78d40 {
-extern unsigned char DAT_145c06000[];
-extern void* DAT_145c05fe8;
-void* Archive2_Manager_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (DAT_145c05fe8 == 0)
-    {
-        DAT_145c05fe8 = Archive2_Manager_ctor(DAT_145c06000);
-    }
-}
-}   // namespace f4m_141b78d40
-
-// @f4 0x141b78d60
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141b78d70 {
-extern unsigned char DAT_145c07e60[];
-extern void* DAT_145c05ff0;
-void* SDirectory2_ThreadCursor_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM_2()
-{
-    if (DAT_145c05ff0 == 0)
-    {
-        DAT_145c05ff0 = SDirectory2_ThreadCursor_ctor(DAT_145c07e60);
-    }
-}
-}   // namespace f4m_141b78d70
-
-// @f4 0x141b78d90
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141b78da0 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
-}
-}   // namespace f4m_141b78da0
-
-// @f4 0x141b78e00
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSResource::Archive2::Index::NameIDAccess> >::Insert   bstsmallindexscattertable.h:250
-namespace f4m_141b78e10 {
-class IndexedHashEntries;
-
-struct IndexHashTable {
-    void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
-};
-
-extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-
-int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize(IndexHashTable* table, const IndexedHashEntries* entries);
-
-// src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries)
-{
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
-        int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
-    } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert(table, index, entries);
-        if (inserted) {
-            return inserted;
-        }
-        BSTSmallIndexScatterTable_Resize(table, entries);
-    }
-
-    return BSTSmallIndexScatterTable_BaseInsert(table, index, entries);
-}
-}   // namespace f4m_141b78e10
-
-// @f4 0x141b791b0
-// BSTSingletonSDM<BSResource::Archive2::Manager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b791c0 {
-extern void* DAT_145c05fe8;
-void Archive2_Manager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM()
-{
-    if (DAT_145c05fe8 != 0)
-    {
-        Archive2_Manager_dtor(DAT_145c05fe8);
-        DAT_145c05fe8 = 0;
-    }
-}
-}   // namespace f4m_141b791c0
-
-// @f4 0x141b791e0
-// BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_141b791f0 {
-// BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
-class BSResource_SDirectory2_ThreadCursor {
-public:
-    virtual ~BSResource_SDirectory2_ThreadCursor();
-};
-
-extern BSResource_SDirectory2_ThreadCursor* g_145c05ff0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer>
-struct BSResource_SDirectory2_ThreadCursorSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_SDirectory2_ThreadCursorSDM::KillSDM()
-{
-    if (g_145c05ff0) {
-        g_145c05ff0->~BSResource_SDirectory2_ThreadCursor();
-        g_145c05ff0 = nullptr;
-    }
-}
-}   // namespace f4m_141b791f0
-
-// @f4 0x141b79210
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::Archive2::Manager,BSTSingletonSDMOpStaticBuffer<BSResource::Archive2::Manager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b79220 {
-extern void* DAT_145c05fe8;
-void Archive2_Manager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM()
-{
-    if (DAT_145c05fe8 != 0)
-    {
-        Archive2_Manager_dtor(DAT_145c05fe8);
-        DAT_145c05fe8 = 0;
-    }
-}
-}   // namespace f4m_141b79220
-
-// @f4 0x141b79240
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor> > >::KillSDM   bstsingleton.h:128
-namespace f4m_141b79250 {
-// BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
-class BSResource_SDirectory2_ThreadCursor {
-public:
-    virtual ~BSResource_SDirectory2_ThreadCursor();
-};
-
-extern BSResource_SDirectory2_ThreadCursor* g_145c05ff0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor>>>
-struct BSResource_SDirectory2_ThreadCursorSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void BSResource_SDirectory2_ThreadCursorSDMBase::KillSDM()
-{
-    if (g_145c05ff0) {
-        g_145c05ff0->~BSResource_SDirectory2_ThreadCursor();
-        g_145c05ff0 = nullptr;
-    }
-}
-}   // namespace f4m_141b79250
-
 // @f4 0x141b792d0
 // BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_141b792e0 {
@@ -8349,88 +7412,6 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::MoveItems(uint32
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
 }
 }   // namespace f4m_141b79340
-
-// @f4 0x141b79360
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141b79370 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSResource_SDirectory2_CursorPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSResource_SDirectory2_Cursor*));
-}
-}   // namespace f4m_141b79370
-
-// @f4 0x141b79610
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::NewPage   bstbtreefile.h:1619
-namespace f4m_141b79620 {
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
-
-uint64_t BSBTreeFile_BPTree_NewPage(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg2) = value4;
-    return callResult1;
-}
-}   // namespace f4m_141b79620
-
-// @f4 0x141b79640
-// BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager,BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>,16>::NewRoot   bstbtreefile.h:1633
-namespace f4m_141b79650 {
-struct BlockAllocator;
-
-// One 4 KiB state block.
-struct StateBlock
-{
-    NiPoint3 position;              // 0x000
-    uint8_t pad00c[0x990 - 0x00c];
-    void* handle;                   // 0x990
-    void* context;                  // 0x998
-    uint8_t pad9a0[0xffc - 0x9a0];
-    uint32_t active;                // 0xffc
-};
-
-bool BSBTreeFile_MemoryPager_AllocatePage(BlockAllocator* allocator, StateBlock** block, void** handle);
-
-// Stack of saved state blocks over the current one.
-struct StateStack
-{
-    BlockAllocator* allocator;  // 0x00
-    StateBlock* current;        // 0x08
-    uint8_t pad10[0x0c];
-    uint32_t depth;             // 0x1c
-
-    void BSBTreeFile_BPTree_NewRoot(const NiPoint3& position, void* context);
-};
-
-// Saves the current block into a newly allocated one and restarts the current block at position.
-void StateStack::BSBTreeFile_BPTree_NewRoot(const NiPoint3& position, void* context)
-{
-    void* handle = 0;
-    StateBlock* saved = 0;
-    if (BSBTreeFile_MemoryPager_AllocatePage(allocator, &saved, &handle))
-    {
-        memcpy_s(saved, sizeof(StateBlock), current, sizeof(StateBlock));
-        StateBlock* block = current;
-        void* blockHandle = handle;
-        new (&block->position) NiPoint3(position);
-        block->handle = blockHandle;
-        block->context = context;
-        block->active = 1;
-        ++depth;
-    }
-}
-}   // namespace f4m_141b79650
 
 // @f4 0x141b796e0
 // BSResource::Archive2::DataReader::StringLoader::NextString   bsresourcearchive2.cpp:166
@@ -9145,28 +8126,6 @@ void BSTEventSource::BSTEventSource_RegisterSink_2(BSTEventSink* sink) {
 }
 }   // namespace f4m_141b7b250
 
-// @f4 0x141b7b3f0
-// BSTArray<BSResource::SDirectory2::Cursor *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_141b7b400 {
-void BSTArray_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_141b7b400
-
 // @f4 0x141b7b4b0
 // BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent> *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
 namespace f4m_141b7b4c0 {
@@ -9220,95 +8179,6 @@ void BSTArray_RemoveFast_4(void* storage, uint32_t first, uint32_t count)
     array->elements.size -= count;
 }
 }   // namespace f4m_141b7b580
-
-// @f4 0x141b7b5d0
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_141b7b5e0 {
-struct Block_141b7b5e0 {
-    uint64_t raw[0x500 / 8];
-    Block_141b7b5e0* next;
-};
-
-struct BlockQueue_141b7b5e0 {
-    uint64_t unk00;
-    Block_141b7b5e0* head;
-    Block_141b7b5e0** tailPtr;
-    Block_141b7b5e0* tail;
-    Block_141b7b5e0* freeList;
-    uint64_t unk28;
-    Block_141b7b5e0* cur;
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block_141b7b5e0* blk);
-    void BSTObjectArena_RemoveHeadPage(bool freeBlock);
-};
-
-// src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue_141b7b5e0::BSTObjectArena_RemoveHeadPage(bool freeBlock) {
-    Block_141b7b5e0* blk = head;
-    Block_141b7b5e0* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
-    } else {
-        cur = next;
-    }
-    if (freeBlock) {
-        BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
-        return;
-    }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
-}
-}   // namespace f4m_141b7b5e0
-
-// @f4 0x141b7b650
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Reserve   bstobjectarena.h:72
-namespace f4m_141b7b660 {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x500];
-    Block* next;
-};
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
-};
-void* BSTObjectArena_Reserve(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x500) {
-        Block* blk = q->freeList;
-        if (blk) {
-            q->freeList = blk->next;
-        } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x508);
-        }
-        if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
-        }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
-        }
-    }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x28;
-    return slot;
-}
-}   // namespace f4m_141b7b660
 
 // @f4 0x141b7b730
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *,BSResource::Archive2::Index::NameIDAccess> >::Resize   bstsmallindexscattertable.h:164
@@ -9458,52 +8328,6 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search(const EntryKey& key, uint32_t* index
     return high < total && KeyEqual(entries[high].key, key);
 }
 }   // namespace f4m_141b7b8d0
-
-// @f4 0x141b7bb40
-// BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::TryInsertAt   bstbtreefile.h:1837
-#pragma push_macro("memmove_s")
-namespace f4m_141b7bb50 {
-extern int (__cdecl *imp_memmove_s)(void*, size_t, const void*, size_t);
-#define memmove_s imp_memmove_s
-
-struct Element_141b7bb50
-{
-    char data[0x28];
-};
-
-Element_141b7bb50* Index_Entry_ctor(Element_141b7bb50* self, const Element_141b7bb50* source) throw();
-
-struct SmallArray_141b7bb50
-{
-    Element_141b7bb50 items[0x66];
-    uint32_t pad[3];
-    uint32_t countAndFlag;      // 0xffc
-
-    bool BSBTreeFile_PGFSEDL_TryInsertAt(const Element_141b7bb50* element, uint32_t index);
-};
-
-bool SmallArray_141b7bb50::BSBTreeFile_PGFSEDL_TryInsertAt(const Element_141b7bb50* element, uint32_t index)
-{
-    uint32_t count = countAndFlag & 0x7fffffff;
-    if (count < 0x66)
-    {
-        uint32_t move = count - index;
-        if (move != 0)
-        {
-            uint32_t bytes = move * sizeof(Element_141b7bb50);
-            memmove_s(&items[(uint64_t)index + 1], bytes, &items[index], bytes);
-        }
-        Element_141b7bb50* slot = &items[index];
-        if (slot)
-            Index_Entry_ctor(slot, element);
-        uint32_t newCount = count + 1;
-        countAndFlag = newCount | 0x80000000;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b7bb50
-#pragma pop_macro("memmove_s")
 
 // @f4 0x141b7bc70
 // BSBTreeFile::PageBasics<BSResource::ID,4096>::TryOverflowLeft   bstbtreefile.h:470
@@ -9698,21 +8522,6 @@ bool BSBTreeFile_PageBasics_TryOverflowRight(TreePage * __restrict right, TreePa
   return room;
 }
 }   // namespace f4m_141b7bf60
-
-// @f4 0x141b7c1e0
-// BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::TryReplaceAt   bstbtreefile.h:1823
-namespace f4m_141b7c1f0 {
-extern "C" void Index_Entry_op_assign(void* dst, void* src);
-
-extern "C" bool BSBTreeFile_PGFSEDL_TryReplaceAt(void* self, void* src, uint32_t index, void* src2)
-{
-    uint64_t offset = static_cast<uint64_t>(index) * 0x28;
-    void* dst = static_cast<uint8_t*>(self) + offset;
-    Index_Entry_op_assign(src2, dst);
-    Index_Entry_op_assign(dst, src);
-    return true;
-}
-}   // namespace f4m_141b7c1f0
 
 // @f4 0x141b7c3e0
 // BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::UnregisterSink   bstevent.h:166
@@ -10127,36 +8936,6 @@ ErrorCode ReaderStream::StandardContext::UpdateInput(
 }
 }
 }   // namespace f4m_141b7c8d0
-
-// @f4 0x141b7cb30
-// BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
-namespace f4m_141b7cb40 {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary500_141b7cb40(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x500) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x500);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace f4m_141b7cb40
 
 // @f4 0x141b7cca0
 // simpleFree   newoverloads.h:169

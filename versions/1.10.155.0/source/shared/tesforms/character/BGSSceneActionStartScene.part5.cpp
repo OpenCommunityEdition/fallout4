@@ -331,54 +331,6 @@ void BGSSceneActionStartScene_Revert(Object* apThis)
 }
 }   // namespace f4m_1402c8e90
 
-// @f4 0x1402c8ea0
-// <lambda_44aa3296aa4565815008fb5a290667e1>::operator()   bgsbasealias.h:166
-namespace f4m_1402c8eb0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_44aa3296_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402c8eb0
-
-// @f4 0x1402c8ed0
-// <lambda_44aa3296aa4565815008fb5a290667e1>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1402c8ee0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_44aa3296(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402c8ee0
-
 // @f4 0x1402c8f10
 // <lambda_34023c4f0add7d16589522d7a29c385c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1402c8f20 {
@@ -497,46 +449,6 @@ bool lambda_fa2e78c4(void* const& item)
 }
 }   // namespace f4m_1402c9120
 
-// @f4 0x1402c9380
-// TESForm::InitItemTT<TESQuest,TESForm::DefaultFormIDResolver<TESQuest> >   tesform.h:1165
-#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma push_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
-namespace f4m_1402c9390 {
-class TESFile;
-#ifndef F4_FORM_REFERENCE_BASE_DEFINED
-#define F4_FORM_REFERENCE_BASE_DEFINED
-template <class T>
-union FormReference {
-    uint32_t id;
-    T* form;
-};
-#endif
-
-#ifndef F4_FORM_REFERENCE_TESQuest_DEFINED
-#define F4_FORM_REFERENCE_TESQuest_DEFINED
-class TESQuest : public TESForm {};
-#endif
-
-extern TESFile* TESForm_GetFile(TESForm* owner, int index);
-extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
-extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
-
-bool TESForm_InitItemTT(FormReference<TESQuest>& reference, uint32_t& id, TESForm* owner)
-{
-    bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<TESQuest*>(form);
-        resolved = reference.form != 0;
-    }
-    return resolved;
-}
-}   // namespace f4m_1402c9390
-#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma pop_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
-
 // @f4 0x1402c9450
 // STARTSCENEACTIONDATA::STARTSCENEACTIONDATA   bgssceneactionstartscene.h:33
 namespace f4m_1402c9460 {
@@ -567,23 +479,6 @@ Object* STARTSCENEACTIONDATA_ctor(Object* apThis, unsigned __int64 auiArg1)
 	return apThis;
 }
 }   // namespace f4m_1402c9460
-
-// @f4 0x1402c95a0
-// TESForm::DefaultFormIDResolver<TESQuest>::operator()   tesform.h:1147
-namespace f4m_1402c95b0 {
-// src: RTTI
-class TESQuest : public TESForm {
-};
-
-struct Context;
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// Looks the form id up and returns it only if it is a TESQuest.
-TESQuest* TESForm_DefaultFormIDResolver_op_call(Context* context, const uint32_t* formID)
-{
-    return dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(*formID));
-}
-}   // namespace f4m_1402c95b0
 
 // @f4 0x1402c95d0
 // BGSSceneActionStartScene::`scalar deleting destructor'

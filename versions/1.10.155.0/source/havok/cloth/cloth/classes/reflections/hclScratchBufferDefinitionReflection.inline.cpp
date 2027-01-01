@@ -14,6 +14,6 @@ struct __declspec(dllexport) hclBufferLayout;
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hclBufferLayout::SlotFlags, unsigned char>::hkEnum<hclBufferLayout::SlotFlags, unsigned char>();
-template hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::hkEnum<hclBufferLayout::TriangleFormat, unsigned char>();
+template hkEnum<hclBufferLayout::SlotFlags, unsigned char>::hkEnum();
+template hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::hkEnum();
 #endif

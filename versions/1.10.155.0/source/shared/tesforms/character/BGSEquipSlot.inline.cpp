@@ -8,12 +8,12 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>();
+template BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::BSTArray();
 template ConcreteFormFactory<BGSEquipSlot, 124>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSEquipSlot, 124, 81, 5>::ConcreteObjectFormFactory(char const *);
-template BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::~BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>();
-template ConcreteFormFactory<BGSEquipSlot, 124>::~ConcreteFormFactory<BGSEquipSlot, 124>();
-template ConcreteObjectFormFactory<BGSEquipSlot, 124, 81, 5>::~ConcreteObjectFormFactory<BGSEquipSlot, 124, 81, 5>();
+template BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::~BSTArray();
+template ConcreteFormFactory<BGSEquipSlot, 124>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSEquipSlot, 124, 81, 5>::~ConcreteObjectFormFactory();
 template BGSEquipSlot *& BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSEquipSlot *const & BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::Clear(bool);

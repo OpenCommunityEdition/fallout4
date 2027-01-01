@@ -13,10 +13,10 @@ class __declspec(dllexport) hkDataClass;
 
 template void hkArrayUtil::constructWithCopy<hkDataClass>(hkDataClass *, int, hkDataClass const &, hkTrait::TraitBool<0>);
 template hkDataClass const * hkAddByteOffsetConst<hkDataClass>(hkDataClass const *, __int64);
-template hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator>::hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator>();
-template hkArray<hkDataClass, hkContainerHeapAllocator>::hkArray<hkDataClass, hkContainerHeapAllocator>();
-template hkArrayBase<hkDataClass>::hkArrayBase<hkDataClass>();
-template hkArrayBase<hkDataClass>::~hkArrayBase<hkDataClass>();
+template hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator>::hkArray();
+template hkArray<hkDataClass, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkDataClass>::hkArrayBase();
+template hkArrayBase<hkDataClass>::~hkArrayBase();
 template hkDataObject_Handle const & hkArrayBase<hkDataObject_Handle>::operator[](int) const;
 template hkDataClass const & hkArrayBase<hkDataClass>::operator[](int) const;
 template void hkArrayBase<hkDataClass>::_pushBack(hkMemoryAllocator &, hkDataClass const &);

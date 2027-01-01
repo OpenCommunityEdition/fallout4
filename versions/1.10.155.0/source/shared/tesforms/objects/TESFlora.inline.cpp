@@ -10,8 +10,8 @@ class __declspec(dllexport) TESProduceForm;
 
 template ConcreteFormFactory<TESFlora, 41>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESFlora, 41, 21, 3>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory<TESFlora, 41>();
-template ConcreteObjectFormFactory<TESFlora, 41, 21, 3>::~ConcreteObjectFormFactory<TESFlora, 41, 21, 3>();
+template ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESFlora, 41, 21, 3>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<TESFlora, 41>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESFlora, 41>::GetFormID() const;
 template char const * ConcreteFormFactory<TESFlora, 41>::GetFormName() const;

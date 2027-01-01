@@ -10,13 +10,13 @@ class __declspec(dllexport) hkbAnimationBindingWithTriggers;
 #include "havok/source/common/base/types/hkbasedefs.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkArray<hkbAnimationBindingWithTriggers::Trigger, hkContainerHeapAllocator>::hkArray<hkbAnimationBindingWithTriggers::Trigger, hkContainerHeapAllocator>();
-template hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>();
-template hkDebugOnlyMember<hkStringPtr>::hkDebugOnlyMember<hkStringPtr>();
+template hkArray<hkbAnimationBindingWithTriggers::Trigger, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::hkArrayBase();
+template hkDebugOnlyMember<hkStringPtr>::hkDebugOnlyMember();
 template hkRefPtr<hkaAnimationBinding>::hkRefPtr(hkaAnimationBinding *);
-template hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::~hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>();
-template hkDebugOnlyMember<hkStringPtr>::~hkDebugOnlyMember<hkStringPtr>();
-template hkRefPtr<hkaAnimationBinding>::~hkRefPtr<hkaAnimationBinding>();
+template hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::~hkArrayBase();
+template hkDebugOnlyMember<hkStringPtr>::~hkDebugOnlyMember();
+template hkRefPtr<hkaAnimationBinding>::~hkRefPtr();
 template hkbAnimationBindingWithTriggers *& hkArrayBase<hkbAnimationBindingWithTriggers *>::operator[](int);
 
 #ifdef BETAVERSION

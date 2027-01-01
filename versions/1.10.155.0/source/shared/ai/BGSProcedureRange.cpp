@@ -2,6 +2,7 @@
 #include "shared/misc/xgamesetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> bRangingDebugDraw("bRangingDebugDraw:Pathfinding", false);
 SettingT<GameSettingCollection> fRangingSearchDistanceSC("fRangingSearchDistanceSC", 760.0f);
 SettingT<GameSettingCollection> fRangingearchHeightSC("fRangingearchHeightSC", 64.0f);
@@ -21,6 +22,7 @@ SettingT<GameSettingCollection> fRangingRetainCurrentWaypointTimeoutSC("fRanging
 SettingT<INISettingCollection> fMinDistToRunC("fMinDistToRun:Pathing", 1400.0f);
 SettingT<INISettingCollection> fMinDistToJogC("fMinDistToJog:Pathing", 1200.0f);
 SettingT<INISettingCollection> fMinDistToWalkFastC("fMinDistToWalkFast:Pathing", 500.0f);
+
 }  // namespace
 
 SettingT<INISettingCollection> bUseNavmeshRaycastRange("bUseNavmeshRaycastRange:Pathfinding", true);

@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for WorldCameraStates.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) NiPick;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bsmain/bsmultiboundnode.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #endif
 
@@ -15,7 +20,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2<float, BSTPointDefaultOps<float>>();
-template BSTPoint2Base<float>::BSTPoint2Base<float>();
+template BSTPoint2Base<float>::BSTPoint2Base();
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator*(float) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator-(BSTPoint2<float, BSTPointDefaultOps<float>> const &) const;
 template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDefaultOps<float>>::operator+(BSTPoint2<float, BSTPointDefaultOps<float>> const &) const;

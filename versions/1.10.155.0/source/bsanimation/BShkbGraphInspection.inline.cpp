@@ -36,11 +36,11 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 
 template BSScrapArray<BShkbUtils::StateRecursionData>::BSScrapArray(unsigned int);
 template BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
-template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy(unsigned int);
-template BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase(unsigned int);
+template BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>(unsigned int);
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>(unsigned int);
 template BSTScrapSet<hkbNode *>::BSTScrapSet(unsigned int);
-template BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::~BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>();
+template BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::~BSTArray();
 template hkBool hkEnum<hkbStateMachine::StartStateMode, signed char>::operator!=(hkbStateMachine::StartStateMode) const;
 template BShkbUtils::StateRecursionData & BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSBoneSwitchGeneratorBoneData *& hkArrayBase<BSBoneSwitchGeneratorBoneData *>::operator[](int);

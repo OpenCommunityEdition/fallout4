@@ -72,5 +72,24 @@
 "DAT_1465945f0": "kRegisteredTypes+0x620",
 "DAT_1465945f8": "$S4",
 "QRegisteredAgentTypesMap_2_destroy_kRegisteredTypes_2": "``anonymous namespace'::QRegisteredAgentTypesMap'::`2'::`dynamic atexit destructor for 'kRegisteredTypes''"
+},
+"3": {
+"?BSCRC32_GenerateCRC@f4m_1424e77a0@@YAXPEAIPEBEII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
+"?BSFixedString_op_assign@f4m_1424e77a0@@YAXPEAXPEBX@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_1424e77a0@@YA_NPEAUHashTable_1424e77a0@1@PEBEPEAX@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@E@@U?$Allocator@U?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@EVBSFixedString@@$0EA@UBSTScatterTableDefaultHashPolicy@@@@$0EA@@@@@IEBA_NAEBEAEAVBSFixedString@@@Z",
+"BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"BSTScatterTableBase_GetAtImpl": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@E@@U?$Allocator@U?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@EVBSFixedString@@$0EA@UBSTScatterTableDefaultHashPolicy@@@@$0EA@@@@@IEBA_NAEBEAEAVBSFixedString@@@Z",
+"BSTScatterTableEntry_ctor": "??0?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@QEAA@PEAU0@AEBEAEBVBSFixedString@@@Z",
+"BSTScatterTableKernel_ConstructEntry": "?ConstructEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@E@@U?$Allocator@U?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@EVBSFixedString@@$0EA@UBSTScatterTableDefaultHashPolicy@@@@$0EA@@@@@SAXPEAU?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@0AEBEAEBVBSFixedString@@@Z",
+"DAT_14302ea78": "??_7MovementAgent@@6B@",
+"DAT_1438a3fec": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@E@@U?$Allocator@U?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@EVBSFixedString@@$0EA@UBSTScatterTableDefaultHashPolicy@@@@$0EA@@@@@SAPEAU?$BSTScatterTableEntry@EVBSFixedString@@UBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
+"DAT_146593fd8": "kRegisteredTypes+0x8",
+"DAT_146593fdc": "kRegisteredTypes+0xc",
+"DAT_146593fe4": "kRegisteredTypes+0x14",
+"DAT_146593fe8": "kRegisteredTypes+0x18",
+"DAT_1465945f0": "kRegisteredTypes+0x620",
+"DAT_1465945f8": "$S4",
+"QRegisteredAgentTypesMap_2_destroy_kRegisteredTypes_2": "``anonymous namespace'::QRegisteredAgentTypesMap'::`2'::`dynamic atexit destructor for 'kRegisteredTypes''"
 }
 }

@@ -3,4 +3,4 @@
 #include "bscore/bsttuple.h"
 #include "havok/source/common/base/thread/task/hktaskqueue.h"
 
-template BSTTuple<hkTaskQueue *, hkTaskQueue::WaitingMode>::BSTTuple<hkTaskQueue *, hkTaskQueue::WaitingMode>();
+template BSTTuple<hkTaskQueue *, hkTaskQueue::WaitingMode>::BSTTuple();

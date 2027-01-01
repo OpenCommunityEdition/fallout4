@@ -12,9 +12,7 @@ class __declspec(dllexport) BGSPerk;
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
-#include "bssystem/bstsmartpointer.h"
 #include "game/interface/interface3drenderer.h"
-#include "game/misc/bgscreatedobjectmanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsperk.h"
@@ -42,18 +40,15 @@ template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::Add<float, floa
 template TESBoundObject * BSBetaDyncast<TESBoundObject *, TESForm *>(TESForm *);
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::ConstructItems<BGSPerk *const &>(unsigned int, unsigned int, BGSPerk *const &);
 template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<float, float, float>(unsigned int, unsigned int, float, float, float);
-template BSScrapArray<BGSPerk *>::BSScrapArray<BGSPerk *>();
-template BSTArray<BGSPerk *, BSScrapArrayAllocator>::BSTArray<BGSPerk *, BSScrapArrayAllocator>();
+template BSScrapArray<BGSPerk *>::BSScrapArray();
+template BSTArray<BGSPerk *, BSScrapArrayAllocator>::BSTArray();
 template BSTArrayConstIterator<BGSPerk *>::BSTArrayConstIterator(BGSPerk *const *);
 template BSTArrayIterator<BGSPerk *>::BSTArrayIterator(BGSPerk **);
-template BSTArray<BGSPerk *, BSScrapArrayAllocator>::~BSTArray<BGSPerk *, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<BGSPerk *>::~BSTArrayConstIterator<BGSPerk *>();
-template BSTArrayIterator<BGSPerk *>::~BSTArrayIterator<BGSPerk *>();
-template BSTEventSink<UserEventEnabledEvent>::~BSTEventSink<UserEventEnabledEvent>();
+template BSTArray<BGSPerk *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<BGSPerk *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BGSPerk *>::~BSTArrayIterator();
+template BSTEventSink<UserEventEnabledEvent>::~BSTEventSink();
 template bool BSTArrayConstIterator<BGSPerk *>::operator!=(BSTArrayConstIterator<BGSPerk *> const &) const;
-template TESForm * BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::operator->() const;
-template BGSPerk *& BSTArrayIterator<BGSPerk *>::operator*() const;
-template BSTArrayIterator<BGSPerk *> & BSTArrayIterator<BGSPerk *>::operator++();
 template unsigned int BSTArray<BGSPerk *, BSScrapArrayAllocator>::Add(BGSPerk *const &);
 template unsigned int BSTArray<BGSPerk *, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BGSPerk *, BSScrapArrayAllocator>::Clear(bool);

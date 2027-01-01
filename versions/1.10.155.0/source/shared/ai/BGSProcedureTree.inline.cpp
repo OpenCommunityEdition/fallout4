@@ -15,10 +15,14 @@ class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 #include "shared/ai/bgsproceduretree.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/fileio/tesfile.h"
 
 template void BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::ConstructItems<BGSProcedureTreeSimultaneousExecState::ChildInfo const &>(unsigned int, unsigned int, BGSProcedureTreeSimultaneousExecState::ChildInfo const &);
-template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>();
-template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::~BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>();
+template unsigned int Find<BGSProcedureTreeSimultaneousExecState::ChildInfo, BGSProcedureTreeSimultaneousExecState::ChildInfo::EqualityFunctor, BSTArrayHeapAllocator, unsigned int>(BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, BGSProcedureTreeSimultaneousExecState::ChildInfo::EqualityFunctor const &);
+template bool TESFile::GetChunkDataStruct<BGSProcedureTreeBranch::PROCEDURE_TREE_BRANCH_DATA>(BGSProcedureTreeBranch::PROCEDURE_TREE_BRANCH_DATA &);
+template unsigned int SortedInsert<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>(BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator> &, BGSProcedureTreeSimultaneousExecState::ChildInfo const &);
+template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::BGSTypedItem();
+template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::~BGSTypedItem();
 template BGSProcedureTreeSimultaneousExecState::ChildInfo & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSProcedureTreeSimultaneousExecState::ChildInfo const & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

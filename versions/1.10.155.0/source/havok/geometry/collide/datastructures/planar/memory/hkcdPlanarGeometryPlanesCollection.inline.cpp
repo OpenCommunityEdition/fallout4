@@ -13,11 +13,11 @@ template void hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAlloca
 template void hkArrayUtil::constructWithArray<hkcdPlanarGeometryPrimitives::Plane>(hkcdPlanarGeometryPrimitives::Plane *, int, hkcdPlanarGeometryPrimitives::Plane const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkcdPlanarGeometryPrimitives::Plane>(hkcdPlanarGeometryPrimitives::Plane *, int, hkTrait::TraitBool<0>);
 template hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>();
+template hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>();
-template hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::~hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>();
-template hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::~hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>();
+template hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::hkArrayBase();
+template hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::~hkArrayBase();
 template void hkcdPlanarGeometryPredicates::OrientationCacheBase<12>::operator delete(void *, unsigned __int64);
 template hkcdPlanarGeometryPrimitives::Plane & hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::operator[](int);
 template void hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_append(hkMemoryAllocator &, hkcdPlanarGeometryPrimitives::Plane const *, int);

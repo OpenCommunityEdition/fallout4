@@ -1,16 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BipedAnim.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSModelDB { class __declspec(dllexport) HandleListHead; }
+class __declspec(dllexport) NiNode;
 class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) NiObject;
+class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) BipedAnim;
 class __declspec(dllexport) TESModel;
+class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) NiStringExtraData;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) TESObjectARMA;
-class __declspec(dllexport) BGSEquipIndex;
+class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSTextureSet;
+class __declspec(dllexport) BGSEquipIndex;
 class __declspec(dllexport) NiAVObject;
 namespace BSSkin { class __declspec(dllexport) Instance; }
 
@@ -44,6 +48,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/teslight.h"
@@ -77,15 +82,15 @@ template BSTArrayConstIterator<NiAVObject const *>::BSTArrayConstIterator(NiAVOb
 template BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BipedAnim *);
 template BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<BSFaceGenNiNode>::NiPointer(BSFaceGenNiNode *);
-template NiPointer<BSLight>::NiPointer<BSLight>();
+template NiPointer<BSLight>::NiPointer();
 template NiPointer<NiLight>::NiPointer(NiLight *);
-template NiPointer<NiLight>::NiPointer<NiLight>();
+template NiPointer<NiLight>::NiPointer();
 template NiPointer<NiObject>::NiPointer(NiObject *);
-template NiPointer<NiObject>::NiPointer<NiObject>();
+template NiPointer<NiObject>::NiPointer();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::RHandleType(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &);
-template BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::~BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<NiAVObject const *>::~BSTArrayConstIterator<NiAVObject const *>();
-template NiPointer<NiObject>::~NiPointer<NiObject>();
+template BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<NiAVObject const *>::~BSTArrayConstIterator();
+template NiPointer<NiObject>::~NiPointer();
 template NiPointer<NiNode> & NiPointer<NiNode>::operator=(NiPointer<NiNode> const &);
 template NiPointer<NiObject> & NiPointer<NiObject>::operator=(NiObject *);
 template NiPointer<NiTexture> & NiPointer<NiTexture>::operator=(NiPointer<NiTexture> const &);
@@ -93,12 +98,6 @@ template bool BSTArrayConstIterator<NiAVObject const *>::operator!=(BSTArrayCons
 template bool NiPointer<NiAVObject>::operator!=(NiPointer<NiAVObject> const &) const;
 template bool NiPointer<NiNode>::operator!=(NiNode *) const;
 template BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template TESObjectARMO * BGSObjectInstanceT<TESObjectARMO>::operator->() const;
-template NiObject * NiPointer<NiObject>::operator->() const;
-template NiAVObject const *const & BSTArrayConstIterator<NiAVObject const *>::operator*() const;
-template NiAVObject & NiPointer<NiAVObject>::operator*() const;
-template NiNode & NiPointer<NiNode>::operator*() const;
-template BSTArrayConstIterator<NiAVObject const *> & BSTArrayConstIterator<NiAVObject const *>::operator++();
 template BSConnectPoint::Parent * BSTSmartPointerIntrusiveRefCount<BSConnectPoint::Parent>::Acquire(BSConnectPoint::Parent *);
 template BSFaceGenNiNode * NiPointer<BSFaceGenNiNode>::Acquire(BSFaceGenNiNode *);
 template NiObject * NiPointer<NiObject>::Acquire(NiObject *);

@@ -14,17 +14,17 @@ class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 
-template hkPadSpu<hknpDeactivationThreadData *>::hkPadSpu<hknpDeactivationThreadData *>();
-template hkPadSpu<hknpGrid<hknpIdxRange> *>::hkPadSpu<hknpGrid<hknpIdxRange> *>();
-template hkPadSpu<hkBlockStreamCommandWriter *>::hkPadSpu<hkBlockStreamCommandWriter *>();
-template hkPadSpu<hkThreadLocalBlockStreamAllocator *>::hkPadSpu<hkThreadLocalBlockStreamAllocator *>();
-template hkPadSpu<hknpDeactivationStepInfo *>::hkPadSpu<hknpDeactivationStepInfo *>();
-template hkPadSpu<hknpModifierManager *>::hkPadSpu<hknpModifierManager *>();
-template hkPadSpu<hknpSolverStepInfo *>::hkPadSpu<hknpSolverStepInfo *>();
-template hkPadSpu<hknpBodyQuality const *>::hkPadSpu<hknpBodyQuality const *>();
-template hkPadSpu<hknpMaterial const *>::hkPadSpu<hknpMaterial const *>();
-template hkPadSpu<hknpMotionProperties const *>::hkPadSpu<hknpMotionProperties const *>();
-template hkPadSpu<bool>::hkPadSpu<bool>();
+template hkPadSpu<hknpDeactivationThreadData *>::hkPadSpu();
+template hkPadSpu<hknpGrid<hknpIdxRange> *>::hkPadSpu();
+template hkPadSpu<hkBlockStreamCommandWriter *>::hkPadSpu();
+template hkPadSpu<hkThreadLocalBlockStreamAllocator *>::hkPadSpu();
+template hkPadSpu<hknpDeactivationStepInfo *>::hkPadSpu();
+template hkPadSpu<hknpModifierManager *>::hkPadSpu();
+template hkPadSpu<hknpSolverStepInfo *>::hkPadSpu();
+template hkPadSpu<hknpBodyQuality const *>::hkPadSpu();
+template hkPadSpu<hknpMaterial const *>::hkPadSpu();
+template hkPadSpu<hknpMotionProperties const *>::hkPadSpu();
+template hkPadSpu<bool>::hkPadSpu();
 template void hkPadSpu<hknpDeactivationThreadData *>::operator=(hknpDeactivationThreadData *);
 template void hkPadSpu<hkBlockStreamCommandWriter *>::operator=(hkBlockStreamCommandWriter *);
 template void hkPadSpu<hkThreadLocalBlockStreamAllocator *>::operator=(hkThreadLocalBlockStreamAllocator *);
@@ -33,4 +33,3 @@ template void hkPadSpu<hknpBodyQuality const *>::operator=(hknpBodyQuality const
 template void hkPadSpu<hknpMaterial const *>::operator=(hknpMaterial const *);
 template void hkPadSpu<hknpMotionProperties const *>::operator=(hknpMotionProperties const *);
 template void hkPadSpu<bool>::operator=(bool);
-template hkThreadLocalBlockStreamAllocator * hkPadSpu<hkThreadLocalBlockStreamAllocator *>::operator->() const;

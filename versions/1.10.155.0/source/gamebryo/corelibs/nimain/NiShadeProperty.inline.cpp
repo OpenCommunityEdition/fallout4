@@ -5,8 +5,8 @@ class __declspec(dllexport) NiShadeProperty;
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template NiPointer<NiShadeProperty>::NiPointer<NiShadeProperty>();
-template NiPointer<NiShadeProperty>::~NiPointer<NiShadeProperty>();
+template NiPointer<NiShadeProperty>::NiPointer();
+template NiPointer<NiShadeProperty>::~NiPointer();
 template NiPointer<NiShadeProperty> & NiPointer<NiShadeProperty>::operator=(NiShadeProperty *);
 template NiShadeProperty * NiPointer<NiShadeProperty>::Acquire(NiShadeProperty *);
 template void NiPointer<NiShadeProperty>::Release(NiShadeProperty *);

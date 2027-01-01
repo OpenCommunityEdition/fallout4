@@ -5,6 +5,7 @@ class __declspec(dllexport) BSIPassByTargetTriggerModifierSingleton;
 class __declspec(dllexport) BSIRagdollContactListenerModifierSingleton;
 class __declspec(dllexport) IAnimationClipLoaderSingleton;
 
+#include "bsanimation/bsragdollutils.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
@@ -30,6 +31,13 @@ class __declspec(dllexport) IAnimationClipLoaderSingleton;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "shared/animation/bgsbehaviorrootdata.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSSwap<SubgraphHandle>(SubgraphHandle &, SubgraphHandle &);
 template unsigned int BSCRC32::CRC<short>(short const &, unsigned int);
 template unsigned int BSCRC32::CRC<short>(short const &, unsigned int, BSIntToType<2>);
@@ -39,9 +47,9 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<short, short, BSTScatt
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> && std::move<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> &>(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> &);
 template BSTTuple<BSFixedString, bool> && std::move<BSTTuple<BSFixedString, bool> &>(BSTTuple<BSFixedString, bool> &);
 template SubgraphHandle && std::move<SubgraphHandle &>(SubgraphHandle &);
-template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>();
-template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>();
-template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>::BSTTuple(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> &&);
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>::BSTTuple(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> const &);
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>::BSTTuple(BSTTuple<BSFixedString, bool> const &, SubgraphIdentifier const &);
@@ -53,16 +61,13 @@ template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifi
 template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::Page **&);
 template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>();
-template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>();
-template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
 template hkRefPtr<hkReferencedObject const> const & hkArrayBase<hkRefPtr<hkReferencedObject const>>::operator[](int) const;
-template hkReferencedObject const * hkRefPtr<hkReferencedObject const>::operator->() const;
-template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
-template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<260> & BSStaticStringT<260>::operator+=(BSStaticStringT<260> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::Add(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> &&);
@@ -121,6 +126,7 @@ template BSPassByTargetTriggerModifierInterface & BSTSingletonSDMBase<BSTSDMTrai
 template BSPassByTargetTriggerModifierInterface *& BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::QInstancePtr();
 template short const & BSTScatterTableDefaultKVStorage<short, short>::QKey() const;
 template short const & BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<const BSTHashMap<short, short, BSTDefaultScatterTable> & (hkbnpRagdollSkeletonRemapData::*)() const, &hkbnpRagdollSkeletonRemapData::QMap>;
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::QSize() const;
 template unsigned int BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template short const & BSTScatterTableDefaultKVStorage<short, short>::QValue() const;

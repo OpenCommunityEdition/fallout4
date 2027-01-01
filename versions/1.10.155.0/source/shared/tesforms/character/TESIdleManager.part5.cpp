@@ -2407,66 +2407,6 @@ bool TESCondition_1405ac7c0::TESCondition_IsTrue_2(ConditionCheckParams_1405ac7c
 }
 }   // namespace f4m_1405ac7c0
 
-// @f4 0x1405acb20
-// BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>   bstcaseinsensitivestringmap.h:45
-namespace f4m_1405acb30 {
-void* NiMalloc(uint32_t size);
-
-// src: RTTI
-class IDLE_ANIM_ROOT;
-
-// src: RTTI
-template <class K, class V>
-class NiTMapItem {
-};
-
-// The default allocator of map items.  src: RTTI
-template <class Item>
-class DFALL {
-};
-
-// A hash map with a fixed bucket count.  src: RTTI; layout: modding community
-template <class Allocator, class K, class V>
-class NiTMapBase {
-public:
-    NiTMapBase(uint32_t hashSize) : m_hashSize(hashSize), m_count(0)
-    {
-        m_buckets = (void**)NiMalloc(sizeof(void*) * hashSize);
-        memset(m_buckets, 0, sizeof(void*) * m_hashSize);
-    }
-    virtual ~NiTMapBase();
-
-    uint32_t m_hashSize;
-    void** m_buckets;
-    uint32_t m_count;
-    Allocator m_allocator;
-};
-
-// A string-keyed map that can copy its keys.  src: reasoned name
-template <class Parent, class V>
-class StringMapBase : public Parent {
-public:
-    StringMapBase(uint32_t hashSize, bool copy) : Parent(hashSize), m_copy(copy) {}
-    virtual ~StringMapBase();
-
-    bool m_copy;
-};
-
-// A string-keyed map that ignores case.  src: RTTI
-template <class V>
-class BSTCaseInsensitiveStringMap : public StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, V> >, const char*, V>, V> {
-public:
-    BSTCaseInsensitiveStringMap(uint32_t hashSize, bool copy);
-    virtual ~BSTCaseInsensitiveStringMap();
-};
-
-template <>
-BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*>::BSTCaseInsensitiveStringMap(uint32_t hashSize, bool copy)
-    : StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, IDLE_ANIM_ROOT*>, IDLE_ANIM_ROOT*>(hashSize, copy)
-{
-}
-}   // namespace f4m_1405acb30
-
 // @f4 0x1405acd90
 // BSScrapArray<IDLE_ANIM_ROOT *>::~BSScrapArray<IDLE_ANIM_ROOT *>
 namespace f4m_1405acda0 {
@@ -2719,39 +2659,6 @@ uint32_t ObjectEventFinder_op_call(uint8_t* a0, uint64_t a1)
 }
 }   // namespace f4m_1405ad5a0
 
-// @f4 0x1405ad650
-// BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::`scalar deleting destructor'
-namespace f4m_1405ad660 {
-struct MemoryManager;
-struct IdleAnimationMapDispatch;
-
-struct IdleAnimationMap
-{
-    const IdleAnimationMapDispatch* dispatch;
-};
-
-extern const IdleAnimationMapDispatch DAT_142cb9478;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void NiTStringTemplateMap_dtor(IdleAnimationMap* map);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-IdleAnimationMap* BSTCaseInsensitiveStringMap_scalar_deleting_destructor(IdleAnimationMap* map, uint32_t flags)
-{
-    map->dispatch = &DAT_142cb9478;
-    NiTStringTemplateMap_dtor(map);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, map, false);
-    }
-    return map;
-}
-}   // namespace f4m_1405ad660
-
 // @f4 0x1405ad860
 // IDLE_ANIM_ROOT::`scalar deleting destructor'
 namespace f4m_1405ad870 {
@@ -2796,15 +2703,6 @@ void* IDLE_ANIM_ROOT_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1405ad870
-
-// @f4 0x1405add70
-// BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::IsKeysEqual   bstcaseinsensitivestringmap.h:70
-namespace f4m_1405add80 {
-bool BSTCaseInsensitiveStringMap_IsKeysEqual(void*, const char* object, const char* object2)
-{
-    return _stricmp(object, object2) == 0;
-}
-}   // namespace f4m_1405add80
 
 // @f4 0x1405addc0
 // BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::KeyToHashIndex   bstcaseinsensitivestringmap.h:55

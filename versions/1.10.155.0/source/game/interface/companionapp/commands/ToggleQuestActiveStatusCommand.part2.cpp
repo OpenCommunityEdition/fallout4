@@ -1,62 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x1409fb680
-// <lambda_81e2778acc5753dd2f02d72bb3893c63>::operator()   bgsbasealias.h:166
-namespace f4m_1409fb690 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
-// is an object, and asks for the next one; the functor itself is unused.
-struct SlotSixVisitor {
-    uint32_t lambda_81e2778a_op_call(SlotSixObject* object) const;
-};
-
-uint32_t SlotSixVisitor::lambda_81e2778a_op_call(SlotSixObject* object) const
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_1409fb690
-
-// @f4 0x1409fb6b0
-// <lambda_81e2778acc5753dd2f02d72bb3893c63>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1409fb6c0 {
-// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
-};
-
-// src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
-// object, and asks for the next one.
-uint32_t lambda_81e2778a(SlotSixObject* object)
-{
-    if (object) {
-        object->Slot06();
-    }
-    return 1;
-}
-}   // namespace f4m_1409fb6c0
-
 // @f4 0x1409fb6e0
 // ToggleQuestActiveStatusCommand::ToggleQuestActiveStatusCommand   togglequestactivestatuscommand.cpp:33
 namespace f4m_1409fb6f0 {

@@ -18,17 +18,16 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #endif
 
-template BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>::BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>();
-template NiPointer<BSReference>::NiPointer<BSReference>();
-template NiTArray<NiAVObject *, NiTMallocInterface<NiAVObject *>>::NiTArray(unsigned int, unsigned int);
+template BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>::BSTSmartPointer();
+template NiPointer<BSReference>::NiPointer();
+template NiTArray<NiAVObject *, NiTMallocInterface<NiAVObject *>>::NiTArray<NiAVObject *, NiTMallocInterface<NiAVObject *>>(unsigned int, unsigned int);
 template NiTPrimitiveArray<NiAVObject *>::NiTPrimitiveArray(unsigned int, unsigned int);
-template NiPointer<BSReference>::~NiPointer<BSReference>();
+template NiPointer<BSReference>::~NiPointer();
 template NiTArray<NiAVObject *, NiTMallocInterface<NiAVObject *>>::~NiTArray<NiAVObject *, NiTMallocInterface<NiAVObject *>>();
-template NiTPrimitiveArray<NiAVObject *>::~NiTPrimitiveArray<NiAVObject *>();
+template NiTPrimitiveArray<NiAVObject *>::~NiTPrimitiveArray();
 template BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr> const & BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>::operator=(NiBinaryStream *);
 template NiPointer<BSNodeReferences> & NiPointer<BSNodeReferences>::operator=(BSNodeReferences *);
 template NiPointer<BSReference> & NiPointer<BSReference>::operator=(BSReference *);
-template BSNodeReferences * NiPointer<BSNodeReferences>::operator->() const;
 template NiBinaryStream * BSTSmartPointerAutoPtr<NiBinaryStream>::Acquire(NiBinaryStream *&);
 template BSNodeReferences * NiPointer<BSNodeReferences>::Acquire(BSNodeReferences *);
 template BSReference * NiPointer<BSReference>::Acquire(BSReference *);

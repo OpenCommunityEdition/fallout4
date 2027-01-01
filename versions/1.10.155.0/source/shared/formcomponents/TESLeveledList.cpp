@@ -14,5 +14,7 @@ SettingT<GameSettingCollection> iSpecialLootEpicKeywordChance("iEpicLootEpicKeyw
 SettingT<GameSettingCollection> iDefaultLLKeywordChance("iDefaultLLKeywordChance", 50);
 
 namespace {
+
 SettingT<INISettingCollection> bShowLLRandomRolls("bShowLLRandomRolls:Debug", false);
+
 }  // namespace

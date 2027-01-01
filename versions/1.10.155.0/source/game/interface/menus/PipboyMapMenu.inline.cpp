@@ -8,6 +8,7 @@ class __declspec(dllexport) PipboyMapData;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstscattertable.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/interface/menus/pipboymapmenu.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboymapdata.h"
@@ -31,15 +32,20 @@ template unsigned int Find<BSTEventSink<LocalMapPostRendered::Event> *, BSTArray
 template unsigned int Find<BSTEventSink<LocalMapRendered::Event> *, ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event> *, BSTEventSink<LocalMapRendered::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocalMapRendered::Event> *>(BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapRendered::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event> *, BSTEventSink<LocalMapRendered::Event> *> const &);
 template unsigned int Find<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator, BSTEventSink<LocalMapRendered::Event> *>(BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapRendered::Event> *const &);
 template PipboyPrimitiveValue<unsigned int> const * PipboyArray::GetElement<PipboyPrimitiveValue<unsigned int>>(unsigned int) const;
+template PipboyPrimitiveValue<unsigned char> const * PipboyObject::GetPrimitiveMember<unsigned char>(BSFixedString const &) const;
+template PipboyPrimitiveValue<unsigned int> * PipboyObject::GetPrimitiveMember<unsigned int>(BSFixedString const &);
+template PipboyPrimitiveValue<unsigned int> const * PipboyObject::GetPrimitiveMember<unsigned int>(BSFixedString const &) const;
+template PipboyPrimitiveValue<BSStringT<char, -1, DynamicMemoryManagementPol>> const * PipboyObject::GetPrimitiveMember<BSStringT<char, -1, DynamicMemoryManagementPol>>(BSFixedString const &) const;
+template PipboyPrimitiveValue<BGSLocalizedString> const * PipboyObject::GetPrimitiveMember<BGSLocalizedString>(BSFixedString const &) const;
 template bool IsInArray<BSTEventSink<LocalMapCameraUpdate::Event> *, ArrayEqualFunctor<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTEventSink<LocalMapCameraUpdate::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocalMapCameraUpdate::Event> *>(BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapCameraUpdate::Event> *const &, ArrayEqualFunctor<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTEventSink<LocalMapCameraUpdate::Event> *> const &);
 template bool IsInArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator, BSTEventSink<LocalMapCameraUpdate::Event> *>(BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapCameraUpdate::Event> *const &);
 template bool IsInArray<BSTEventSink<LocalMapPostRendered::Event> *, ArrayEqualFunctor<BSTEventSink<LocalMapPostRendered::Event> *, BSTEventSink<LocalMapPostRendered::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocalMapPostRendered::Event> *>(BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapPostRendered::Event> *const &, ArrayEqualFunctor<BSTEventSink<LocalMapPostRendered::Event> *, BSTEventSink<LocalMapPostRendered::Event> *> const &);
 template bool IsInArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator, BSTEventSink<LocalMapPostRendered::Event> *>(BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapPostRendered::Event> *const &);
 template bool IsInArray<BSTEventSink<LocalMapRendered::Event> *, ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event> *, BSTEventSink<LocalMapRendered::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocalMapRendered::Event> *>(BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapRendered::Event> *const &, ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event> *, BSTEventSink<LocalMapRendered::Event> *> const &);
 template bool IsInArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator, BSTEventSink<LocalMapRendered::Event> *>(BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocalMapRendered::Event> *const &);
-template BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::BSTArrayConstIterator(BSTEventSink<LocalMapCameraUpdate::Event> *const *);
 template BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *>::BSTArrayConstIterator(BSTEventSink<LocalMapPostRendered::Event> *const *);
 template BSTArrayConstIterator<BSTEventSink<LocalMapRendered::Event> *>::BSTArrayConstIterator(BSTEventSink<LocalMapRendered::Event> *const *);
@@ -47,20 +53,20 @@ template BSTArrayConstIterator<PipboyObject *>::BSTArrayConstIterator(PipboyObje
 template BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::BSTArrayIterator(BSTEventSink<LocalMapCameraUpdate::Event> **);
 template BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::BSTArrayIterator(BSTEventSink<LocalMapPostRendered::Event> **);
 template BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::BSTArrayIterator(BSTEventSink<LocalMapRendered::Event> **);
-template BSTEventSource<LocalMapCameraUpdate::Event>::BSTEventSource<LocalMapCameraUpdate::Event>();
-template BSTEventSource<LocalMapPostRendered::Event>::BSTEventSource<LocalMapPostRendered::Event>();
-template BSTEventSource<LocalMapRendered::Event>::BSTEventSource<LocalMapRendered::Event>();
+template BSTEventSource<LocalMapCameraUpdate::Event>::BSTEventSource();
+template BSTEventSource<LocalMapPostRendered::Event>::BSTEventSource();
+template BSTEventSource<LocalMapRendered::Event>::BSTEventSource();
 template BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage> const *);
-template BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::~BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>();
-template BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *>::~BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *>();
-template BSTArrayConstIterator<BSTEventSink<LocalMapRendered::Event> *>::~BSTArrayConstIterator<BSTEventSink<LocalMapRendered::Event> *>();
-template BSTArrayConstIterator<PipboyObject *>::~BSTArrayConstIterator<PipboyObject *>();
-template BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::~BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>();
-template BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::~BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>();
-template BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::~BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>();
+template BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<LocalMapRendered::Event> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<PipboyObject *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::~BSTArrayIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template bool BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LocalMapCameraUpdate::Event> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LocalMapPostRendered::Event> *> const &) const;
@@ -70,15 +76,6 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, P
 template BSTEventSink<LocalMapCameraUpdate::Event> *const & BSTArray<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LocalMapPostRendered::Event> *const & BSTArray<BSTEventSink<LocalMapPostRendered::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LocalMapRendered::Event> *const & BSTArray<BSTEventSink<LocalMapRendered::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template PipboyObject *const & BSTArrayConstIterator<PipboyObject *>::operator*() const;
-template BSTEventSink<LocalMapCameraUpdate::Event> *& BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::operator*() const;
-template BSTEventSink<LocalMapPostRendered::Event> *& BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::operator*() const;
-template BSTEventSink<LocalMapRendered::Event> *& BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::operator*() const;
-template BSTArrayConstIterator<PipboyObject *> & BSTArrayConstIterator<PipboyObject *>::operator++();
-template BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *> & BSTArrayIterator<BSTEventSink<LocalMapCameraUpdate::Event> *>::operator++();
-template BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *> & BSTArrayIterator<BSTEventSink<LocalMapPostRendered::Event> *>::operator++();
-template BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *> & BSTArrayIterator<BSTEventSink<LocalMapRendered::Event> *>::operator++();
-template BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<MapMarkerData const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const *, PipboyObject *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<LocalMapCameraUpdate::Event> *, BSTEventSink<LocalMapCameraUpdate::Event> *>::operator()(BSTEventSink<LocalMapCameraUpdate::Event> *const &, BSTEventSink<LocalMapCameraUpdate::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<LocalMapPostRendered::Event> *, BSTEventSink<LocalMapPostRendered::Event> *>::operator()(BSTEventSink<LocalMapPostRendered::Event> *const &, BSTEventSink<LocalMapPostRendered::Event> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<LocalMapRendered::Event> *, BSTEventSink<LocalMapRendered::Event> *>::operator()(BSTEventSink<LocalMapRendered::Event> *const &, BSTEventSink<LocalMapRendered::Event> *const &) const;

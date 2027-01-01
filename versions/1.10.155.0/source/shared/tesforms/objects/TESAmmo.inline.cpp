@@ -1,30 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESAmmo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) AMMO_SAVE_DATA;
 class __declspec(dllexport) TESAmmo;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkutilfunctions.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template bool TESFile::GetChunkDataStruct<AMMO_SAVE_DATA>(AMMO_SAVE_DATA &);
 template BSScrapArray<bhkUtilFunctions::SystemIndexData>::BSScrapArray(unsigned int);
 template BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::BSTArrayConstIterator(bhkUtilFunctions::SystemIndexData const *);
 template BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::BSTArrayIterator(bhkUtilFunctions::SystemIndexData *);
 template ConcreteFormFactory<TESAmmo, 44>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>::ConcreteObjectFormFactory(char const *);
-template BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::~BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::~BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>();
-template BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::~BSTArrayIterator<bhkUtilFunctions::SystemIndexData>();
-template ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory<TESAmmo, 44>();
-template ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>::~ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>();
+template BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::~BSTArrayConstIterator();
+template BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::~BSTArrayIterator();
+template ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>::~ConcreteObjectFormFactory();
 template bool BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::operator!=(BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData> const &) const;
 template bhkUtilFunctions::SystemIndexData & BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::operator[](unsigned int);
-template bhkUtilFunctions::SystemIndexData & BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::operator*() const;
-template BSTArrayIterator<bhkUtilFunctions::SystemIndexData> & BSTArrayIterator<bhkUtilFunctions::SystemIndexData>::operator++();
 template unsigned int BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::Clear(bool);
 template TESForm * ConcreteFormFactory<TESAmmo, 44>::Create();

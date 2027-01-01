@@ -114,16 +114,5 @@
 "?lambda_59c32d61_op_call@f4m_1401e6e30@@YA_NPEAX0@Z": "<lambda_59c32d61d204fa38a19b122cf17802b0>::operator()",
 "?lambda_f6d2f8fe_ctor@f4m_1401e6d10@@YAPEAIPEAIPEBI@Z": "<lambda_f6d2f8fef4392794fabe984054eadf92>::<lambda_f6d2f8fef4392794fabe984054eadf92>",
 "?lambda_f6d2f8fe_op_call@f4m_1401e6d20@@YA_NAEBIAEBQEAX@Z": "<lambda_f6d2f8fef4392794fabe984054eadf92>::operator()"
-},
-"4": {
-"?DEG_15_f@f4m_1429b3bb0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_1429b3bd0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_1429b3bf0@@3MA": "DEG_1",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_1429b3bb0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_1429b3bd0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_1429b3bf0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?fMaxAngleToConsiderForwardC_f@f4m_1429b3bb0@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_1429b3bd0@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_1429b3bf0@@3MA": "fSmallAngleSpeedS"
 }
 }

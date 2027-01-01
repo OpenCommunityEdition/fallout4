@@ -33,18 +33,24 @@ SettingT<INISettingCollection> bEnableBorderRegion("bBorderRegionsEnabled:Genera
 SettingT<INISettingCollection> bPlayerGraphFeedback("bPlayerGraphFeedback:Controls", false);
 
 namespace {
+
 SettingT<INISettingCollection> fPlayerThirdAccelerationDampenTimeS("fPlayerThirdAccelerationDampenTime:Controls", 0.25f);
 SettingT<INISettingCollection> fPlayerThirdDecelerationDampenTimeS("fPlayerThirdDecelerationDampenTime:Controls", 0.05f);
+
 SettingT<INISettingCollection> fPlayerThirdPowerArmorAccelerationDampenTimeS("fPlayerThirdPowerArmorAccelerationDampenTime:Controls",
     0.35f);
+
 SettingT<INISettingCollection> fPlayerThirdPowerArmorDecelerationDampenTimeS("fPlayerThirdPowerArmorDecelerationDampenTime:Controls", 0.1f);
 SettingT<INISettingCollection> fPlayerFirstAccelerationDampenTimeS("fPlayerFirstAccelerationDampenTime:Controls", 0.25f);
 SettingT<INISettingCollection> fPlayerFirstDecelerationDampenTimeS("fPlayerFirstDecelerationDampenTime:Controls", 0.05f);
+
 SettingT<INISettingCollection> fPlayerFirstPowerArmorAccelerationDampenTimeS("fPlayerFirstPowerArmorAccelerationDampenTime:Controls",
     0.35f);
+
 SettingT<INISettingCollection> fPlayerFirstPowerArmorDecelerationDampenTimeS("fPlayerFirstPowerArmorDecelerationDampenTime:Controls", 0.1f);
 SettingT<INISettingCollection> bPlayDialogueRotationsS("bPlayDialogueRotations:Dialogue", true);
 SettingT<INISettingCollection> fMaxDistanceToPathToFurnitureS("fMaxDistanceToPathToFurniture:Pathing", 500.0f);
+
 }  // namespace
 
 SettingT<INISettingCollection> fSprintStopDirectionThresholdDegrees_G("fSprintStopDirectionThresholdDegrees:Controls", 33.0f);
@@ -64,21 +70,25 @@ SettingT<INISettingCollection> fPipboyLightShadowDepthBias("fPipboyLightShadowDe
 SettingT<INISettingCollection> fPlayerAutoReloadDelaySec("fPlayerAutoReloadDelaySec:Controls", 0.66f);
 
 namespace {
+
 SettingT<GameSettingCollection> fFirstPersonLookAtVertOffset("fFirstPersonLookAtVertOffset", 0.0f);
 SettingT<INISettingCollection> bPlayerGrabThrowEnable("bPlayerGrabThrowEnable:Gameplay", true);
 SettingT<INISettingCollection> fPlayerGrabThrowImpulseBase("fPlayerGrabThrowImpulseBase:Gameplay", 250.0f);
 SettingT<INISettingCollection> fPlayerGrabThrowStrengthMult("fPlayerGrabThrowStrengthMult:Gameplay", 500.0f);
 SettingT<INISettingCollection> fPlayerGrabThrowImpulseMax("fPlayerGrabThrowImpulseMax:Gameplay", 1000.0f);
+
 }  // namespace
 
 SettingT<INISettingCollection> fDialogueCameraCollisionCheckDist("fDialogueCameraCollisionCheckDist:Interface", 128.0f);
 SettingT<INIPrefSettingCollection> bDialogueCameraEnable("bDialogueCameraEnable:Interface", true);
 
 namespace {
+
 SettingT<INISettingCollection> bLowHealthIModEnabled("bLowHealthIModEnabled:Display", true);
 SettingT<INISettingCollection> fLowHealthIModInterval("fLowHealthIModInterval:Display", 2.0f);
 SettingT<INISettingCollection> fLowHealthIModStrengthMin("fLowHealthIModStrengthMin:Display", 0.8f);
 SettingT<INISettingCollection> fLowHealthIModStrengthMax("fLowHealthIModStrengthMax:Display", 1.5f);
+
 }  // namespace
 
 SettingT<INISettingCollection> bValidateTravelCommand("bValidateTravelCommand:Pathing", true);

@@ -4,4 +4,4 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
-template hkInplaceArray<hknpBodyId, 256, hkContainerHeapAllocator>::~hkInplaceArray<hknpBodyId, 256, hkContainerHeapAllocator>();
+template hkInplaceArray<hknpBodyId, 256, hkContainerHeapAllocator>::~hkInplaceArray();

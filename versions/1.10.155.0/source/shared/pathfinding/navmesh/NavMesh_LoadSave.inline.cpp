@@ -12,11 +12,11 @@ template unsigned int Find<unsigned short, ArrayEqualFunctor<unsigned short, uns
 template unsigned int Find<unsigned short, BSScrapArrayAllocator, unsigned short>(BSTArray<unsigned short, BSScrapArrayAllocator> const &, unsigned short const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSTArray<unsigned short, BSTArrayHeapAllocator> *const &)>(void (&)(unsigned int const &, BSTArray<unsigned short, BSTArrayHeapAllocator> *const &), bool);
 template void QuickSort<unsigned short, BSScrapArrayAllocator>(BSTArray<unsigned short, BSScrapArrayAllocator> &);
-template BSScrapArray<unsigned short>::BSScrapArray<unsigned short>();
-template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray<unsigned short, BSScrapArrayAllocator>();
-template BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>::BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>();
-template BSTArray<unsigned short, BSScrapArrayAllocator>::~BSTArray<unsigned short, BSScrapArrayAllocator>();
-template BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>::~BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>();
+template BSScrapArray<unsigned short>::BSScrapArray();
+template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<unsigned short, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>();
 template unsigned short & BSTArray<unsigned short, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned short const & BSTArray<unsigned short, BSScrapArrayAllocator>::operator[](unsigned int) const;

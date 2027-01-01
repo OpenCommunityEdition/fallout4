@@ -4,6 +4,7 @@ namespace RadioManager { struct __declspec(dllexport) PipboyFrequencyDetectionEv
 namespace RadioManager { struct __declspec(dllexport) PipboyRadioTuningEvent; }
 namespace RadioManager { struct __declspec(dllexport) PipboyTransmitterDetectionEvent; }
 
+#include <limits>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -11,9 +12,14 @@ namespace RadioManager { struct __declspec(dllexport) PipboyTransmitterDetection
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
-#include "bssystem/bstsmartpointer.h"
 #include "game/misc/radiomanager.h"
-#include "shared/pathfinding/pathing/questpathingrequest.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSCRC32::CRC<float>(float const &, unsigned int);
 template unsigned int BSCRC32::CRC<float>(float const &, unsigned int, BSIntToType<4>);
@@ -35,63 +41,49 @@ template bool IsInArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BS
 template bool IsInArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>, BSTArrayHeapAllocator, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>(BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &, ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> const &);
 template bool IsInArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>(BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (float const &, int const &)>(void (&)(float const &, int const &), bool);
-template BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::BSTArrayConstIterator(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::BSTArrayConstIterator(BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::BSTArrayConstIterator(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const *);
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::BSTArrayIterator(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> **);
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::BSTArrayIterator(BSTEventSink<RadioManager::PipboyRadioTuningEvent> **);
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::BSTArrayIterator(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> **);
-template BSTDefaultScatterTable<float, int>::BSTDefaultScatterTable<float, int>();
-template BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>();
-template BSTEventSource<RadioManager::PipboyRadioTuningEvent>::BSTEventSource<RadioManager::PipboyRadioTuningEvent>();
-template BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>();
-template BSTHashMap<float, int, BSTDefaultScatterTable>::BSTHashMap<float, int, BSTDefaultScatterTable>();
+template BSTDefaultScatterTable<float, int>::BSTDefaultScatterTable();
+template BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::BSTEventSource();
+template BSTEventSource<RadioManager::PipboyRadioTuningEvent>::BSTEventSource();
+template BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::BSTEventSource();
+template BSTHashMap<float, int, BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>();
-template BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultKVStorage<float, int>::BSTScatterTableDefaultKVStorage(float const &, int const &);
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTSetKeyValuePolicy<float, float>::BSTSetKeyValuePolicy(float const &, float const &);
-template BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::~BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>();
-template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::~BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>();
-template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::~BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>();
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::~BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>();
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::~BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>();
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::~BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>();
-template BSTDefaultScatterTable<float, int>::~BSTDefaultScatterTable<float, int>();
-template BSTHashMap<float, int, BSTDefaultScatterTable>::~BSTHashMap<float, int, BSTDefaultScatterTable>();
+template BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::~BSTArrayIterator();
+template BSTDefaultScatterTable<float, int>::~BSTDefaultScatterTable();
+template BSTHashMap<float, int, BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::~BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>();
-template BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template bool BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> const &) const;
 template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const & BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator*() const;
-template BSTEventSink<RadioManager::PipboyRadioTuningEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator*() const;
-template BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *& BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator++();
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator++();
-template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> & BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator++();
-template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *>::operator()(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const &, BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const &) const;
-template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTEventSink<RadioManager::PipboyRadioTuningEvent> *>::operator()(BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const &, BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const &) const;
-template bool ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *>::operator()(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &, BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &) const;
 template BSContainer::ForEachResult BSTSetBase<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::operator()(float const &) const;
-template BSContainer::ForEachResult BSTSetBase<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>>::operator()(float const &, float const &) const;
-template bool BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(float const &, int const &) const;
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyRadioTuningEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *const &);
@@ -109,16 +101,11 @@ template void BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable
 template void BSTSetBase<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::ClearImpl(bool);
-template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *, float const &, int const &);
-template void BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *, float const &, float const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template bool BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::GetAt(float const &, int &) const;
-template BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> const *, unsigned int, float const &) const;
-template bool BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(float const &, int &) const;
 template BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::GetNewEntry(BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *);
 template unsigned int BSTScatterTableDefaultHashPolicy<float>::Hash(float const &) const;
@@ -129,10 +116,6 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<float, int, BS
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::InitializeTable(BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *);
-template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(float const &, int const &);
 template void BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::Notify(RadioManager::PipboyFrequencyDetectionEvent const &);
 template void BSTEventSource<RadioManager::PipboyRadioTuningEvent>::Notify(RadioManager::PipboyRadioTuningEvent const &);
 template void BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::Notify(RadioManager::PipboyTransmitterDetectionEvent const &);
@@ -149,17 +132,10 @@ template void BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::Reg
 template void BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::Rehash();
 template bool BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::Remove(float const &);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *, unsigned int, float const &);
 template void BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(float const &);
-template bool BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::SetAt(float const &, int const &);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage> *);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy> *);
-template bool BSTScatterTableBase<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::SetAtIfNotPresentImpl(float const &, float const &);
-template bool BSTScatterTableBase<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(float const &, int const &);
-template bool BSTScatterTableBase<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(float const &, float const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<float, float, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<float>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<float, int>::SetValue(int const &);
@@ -175,3 +151,8 @@ template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionE
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *> BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *> BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *> BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent> *, BSTArrayHeapAllocator>::end();
+template struct Emit<float (*)(), &std::numeric_limits<float>::infinity>;
+
+#ifdef BETAVERSION
+template bool BSTHashMapBase<BSTHashMapTraits<float, int, BSTDefaultScatterTable<float, int>>>::SetAt(float const &, int const &);
+#endif

@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkInspectProcess.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkInspectProcess;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/types/hktrait.h"
@@ -9,13 +12,14 @@
 #include "havok/common/visualize/process/hkinspectprocess.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 
 template void hkArrayUtil::construct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkInspectProcess::ObjectPair>(hkInspectProcess::ObjectPair *, int, hkTrait::TraitBool<0>);
-template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>();
-template hkArrayBase<hkInspectProcess::ObjectPair>::hkArrayBase<hkInspectProcess::ObjectPair>();
-template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::~hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>();
-template hkArrayBase<hkInspectProcess::ObjectPair>::~hkArrayBase<hkInspectProcess::ObjectPair>();
+template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkInspectProcess::ObjectPair>::hkArrayBase();
+template hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkInspectProcess::ObjectPair>::~hkArrayBase();
 template hkInspectProcess::ObjectPair & hkArrayBase<hkInspectProcess::ObjectPair>::operator[](int);
 template hkVisualDebuggerTrackedObject const & hkArrayBase<hkVisualDebuggerTrackedObject>::operator[](int) const;
 template void hkArrayBase<hkInspectProcess::ObjectPair>::_clearAndDeallocate(hkMemoryAllocator &);

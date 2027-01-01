@@ -23,8 +23,8 @@ template BSTArrayConstIterator<unsigned int>::BSTArrayConstIterator(BSTArrayCons
 template BSTArrayIterator<unsigned int>::BSTArrayIterator(BSTArrayIterator<unsigned int> const &);
 template ConcreteFormFactory<BGSMusicType, 113>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSMusicType, 113>::~ConcreteFormFactory<BGSMusicType, 113>();
-template ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::~ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>();
+template ConcreteFormFactory<BGSMusicType, 113>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::~ConcreteObjectFormFactory();
 template BSTArrayIterator<unsigned int> const & BSTArrayIterator<unsigned int>::operator=(BSTArrayIterator<unsigned int> const &);
 template BGSMusicTrackFormWrapper * TESForm::DefaultFormIDResolver<BGSMusicTrackFormWrapper>::operator()(unsigned int &);
 template void BSTArray<BSIMusicTrack *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

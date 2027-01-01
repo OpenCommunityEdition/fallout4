@@ -26,12 +26,12 @@ template void hkAlgorithm::quickSort<weldVerticesVirtualNs::VertexRef, hkAlgorit
 template void hkAlgorithm::quickSort<triInfo, sortByIndex>(triInfo *, int, sortByIndex);
 template void hkAlgorithm::quickSort<triInfo, sortByKey>(triInfo *, int, sortByKey);
 template void hkAlgorithm::swap<unsigned int>(unsigned int &, unsigned int &);
-template hkArrayBase<weldVerticesVirtualNs::VertexRef>::hkArrayBase<weldVerticesVirtualNs::VertexRef>();
-template hkArrayBase<triInfo>::hkArrayBase<triInfo>();
-template hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::~hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>();
-template hkArray<triInfo, hkContainerTempAllocator>::~hkArray<triInfo, hkContainerTempAllocator>();
-template hkArrayBase<weldVerticesVirtualNs::VertexRef>::~hkArrayBase<weldVerticesVirtualNs::VertexRef>();
-template hkArrayBase<triInfo>::~hkArrayBase<triInfo>();
+template hkArrayBase<weldVerticesVirtualNs::VertexRef>::hkArrayBase();
+template hkArrayBase<triInfo>::hkArrayBase();
+template hkArray<weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::~hkArray();
+template hkArray<triInfo, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<weldVerticesVirtualNs::VertexRef>::~hkArrayBase();
+template hkArrayBase<triInfo>::~hkArrayBase();
 template weldVerticesVirtualNs::VertexRef & hkArrayBase<weldVerticesVirtualNs::VertexRef>::operator[](int);
 template triInfo & hkArrayBase<triInfo>::operator[](int);
 template void hkArrayBase<weldVerticesVirtualNs::VertexRef>::_clearAndDeallocate(hkMemoryAllocator &);

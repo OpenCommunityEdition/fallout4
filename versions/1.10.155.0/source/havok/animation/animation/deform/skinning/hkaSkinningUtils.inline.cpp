@@ -9,20 +9,21 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
+#include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 #endif
 
 #ifdef BETAVERSION
 template void hkArrayUtil::construct<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>(hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<short, hkContainerHeapAllocator> *>(hkArray<short, hkContainerHeapAllocator> **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>(hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
-template hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>();
-template hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>();
-template hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>::hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>();
-template hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::~hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>();
-template hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::~hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>();
-template hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>();
+template hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::hkArrayBase();
+template hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>::hkArrayBase();
+template hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::~hkArrayBase();
+template hkArrayBase<hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkxMeshSection>::operator=(hkxMeshSection *);
 template hkArray<short, hkContainerHeapAllocator> *& hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::operator[](int);

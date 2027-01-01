@@ -8,7 +8,6 @@ class __declspec(dllexport) MenuCursor;
 struct __declspec(dllexport) LooksInputRepeatHandler;
 class __declspec(dllexport) LooksMenuEventHelper;
 
-#include <memory>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -19,8 +18,6 @@ class __declspec(dllexport) LooksMenuEventHelper;
 #include "bsdevices/bsinputdevicemanager.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/bstexturedb.h"
-#include "bsmenu/components/bsgfxobject.h"
-#include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/menucursor.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -29,7 +26,6 @@ class __declspec(dllexport) LooksMenuEventHelper;
 #include "game/misc/chargenutils.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
-#include "scaleform/gfx/gfx_player.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
 
@@ -56,34 +52,32 @@ template bool IsInArray<BSTEventSink<LooksMenuEvent> *, ArrayEqualFunctor<BSTEve
 template bool IsInArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator, BSTEventSink<LooksMenuEvent> *>(BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<LooksMenuEvent> *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSHeadPart::HeadPartType const &, unsigned int const &)>(void (&)(BGSHeadPart::HeadPartType const &, unsigned int const &), bool);
 template bool BSResource::QFailed<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>> const &);
-template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[46]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[46]);
-template BSTArray<unsigned char, BSTArrayHeapAllocator>::BSTArray<unsigned char, BSTArrayHeapAllocator>();
+template BSTArray<unsigned char, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<LooksMenuEvent> *>::BSTArrayConstIterator(BSTEventSink<LooksMenuEvent> *const *);
 template BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>::BSTArrayIterator(BSTEventSink<LooksMenuEvent> **);
-template BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>::BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>();
-template BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>::BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>();
+template BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>::BSTDefaultScatterTable();
+template BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>();
-template BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>::BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>();
-template BSTScatterTableDefaultKVStorage<BGSHeadPart::HeadPartType, unsigned int>::BSTScatterTableDefaultKVStorage(BGSHeadPart::HeadPartType const &, unsigned int const &);
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>::CopyKV<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>> *);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage> const *);
-template BSTArray<unsigned char, BSTArrayHeapAllocator>::~BSTArray<unsigned char, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<LooksMenuEvent> *>::~BSTArrayConstIterator<BSTEventSink<LooksMenuEvent> *>();
-template BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>::~BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>();
-template BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>::~BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>();
-template BSTEventSink<ChargenCharacterUpdateEvent>::~BSTEventSink<ChargenCharacterUpdateEvent>();
-template BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>::~BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>();
+template BSTArray<unsigned char, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<LooksMenuEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>::~BSTArrayIterator();
+template BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>::~BSTDefaultScatterTable();
+template BSTEventSink<ChargenCharacterUpdateEvent>::~BSTEventSink();
+template BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>::~BSTHashMapBase<BSTHashMapTraits<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable<BGSHeadPart::HeadPartType, unsigned int>>>();
-template BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>::~BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>();
-template BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>::~BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::~Iterator();
@@ -93,9 +87,6 @@ template unsigned char & BSTArray<unsigned char, BSTArrayHeapAllocator>::operato
 template BSTEventSink<ChargenCharacterUpdateEvent> *const & BSTArray<BSTEventSink<ChargenCharacterUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LooksMenuEvent> *const & BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSColorForm *const & BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTEventSink<LooksMenuEvent> *& BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<LooksMenuEvent> *> & BSTArrayIterator<BSTEventSink<LooksMenuEvent> *>::operator++();
-template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ChargenCharacterUpdateEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<LooksMenuEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();

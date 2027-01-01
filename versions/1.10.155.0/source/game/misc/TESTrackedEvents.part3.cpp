@@ -57,41 +57,6 @@ bool lambda_4b841932_op_call(void* context, Entry140d65b40** item)
 }
 }   // namespace f4m_140d65b40
 
-// @f4 0x140d65b80
-// <lambda_2fa34147fc88004d6c163f873e01037a>::operator()   bgsbasealias.h:166
-namespace f4m_140d65b90 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_2fa34147_op_call: notify the optional object, then report success.
-int lambda_2fa34147_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140d65b90
-
-// @f4 0x140d65bb0
-// <lambda_2fa34147fc88004d6c163f873e01037a>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140d65bc0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_2fa34147(char* arg0)
-{
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
-    }
-    return 1;
-}
-}   // namespace f4m_140d65bc0
-
 // @f4 0x140d65be0
 // TESTrackedEvents::InitSDM   testrackedevents.cpp:828
 namespace f4m_140d65bf0 {
@@ -1511,42 +1476,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerAddicted::Event>* object, unsi
     return object;
 }
 }   // namespace f4m_140d67860
-
-// @f4 0x140d678a0
-// BSTEventSink<QuestStatus::Event>::`scalar deleting destructor'
-namespace f4m_140d678b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace QuestStatus {
-    struct Event;
-}
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UEvent@QuestStatus@@@@)
-template <>
-class BSTEventSink<QuestStatus::Event> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<QuestStatus::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<QuestStatus::Event>* object, unsigned int flags)
-{
-    object->BSTEventSink<QuestStatus::Event>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d678b0
 
 // @f4 0x140d678f0
 // BSTEventSink<RicochetHit::Event>::`scalar deleting destructor'

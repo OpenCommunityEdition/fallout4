@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MenuTopicManager;
 class __declspec(dllexport) ActorValue;
+class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) BGSSceneActionPlayerDialogue;
 class __declspec(dllexport) BGSScene;
 
@@ -12,6 +13,7 @@ class __declspec(dllexport) BGSScene;
 #include "shared/ai/actorvalue.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneactionplayerdialogue.h"
+#include "shared/tesforms/character/tesquest.h"
 
 template ViewCaster & BSTSingletonSDM<ViewCaster, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ViewCaster & BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstance();

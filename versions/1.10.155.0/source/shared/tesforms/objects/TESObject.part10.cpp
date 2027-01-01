@@ -2445,41 +2445,6 @@ void CollectObjectChildren(void* object, void*** collector)
 }
 }   // namespace f4m_140327200
 
-// @f4 0x140327290
-// BGSMod::Template::Items::Items   bgsmod_template.h:337
-namespace f4m_1403272a0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace BGSMod {
-namespace Template {
-// The items of a mod template.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class Items {
-public:
-    Items();
-    virtual ~Items();
-
-    BSTArray items;
-};
-
-// src: modding community (Buffout 4 PDB)
-Items::Items()
-{
-}
-}
-}
-}   // namespace f4m_1403272a0
-
 // @f4 0x140327390
 // TBO_InstanceData::`scalar deleting destructor'
 namespace f4m_1403273a0 {

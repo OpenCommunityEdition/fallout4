@@ -7,6 +7,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 class __declspec(dllexport) NiBinaryExtraData;
 class __declspec(dllexport) NiParticlesData;
 class __declspec(dllexport) BSDynPosData;
+namespace BSSkin { class __declspec(dllexport) BoneData; }
 
 #include <directxmath.h>
 #include <xmmintrin.h>
@@ -45,29 +46,27 @@ template void BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::ConstructItem
 template __m128 DirectX::XMVectorPermute<0, 1, 2, 7>(__m128 const &, __m128 const &);
 template __m128 DirectX::XMVectorPermute<0, 1, 6, 3>(__m128 const &, __m128 const &);
 template __m128 DirectX::XMVectorPermute<0, 5, 6, 3>(__m128 const &, __m128 const &);
-template BSScrapArray<BSTriShape *>::BSScrapArray<BSTriShape *>();
+template BSScrapArray<BSTriShape *>::BSScrapArray();
 template BSStaticStringT<10>::BSStaticStringT(char const *);
 template BSStaticStringT<128>::BSStaticStringT(char const *);
 template BSStringT<char, 10, FixedLengthMemoryManagementPol>::BSStringT(char const *);
 template BSStringT<char, 128, FixedLengthMemoryManagementPol>::BSStringT(char const *);
-template BSTArray<BSTriShape *, BSScrapArrayAllocator>::BSTArray<BSTriShape *, BSScrapArrayAllocator>();
-template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>();
-template FixedLengthMemoryManagementPol<char, 10>::FixedLengthMemoryManagementPol<char, 10>();
+template BSTArray<BSTriShape *, BSScrapArrayAllocator>::BSTArray();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template FixedLengthMemoryManagementPol<char, 10>::FixedLengthMemoryManagementPol();
 template NiPointer<BSEyeCenterExtraData>::NiPointer(BSEyeCenterExtraData *);
 template NiPointer<BSSkin::BoneData>::NiPointer(NiPointer<BSSkin::BoneData> const &);
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTriShape **, BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT<char, 10, FixedLengthMemoryManagementPol>();
-template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>();
-template FixedLengthMemoryManagementPol<char, 10>::~FixedLengthMemoryManagementPol<char, 10>();
-template NiPointer<BSEyeCenterExtraData>::~NiPointer<BSEyeCenterExtraData>();
+template BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT();
+template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template FixedLengthMemoryManagementPol<char, 10>::~FixedLengthMemoryManagementPol();
+template NiPointer<BSEyeCenterExtraData>::~NiPointer();
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool NiPointer<BSEyeCenterExtraData>::operator!=(BSEyeCenterExtraData *) const;
 template bool BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
-template BSTriShape *& BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
-template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSStaticStringT<128> & BSStaticStringT<128>::operator+=(char const *);
 template BSStringT<char, 128, FixedLengthMemoryManagementPol> & BSStringT<char, 128, FixedLengthMemoryManagementPol>::operator+=(char const *);
 template BSEyeCenterExtraData * NiPointer<BSEyeCenterExtraData>::Acquire(BSEyeCenterExtraData *);

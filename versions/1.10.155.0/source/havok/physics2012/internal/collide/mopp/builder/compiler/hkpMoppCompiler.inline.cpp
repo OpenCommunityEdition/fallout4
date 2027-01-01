@@ -7,5 +7,5 @@
 
 #ifdef BETAVERSION
 template char * hkAllocate<char>(int, int);
-template hkArray<int, hkContainerTempAllocator>::hkArray<int, hkContainerTempAllocator>();
+template hkArray<int, hkContainerTempAllocator>::hkArray();
 #endif

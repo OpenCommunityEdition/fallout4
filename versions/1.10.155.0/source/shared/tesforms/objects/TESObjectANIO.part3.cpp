@@ -181,35 +181,6 @@ TESObjectANIO* TESObjectANIO_scalar_deleting_destructor(TESObjectANIO* object, u
 }
 }   // namespace f4m_14032db80
 
-// @f4 0x14032dc60
-// TESObjectANIO::GetFormEditorID   tesobjectanio.h:63
-namespace f4m_14032dc70 {
-extern const char DAT_142c4bb83[]; // the shared empty string ""
-
-// src: modding community (BSFixedString-style string holder)
-const char* BSFixedString_QString(void* str);
-
-// src: RTTI
-class TESObjectANIO
-{
-public:
-    const char* TESObjectANIO_GetFormEditorID();
-
-    uint8_t unk00[0x60];
-    uint8_t animFile[0x10]; // 0x60
-};
-
-// Virtual slot 58: the animation file name, or "" when none is set.
-const char* TESObjectANIO::TESObjectANIO_GetFormEditorID()
-{
-    if (BSFixedString_QString(animFile))
-    {
-        return BSFixedString_QString(animFile);
-    }
-    return DAT_142c4bb83;
-}
-}   // namespace f4m_14032dc70
-
 // @f4 0x1429c4e40
 // `anonymous namespace'::`dynamic initializer for 'sAnimObjectFactory''   tesobjectanio.cpp:24
 namespace f4m_1429c4e50 {

@@ -1729,50 +1729,6 @@ void hkArrayUtil_destruct(hkMonitorStreamAnalyzer::Node* nodes, uint32_t count)
 }
 }   // namespace f4m_141aa57f0
 
-// @f4 0x141aa5a80
-// hkAlgorithm::quickSortRecursive<hkMonitorStreamAnalyzerPrintByTypeInfo *,bool (__cdecl*)(hkMonitorStreamAnalyzerPrintByTypeInfo const *,hkMonitorStreamAnalyzerPrintByTypeInfo const *)>   hksort.inl:92
-namespace f4m_141aa5a90 {
-// src: PDB 1.10.155
-
-void quickSortRecursive_141aa5a90(
-    const void** pArr,
-    int d,
-    int h,
-    bool (*cmpLess)(const void*, const void*))
-{
-    int i, j;
-    __declspec(align(16)) const void* str;
-
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
-
-        if (i >= j) {
-            if (i != j) {
-                const void* zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
-            }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-
-    if (d < i) {
-        quickSortRecursive_141aa5a90(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
-        d = j;
-        goto begin;
-    }
-}
-}   // namespace f4m_141aa5a90
-
 // @f4 0x141aa61f0
 // hkMonitorStreamColorTable::ColorPair::ColorPair   hkmonitorstreamanalyzer.h:153
 namespace f4m_141aa6200 {

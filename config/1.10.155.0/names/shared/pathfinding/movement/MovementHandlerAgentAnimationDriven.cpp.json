@@ -33,7 +33,6 @@
 "?BSFixedString_ctor@f4m_140280d40@@YAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_140280da0@@YAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_dtor@f4m_142b61800@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSPathingStream_Trait_Write@f4m_140282a50@@YA_NPEAVFloatWriter@1@AEBUVector3@1@@Z": "?Write@?$Trait@VNiPoint3@@@BSPathingStream@@SA_NAEAVBSPathingStreamWrite@@AEBVNiPoint3@@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1402814a0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_1402814f0@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_EntryDB_Force@f4m_140281570@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",

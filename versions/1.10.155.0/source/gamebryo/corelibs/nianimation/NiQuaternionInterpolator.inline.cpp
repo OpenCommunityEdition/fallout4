@@ -6,9 +6,8 @@ class __declspec(dllexport) NiRotData;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<NiRotData>::NiPointer(NiRotData *);
-template NiPointer<NiRotData>::~NiPointer<NiRotData>();
+template NiPointer<NiRotData>::~NiPointer();
 template NiPointer<NiRotData> & NiPointer<NiRotData>::operator=(NiPointer<NiRotData> const &);
 template NiPointer<NiRotData> & NiPointer<NiRotData>::operator=(NiRotData *);
-template NiRotData * NiPointer<NiRotData>::operator->() const;
 template NiRotData * NiPointer<NiRotData>::Acquire(NiRotData *);
 template void NiPointer<NiRotData>::Release(NiRotData *);

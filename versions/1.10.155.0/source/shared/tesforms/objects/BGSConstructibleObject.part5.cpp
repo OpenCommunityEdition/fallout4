@@ -9,56 +9,41 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1402e9820
-// BSScrapArray<CALCED_OBJECT>::BSScrapArray<CALCED_OBJECT>   bsscraparray.inl:23
-namespace f4m_1402e9830 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1402e9830 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
+// @f4 0x1402ea460
+// BGSTypedKeywordValue<9>::Load   bgskeyword.h:261
+namespace f4m_1402ea470 {
+// BGSTypedKeywordValue_Load: resolves a keyword form ID read from a file (adjusted for the file) and stores
+// the keyword's type-9 index in this record. The raw ID doubles as the keyword pointer until it is
+// resolved (the original keeps both in one form-or-ID slot).
 
-    Cls1402e9830* BSScrapArray_ctor();
+class BGSKeyword : public TESForm
+{
 };
 
-extern void BSTArrayBase_ctor(void*);
+class TESFile;
 
-Cls1402e9830* Cls1402e9830::BSScrapArray_ctor()
+void* TESForm_GetFile(TESFile* a_file, int a_index);
+void TESForm_AddCompileIndex(uint32_t* a_formID, void* a_fileInfo);
+TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
+uint16_t BGSKeyword_GetIndexForTypedKeyword(BGSKeyword* a_keyword, uint32_t a_type);
+
+struct KeywordIndexRecord
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace f4m_1402e9830
+    void BGSTypedKeywordValue_Load(uint32_t a_formID, TESFile* a_file);
 
-// @f4 0x1402e9850
-// BSTArray<CALCED_OBJECT,BSScrapArrayAllocator>::BSTArray<CALCED_OBJECT,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_1402e9860 {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1402e9860 {
-public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    Cls1402e9860* BSTArray_ctor();
+    uint16_t index;
 };
 
-extern void BSTArrayBase_ctor(void*);
-
-Cls1402e9860* Cls1402e9860::BSTArray_ctor()
+void KeywordIndexRecord::BGSTypedKeywordValue_Load(uint32_t a_formID, TESFile* a_file)
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
+    BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
+    uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(keyword));
+    if (formID && a_file) {
+        TESForm_AddCompileIndex(&formID, TESForm_GetFile(a_file, -1));
+        keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
+    }
+    if (keyword) {
+        index = BGSKeyword_GetIndexForTypedKeyword(keyword, 9);
+    }
 }
-}   // namespace f4m_1402e9860
+}   // namespace f4m_1402ea470

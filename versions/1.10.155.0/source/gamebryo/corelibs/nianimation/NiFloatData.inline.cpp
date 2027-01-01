@@ -14,9 +14,8 @@ template void NiBinaryStreamSaveEnum<NiAnimationKey::KeyType>(NiBinaryStream &, 
 template void NiStreamLoadEnum<NiAnimationKey::KeyType>(NiStream &, NiAnimationKey::KeyType &);
 template void NiStreamSaveEnum<NiAnimationKey::KeyType>(NiStream &, NiAnimationKey::KeyType const &);
 template NiPointer<NiFloatData>::NiPointer(NiFloatData *);
-template NiPointer<NiFloatData>::~NiPointer<NiFloatData>();
+template NiPointer<NiFloatData>::~NiPointer();
 template NiPointer<NiFloatData> & NiPointer<NiFloatData>::operator=(NiPointer<NiFloatData> const &);
-template NiFloatData * NiPointer<NiFloatData>::operator->() const;
 template NiFloatData * NiPointer<NiFloatData>::Acquire(NiFloatData *);
 template void NiPointer<NiFloatData>::Release(NiFloatData *);
 template NiObject * NiPointer<NiObject>::getPtr() const;

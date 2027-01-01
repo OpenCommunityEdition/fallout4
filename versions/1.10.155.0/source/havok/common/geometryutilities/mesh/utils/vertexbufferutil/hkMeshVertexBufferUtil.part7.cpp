@@ -2984,61 +2984,6 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x142004d20
-// hkAlgorithm::quickSortRecursive<hkMeshVertexBuffer::LockedVertices::Buffer,bool (__cdecl*)(hkMeshVertexBuffer::LockedVertices::Buffer const &,hkMeshVertexBuffer::LockedVertices::Buffer const &)>   hksort.inl:92
-namespace f4m_142004d30 {
-// src: PDB 1.10.155
-
-struct Buf_142004d30 { uint64_t a; uint64_t b; uint64_t c; };
-
-template <class T>
-static __forceinline void hkSwapB(T& a, T& b) {
-    __declspec(align(16)) T t = b;
-    b = a;
-    a = t;
-}
-
-void quickSortRecursive_142004d30(
-    Buf_142004d30* pArr,
-    int d,
-    int h,
-    bool (*cmpLess)(const Buf_142004d30&, const Buf_142004d30&))
-{
-    int i, j;
-    __declspec(align(16)) Buf_142004d30 str;
-
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
-
-        if (i >= j) {
-            if (i != j) {
-                Buf_142004d30& a = pArr[i];
-                Buf_142004d30& b = pArr[j];
-                __declspec(align(16)) Buf_142004d30 t = a;
-                a = b;
-                b = t;
-            }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-
-    if (d < i) {
-        quickSortRecursive_142004d30(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
-        d = j;
-        goto begin;
-    }
-}
-}   // namespace f4m_142004d30
-
 // @f4 0x142005140
 // hkVertexFormat::operator!=   hkmeshvertexbuffer.inl:50
 namespace f4m_142005150 {

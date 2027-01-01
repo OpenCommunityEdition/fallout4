@@ -25,9 +25,9 @@ template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[31]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[31]);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[43]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[43]);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[14]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[14]);
-template BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::BSTArray<BGSPerk const *, BSTArrayHeapAllocator>();
-template BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::~BSTArray<BGSPerk const *, BSTArrayHeapAllocator>();
-template BSTEventSink<PerkAdded::Event>::~BSTEventSink<PerkAdded::Event>();
+template BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTEventSink<PerkAdded::Event>::~BSTEventSink();
 template BGSPerk const *const & BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSPerk const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

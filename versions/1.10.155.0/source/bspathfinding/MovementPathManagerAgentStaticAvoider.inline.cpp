@@ -9,26 +9,30 @@ class __declspec(dllexport) MovementErrorTracker;
 #include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementerror.h"
+#include "bspathfinding/movementmessage.h"
+#include "bspathfinding/movementmessageblocked.h"
 #include "bspathfinding/movementpathmanageragentstaticavoider.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
 
+template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageBlocked, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSPathingStreamRead::Read<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> &);
 template bool BSPathingStreamRead::ReadEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE &);
 template bool BSPathingStreamWrite::Write<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> const &);
 template bool BSPathingStreamWrite::WriteEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE);
-template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>();
-template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>();
-template BSTSmallArray<BSPathingAvoidNode, 1>::BSTSmallArray<BSPathingAvoidNode, 1>();
+template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::BSTDerivedCreator();
+template BSTSmallArray<BSPathingAvoidNode, 1>::BSTSmallArray();
 template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>::~AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>();
+template AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>::~AutoRegisterMovementAgentCreator();
 template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::~BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>();
-template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::~BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>();
+template BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::~BSTDerivedCreator();
 template BSPathingAvoidNode & BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::operator[](unsigned int);
 template BSPathingAvoidNode const & BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::operator[](unsigned int) const;
 template unsigned int BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::AddUninitialized();

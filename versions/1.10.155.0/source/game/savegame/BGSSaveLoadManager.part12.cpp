@@ -3550,51 +3550,6 @@ void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
 }
 }   // namespace f4m_140cf3290
 
-// @f4 0x140cf32c0
-// <lambda_fe721b8e66d7e632da51397f11dcba50>::operator()   bgsbasealias.h:166
-namespace f4m_140cf32d0 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_fe721b8e_op_call: notify the optional object, then report success.
-int lambda_fe721b8e_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140cf32d0
-
-// @f4 0x140cf32f0
-// <lambda_fe721b8e66d7e632da51397f11dcba50>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140cf3300 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_fe721b8e(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140cf3300
-
 // @f4 0x140cf3340
 // `anonymous namespace'::TranslateFileIDToPlayerID   bgssaveloadmanager.cpp:252
 namespace f4m_140cf3350 {
@@ -4564,41 +4519,6 @@ bool ScatterTable_140cf4fe0::ConditionalRemoveAt(ScatterEntry_140cf4fe0* entries
 }
 }   // namespace f4m_140cf4fe0
 
-// @f4 0x140cf5110
-// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::ConstructItems<BSStringT<char,-1,DynamicMemoryManagementPol> const &>   bstarray.inl:1352
-namespace f4m_140cf5120 {
-template<class Char, int MaxLength> class DynamicMemoryManagementPol {};
-
-template<class Char, int MaxLength, template<class, int> class Policy>
-class BSStringT : public Policy<Char, MaxLength> {
-    Char* pString;
-    unsigned short sLen, sMaxLen;
-    void BSStringT_Set(const Char*, unsigned) throw();
-public:
-    BSStringT(const BSStringT& other) : pString(0), sLen(0), sMaxLen(0) {
-        BSStringT_Set(other.pString ? other.pString : "", 0);
-    }
-};
-
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
-
-class ScrapHeap;
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140cf5120
-void BSTArray<String, BSScrapArrayAllocator>::ConstructItems<const String&>(
-    unsigned aiStartIndex, unsigned aiCount, const String& aP0)
-{
-    String* next = static_cast<String*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) String(aP0);
-}
-}   // namespace f4m_140cf5120
-
 // @f4 0x140cf53b0
 // BSTSetBase<BSTSetTraits<BGSLocation *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<<lambda_8b713c8c5b3e17a1ba1f55de1263c2c0> >   bstset.h:102
 namespace f4m_140cf53c0 {
@@ -5150,107 +5070,6 @@ void BSTScatterTableBase_KillTable(EntryTable* table, void (*callback)(Entry*, E
 }
 }   // namespace f4m_140cf5ac0
 
-// @f4 0x140cf5c60
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<B   bstscattertable.h:962
-namespace f4m_140cf5c70 {
-extern MemoryManager DAT_1438cc980;  // the memory manager
-extern int DAT_1438cce00;            // its initialisation state (2 once set up)
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The memory manager, set up on first use.
-inline MemoryManager& GetMemoryManager_140cf5c70()
-{
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	return DAT_1438cc980;
-}
-
-// A reference-counted object (count at +8) that deletes itself through its second virtual.
-class RefObject_140cf5c70
-{
-public:
-	virtual ~RefObject_140cf5c70();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// A counted pointer that releases its object when destroyed.
-struct RefPointer_140cf5c70
-{
-	RefObject_140cf5c70* m_object;
-
-	~RefPointer_140cf5c70()
-	{
-		if (m_object)
-			m_object->DecRefCount();
-	}
-};
-
-// One entry of the hash map: key, counted value, next entry in its chain (null when the slot is free).
-struct HashMapEntry_140cf5c70
-{
-	void* m_key;                        // 00
-	RefPointer_140cf5c70 m_value;       // 08
-	HashMapEntry_140cf5c70* m_next;     // 10
-};
-
-// A hash map of counted values whose entries come from the memory manager.
-struct HashMap_140cf5c70
-{
-	uint32_t m_unk00;                   // 00
-	uint32_t m_capacity;                // 04
-	uint32_t m_free;                    // 08
-	uint32_t m_good;                    // 0C
-	const void* m_sentinel;             // 10
-	void* m_allocator;                  // 18
-	HashMapEntry_140cf5c70* m_entries;  // 20
-
-	void BSTScatterTableBase_KillTable_3(void (*a_visit)(HashMapEntry_140cf5c70*, RefPointer_140cf5c70*), bool a_freeEntries);
-};
-
-// Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
-// entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap_140cf5c70::BSTScatterTableBase_KillTable_3(void (*a_visit)(HashMapEntry_140cf5c70*, RefPointer_140cf5c70*), bool a_freeEntries)
-{
-	if (m_entries)
-	{
-		HashMapEntry_140cf5c70* entry = m_entries;
-		for (uint32_t count = m_capacity; count; ++entry)
-		{
-			--count;
-			if (entry->m_next)
-			{
-				a_visit(entry, &entry->m_value);
-				RefObject_140cf5c70* object = entry->m_value.m_object;
-				entry->m_next = 0;
-				if (object)
-					object->DecRefCount();
-			}
-		}
-		if (a_freeEntries)
-		{
-			HashMapEntry_140cf5c70* entries = m_entries;
-			GetMemoryManager_140cf5c70().Deallocate(entries, false);
-			m_capacity = 0;
-			m_entries = 0;
-		}
-	}
-	else
-		m_capacity = 0;
-	m_free = m_capacity;
-	m_good = m_capacity;
-}
-}   // namespace f4m_140cf5c70
-
 // @f4 0x140cf5d30
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTable   bstscattertable.h:962
 namespace f4m_140cf5d40 {
@@ -5467,26 +5286,6 @@ Rec140cf6de0* BSTArray_ctor_2(Rec140cf6de0* rec)
 }
 }   // namespace f4m_140cf6de0
 
-// @f4 0x140cf6ec0
-// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>   bstmessagequeue.h:237
-namespace f4m_140cf6ed0 {
-void BSTLocklessQueue_ObjQueueBase_ctor(char*);
-extern char DAT_142d37ce8[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTCommonStaticMessageQueue_ctor(char* arg0)
-{
-    *reinterpret_cast<char**>(arg0) = DAT_142d37ce8;
-    if ((arg0 + 0x80) != 0) {
-        BSTLocklessQueue_ObjQueueBase_ctor((arg0 + 0x80));
-        *reinterpret_cast<char**>((arg0 + 0x680)) = (arg0 + 0x80);
-        return arg0;
-    }
-    *reinterpret_cast<char**>((arg0 + 0x680)) = 0;
-    return arg0;
-}
-}   // namespace f4m_140cf6ed0
-
 // @f4 0x140cf71d0
 // BSTScatterTableEntry<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage>   bstscattertable.h:70
 namespace f4m_140cf71e0 {
@@ -5532,18 +5331,6 @@ char* BSTScatterTableEntry_ctor(char* arg0, char* arg1, char* arg2, char* arg3)
     return arg0;
 }
 }   // namespace f4m_140cf7230
-
-// @f4 0x140cf73e0
-// BSTLocklessQueue::ObjMultiProdCons<BGSSaveLoadThread::AsyncRequest,8,0>::ObjMultiProdCons<BGSSaveLoadThread::AsyncRequest,8,0>
-namespace f4m_140cf73f0 {
-void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_140cf73f0
 
 // @f4 0x140cf7400
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>,BGSSaveLoadThread::AsyncRequest,8,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoa   bstlocklessqueue.h:386
@@ -5601,84 +5388,6 @@ RequestQueue::RequestQueue() {
 }
 }
 }   // namespace f4m_140cf7410
-
-// @f4 0x140cf7610
-// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>   bstlocklessqueue.h:193
-namespace f4m_140cf7620 {
-// A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x80];
-    uint32_t count080;
-    char unknown084[0x7c];
-    uint32_t count100;
-    char unknown104[0x7c];
-    uint32_t count180;
-    char unknown184[0x7c];
-    uint32_t count200;
-
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor();
-};
-
-// Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor()
-{
-    memset(data, 0, sizeof(data));
-    count080 = 0;
-    count180 = 0;
-    count100 = 0;
-    count200 = 0;
-    return this;
-}
-}   // namespace f4m_140cf7620
-
-// @f4 0x140cf7680
-// BGSSaveLoadThread::AsyncRequest::AsyncRequest
-namespace f4m_140cf7690 {
-extern "C" void BSFixedString_ctor_3(void* self, const void* other);
-
-struct Src_140cf7690 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" Src_140cf7690* BGSSaveLoadThread_AsyncRequest_ctor(Src_140cf7690* self, const Src_140cf7690* other)
-{
-    self->unk00 = other->unk00;
-    self->unk08 = other->unk08;
-    self->unk10 = other->unk10;
-    BSFixedString_ctor_3(&self->unk18, &other->unk18);
-    return self;
-}
-}   // namespace f4m_140cf7690
-
-// @f4 0x140cf76c0
-// BGSSaveLoadThread::AsyncRequest::AsyncRequest   bgssaveloadmanager.h:64
-namespace f4m_140cf76d0 {
-class BSFixedString_FUN_141b41ca0
-{
-public:
-    BSFixedString_FUN_141b41ca0() throw();
-    const char* data;
-};
-
-class Obj_140cf76d0
-{
-public:
-    Obj_140cf76d0() throw();
-    uint32_t a;                          // 0x00
-    void* b;                             // 0x08
-    void* c;                             // 0x10
-    BSFixedString_FUN_141b41ca0 name;    // 0x18
-};
-
-Obj_140cf76d0::Obj_140cf76d0() throw()
-    : a(0), b(0), c(0)
-{
-}
-}   // namespace f4m_140cf76d0
 
 // @f4 0x140cf76f0
 // BGSSaveLoadThread::BGSSaveLoadThread   bgssaveloadmanager.h:73
@@ -5926,105 +5635,6 @@ void BSTScatterTableBase_dtor_2(Container* container)
 }
 }   // namespace f4m_140cf7d30
 
-// @f4 0x140cf7df0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<B   bstscattertable.h:1024
-namespace f4m_140cf7e00 {
-// addr: 0x140364e60
-// src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
-
-// src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj_140364e60
-{
-public:
-    virtual ~RefObj_140364e60();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-
-// src: reasoned from PC_PDB_2019 0x140364e60
-struct Entry_140364e60
-{
-    void* key;
-    RefObj_140364e60* value;
-    Entry_140364e60* pNext;
-};
-
-// src: reasoned from PC_PDB_2019 0x140364e60
-struct Table_140364e60
-{
-    unsigned int m_unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    unsigned long long m_unk10;
-    unsigned long long m_unk18;
-    Entry_140364e60* pTable;
-};
-
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-void BSTScatterTableKernel_NoOpFunctor_3(Entry_140364e60* apEntry, RefObj_140364e60** apValue);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
-
-// src: reasoned from PC_PDB_2019 0x140364e60
-void BSTScatterTableBase_dtor(Table_140364e60* apThis)
-{
-    if (apThis->pTable)
-    {
-        Entry_140364e60* pEntry = apThis->pTable;
-        for (unsigned int i = apThis->uiSize; i; )
-        {
-            --i;
-            if (pEntry->pNext)
-            {
-                BSTScatterTableKernel_NoOpFunctor_3(pEntry, &pEntry->value);
-                RefObj_140364e60* pObj = pEntry->value;
-                pEntry->pNext = 0;
-                if (pObj)
-                {
-                    long count = _InterlockedDecrement(&pObj->m_uiRefCount);
-                    if (count == 0)
-                        pObj->DeleteThis();
-                }
-            }
-            ++pEntry;
-        }
-        pEntry = apThis->pTable;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, pEntry, false);
-        apThis->uiSize = 0;
-        apThis->uiFree = 0;
-        apThis->pTable = 0;
-        apThis->uiLastFree = 0;
-    }
-    else
-    {
-        apThis->uiSize = 0;
-        apThis->uiFree = 0;
-        apThis->uiLastFree = 0;
-    }
-}
-}   // namespace f4m_140cf7e00
-
-// @f4 0x140cf8210
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>,BGSSaveLoadThread::AsyncRequest,8,0>::~ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSSaveLo
-namespace f4m_140cf8220 {
-extern "C" void BSFixedString_dtor(void* self);
-
-extern "C" void BSTLocklessQueue_ObjQueueBase_dtor(void* self)
-{
-    int32_t count = 7;
-    uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x118;
-    do {
-        p -= 0x20;
-        BSFixedString_dtor(p);
-        --count;
-    } while (count >= 0);
-}
-}   // namespace f4m_140cf8220
-
 // @f4 0x140cf8260
 // BGSSaveLoadThread::~BGSSaveLoadThread
 namespace f4m_140cf8270 {
@@ -6042,23 +5652,6 @@ void BGSSaveLoadThread_dtor(char* arg0)
     BSThread_dtor(arg0);
 }
 }   // namespace f4m_140cf8270
-
-// @f4 0x140cf82f0
-// CombatObjectSharedSaveLoadManager::~CombatObjectSharedSaveLoadManager
-namespace f4m_140cf8300 {
-extern uint64_t DAT_145a73640;
-extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
-void BSTScatterTableBase_dtor(uint64_t);
-
-void CombatObjectSharedSaveLoadManager_dtor(int64_t argument1)
-
-{
-  CombatObjectSaveLoadManager_pInstance = 0;
-  BSTScatterTableBase_dtor((uint64_t)(argument1 + 0x10));
-  DAT_145a73640 = 0;
-  return;
-}
-}   // namespace f4m_140cf8300
 
 // @f4 0x140cf8460
 // SavefileMetadata::~SavefileMetadata
@@ -6100,25 +5693,6 @@ void SavefileMetadata_dtor(char* arg0)
     }
 }
 }   // namespace f4m_140cf8470
-
-// @f4 0x140cf85b0
-// BGSSaveLoadThread::AsyncRequest::operator=
-namespace f4m_140cf85c0 {
-void BSFixedString_op_assign(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadThread_AsyncRequest_op_assign(char* arg0, char* arg1)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x10));
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = value2;
-    char* value3 = *reinterpret_cast<char**>(((arg1 + 0x18) - 0x8));
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x8)) = value3;
-    BSFixedString_op_assign((arg0 + 0x18), (arg1 + 0x18));
-    return arg0;
-}
-}   // namespace f4m_140cf85c0
 
 // @f4 0x140cf87f0
 // BSTSetBase<BSTSetTraits<BGSLocation *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_8b713c8c5b3e17a1ba1f55de1263c2c0> >::operator()   bstset.h:155
@@ -6166,72 +5740,6 @@ void ObsoleteSaveCallback_op_call(const void*, bool enabled)
         RevertUIFromBadSave();
 }
 }   // namespace f4m_140cf8870
-
-// @f4 0x140cf8870
-// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::`scalar deleting destructor'
-namespace f4m_140cf8880 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142d37cb8[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTCommonStaticMessageQueue_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[208] = nullptr;
-    self[0] = DAT_142d37cb8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140cf8880
-
-// @f4 0x140cf88d0
-// BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::`scalar deleting destructor'
-namespace f4m_140cf88e0 {
-struct BGSSaveLoadThread
-{
-    struct AsyncRequest;
-};
-
-template <class Message>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue() {}
-    BSTMessageQueue* BSTMessageQueue_scalar_deleting_destructor(uint32_t flags);
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-template <>
-BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>*
-BSTMessageQueue<BGSSaveLoadThread::AsyncRequest>::BSTMessageQueue_scalar_deleting_destructor(uint32_t flags)
-{
-    this->BSTMessageQueue::~BSTMessageQueue();
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140cf88e0
 
 // @f4 0x140cf8920
 // BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy>::`scalar deleting destructor'
@@ -6288,37 +5796,6 @@ extern "C" Cls_140cf8980* BSTScatterTableEntry_scalar_deleting_destructor_2(Cls_
     return self;
 }
 }   // namespace f4m_140cf8980
-
-// @f4 0x140cf89e0
-// BSTScatterTableEntry<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_140cf89f0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTScatterTableEntry_scalar_deleting_destructor_3(void** self, uint32_t flags) {
-    self[2] = nullptr;
-    void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140cf89f0
 
 // @f4 0x140cf8a50
 // BSTScatterTableEntry<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
@@ -6398,30 +5875,6 @@ void* NiPointer_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_140cf8ad0
 
-// @f4 0x140cf8b30
-// BGSSaveLoadThread::AsyncRequest::`scalar deleting destructor'
-namespace f4m_140cf8b40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFixedString_dtor(void*);
-
-void* BGSSaveLoadThread_AsyncRequest_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFixedString_dtor((char*)apArg1 + 0x18);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140cf8b40
-
 // @f4 0x140cf8b90
 // BGSSaveLoadFile::`scalar deleting destructor'
 namespace f4m_140cf8ba0 {
@@ -6445,30 +5898,6 @@ void* BGSSaveLoadFile_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140cf8ba0
-
-// @f4 0x140cf8bf0
-// BGSSaveLoadFileEntry::`scalar deleting destructor'
-namespace f4m_140cf8c00 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSSaveLoadFileEntry_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSSaveLoadFileEntry_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSSaveLoadFileEntry_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140cf8c00
 
 // @f4 0x140cf8c50
 // BGSSaveLoadManager::`scalar deleting destructor'
@@ -6534,42 +5963,6 @@ void* BGSSaveLoadThread_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140cf8cc0
-
-// @f4 0x140cf8da0
-// CombatObjectSharedSaveLoadManager::`scalar deleting destructor'
-namespace f4m_140cf8db0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-extern __declspec(thread) void* CombatObjectSaveLoadManager_pInstance;
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_145a73640;
-void* BSTScatterTableBase_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatObjectSharedSaveLoadManager_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    CombatObjectSaveLoadManager_pInstance = 0;
-    BSTScatterTableBase_dtor(&apArg1->m10, apArg2);
-    DAT_145a73640 = 0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140cf8db0
 
 // @f4 0x140cf8e30
 // `anonymous namespace'::LoadGameMissingContentCallBack::`scalar deleting destructor'
@@ -6674,147 +6067,6 @@ void* ScalarDeletingDestructor(PlayerIDUpdater* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140cf8f40
-
-// @f4 0x140cf8f90
-// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::Add   bstarray.inl:602
-namespace f4m_140cf8fa0 {
-extern uint8_t DAT_142c49db8;
-
-struct Tag_140cf8fa0 {};
-
-struct ScrapAllocator_140cf8fa0
-{
-    uint64_t unk00;              
-    void* data;                  
-    uint32_t capacity;           
-};
-
-struct ValueEntry_140cf8fa0
-{
-    uint64_t unk00;              
-    uint16_t unk08;              
-    uint16_t unk0a;              
-};
-
-struct ValueArray_140cf8fa0 : ScrapAllocator_140cf8fa0, BSTArrayBase
-{
-};
-
-struct AllocatorFunctor_140cf8fa0
-{
-    void** unk00;                                  
-    ScrapAllocator_140cf8fa0* allocator;           
-};
-
-uint32_t BSTArray_Add(ValueArray_140cf8fa0* array, ValueEntry_140cf8fa0& value, Tag_140cf8fa0)
-{
-    void** vtable = reinterpret_cast<void**>(&DAT_142c49db8);
-    AllocatorFunctor_140cf8fa0 allocator;
-    allocator.allocator = array;
-    allocator.unk00 = vtable;
-    const uint32_t index = array->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&allocator), array->capacity, sizeof(ValueEntry_140cf8fa0));
-    ValueEntry_140cf8fa0* slot = static_cast<ValueEntry_140cf8fa0*>(array->data) + index;
-    if (slot != nullptr) {
-        slot->unk00 = 0;
-        slot->unk08 = value.unk08;
-        slot->unk0a = value.unk0a;
-        uint64_t saved = value.unk00;
-        value.unk00 = 0;
-        slot->unk00 = saved;
-        value.unk08 = 0;
-        value.unk0a = 0;
-    }
-    return index;
-}
-}   // namespace f4m_140cf8fa0
-
-// @f4 0x140cf9010
-// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Add   bstlocklessqueue.h:218
-namespace f4m_140cf9020 {
-struct LockFreeQueue_140cf9020 {
-    void* items[0x10];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeTail;
-    uint32_t pad02;
-    uint64_t gap3_00;
-    uint64_t gap3_01;
-    uint64_t gap3_02;
-    uint64_t gap3_03;
-    uint64_t gap3_04;
-    uint64_t gap3_05;
-    uint64_t gap3_06;
-    uint64_t gap3_07;
-    uint64_t gap3_08;
-    uint64_t gap3_09;
-    uint64_t gap3_10;
-    uint64_t gap3_11;
-    uint64_t gap3_12;
-    uint64_t gap3_13;
-    uint64_t gap3_14;
-    volatile long writeHead;
-
-    void BSTLocklessQueue_PtrMultiProdCons_Add(void* item);
-};
-
-// Pushes an item into a lock-free ring buffer and advances the write tail.
-// src: reasoned name
-void LockFreeQueue_140cf9020::BSTLocklessQueue_PtrMultiProdCons_Add(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0xf) == 0) {
-            Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
-            break;
-        }
-    }
-    items[head & 0xf] = item;
-    long tail = writeTail;
-    if (items[tail & 0xf]) {
-        do {
-            if (writeTail == writeHead) {
-                break;
-            }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
-                break;
-            }
-            tail = writeTail;
-        } while (items[tail & 0xf]);
-    }
-}
-}   // namespace f4m_140cf9020
 
 // @f4 0x140cf9140
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy> >::Allocate   bstscattertable.h:1665
@@ -6938,34 +6190,6 @@ void BSTArray<T, Allocator>::Clear(bool freeMemory)
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
 }   // namespace f4m_140cf92d0
 
-// @f4 0x140cf93d0
-// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Clear   bstlocklessqueue.h:202
-namespace f4m_140cf93e0 {
-// BSTLocklessQueue_PtrMultiProdCons_Clear: clears the object's 0x80-byte table and empties its four 128-byte buckets.
-// src: reasoned (name unknown)
-
-struct Bucket_140cf93e0 {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
-struct Object_140cf93e0 {
-    void BSTLocklessQueue_PtrMultiProdCons_Clear();
-
-    uint64_t       table[0x10];  // 0
-    Bucket_140cf93e0 buckets[4];    // 80
-};
-
-void Object_140cf93e0::BSTLocklessQueue_PtrMultiProdCons_Clear()
-{
-    memset(table, 0, sizeof(table));
-    buckets[0].count = 0;
-    buckets[2].count = 0;
-    buckets[1].count = 0;
-    buckets[3].count = 0;
-}
-}   // namespace f4m_140cf93e0
-
 // @f4 0x140cf9530
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy> >::Deallocate   bstscattertable.h:1666
 namespace f4m_140cf9540 {
@@ -6985,43 +6209,6 @@ void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, false);
 }
 }   // namespace f4m_140cf9540
-
-// @f4 0x140cf95b0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
-namespace f4m_140cf95c0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_3(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_140cf95c0
-
-// @f4 0x140cf9630
-// BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>::Destroy   bstsingleton.h:225
-namespace f4m_140cf9640 {
-extern uint64_t DAT_145a73640;
-extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
-void BSTScatterTableBase_dtor(uint64_t);
-
-void BSTSingletonSDMOpStaticBuffer_Destroy(int64_t argument1)
-
-{
-  CombatObjectSaveLoadManager_pInstance = 0;
-  BSTScatterTableBase_dtor((uint64_t)(argument1 + 0x10));
-  DAT_145a73640 = 0;
-  return;
-}
-}   // namespace f4m_140cf9640
 
 // @f4 0x140cf9700
 // BSTArray<NiPointer<bhkCharProxyController>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
@@ -7350,50 +6537,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash(void* unused, const uint64_t* val
 }
 }   // namespace f4m_140cfa6e0
 
-// @f4 0x140cfaad0
-// BSTSingletonSDM<CombatObjectSharedSaveLoadManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140cfaae0 {
-extern uint64_t DAT_145a73640;
-extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
-void BSTScatterTableBase_dtor(uint64_t);
-
-void BSTSingletonSDM_KillSDM(void)
-
-{
-  int64_t value1;
-  value1 = DAT_145a73640;
-  if (DAT_145a73640 != 0) {
-    CombatObjectSaveLoadManager_pInstance = 0
-    ;
-    BSTScatterTableBase_dtor((uint64_t)(value1 + 0x10));
-    DAT_145a73640 = 0;
-  }
-  return;
-}
-}   // namespace f4m_140cfaae0
-
-// @f4 0x140cfab20
-// BSTSingletonSDMBase<BSTSDMTraits<CombatObjectSharedSaveLoadManager,BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140cfab30 {
-extern uint64_t DAT_145a73640;
-extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
-void BSTScatterTableBase_dtor(uint64_t);
-
-void BSTSingletonSDMBase_KillSDM(void)
-
-{
-  int64_t value1;
-  value1 = DAT_145a73640;
-  if (DAT_145a73640 != 0) {
-    CombatObjectSaveLoadManager_pInstance = 0
-    ;
-    BSTScatterTableBase_dtor((uint64_t)(value1 + 0x10));
-    DAT_145a73640 = 0;
-  }
-  return;
-}
-}   // namespace f4m_140cfab30
-
 // @f4 0x140cfab70
 // LoadGameJob::Data::LoadGame   bgssaveloadmanager.cpp:1519
 namespace f4m_140cfab80 {
@@ -7417,52 +6560,6 @@ uint8_t LoadGameJob_Data_LoadGame(Object* object)
 }
 }   // namespace f4m_140cfab80
 
-// @f4 0x140cfabe0
-// BSTLocklessQueue::PtrMultiProdCons<BGSSaveLoadThread::AsyncRequest,16,0>::Next   bstlocklessqueue.h:289
-namespace f4m_140cfabf0 {
-// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
-// detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
-struct DshRing_140cfabf0 {
-    void* slots[16];
-    volatile long head;
-    char pad1[0x7C];
-    volatile long reclaim;
-    char pad2[0x7C];
-    volatile long tail;
-};
-
-void* RingQueuePop_140cfabf0(DshRing_140cfabf0* q)
-{
-    long head = q->head;
-    long tail = q->tail;
-    for (;;) {
-        if (head == tail)
-            return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
-            break;
-        head = q->head;
-        tail = q->tail;
-    }
-
-    void** slot = q->slots + ((unsigned long)head & 0xf);
-    void* item = *slot;
-    *slot = nullptr;
-
-    long n = q->reclaim;
-    for (;;) {
-        if (q->slots[q->reclaim & 0xf] != nullptr)
-            break;
-        if (q->reclaim == q->head)
-            break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
-            break;
-        n = q->reclaim;
-    }
-    return item;
-}
-}   // namespace f4m_140cfabf0
-
 // @f4 0x140cfac90
 // BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *,BGSLocation *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSLocation *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocati   bstscattertable.h:148
 namespace f4m_140cfaca0 {
@@ -7471,15 +6568,6 @@ void BSTScatterTableKernel_NoOpFunctor_2()
 {
 }
 }   // namespace f4m_140cfaca0
-
-// @f4 0x140cfacb0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,NiPointer<CombatObjectBase>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator   bstscattertable.h:148
-namespace f4m_140cfacc0 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_3()
-{
-}
-}   // namespace f4m_140cfacc0
 
 // @f4 0x140cfb2d0
 // BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::Pop   bstmessagequeue.h:298
@@ -7535,23 +6623,6 @@ unsigned int BSSaveDataSystemUtility_QActive(UnkObject* self) {
     return self->unk10;
 }
 }   // namespace f4m_140cfb340
-
-// @f4 0x140cfb340
-// BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>::QBuffer   bstsingleton.h:212
-namespace f4m_140cfb350 {
-extern char DAT_145a73650;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTSingletonSDMOpStaticBuffer_QBuffer() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer() const
-{
-    return &DAT_145a73650;
-}
-}   // namespace f4m_140cfb350
 
 // @f4 0x140cfb350
 // BGSSaveLoadThread::QBusy   bgssaveloadmanager.h:77
@@ -7708,37 +6779,6 @@ void Owner_140cfbb60::BSTHashMapBase_RemoveAt(void* const& a_key, void* a_value)
 	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
 }
 }   // namespace f4m_140cfbb60
-
-// @f4 0x140cfbc40
-// BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSScrapArrayAllocator>::RemoveLast   bstarray.inl:1173
-namespace f4m_140cfbc50 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_140cfbc50 {
-    uint8_t unk00[8];
-    void** data;
-    uint8_t unk10[8];
-    uint32_t count;
-};
-
-extern "C" void BSTArray_RemoveLast(Cls_140cfbc50* self)
-{
-    uint32_t idx = self->count - 1;
-    void** slot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->data) + (static_cast<uint64_t>(idx) << 4));
-    void* ptr = *slot;
-    if (ptr != nullptr) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, ptr, false);
-        *slot = nullptr;
-    }
-    --self->count;
-}
-}   // namespace f4m_140cfbc50
 
 // @f4 0x140cfbd00
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:370
@@ -7952,90 +6992,6 @@ void BSTScatterTableBase_SetAtImpl_5(HashMap_140cfc290* map, void** key, void** 
         BSTScatterTableBase_Rehash(map);
 }
 }   // namespace f4m_140cfc290
-
-// @f4 0x140cfc5c0
-// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::TryPop   bstmessagequeue.h:279
-namespace f4m_140cfc5d0 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* ring);
-extern "C" void BSFixedString_op_assign(void* dst, void* src);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* item);
-
-struct Cls_140cfc5d0 {
-    uint8_t unk00[0x680];
-    uint8_t* unk680;
-};
-
-struct Item_140cfc5d0 {
-    uint32_t unk00;
-    uint8_t unk04[4];
-    void* unk08;
-    void* unk10;
-    uint8_t unk18[8];
-};
-
-extern "C" bool BSTCommonStaticMessageQueue_TryPop(Cls_140cfc5d0* self, Item_140cfc5d0* out)
-{
-    void* item;
-    if (self->unk680 != nullptr) {
-        item = BSTLocklessQueue_PtrMultiProdCons_Next(self->unk680 + 0x100);
-    } else {
-        item = nullptr;
-    }
-    bool result = item != nullptr;
-    if (result) {
-        Item_140cfc5d0* src = static_cast<Item_140cfc5d0*>(item);
-        out->unk00 = src->unk00;
-        out->unk08 = src->unk08;
-        out->unk10 = src->unk10;
-        BSFixedString_op_assign(&out->unk18, &src->unk18);
-        BSFixedString_dtor(&src->unk18);
-        BSTLocklessQueue_PtrMultiProdCons_Add(self->unk680 + 0x380, item);
-    }
-    return result;
-}
-}   // namespace f4m_140cfc5d0
-
-// @f4 0x140cfc670
-// BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest,8>::TryPush   bstmessagequeue.h:253
-namespace f4m_140cfc680 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* self);
-extern "C" void BSFixedString_ctor_3(void* self, const void* other);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* item);
-
-struct Cls_140cfc680 {
-    uint8_t unk00[0x680];
-    uint8_t* unk680;
-};
-
-struct Item_140cfc680 {
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-    uint8_t unk18[0x18];
-};
-
-extern "C" bool BSTCommonStaticMessageQueue_TryPush(Cls_140cfc680* self, Item_140cfc680* src)
-{
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next(self->unk680 + 0x380);
-    bool dil = rax != nullptr;
-    if (dil) {
-        Item_140cfc680* rbx;
-        if (rax != nullptr) {
-            rbx = static_cast<Item_140cfc680*>(rax);
-            rbx->unk00 = src->unk00;
-            rbx->unk08 = src->unk08;
-            rbx->unk10 = src->unk10;
-            BSFixedString_ctor_3(&rbx->unk18, &src->unk18);
-        } else {
-            rbx = nullptr;
-        }
-        BSTLocklessQueue_PtrMultiProdCons_Add(self->unk680 + 0x100, rbx);
-    }
-    return dil;
-}
-}   // namespace f4m_140cfc680
 
 // @f4 0x142a9ce50
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

@@ -5855,23 +5855,6 @@ void BGSListForm::BGSListForm_ForEachInList_2(const Unknown1413c6d90Lambda& arFu
 
 }   // namespace f4m_1413c6d90
 
-// @f4 0x1413c74b0
-// BSStorage::Read<bool>   bsstorage.h:177
-namespace f4m_1413c74c0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSStorage_Read(char* arg0, char* arg1)
-{
-    uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(arg0))[4](arg0, 1, &out1);
-    if (result2 == 0) {
-        uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arg1) = value3;
-    }
-    return result2;
-}
-}   // namespace f4m_1413c74c0
-
 // @f4 0x1413c7550
 // BSScrapArray<NiPointer<Actor> >::BSScrapArray<NiPointer<Actor> >   bsscraparray.inl:23
 namespace f4m_1413c7560 {

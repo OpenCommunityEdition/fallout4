@@ -47,15 +47,6 @@ int D3D1x_MeshCache_GetQueueMode()
 }
 }   // namespace f4m_142338710
 
-// @f4 0x142338710
-// Scaleform::Ptr<ID3D11Buffer>::GetRawRef   sf_refcount.h:527
-namespace f4m_142338720 {
-void* Scaleform_Ptr_GetRawRef(void* value)
-{
-    return value;
-}
-}   // namespace f4m_142338720
-
 // @f4 0x142338740
 // Scaleform::Render::MeshBuffer::GetSize   render_meshcache.h:425
 namespace f4m_142338750 {

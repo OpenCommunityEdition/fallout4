@@ -17,61 +17,6 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14039c3a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14039c3b0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14039c3b0
-
-// @f4 0x14039c3f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14039c400 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14039c400
-
 // @f4 0x14039c440
 // TESObjectLAND::TESObjectLAND   tesland.cpp:566
 namespace f4m_14039c450 {
@@ -4194,17 +4139,6 @@ void lambda_b263f41a68e6cbde357721d9bf9f9d52::operator()(unsigned int auiLineIdx
 }
 }   // namespace f4m_1403a93a0
 
-// @f4 0x1403a9450
-// <lambda_a0a545dbabf917c1cb27712a3d710715>::<lambda_a0a545dbabf917c1cb27712a3d710715>   bsqueuedresourcecollection.h:216
-namespace f4m_1403a9460 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_a0a545db_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1403a9460
-
 // @f4 0x1403a9460
 // <lambda_a0a545dbabf917c1cb27712a3d710715>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1403a9470 {
@@ -4408,40 +4342,6 @@ void* TESObjectLAND_LoadedLandData_scalar_deleting_destructor(void* object, uint
 }
 }   // namespace f4m_1403aa1b0
 
-// @f4 0x1403aa200
-// TESChildCell::`scalar deleting destructor'
-namespace f4m_1403aa210 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c85ec0;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* TESChildCell_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c85ec0;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1403aa210
-
 // @f4 0x1403aa250
 // TESObjectLAND::`scalar deleting destructor'
 namespace f4m_1403aa260 {
@@ -4613,49 +4513,6 @@ TESObjectCELL* LandChildCell::TESObjectLAND_GetSaveParentCell() const
 }
 }   // namespace f4m_1403aa810
 
-// @f4 0x1403aa830
-// BGSTerrainNode::GetX   bgsterrainnode.h:147
-namespace f4m_1403aa840 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint16_t unk48;
-};
-
-unsigned int BGSTerrainNode_GetX(UnkObject* self) {
-    return self->unk48;
-}
-}   // namespace f4m_1403aa840
-
-// @f4 0x1403aa840
-// BGSTerrainNode::GetY   bgsterrainnode.h:148
-namespace f4m_1403aa850 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint16_t unk48;
-    uint16_t unk4A;
-};
-
-unsigned int BGSTerrainNode_GetY(UnkObject* self) {
-    return self->unk4A;
-}
-}   // namespace f4m_1403aa850
-
 // @f4 0x1403aa850
 // TESObjectCELL::HasReferences   tesobjectcell.h:855
 namespace f4m_1403aa860 {
@@ -4700,24 +4557,6 @@ bool TESObjectCELL_IsNodeCulled(uint32_t bit)
     return ((TESObjectCELL_iNodeCullFlags & (1 << bit)) != 0) ? true : false;
 }
 }   // namespace f4m_1403aa890
-
-// @f4 0x1403aa8b0
-// NiPointer<BGSQueuedGrassModelHandles>::Release   nismartpointer.h:82
-namespace f4m_1403aa8c0 {
-class SharedReferencedObject {
-public:
-  virtual ~SharedReferencedObject();
-};
-// src: reasoned — releases an intrusive reference and deletes the last owner.
-void ReleaseSharedObjectReference(void *context,
-                                  SharedReferencedObject *object) {
-  (void)context;
-  if (object && _InterlockedDecrement(reinterpret_cast<long *>(
-                    reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {
-    delete object;
-  }
-}
-}   // namespace f4m_1403aa8c0
 
 // @f4 0x1403aa910
 // BSGeometry::SetProperty   bsgeometry.h:135

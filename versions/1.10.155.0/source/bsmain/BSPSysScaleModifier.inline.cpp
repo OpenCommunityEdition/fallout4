@@ -7,10 +7,9 @@ class __declspec(dllexport) BSPSysScaleModifier;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template NiPointer<BSTableCurve>::NiPointer(BSTableCurve *);
-template NiPointer<BSTableCurve>::~NiPointer<BSTableCurve>();
+template NiPointer<BSTableCurve>::~NiPointer();
 template NiPointer<BSTableCurve> & NiPointer<BSTableCurve>::operator=(NiPointer<BSTableCurve> const &);
 template NiPointer<BSTableCurve> & NiPointer<BSTableCurve>::operator=(BSTableCurve *);
 template bool NiPointer<BSTableCurve>::operator==(NiPointer<BSTableCurve> const &) const;
-template BSTableCurve * NiPointer<BSTableCurve>::operator->() const;
 template BSTableCurve * NiPointer<BSTableCurve>::Acquire(BSTableCurve *);
 template void NiPointer<BSTableCurve>::Release(BSTableCurve *);

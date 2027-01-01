@@ -6,10 +6,10 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkFixedArray<unsigned short>::hkFixedArray<unsigned short>();
+template hkFixedArray<unsigned short>::hkFixedArray();
 template hkLocalBuffer<unsigned short>::hkLocalBuffer(int, char const *);
-template hkPadSpu<unsigned short *>::hkPadSpu<unsigned short *>();
-template hkLocalBuffer<unsigned short>::~hkLocalBuffer<unsigned short>();
+template hkPadSpu<unsigned short *>::hkPadSpu();
+template hkLocalBuffer<unsigned short>::~hkLocalBuffer();
 template void hkPadSpu<unsigned short *>::operator=(unsigned short *);
 template unsigned short & hkFixedArray<unsigned short>::operator[](int);
 template hkPadSpu<unsigned short *>::operator unsigned short *() const;

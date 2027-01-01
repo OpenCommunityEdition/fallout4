@@ -699,68 +699,6 @@ void* hkMapBase_op_new()
 }
 }   // namespace f4m_1417dcaa0
 
-// @f4 0x1417dcad0
-// hkObjectResource::operator new   hkobjectresource.h:20
-namespace f4m_1417dcae0 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkObjectResource_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_1417dcae0
-
-// @f4 0x1417dcb00
-// hkPackfileData::operator new   hkpackfiledata.h:21
-namespace f4m_1417dcb10 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkPackfileData_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_1417dcb10
-
 // @f4 0x1417dcb40
 // hkMap<hkDataObject_Handle,hkDataObject_Handle,hkMapOperations<hkDataObject_Handle>,hkContainerHeapAllocator>::operator delete   hkmap.h:208
 namespace f4m_1417dcb50 {

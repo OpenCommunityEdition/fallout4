@@ -12,8 +12,7 @@ class __declspec(dllexport) NiTexture;
 
 #ifdef BETAVERSION
 template NiPointer<BSShaderProperty>::NiPointer(BSShaderProperty *);
-template NiPointer<BSShaderProperty>::~NiPointer<BSShaderProperty>();
-template BSShaderProperty * NiPointer<BSShaderProperty>::operator->() const;
+template NiPointer<BSShaderProperty>::~NiPointer();
 template BSShaderProperty * NiPointer<BSShaderProperty>::Acquire(BSShaderProperty *);
 template void NiPointer<BSShaderProperty>::Release(BSShaderProperty *);
 #endif

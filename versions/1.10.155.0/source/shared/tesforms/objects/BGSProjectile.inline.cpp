@@ -19,8 +19,8 @@ template bool TESForm::InitItemTT<BGSCollisionLayer, TESForm::DefaultFormIDResol
 template bool TESForm::InitItemTT<TESObjectWEAP, TESForm::DefaultFormIDResolver<TESObjectWEAP>>(TESObjectWEAP *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<BGSProjectile, 51>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSProjectile, 51, 32, 6>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory<BGSProjectile, 51>();
-template ConcreteObjectFormFactory<BGSProjectile, 51, 32, 6>::~ConcreteObjectFormFactory<BGSProjectile, 51, 32, 6>();
+template ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSProjectile, 51, 32, 6>::~ConcreteObjectFormFactory();
 template BGSCollisionLayer * TESForm::DefaultFormIDResolver<BGSCollisionLayer>::operator()(unsigned int &);
 template TESObjectWEAP * TESForm::DefaultFormIDResolver<TESObjectWEAP>::operator()(unsigned int &);
 template TESForm * ConcreteFormFactory<BGSProjectile, 51>::Create();

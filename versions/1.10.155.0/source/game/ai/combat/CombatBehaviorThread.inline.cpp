@@ -9,6 +9,7 @@ class __declspec(dllexport) CombatBehaviorStack;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
+#include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
@@ -31,14 +32,14 @@ template CombatBehaviorContextBase * CombatBehaviorThread::ObjectPtr::GetObjectA
 template bool IsInArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, TupleUtils::FirstObjectComparisonFunctor<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>, CombatBehaviorTreeNode const *>(BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>> const &, CombatBehaviorTreeNode const *const &, TupleUtils::FirstObjectComparisonFunctor<CombatBehaviorTreeNode const *, unsigned int> const &);
 template BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>();
 template BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>();
-template BSTSmallArray<CombatBehaviorThread *, 4>::BSTSmallArray<CombatBehaviorThread *, 4>();
-template BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>::BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>();
+template BSTSmallArray<CombatBehaviorThread *, 4>::BSTSmallArray();
+template BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>::BSTSmallArray();
 template BSTTuple<CombatBehaviorTreeNode const *, unsigned int>::BSTTuple(CombatBehaviorTreeNode const *const &, unsigned int const &);
-template TupleUtils::FirstObjectComparisonFunctor<CombatBehaviorTreeNode const *, unsigned int>::FirstObjectComparisonFunctor<CombatBehaviorTreeNode const *, unsigned int>();
+template TupleUtils::FirstObjectComparisonFunctor<CombatBehaviorTreeNode const *, unsigned int>::FirstObjectComparisonFunctor();
 template BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::~BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>();
 template BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::~BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>();
-template BSTSmallArray<CombatBehaviorThread *, 4>::~BSTSmallArray<CombatBehaviorThread *, 4>();
-template BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>::~BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>();
+template BSTSmallArray<CombatBehaviorThread *, 4>::~BSTSmallArray();
+template BSTSmallArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, 16>::~BSTSmallArray();
 template CombatBehaviorThread *& BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int);
 template CombatBehaviorThread *const & BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::operator[](unsigned int) const;
 template BSTTuple<CombatBehaviorTreeNode const *, unsigned int> & BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::operator[](unsigned int);
@@ -53,6 +54,7 @@ template void BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::
 template void BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::DestructItems(unsigned int, unsigned int);
 template struct Emit<const CombatBehaviorTreeNode * (CombatBehaviorThread::ObjectPtr::*)() const, &CombatBehaviorThread::ObjectPtr::GetBehaviorTreeNode>;
 template BSTTuple<CombatBehaviorTreeNode const *, unsigned int> & BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::GetLast();
+template struct Emit<unsigned int (CombatBehaviorController::*)(), &CombatBehaviorController::GetNextThreadID>;
 template void BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<CombatBehaviorThread * (CombatBehaviorThread::ObjectPtr::*)() const, &CombatBehaviorThread::ObjectPtr::QThread>;
 template void BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::Remove(unsigned int, unsigned int);

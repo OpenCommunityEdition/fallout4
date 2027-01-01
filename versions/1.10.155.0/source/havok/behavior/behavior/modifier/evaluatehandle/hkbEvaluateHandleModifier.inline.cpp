@@ -5,8 +5,7 @@
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkbHandle>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbHandle>::hkRefPtr<hkbHandle>();
-template hkRefPtr<hkbHandle>::~hkRefPtr<hkbHandle>();
+template hkRefPtr<hkbHandle>::hkRefPtr();
+template hkRefPtr<hkbHandle>::~hkRefPtr();
 template void hkRefPtr<hkbHandle>::operator=(hkbHandle *);
-template hkbHandle * hkRefPtr<hkbHandle>::operator->() const;
 template hkbHandle * hkRefPtr<hkbHandle>::val() const;

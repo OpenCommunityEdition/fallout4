@@ -125,16 +125,6 @@ void* hkRefCountedProperties_Entry_op_new(unsigned __int64 size, void* p)
 }
 }   // namespace f4m_1417b9e70
 
-// @f4 0x1417b9e70
-// hkRefCountedProperties::operator new   hkrefcountedproperties.h:24
-namespace f4m_1417b9e80 {
-// src: PC_PDB_2019 0x1417b9e80  static void* hkRefCountedProperties::operator new(unsigned __int64, void* p)
-void* hkRefCountedProperties_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_1417b9e80
-
 // @f4 0x142ae1ba0
 // `dynamic initializer for 'hkRefCountedPropertiesClass''   hkrefcountedpropertiesreflection.cpp:125
 namespace f4m_142ae1bb0 {

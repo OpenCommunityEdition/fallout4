@@ -7,7 +7,7 @@
 #include "scaleform/render/render_tessdefs.h"
 
 template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);
-template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>::~ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>();
+template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>::~ArrayStaticBuffPOD();
 template Scaleform::Render::PathBasic const & Scaleform::Render::ArrayPaged<Scaleform::Render::PathBasic, 2, 4>::operator[](unsigned __int64) const;
 template Scaleform::Render::Math2D::QuadCoord const & Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>::operator[](unsigned __int64) const;
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Math2D::QuadCoord, 32, 2>::Clear();

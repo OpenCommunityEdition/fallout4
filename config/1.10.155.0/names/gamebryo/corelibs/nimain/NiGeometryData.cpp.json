@@ -142,5 +142,28 @@
 "NiGeometryData_IndexSort": "?IndexSort@NiGeometryData@@QEBAXAEAPEAG0E@Z",
 "NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
 "memset_f": "memset"
+},
+"3": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?NiPointer_op_arrow@f4m_141bb04a0@@YA_JPEB_J@Z": "??C?$NiPointer@VNiAdditionalGeometryData@@@@QEBAPEAVNiAdditionalGeometryData@@XZ",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiColorA_BLACK": "?BLACK@NiColorA@@2V1@B",
+"NiGeometryData_AllocateColors": "?AllocateColors@NiGeometryData@@SA?AV?$TPtrAllocation@VNiColorA@@@1@II_N@Z",
+"NiGeometryData_AllocateNormals": "?AllocateNormals@NiGeometryData@@SA?AV?$TPtrAllocation@VNiPoint3@@@1@II_N@Z",
+"NiGeometryData_AllocateTextures": "?AllocateTextures@NiGeometryData@@SA?AV?$TPtrAllocation@VNiPoint2@@@1@II_N@Z",
+"NiGeometryData_AllocateTextures_2": "?AllocateTextures@NiGeometryData@@QEBA?AV?$TPtrAllocation@VNiPoint2@@@1@I@Z",
+"NiGeometryData_AllocateVertices": "?AllocateVertices@NiGeometryData@@QEBA?AV?$TPtrAllocation@VNiPoint3@@@1@I@Z",
+"NiGeometryData_ClearNormals": "?ClearNormals@NiGeometryData@@QEAAXXZ",
+"NiGeometryData_CreateNormals": "?CreateNormals@NiGeometryData@@QEAAX_N@Z",
+"NiGeometryData_CreateVertices": "?CreateVertices@NiGeometryData@@QEAAX_N@Z",
+"NiGeometryData_IndexQSort": "?IndexQSort@NiGeometryData@@IEBAXPEAGHHPEBVNiPoint3@@1PEBVNiColorA@@PEBVNiPoint2@@@Z",
+"NiGeometryData_IndexSort": "?IndexSort@NiGeometryData@@QEBAXAEAPEAG0E@Z",
+"NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
+"memset_f": "memset"
 }
 }

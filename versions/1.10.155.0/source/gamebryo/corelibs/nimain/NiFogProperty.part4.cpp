@@ -404,39 +404,6 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
 }
 }   // namespace f4m_141bd22b0
 
-// @f4 0x141bd23c0
-// NiFogProperty::SetField   nifogproperty.h:41
-namespace f4m_141bd23d0 {
-struct Object_141bd23d0 {
-    char unk00[0x28];
-    unsigned short flags;  // 28
-};
-
-// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
-Object_141bd23d0* NiFogProperty_SetField(Object_141bd23d0* object, unsigned short value, unsigned short mask, unsigned char shift)
-{
-    object->flags = (value << shift) | (object->flags & ~mask);
-    return object;
-}
-}   // namespace f4m_141bd23d0
-
-// @f4 0x141bd23e0
-// NiFogProperty::SetFogFunction   nifogproperty.inl:39
-namespace f4m_141bd23f0 {
-// src: reasoned layout: 16-bit flags at +0x28
-struct Object_141bd23f0 {
-    char unk00[0x28];
-    unsigned short flags;  // 28
-};
-
-// src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiFogProperty_SetFogFunction(Object_141bd23f0* object, unsigned short value)
-{
-    object->flags &= 0xfff9;
-    object->flags |= value << 1;
-}
-}   // namespace f4m_141bd23f0
-
 // @f4 0x142aeff30
 // `dynamic initializer for 'NiFogProperty::ms_RTTI''   nifogproperty.cpp:20
 namespace f4m_142aeff40 {

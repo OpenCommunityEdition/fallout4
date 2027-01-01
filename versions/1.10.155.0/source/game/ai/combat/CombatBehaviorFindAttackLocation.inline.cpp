@@ -27,11 +27,11 @@ template CombatBehaviorSetBlackboardData * CombatBehaviorStack::GetObjectA<Comba
 template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorSetBlackboardData>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorSetBlackboardData>();
 template void CombatBlackboard::Set<AITimeStamp, CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>>>(CombatBlackboardKey<AITimeStamp> const &, CombatBehaviorExpression<CombatBehaviorFunc<float (*)()>> const &);
-template BSScrapArray<BSTTuple<BGSWorldLocation, float>>::BSScrapArray<BSTTuple<BGSWorldLocation, float>>();
-template BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>();
+template BSScrapArray<BSTTuple<BGSWorldLocation, float>>::BSScrapArray();
+template BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::BSTArray();
 template BSTTuple<BGSWorldLocation, float>::BSTTuple(BGSWorldLocation const &, float const &);
 template NiPointer<CombatAimController>::NiPointer(CombatAimController *);
-template BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>();
+template BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::~BSTArray();
 template NiPointer<CombatAimController> & NiPointer<CombatAimController>::operator=(NiPointer<CombatAimController> const &);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::Abort(CombatBehaviorThread *) const;
 template unsigned int BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::AddUninitialized();

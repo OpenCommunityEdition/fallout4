@@ -14,8 +14,8 @@ template int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast
 template hkMeshBody * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast<hkMeshBody *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<hkMeshBody *>(hkMeshBody *);
-template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>();
-template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::~hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>();
+template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkMeshBody * hkPointerMapCast<hkMeshBody *, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<hkMeshBody *, unsigned __int64>::StoreCast(hkMeshBody *);
 template Dummy * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::findKey(hkMeshBody *) const;

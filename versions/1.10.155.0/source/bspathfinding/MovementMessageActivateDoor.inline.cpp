@@ -7,16 +7,17 @@
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 
-template AutoRegisterCreator<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory(unsigned int const &);
-template AutoRegisterPathing<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing(unsigned int);
-template BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>::BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>();
+template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageApproachingDoor, BSTSmartPointerIntrusiveRefCount> const &);
+template AutoRegisterCreator<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
+template AutoRegisterPathing<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int);
+template BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>::BSTDerivedCreator();
 template BSTSmartPointer<MovementMessageApproachingDoor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageApproachingDoor *);
 template AutoRegisterCreator<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
 template AutoRegisterPathing<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing<MovementMessageActivateDoor, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
-template BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>::~BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>();
-template BSTSmartPointer<MovementMessageApproachingDoor, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementMessageApproachingDoor, BSTSmartPointerIntrusiveRefCount>();
+template BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>::~BSTDerivedCreator();
+template BSTSmartPointer<MovementMessageApproachingDoor, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template MovementMessageApproachingDoor * BSTSmartPointerIntrusiveRefCount<MovementMessageApproachingDoor>::Acquire(MovementMessageApproachingDoor *);
 template void BSTDerivedCreator<MovementMessageActivateDoor, MovementMessage>::Destroy(MovementMessage const *) const;
 template void BSTSmartPointerIntrusiveRefCount<MovementMessageApproachingDoor>::Release(MovementMessageApproachingDoor *);

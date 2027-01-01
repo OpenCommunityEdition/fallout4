@@ -5,6 +5,6 @@ struct __declspec(dllexport) hkVertexFormat;
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hkVertexFormat::ComponentType, unsigned char>::hkEnum<hkVertexFormat::ComponentType, unsigned char>();
-template hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::hkEnum<hkVertexFormat::ComponentUsage, unsigned char>();
-template hkFlags<hkVertexFormat::HintFlags, unsigned char>::hkFlags<hkVertexFormat::HintFlags, unsigned char>();
+template hkEnum<hkVertexFormat::ComponentType, unsigned char>::hkEnum();
+template hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::hkEnum();
+template hkFlags<hkVertexFormat::HintFlags, unsigned char>::hkFlags();

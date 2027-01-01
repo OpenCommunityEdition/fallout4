@@ -1,0 +1,18 @@
+// The inline functions and templates of headers that the original's compiler wrote out for QuestOverlay.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/tesforms/character/tesquest.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<const BSTArray<TESQuest *, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QRunningQuests>;
+#endif

@@ -6,13 +6,11 @@ class __declspec(dllexport) BGSEquipSlot;
 #include "shared/tesforms/character/bgsequipslot.h"
 
 template void BSTArray<char const * (*)(), BSTArrayHeapAllocator>::ConstructItems<char const * (*const &)()>(unsigned int, unsigned int, char const * (*const &)());
-template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::BSTArray<char const * (*)(), BSTArrayHeapAllocator>();
+template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BGSEquipSlot *>::BSTArrayConstIterator(BGSEquipSlot *const *);
-template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::~BSTArray<char const * (*)(), BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BGSEquipSlot *>::~BSTArrayConstIterator<BGSEquipSlot *>();
+template BSTArray<char const * (*)(), BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BGSEquipSlot *>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<BGSEquipSlot *>::operator!=(BSTArrayConstIterator<BGSEquipSlot *> const &) const;
-template BGSEquipSlot *const & BSTArrayConstIterator<BGSEquipSlot *>::operator*() const;
-template BSTArrayConstIterator<BGSEquipSlot *> & BSTArrayConstIterator<BGSEquipSlot *>::operator++();
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::Add(char const * (*const &)());
 template unsigned int BSTArray<char const * (*)(), BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<char const * (*)(), BSTArrayHeapAllocator>::Clear(bool);

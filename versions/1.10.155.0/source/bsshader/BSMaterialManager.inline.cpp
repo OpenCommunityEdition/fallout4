@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "bsshader/bsmaterialmanager.h"
 
-template BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::BSTSingletonSDMOpStaticBuffer<BSMaterialManager>();
-template BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSMaterialManager, BSTSingletonSDMOpStaticBuffer<BSMaterialManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::~BSTSingletonSDMOpStaticBuffer<BSMaterialManager>();
+template BSTSingletonSDMOpStaticBuffer<BSMaterialManager>::~BSTSingletonSDMOpStaticBuffer();

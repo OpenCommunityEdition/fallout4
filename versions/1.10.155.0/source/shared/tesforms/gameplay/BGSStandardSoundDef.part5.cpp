@@ -716,29 +716,6 @@ void* BGSStandardSoundDef_QOutputModel(UnkObject* self) {
 }
 }   // namespace f4m_1404c2c90
 
-// @f4 0x1404c2c90
-// BGSStandardSoundDef::QSidechainSend   bgsstandardsounddef.h:226
-namespace f4m_1404c2ca0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint16_t unk50;
-    uint8_t unk52;
-};
-
-unsigned int BGSStandardSoundDef_QSidechainSend(UnkObject* self) {
-    return self->unk52;
-}
-}   // namespace f4m_1404c2ca0
-
 // @f4 0x1404c2ca0
 // BGSStandardSoundDef::QSmallRumbleSend   bgsstandardsounddef.h:225
 namespace f4m_1404c2cb0 {

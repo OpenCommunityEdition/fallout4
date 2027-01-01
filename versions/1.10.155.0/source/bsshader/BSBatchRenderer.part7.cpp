@@ -3238,46 +3238,6 @@ bool lambda_c45c5823(void* apArg)
 }
 }   // namespace f4m_142882360
 
-// @f4 0x142882380
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>::BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_142882390 {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace f4m_142882390
-
-// @f4 0x1428823a0
-// BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>::BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1428823b0 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_2: construct the array allocator and base, then return it.
-void* BSTArray_ctor_2(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1428823b0
-
 // @f4 0x142882530
 // BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>::~BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_142882540 {
@@ -3587,44 +3547,6 @@ uint32_t PassGroupArray::Add()
 }
 }   // namespace f4m_142882b20
 
-// @f4 0x142882bc0
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_142882bd0 {
-struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
-
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
-struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBatchRenderer_CommandBufferPassesDataEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::CommandBufferPassesDataEntry) */);
-}
-}   // namespace f4m_142882bd0
-
-// @f4 0x142882c00
-// BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_142882c10 {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBatchRenderer_PassGroupArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::PassGroup) */);
-}
-}   // namespace f4m_142882c10
-
 // @f4 0x142882c50
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>,BSBatchRenderer::CommandBufferPassesMapAccess> >::BaseInsert   bstsmallindexscattertable.h:115
 namespace f4m_142882c60 {
@@ -3891,48 +3813,6 @@ void BSBatchRenderer_PassGroupArray::Clear(bool freeMemory)
 }
 }   // namespace f4m_142882f50
 
-// @f4 0x142882f70
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>,BSBatchRenderer::RenderPassMapAccess> >::Clear   bstsmallindexscattertable.h:226
-namespace f4m_142882f80 {
-extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-
-void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned char* pointer);
-void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(unsigned char* pointer, int32_t count);
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    unsigned char* unknown008;
-    int32_t unknown010;
-    int32_t unknown014;
-    int32_t unknown018;
-    int32_t unknown01c;
-};
-
-void BSTSmallIndexScatterTable_Clear(Object* object, bool flag)
-{
-    unsigned char* pointer = object->unknown008;
-    if (pointer == BSTSmallIndexScatterTableUtil_uiInvalidTableA)
-        return;
-
-    if (flag)
-    {
-        BSTSmallIndexScatterTableUtil_DeleteTable(pointer);
-        object->unknown008 = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-        object->unknown014 = 1;
-        object->unknown010 = 2;
-        object->unknown018 = 0;
-        object->unknown01c = 1;
-        return;
-    }
-
-    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->unknown010);
-    int32_t value = object->unknown010;
-    object->unknown018 = value;
-    object->unknown01c = value - 1;
-}
-}   // namespace f4m_142882f80
-
 // @f4 0x142882fe0
 // BSBatchRenderer::PassGroup::Clear   bsbatchrenderer.h:204
 namespace f4m_142882ff0 {
@@ -3964,82 +3844,6 @@ extern "C" void BSBatchRenderer_PassGroup_Clear(Node_142882ff0** self, uint32_t 
     *self = nullptr;
 }
 }   // namespace f4m_142882ff0
-
-// @f4 0x142883200
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>,BSBatchRenderer::CommandBufferPassesMapAccess> >::Insert   bstsmallindexscattertable.h:250
-namespace f4m_142883210 {
-class IndexedHashEntries;
-
-struct IndexHashTable142883210 {
-    void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
-};
-
-extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-
-int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert(IndexHashTable142883210* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize(IndexHashTable142883210* table, const IndexedHashEntries* entries);
-
-// src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth_142883210(IndexHashTable142883210* table, uint32_t index, const IndexedHashEntries* entries)
-{
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
-        int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
-    } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert(table, index, entries);
-        if (inserted) {
-            return inserted;
-        }
-        BSTSmallIndexScatterTable_Resize(table, entries);
-    }
-
-    return BSTSmallIndexScatterTable_BaseInsert(table, index, entries);
-}
-}   // namespace f4m_142883210
-
-// @f4 0x142883270
-// BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup,BSTArrayHeapAllocator>,BSBatchRenderer::RenderPassMapAccess> >::Insert   bstsmallindexscattertable.h:250
-namespace f4m_142883280 {
-class IndexedHashEntries;
-
-struct IndexHashTable142883280 {
-    void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
-};
-
-extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
-
-int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_2(IndexHashTable142883280* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_2(IndexHashTable142883280* table, const IndexedHashEntries* entries);
-
-// src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth_142883280(IndexHashTable142883280* table, uint32_t index, const IndexedHashEntries* entries)
-{
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
-        int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
-    } else {
-        const bool inserted = BSTSmallIndexScatterTable_BaseInsert_2(table, index, entries);
-        if (inserted) {
-            return inserted;
-        }
-        BSTSmallIndexScatterTable_Resize_2(table, entries);
-    }
-
-    return BSTSmallIndexScatterTable_BaseInsert_2(table, index, entries);
-}
-}   // namespace f4m_142883280
 
 // @f4 0x1428834c0
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>,BSBatchRenderer::CommandBufferPassesMapAccess> >::Resize   bstsmallindexscattertable.h:164

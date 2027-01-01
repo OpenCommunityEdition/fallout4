@@ -10,8 +10,8 @@ template void Scaleform::Alg::QuickSortSliced<Scaleform::ArrayStaticBuffPOD<Scal
 template void Scaleform::Alg::Swap<Scaleform::Render::Scale9GridTess::TmpVertexType>(Scaleform::Render::Scale9GridTess::TmpVertexType &, Scaleform::Render::Scale9GridTess::TmpVertexType &);
 template Scaleform::ArrayStaticBuffPOD<unsigned short, 72, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);
 template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);
-template Scaleform::RefCountBase<Scaleform::Render::Scale9GridInfo, 71>::RefCountBase<Scaleform::Render::Scale9GridInfo, 71>();
-template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::~ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>();
+template Scaleform::RefCountBase<Scaleform::Render::Scale9GridInfo, 71>::RefCountBase();
+template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::~ArrayStaticBuffPOD();
 template Scaleform::Render::Scale9GridTess::TmpVertexType & Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::operator[](unsigned __int64);
 template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::Clear();
 template unsigned __int64 Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::GetSize() const;

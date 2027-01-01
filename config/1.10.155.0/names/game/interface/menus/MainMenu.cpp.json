@@ -1037,8 +1037,6 @@
 "?lambda_2018f1bf@f4m_1412a2a20@@YAXXZ": "<lambda_2018f1bf66c9e175b0b53e72ab19da69>::<helper_func_cdecl>",
 "?lambda_2018f1bf@f4m_1412a4f00@@YAXE@Z": "<lambda_2018f1bf66c9e175b0b53e72ab19da69>::<helper_func_cdecl>",
 "?lambda_2018f1bf_op_call@f4m_1412a4ec0@@YAXPEAXE@Z": "<lambda_2018f1bf66c9e175b0b53e72ab19da69>::operator()",
-"?lambda_27ab0f2e@f4m_1412a2d60@@YAHPEAUClosable221@1@@Z": "<lambda_27ab0f2ec97908dec4203701ba08d4c4>::<helper_func_cdecl>",
-"?lambda_27ab0f2e_op_call@f4m_1412a2d30@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_27ab0f2ec97908dec4203701ba08d4c4>::operator()",
 "?lambda_5e6c7bce@f4m_1412a5130@@YA_NPEAPEAUQueuedEntryState@1@@Z": "<lambda_5e6c7bce8395bbd3161bd06eac43779e>::<helper_func_cdecl>",
 "?lambda_5e6c7bce_op_call@f4m_1412a50e0@@YA_NPEAXPEAPEAUObject_1412a50e0@1@@Z": "<lambda_5e6c7bce8395bbd3161bd06eac43779e>::operator()",
 "?lambda_66327069@f4m_1412a5090@@YA_NPEAX@Z": "<lambda_66327069a23ffd1a357952989b44591e>::<helper_func_cdecl>",

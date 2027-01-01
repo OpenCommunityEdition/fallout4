@@ -6,8 +6,8 @@ class __declspec(dllexport) BSMultiIndexTriShape;
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template NiPointer<BSShaderProperty>::NiPointer<BSShaderProperty>();
-template NiPointer<BSShaderProperty>::~NiPointer<BSShaderProperty>();
+template NiPointer<BSShaderProperty>::NiPointer();
+template NiPointer<BSShaderProperty>::~NiPointer();
 template NiPointer<BSShaderProperty> & NiPointer<BSShaderProperty>::operator=(BSShaderProperty *);
 template BSShaderProperty * NiPointer<BSShaderProperty>::Acquire(BSShaderProperty *);
 template void NiPointer<BSShaderProperty>::Release(BSShaderProperty *);

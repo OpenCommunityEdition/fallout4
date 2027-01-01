@@ -4926,22 +4926,6 @@ bool Object_1402a1810::BGSBodyPart_IsSeverablePart() const
 }
 }   // namespace f4m_1402a1810
 
-// @f4 0x1402a18d0
-// BSSkin::Instance::QBoneData   bsskininstance.h:147
-namespace f4m_1402a18e0 {
-struct Object_1402a18e0
-{
-    uint8_t unk00[0x40];
-    uint64_t value; // 0x40
-};
-
-// Returns the 64-bit field at offset 0x40.
-uint64_t BSSkin_Instance_QBoneData(const Object_1402a18e0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1402a18e0
-
 // @f4 0x1402a18f0
 // BSDismember::FindLoopFunctor::QConnected   bsdismemberutils.cpp:757
 namespace f4m_1402a1900 {
@@ -4954,30 +4938,6 @@ struct Owner_1402a1900 {
 // Reads the value through argument 1.
 int BSDismember_FindLoopFunctor_QConnected(Owner_1402a1900* p) { return p->value; }
 }   // namespace f4m_1402a1900
-
-// @f4 0x1402a1980
-// BSSkin::Instance::QNumBones   bsskininstance.h:145
-namespace f4m_1402a1990 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402a1990 {
-    uint8_t unknown0[56];
-    int value;
-};
-
-// Reads the value through argument 1.
-int BSSkin_Instance_QNumBones(Owner_1402a1990* p) { return p->value; }
-}   // namespace f4m_1402a1990
-
-// @f4 0x1402a19b0
-// BSGeometrySegmentData::QProcessedCutOffsets   bsgeometrysegmentdata.h:278
-namespace f4m_1402a19c0 {
-struct O_1402a19c0 { char pad0[0x60]; uint8_t flag; };
-struct S_1402a19c0 { char pad0[0x10]; O_1402a19c0* o; };
-uint32_t BSGeometrySegmentData_QProcessedCutOffsets(S_1402a19c0* self)
-{
-    return self->o ? self->o->flag : 0;
-}
-}   // namespace f4m_1402a19c0
 
 // @f4 0x1402a2200
 // std::_Func_impl<std::_Callable_obj<<lambda_df3f751e4063cc55eb9b1b40f2ea0816>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std:   functional:239

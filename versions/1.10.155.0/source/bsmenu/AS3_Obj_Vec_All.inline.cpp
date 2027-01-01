@@ -7,6 +7,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport
 
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_gc.h"
+#include "scaleform/gfx/as3/as3_instance.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
@@ -26,6 +27,15 @@ namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_types.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template Scaleform::Ptr<Scaleform::GFx::ASStringNode>::Ptr(Scaleform::Ptr<Scaleform::GFx::ASStringNode> &);
+template Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::Traits>::Pickable(Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object> const &);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> const &);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double> const &);
@@ -160,16 +170,16 @@ template Scaleform::ArrayDH<Scaleform::GFx::AS3::Value const *, 2, Scaleform::Ar
 template Scaleform::ArrayDH<Scaleform::Pair<double, unsigned long>, 2, Scaleform::ArrayDefaultPolicy>::ArrayDH(Scaleform::MemoryHeap *);
 template Scaleform::ArrayDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2, Scaleform::ArrayDefaultPolicy>::ArrayDH(Scaleform::MemoryHeap *);
 template Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy>::ArrayDH(Scaleform::MemoryHeap *);
-template Scaleform::ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataDH(Scaleform::MemoryHeap *);
 template Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataDH(Scaleform::MemoryHeap *);
 template Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataDH(Scaleform::MemoryHeap *);
@@ -195,7 +205,7 @@ template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>
 template Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object>::Pickable(Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::Pickable(Scaleform::GFx::AS3::Instances::fl_vec::Vector_object *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>::Pickable(Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint *);
-template Scaleform::Ptr<Scaleform::GFx::ASStringNode>::Ptr<Scaleform::GFx::ASStringNode>();
+template Scaleform::Ptr<Scaleform::GFx::ASStringNode>::Ptr();
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::SPtr(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::SPtr(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::SPtr(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>);
@@ -226,11 +236,6 @@ template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::SPtr<Scaleform::GF
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &>::UnboxArgV2(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &> const &);
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &>::UnboxArgV2(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &> const &);
 template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &>::UnboxArgV2(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &> const &);
-template Scaleform::GFx::AS3::VectorBase<long>::VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
-template Scaleform::GFx::AS3::VectorBase<unsigned long>::VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
-template Scaleform::GFx::AS3::VectorBase<double>::VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
-template Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
-template Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
 template Scaleform::GFx::AS3::VectorBase<long>::ArrayFunc::ArrayFunc();
 template Scaleform::GFx::AS3::VectorBase<unsigned long>::ArrayFunc::ArrayFunc();
 template Scaleform::GFx::AS3::VectorBase<double>::ArrayFunc::ArrayFunc();
@@ -256,54 +261,49 @@ template Scaleform::GFx::AS3::VectorBase<unsigned long>::ValuePtrCollector::Valu
 template Scaleform::GFx::AS3::VectorBase<double>::ValuePtrCollector::ValuePtrCollector(Scaleform::ArrayDH<double const *, 2, Scaleform::ArrayDefaultPolicy> &);
 template Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::ValuePtrCollector::ValuePtrCollector(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2, Scaleform::ArrayDefaultPolicy> &);
 template Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::ValuePtrCollector::ValuePtrCollector(Scaleform::ArrayDH<Scaleform::GFx::AS3::Value const *, 2, Scaleform::ArrayDefaultPolicy> &);
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayDH<long, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH<long, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDH<double, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH<double, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>::~Pair<Scaleform::GFx::ASString, unsigned long>();
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::~SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>();
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::~SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>();
-template Scaleform::GFx::AS3::UnboxArgV1<long, Scaleform::GFx::ASString const &>::~UnboxArgV1<long, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::UnboxArgV1<long, unsigned long>::~UnboxArgV1<long, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV1<long, double>::~UnboxArgV1<long, double>();
-template Scaleform::GFx::AS3::UnboxArgV2<long, Scaleform::GFx::ASString const &, long>::~UnboxArgV2<long, Scaleform::GFx::ASString const &, long>();
-template Scaleform::GFx::AS3::UnboxArgV2<long, long, long>::~UnboxArgV2<long, long, long>();
-template Scaleform::GFx::AS3::UnboxArgV2<long, unsigned long, long>::~UnboxArgV2<long, unsigned long, long>();
-template Scaleform::GFx::AS3::UnboxArgV2<long, double, long>::~UnboxArgV2<long, double, long>();
-template Scaleform::GFx::AS3::VectorBase<long>::~VectorBase<long>();
-template Scaleform::GFx::AS3::VectorBase<unsigned long>::~VectorBase<unsigned long>();
-template Scaleform::GFx::AS3::VectorBase<double>::~VectorBase<double>();
-template Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::~VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>();
-template Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::~VectorBase<Scaleform::GFx::AS3::Value>();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayDH<long, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH();
+template Scaleform::ArrayDH<double, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH();
+template Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayDH();
+template Scaleform::ArrayDataBase<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<long const *, Scaleform::AllocatorDH<long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<unsigned long const *, Scaleform::AllocatorDH<unsigned long const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<double const *, Scaleform::AllocatorDH<double const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value const *, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value const *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<Scaleform::Pair<double, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<double, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataDH();
+template Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>::~Pair();
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::~SPtr();
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV1<long, Scaleform::GFx::ASString const &>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<long, unsigned long>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<long, double>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV2<long, Scaleform::GFx::ASString const &, long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<long, long, long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<long, unsigned long, long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<long, double, long>::~UnboxArgV2();
 template Scaleform::GFx::AS3::VectorBase<long>::ArrayFunc::~ArrayFunc();
 template Scaleform::GFx::AS3::VectorBase<unsigned long>::ArrayFunc::~ArrayFunc();
 template Scaleform::GFx::AS3::VectorBase<double>::ArrayFunc::~ArrayFunc();
@@ -345,20 +345,6 @@ template Scaleform::Pair<double, unsigned long> & Scaleform::ArrayBase<Scaleform
 template Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, Scaleform::AllocatorDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::ASStringNode> & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Ptr<Scaleform::GFx::ASStringNode> const & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_String * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_double * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_int * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_object * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>::operator->() const;
-template Scaleform::GFx::AS3::ClassTraits::Traits const * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits const>::operator->() const;
-template Scaleform::GFx::AS3::ClassTraits::Traits * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_String * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_object * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::operator->() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_String & Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::operator*() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_double & Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>::operator*() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_int & Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>::operator*() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_object & Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::operator*() const;
-template Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint & Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>::operator*() const;
 template bool Scaleform::GFx::AS3::VectorBase<long>::CompareValuePtr::operator()(long const *, long const *) const;
 template bool Scaleform::GFx::AS3::VectorBase<unsigned long>::CompareValuePtr::operator()(unsigned long const *, unsigned long const *) const;
 template bool Scaleform::GFx::AS3::VectorBase<double>::CompareValuePtr::operator()(double const *, double const *) const;
@@ -434,6 +420,7 @@ template bool Scaleform::GFx::AS3::VectorBase<long>::CompareValuePtr::Equal(long
 template bool Scaleform::GFx::AS3::VectorBase<unsigned long>::CompareValuePtr::Equal(unsigned long const *, unsigned long const *) const;
 template bool Scaleform::GFx::AS3::VectorBase<double>::CompareValuePtr::Equal(double const *, double const *) const;
 template bool Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::CompareValuePtr::Equal(Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *, Scaleform::Ptr<Scaleform::GFx::ASStringNode> const *) const;
+template struct Emit<bool (Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::CompareValuePtr::*)(const Scaleform::GFx::AS3::Value *, const Scaleform::GFx::AS3::Value *) const, &Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::CompareValuePtr::Equal>;
 template void Scaleform::GFx::AS3::VectorBase<long>::ForEach(Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Object &);
 template void Scaleform::GFx::AS3::VectorBase<long>::ForEach(Scaleform::GFx::AS3::VectorBase<long>::ArrayFunc &) const;
 template void Scaleform::GFx::AS3::VectorBase<unsigned long>::ForEach(Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Object &);
@@ -499,6 +486,8 @@ template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Pair<Scaleform::GF
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template long Scaleform::GFx::AS3::VectorBase<long>::GetDefaultValue() const;
 template double Scaleform::GFx::AS3::VectorBase<double>::GetDefaultValue() const;
+template struct Emit<Scaleform::Ptr<Scaleform::GFx::ASStringNode> (Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::*)() const, &Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::GetDefaultValue>;
+template struct Emit<Scaleform::GFx::AS3::Value (Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::*)() const, &Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::GetDefaultValue>;
 template Scaleform::GFx::ASStringNode * Scaleform::GFx::ASStringBuiltinManagerT<Scaleform::GFx::AS3::BuiltinType, 65>::GetNullStringNode() const;
 template Scaleform::GFx::AS3::Instances::fl_vec::Vector_String * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_vec::Vector_double * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>::GetPtr() const;
@@ -552,6 +541,7 @@ template void Scaleform::GFx::AS3::VectorBase<long>::IndexOf(long &, long const 
 template void Scaleform::GFx::AS3::VectorBase<unsigned long>::IndexOf(long &, unsigned long const &, long);
 template void Scaleform::GFx::AS3::VectorBase<double>::IndexOf(long &, double const &, long);
 template void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::IndexOf(long &, Scaleform::Ptr<Scaleform::GFx::ASStringNode> const &, long);
+template struct Emit<void (Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::*)(long &, const Scaleform::GFx::AS3::Value &, long), &Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::IndexOf>;
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<long, Scaleform::AllocatorDH<long, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, long const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<unsigned long, Scaleform::AllocatorDH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, unsigned long const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<double, Scaleform::AllocatorDH<double, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, double const &);
@@ -607,6 +597,7 @@ template void Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode
 template void Scaleform::GFx::AS3::VectorBase<long>::PushBackUnsafe(Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::VectorBase<unsigned long>::PushBackUnsafe(Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::VectorBase<double>::PushBackUnsafe(Scaleform::GFx::AS3::Value const &);
+template struct Emit<void (Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::*)(const Scaleform::GFx::AS3::Value &), &Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::PushBackUnsafe>;
 template void Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::PushBackUnsafe(Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::VectorBase<long>::PushBackValueUnsafe(Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::VectorBase<unsigned long>::PushBackValueUnsafe(Scaleform::GFx::AS3::Value const &);
@@ -659,4 +650,5 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vecto
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object>::SetPtr(Scaleform::GFx::AS3::Instances::fl_vec::Vector_object *);
 template void Scaleform::GFx::AS3::VectorBase<long>::SetUnsafe(unsigned long, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::VectorBase<double>::SetUnsafe(unsigned long, Scaleform::GFx::AS3::Value const &);
+template struct Emit<void (Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::*)(unsigned long, const Scaleform::GFx::AS3::Value &), &Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::SetUnsafe>;
 template void Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::SetUnsafe(unsigned long, Scaleform::GFx::AS3::Value const &);

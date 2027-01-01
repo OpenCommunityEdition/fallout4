@@ -1,15 +1,39 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Moon.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiColor;
+class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) TESClimate;
+class __declspec(dllexport) NiBillboardNode;
+class __declspec(dllexport) Stars;
+class __declspec(dllexport) Sun;
+class __declspec(dllexport) BSSkyShaderProperty;
+
+#include "bsshader/bsshaderaccumulator.h"
+#include "bsshader/shaders/bsskyshaderproperty.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibillboardnode.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/sky/stars.h"
+#include "shared/sky/sun.h"
+#include "shared/tesforms/world/tesclimate.h"
 
+template NiPointer<NiBillboardNode>::NiPointer();
 template NiTFlags<unsigned short, NiBillboardNode>::NiTFlags(unsigned short const &);
 template NiGeometryData::TPtrAccessor<NiColorA>::TPtrAccessor(NiGeometryData::TPtrAllocation<NiColorA> const &);
+template NiPointer<NiBillboardNode>::~NiPointer();
+template NiPointer<NiAlphaProperty> & NiPointer<NiAlphaProperty>::operator=(NiAlphaProperty *);
+template NiPointer<NiBillboardNode> & NiPointer<NiBillboardNode>::operator=(NiBillboardNode *);
 template NiColorA & NiGeometryData::TPtrAccessor<NiColorA>::operator[](int);
 template NiPoint2 & NiGeometryData::TPtrAccessor<NiPoint2>::operator[](int);
 template NiPoint3 & NiGeometryData::TPtrAccessor<NiPoint3>::operator[](int);
+template NiBillboardNode * NiPointer<NiBillboardNode>::Acquire(NiBillboardNode *);
+template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);
 template void NiTFlags<unsigned short, NiBillboardNode>::SetField(unsigned short, unsigned short, unsigned short);

@@ -5,5 +5,5 @@ class __declspec(dllexport) hkxVertexDescription;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
 
-template hkEnum<hkxVertexDescription::DataType, unsigned short>::hkEnum<hkxVertexDescription::DataType, unsigned short>();
-template hkEnum<hkxVertexDescription::DataUsage, unsigned short>::hkEnum<hkxVertexDescription::DataUsage, unsigned short>();
+template hkEnum<hkxVertexDescription::DataType, unsigned short>::hkEnum();
+template hkEnum<hkxVertexDescription::DataUsage, unsigned short>::hkEnum();

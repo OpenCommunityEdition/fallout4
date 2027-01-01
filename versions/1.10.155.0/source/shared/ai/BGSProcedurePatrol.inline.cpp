@@ -26,7 +26,7 @@ template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::ConstructItems
 template BSPathingLocation && std::move<BSPathingLocation &>(BSPathingLocation &);
 template BSScrapArray<BSPathingLocation>::BSScrapArray(unsigned int);
 template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::~BSTArray<BSPathingLocation, BSScrapArrayAllocator>();
+template BSTArray<BSPathingLocation, BSScrapArrayAllocator>::~BSTArray();
 template BSPathingLocation & BSTArray<BSPathingLocation, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(BSPathingLocation &&);
 template unsigned int BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(BSPathingLocation const &);

@@ -5840,28 +5840,6 @@ void BSSimpleList_RemoveHead_3(
 }
 }   // namespace f4m_140136960
 
-// @f4 0x1401371e0
-// BSFile::Tell   bsfile.h:279
-namespace f4m_1401371f0 {
-// Reasoned: the index at 0x60, or the fallback at 0x180 when it is -1.
-struct FUN_1401371f0_Object
-{
-    int64_t BSFile_Tell() const;
-
-    uint8_t unk000[0x60];
-    int32_t index;    // 0x60
-    uint8_t unk064[0x11c];
-    int64_t fallback; // 0x180
-};
-
-int64_t FUN_1401371f0_Object::BSFile_Tell() const
-{
-    if (index == -1)
-        return fallback;
-    return index;
-}
-}   // namespace f4m_1401371f0
-
 // @f4 0x140137220
 // ourRealloc   newoverloads.h:108
 namespace f4m_140137230 {

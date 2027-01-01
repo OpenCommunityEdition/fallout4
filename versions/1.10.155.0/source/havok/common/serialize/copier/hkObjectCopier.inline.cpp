@@ -18,7 +18,7 @@ class __declspec(dllexport) hkObjectCopier;
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Finish>(hkRelocationInfo::Finish *, int, hkRelocationInfo::Finish const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkRelocationInfo::Global>(hkRelocationInfo::Global *, int, hkRelocationInfo::Global const &, hkTrait::TraitBool<1>);
 template hkLocalArray<char>::hkLocalArray(int);
-template hkLocalArray<char>::~hkLocalArray<char>();
+template hkLocalArray<char>::~hkLocalArray();
 template void hkArrayBase<hkRelocationInfo::Finish>::_pushBack(hkMemoryAllocator &, hkRelocationInfo::Finish const &);
 template void hkArrayBase<hkRelocationInfo::Global>::_pushBack(hkMemoryAllocator &, hkRelocationInfo::Global const &);
 template unsigned int * hkFixedArray<unsigned int>::begin();

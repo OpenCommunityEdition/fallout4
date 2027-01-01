@@ -7,26 +7,6 @@
 #include <type_traits>
 #include <Windows.h>
 
-// @f4 0x14213de40
-// Scaleform::Ptr<Scaleform::Render::ContextImpl::ContextLock>::Ptr<Scaleform::Render::ContextImpl::ContextLock><Scaleform::Render::ContextImpl::ContextLock>   sf_refcount.h:409
-namespace f4m_14213de50 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* destination, ObjectSlot* source)
-{
-    void* object = source->object;
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
-    return destination;
-}
-}   // namespace f4m_14213de50
-
 // @f4 0x14213e010
 // Scaleform::Render::ContextImpl::Context::Context   render_context.cpp:866
 namespace f4m_14213e020 {

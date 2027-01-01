@@ -11,10 +11,10 @@ template void hkArrayUtil::constructWithArray<char>(char *, int, char const *, h
 template void hkArrayUtil::constructWithCopy<char>(char *, int, char const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<char const *>(char const **, int, char const *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<char const *>(char const **, int, hkTrait::TraitBool<1>);
-template hkArray<char const *, hkContainerTempAllocator>::hkArray<char const *, hkContainerTempAllocator>();
-template hkArrayBase<char const *>::hkArrayBase<char const *>();
-template hkArray<char const *, hkContainerTempAllocator>::~hkArray<char const *, hkContainerTempAllocator>();
-template hkArrayBase<char const *>::~hkArrayBase<char const *>();
+template hkArray<char const *, hkContainerTempAllocator>::hkArray();
+template hkArrayBase<char const *>::hkArrayBase();
+template hkArray<char const *, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<char const *>::~hkArrayBase();
 template hkArray<char, hkContainerTempAllocator> & hkArray<char, hkContainerTempAllocator>::operator=(hkArray<char, hkContainerTempAllocator> const &);
 template hkArray<char, hkContainerTempAllocator> & hkInplaceArray<char, 128, hkContainerTempAllocator>::operator=(hkInplaceArray<char, 128, hkContainerTempAllocator> const &);
 template char const *& hkArrayBase<char const *>::operator[](int);

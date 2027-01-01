@@ -1457,47 +1457,6 @@ uint32_t BSCRC32_CRC(uint64_t* source, uint32_t scale, uint32_t count)
 }
 }   // namespace f4m_1400634d0
 
-// @f4 0x1400634f0
-// BSCRC32::CRC<TESObjectCELL const *>   bscrc32.h:107
-namespace f4m_1400634f0 {
-class TESObjectCELL;
-
-namespace BSCRC32
-{
-
-void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int initialValue);
-
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue);
-
-// src: PC_PDB_2019 0x1400634f0
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue)
-{
-    unsigned int result;
-    GenerateCRC(result, (unsigned __int64)aData, aInitialValue);
-    return result;
-}
-
-template unsigned int CRC<TESObjectCELL const*>(TESObjectCELL const* const& aData, unsigned int aInitialValue);
-
-}
-}   // namespace f4m_1400634f0
-
-// @f4 0x140063510
-// BSCRC32::CRC<TESObjectCELL const *>   bscrc32.h:96
-namespace f4m_140063510 {
-void BSCRC32_GenerateCRC(uint32_t*, uint64_t, uint32_t);
-
-// Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_2(uint64_t* source, uint32_t scale, uint32_t count)
-{
-    uint32_t value;
-    BSCRC32_GenerateCRC(&value, *source, scale);
-    return value;
-}
-}   // namespace f4m_140063510
-
 // @f4 0x140063530
 // BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::ClearEachImpl<BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectRE   bstbtree.h:359
 namespace f4m_140063530 {

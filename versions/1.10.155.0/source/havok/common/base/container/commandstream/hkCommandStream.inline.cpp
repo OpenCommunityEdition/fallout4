@@ -3,6 +3,4 @@
 class __declspec(dllexport) hkBlockStreamCommandWriter;
 
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
-template hkSecondaryCommandDispatcher * hkRefPtr<hkSecondaryCommandDispatcher>::operator->() const;

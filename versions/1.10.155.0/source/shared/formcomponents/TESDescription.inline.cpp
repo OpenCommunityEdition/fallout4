@@ -2,5 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESDescription;
 
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesdescription.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<bool (TESDataHandler::*)(), &TESDataHandler::GetLoadingFiles>;

@@ -10,8 +10,8 @@
 template void hkArrayUtil::destruct<signed char>(signed char *, int, hkTrait::TraitBool<1>);
 template hkArray<signed char, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<signed char>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<signed char, hkContainerHeapAllocator>::~hkArray<signed char, hkContainerHeapAllocator>();
-template hkArrayBase<signed char>::~hkArrayBase<signed char>();
+template hkArray<signed char, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<signed char>::~hkArrayBase();
 template void hkArrayBase<signed char>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<signed char>::clear();
 template void hkArray<signed char, hkContainerHeapAllocator>::clearAndDeallocate();

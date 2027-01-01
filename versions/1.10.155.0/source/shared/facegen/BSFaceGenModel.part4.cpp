@@ -778,28 +778,6 @@ void* BSFaceGenModelExtraData_scalar_deleting_destructor(Object* apArg1, int apA
 }
 }   // namespace f4m_14067fbe0
 
-// @f4 0x142a53a60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSF   bsresourcestreamer.h:162
-namespace f4m_142a53a70 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a53a70
-
-// @f4 0x142a53a70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142a53a80 {
-extern uint8_t destroy_MaxKeyValue_3;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_3(void) {
-    return atexit_f(&destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a53a80
-
 // @f4 0x142a53a80
 // `dynamic initializer for 'BSFaceGenModelExtraData::ms_RTTI''   bsfacegenmodel.cpp:58
 namespace f4m_142a53a90 {

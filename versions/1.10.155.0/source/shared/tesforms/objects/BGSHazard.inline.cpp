@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSHazard.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BGSHazardData;
 class __declspec(dllexport) BGSHazard;
 
 #include "shared/formcomponents/tesform.h"
@@ -9,8 +10,8 @@ class __declspec(dllexport) BGSHazard;
 
 template ConcreteFormFactory<BGSHazard, 52>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory<BGSHazard, 52>();
-template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::~ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>();
+template ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSHazard, 52>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSHazard, 52>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSHazard, 52>::GetFormName() const;

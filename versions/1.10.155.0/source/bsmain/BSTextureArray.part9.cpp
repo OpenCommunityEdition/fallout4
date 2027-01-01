@@ -1170,119 +1170,6 @@ bool lambda_68aa4901(void* apArg)
 }
 }   // namespace f4m_141ce7260
 
-// @f4 0x141ce7280
-// BSScrapArray<BSTextureArray::MasterTexture *>::BSScrapArray<BSTextureArray::MasterTexture *><BSTextureArray::MasterTexture *,BSTArrayHeapAllocator>   bsscraparray.inl:84
-namespace f4m_141ce7290 {
-extern void* BSTArray_ctor(void* destination, const void* source);
-
-// src: reasoned name; delegates copying a pointer array into scratch-backed storage.
-void* InitializeScratchArrayFromPointerArray(void* destination, const void* source)
-{
-    BSTArray_ctor(destination, source);
-    return destination;
-}
-}   // namespace f4m_141ce7290
-
-// @f4 0x141ce72a0
-// BSTArray<BSTextureArray::MasterTexture *,BSScrapArrayAllocator>::BSTArray<BSTextureArray::MasterTexture *,BSScrapArrayAllocator><BSTextureArray::MasterTexture *,BSTArrayHeapAllocator>   bstarray.inl:121
-namespace f4m_141ce72b0 {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c49db8[];
-extern const void* DAT_142c496c8[];
-
-class ScrapHeap;
-namespace BSTextureArray {
-class MasterTexture;
-}
-
-// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
-struct Unknown141ce72b0Functor {
-    const void* const* vtable;
-    BSScrapArrayAllocator* allocator;
-};
-
-// BSTArrayBase::BSTArrayBase and BSTArrayBase::InitialReserve.  src: f4decomp_symbols.json
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown141ce72b0Functor& functor, uint32_t count, uint32_t itemSize);
-
-// A BSTArray<BSTextureArray::MasterTexture*> on the heap allocator.
-class Unknown141ce72b0Source : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTextureArray::MasterTexture* const* begin() const
-    {
-        BSTextureArray::MasterTexture* const* first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<BSTextureArray::MasterTexture* const*>(data);
-        }
-        return first;
-    }
-    BSTextureArray::MasterTexture* const* end() const
-    {
-        BSTextureArray::MasterTexture* const* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<BSTextureArray::MasterTexture* const*>(data) + size;
-        }
-        return last;
-    }
-};
-
-// A BSScrapArray<BSTextureArray::MasterTexture*>.
-class Unknown141ce72b0 : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // Builds the array as a copy of a heap array.  src: PC_PDB_2019 0x141ce72b0 (converting copy constructor)
-    Unknown141ce72b0* BSTArray_ctor(const Unknown141ce72b0Source& aCopy);
-
-    void InitialReserve(uint32_t count)
-    {
-        Unknown141ce72b0Functor functor;
-        functor.vtable = DAT_142c49db8;
-        functor.allocator = this;
-        BSTArrayBase_InitialReserve(this, functor, count, sizeof(BSTextureArray::MasterTexture*));
-    }
-
-    void Add(BSTextureArray::MasterTexture* const& item)
-    {
-        Unknown141ce72b0Functor functor;
-        functor.vtable = DAT_142c49db8;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(BSTextureArray::MasterTexture*));
-        functor.vtable = DAT_142c496c8;
-        if (index != 0xffffffff) {
-            new (static_cast<BSTextureArray::MasterTexture**>(pBuffer) + index) BSTextureArray::MasterTexture*(item);
-        }
-    }
-};
-
-Unknown141ce72b0* Unknown141ce72b0::BSTArray_ctor(const Unknown141ce72b0Source& aCopy)
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(this);
-    InitialReserve(aCopy.size);
-    BSTextureArray::MasterTexture* const* item = aCopy.begin();
-    BSTextureArray::MasterTexture* const* last = aCopy.end();
-    for (; item != last; ++item) {
-        Add(*item);
-    }
-    return this;
-}
-}   // namespace f4m_141ce72b0
-
 // @f4 0x141ce7390
 // BSTextureArray::MasterTexture::AddDataFromTexture<<lambda_465e89f1c65a58178adb1faa99072605> >   bstexturearray.cpp:415
 namespace f4m_141ce73a0 {
@@ -2074,36 +1961,6 @@ MasterTextureDB::~MasterTextureDB()
 } // namespace BSTextureArray
 }   // namespace f4m_141ce87c0
 
-// @f4 0x141ce8b10
-// NiPointer<BSTextureArray::MasterTexture>::`scalar deleting destructor'
-namespace f4m_141ce8b20 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141ce8b20
-
 // @f4 0x141ce8b80
 // BSTextureArray::MasterTextureDB::Entry::`scalar deleting destructor'
 namespace f4m_141ce8b90 {
@@ -2171,30 +2028,6 @@ void* BSTextureArray_MasterTexture_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_141ce8c30
-
-// @f4 0x141ce8c80
-// BSTextureArray::MasterTextureDB::`scalar deleting destructor'
-namespace f4m_141ce8c90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSTextureArray_MasterTextureDB_dtor(void*, int);
-
-void* BSTextureArray_MasterTextureDB_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTextureArray_MasterTextureDB_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141ce8c90
 
 // @f4 0x141ce8ce0
 // BSTextureArray::StaticTexture::`scalar deleting destructor'

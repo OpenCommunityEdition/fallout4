@@ -3,4 +3,5 @@
 class __declspec(dllexport) BSOrderedNode;
 
 #include "bsshader/bsorderednode.h"
+#include "gamebryo/corelibs/nimain/niaccumulator.h"
 

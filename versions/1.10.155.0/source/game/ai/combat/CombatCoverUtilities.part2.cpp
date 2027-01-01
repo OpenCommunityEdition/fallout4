@@ -2274,29 +2274,6 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_2(const NavSrc* src, floa
 }
 }   // namespace f4m_14101c0f0
 
-// @f4 0x14101c7e0
-// CombatRange::CalculateDistanceFromRangeSquared   combatdefs.h:123
-namespace f4m_14101c7f0 {
-struct Data
-{
-    float unknown000;
-    float unknown004;
-};
-
-float CombatRange_CalculateDistanceFromRangeSquared(Data* object, float value)
-{
-    float first = object->unknown000;
-    float firstSquared = first * first;
-    if (value < firstSquared)
-        return first - sqrtf(value);
-    float second = object->unknown004;
-    float secondSquared = second * second;
-    if (value > secondSquared)
-        return sqrtf(value) - second;
-    return 0.0f;
-}
-}   // namespace f4m_14101c7f0
-
 // @f4 0x14101d430
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::CreateNode   combatpathbuilder.inl:503
 namespace f4m_14101d440 {

@@ -12,4 +12,4 @@ struct __declspec(dllexport) hkbAssetBundleStringData;
 
 template hkArray<hkRefVariant, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefVariant>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkbAssetBundle::BundleType, signed char>::hkEnum<hkbAssetBundle::BundleType, signed char>();
+template hkEnum<hkbAssetBundle::BundleType, signed char>::hkEnum();

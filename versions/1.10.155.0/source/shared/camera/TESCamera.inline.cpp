@@ -7,7 +7,7 @@
 
 template BSTPoint2Base<float>::BSTPoint2Base(BSTPoint2Base<float> const &);
 template BSTPoint3Base<float>::BSTPoint3Base(BSTPoint3Base<float> const &);
-template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTPoint2Base<float> & BSTPoint2Base<float>::operator=(BSTPoint2Base<float> const &);
 template BSTPoint3<float, BSTPointDefaultOps<float>> & BSTPoint3<float, BSTPointDefaultOps<float>>::operator+=(BSTPoint3<float, BSTPointDefaultOps<float>> const &);
 template void BSTPointDefaultOps<float>::ComponentAdd(BSTPoint3Base<float> &, BSTPoint3Base<float> const &, BSTPoint3Base<float> const &);

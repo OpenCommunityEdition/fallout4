@@ -699,88 +699,6 @@ bool FUN_14031b000_Object::TESGrass_GetFitToSlope() const
 }
 }   // namespace f4m_14031b000
 
-// @f4 0x14031b030
-// TESGrass::GetMaxSlope   tesgrass.h:119
-namespace f4m_14031b040 {
-// The maximum slope in radians.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; GRASS_DATA after CommonLibF4 TESBoundObjects.h (the code reads
-// the density and slope bytes as unsigned).
-struct GRASS_DATA
-{
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
-    unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
-    unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
-};
-
-// src: RTTI (TESGrass); the target is its GetMaxSlope (src: CommonLibF4 TESBoundObjects.h, slot 6E).
-class TESGrass
-{
-public:
-    float TESGrass_GetMaxSlope() const;
-
-    unsigned char unknown000[0x98];
-    GRASS_DATA data;
-};
-
-float TESGrass::TESGrass_GetMaxSlope() const
-{
-    return static_cast<float>(data.maxSlopeDegrees) * 0.0174532924f;
-}
-}   // namespace f4m_14031b040
-
-// @f4 0x14031b060
-// TESGrass::GetMinSlope   tesgrass.h:115
-namespace f4m_14031b070 {
-// The minimum slope in radians.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; GRASS_DATA after CommonLibF4 TESBoundObjects.h (the code reads
-// the density and slope bytes as unsigned).
-struct GRASS_DATA
-{
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
-    unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
-    unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
-};
-
-// src: RTTI (TESGrass); the target is its GetMinSlope (src: CommonLibF4 TESBoundObjects.h, slot 6D).
-class TESGrass
-{
-public:
-    float TESGrass_GetMinSlope() const;
-
-    unsigned char unknown000[0x98];
-    GRASS_DATA data;
-};
-
-float TESGrass::TESGrass_GetMinSlope() const
-{
-    return static_cast<float>(data.minSlopeDegrees) * 0.0174532924f;
-}
-}   // namespace f4m_14031b070
-
 // @f4 0x14031b0e0
 // TESGrass::GetUniformScaling   tesgrass.h:164
 namespace f4m_14031b0f0 {
@@ -826,19 +744,6 @@ void TESGrass_SetDistanceFromWaterLevel(void* self, uint16_t value)
 }
 }   // namespace f4m_14031b120
 
-// @f4 0x14031b120
-// TESGrass::SetFitToSlope   tesgrass.h:168
-namespace f4m_14031b130 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[180] |= 0x4;
-    } else {
-        fields[180] &= ~0x4;
-    }
-}
-}   // namespace f4m_14031b130
-
 // @f4 0x14031b140
 // TESGrass::SetUnderwaterState   tesgrass.h:135
 namespace f4m_14031b150 {
@@ -849,33 +754,6 @@ struct Obj {
 
 void TESGrass_SetUnderwaterState(Obj* self, int v) { self->m_value = v; }
 }   // namespace f4m_14031b150
-
-// @f4 0x14031b150
-// TESGrass::SetUniformScaling   tesgrass.h:165
-namespace f4m_14031b160 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[180] |= 0x2;
-    } else {
-        fields[180] &= ~0x2;
-    }
-}
-}   // namespace f4m_14031b160
-
-// @f4 0x14031b170
-// TESGrass::SetVertexLighting   tesgrass.h:162
-namespace f4m_14031b180 {
-void TESGrass_SetVertexLighting(void *object, bool value) {
-  uint8_t *flag =
-      reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xb4);
-  if (value) {
-    *flag |= 1;
-  } else {
-    *flag &= 0xfe;
-  }
-}
-}   // namespace f4m_14031b180
 
 // @f4 0x1429c3dc0
 // `anonymous namespace'::`dynamic initializer for 'sGrassFactory''   tesgrass.cpp:32

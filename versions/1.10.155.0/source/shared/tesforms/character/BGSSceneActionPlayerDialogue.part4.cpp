@@ -908,54 +908,6 @@ int BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_op_call(v
 }
 }   // namespace f4m_1402c6430
 
-// @f4 0x1402c6450
-// <lambda_c0e7b689126d1fa81b31bf018336ad22>::operator()   bgsbasealias.h:166
-namespace f4m_1402c6460 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_c0e7b689_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402c6460
-
-// @f4 0x1402c6480
-// <lambda_c0e7b689126d1fa81b31bf018336ad22>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1402c6490 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_c0e7b689(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402c6490
-
 // @f4 0x1402c64c0
 // <lambda_28c40d9a9f36fd9d08b070e23b575902>::operator()   aiprocess.h:1380
 namespace f4m_1402c64d0 {
@@ -1417,44 +1369,6 @@ int Owner_1402c6a40::BGSSceneActionConversationBase_ForEachResponseTopic()
 }
 }   // namespace f4m_1402c6a40
 
-// @f4 0x1402c6a80
-// BGSSceneActionPlayerDialogue::~BGSSceneActionPlayerDialogue
-namespace f4m_1402c6a90 {
-extern "C" void* DAT_142c6b658[];
-extern "C" void BSTArrayBase_dtor(void* p);
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);
-
-struct _1402c6a90_Arr {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    uint32_t pad14;
-
-    void Clear() {
-        if (alloc.data) {
-            alloc.Deallocate();
-            base.size = 0;
-        }
-    }
-};
-
-struct _1402c6a90_ExtraObj {
-    void* vtbl;
-    uint64_t pad08[12];
-    _1402c6a90_Arr arr;
-
-    // Releases array storage and restores the base vtable.
-    // src: reasoned name
-    ~_1402c6a90_ExtraObj();
-};
-
-_1402c6a90_ExtraObj::~_1402c6a90_ExtraObj() {
-    arr.Clear();
-    BSTArrayBase_dtor(&arr.base);
-    BSTArrayHeapAllocator_dtor(&arr.alloc);
-    vtbl = DAT_142c6b658;
-}
-}   // namespace f4m_1402c6a90
-
 // @f4 0x1402c6ad0
 // BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >::operator=
 namespace f4m_1402c6ae0 {
@@ -1496,51 +1410,6 @@ RefPtr& BSPointerHandleSmartPointer_op_assign(RefPtr* self, RefPtr* source)
     return *self;
 }
 }   // namespace f4m_1402c6ae0
-
-// @f4 0x1402c6b20
-// BGSSceneActionPlayerDialogue::`scalar deleting destructor'
-namespace f4m_1402c6b30 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x60];
-    void* m68; // +0x68
-    uint8_t pad70[0x8];
-    int m78; // +0x78
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c6b658[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTArrayBase_dtor(void*);
-void* BSTArrayHeapAllocator_Deallocate(void*, int);
-void* BSTArrayHeapAllocator_dtor(void*);
-
-Object* BGSSceneActionPlayerDialogue_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m68 != 0)
-    {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m68, apArg2);
-        apArg1->m78 = 0;
-    }
-    BSTArrayBase_dtor(&apArg1->m78);
-    BSTArrayHeapAllocator_dtor(&apArg1->m68);
-    apArg1->m0 = DAT_142c6b658;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1402c6b30
 
 // @f4 0x1429c0230
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

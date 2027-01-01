@@ -7074,59 +7074,6 @@ bool EventTracker::CombatNavmeshSearchT_IsGoalNode_2(const HandleEvent* event)
 }
 }   // namespace f4m_1411f6640
 
-// @f4 0x1411f6750
-// BSPathingStream::Trait<BSNavmeshTriLocation>::Read   bspathingstreamhelper.h:150
-namespace f4m_1411f6760 {
-struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
-};
-struct VObject2 {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual __int64 Unk_02(int);
-};
-typedef void (*Callback)(__int64, __int64);
-typedef unsigned char (*Callback2)(__int64, __int64);
-
-extern __int64 DAT_145a05f90;
-
-unsigned char BSPathingStream_Trait_Read(__int64 obj, __int64 obj2)
-{
-    int value2;
-    __int64 ptr;
-    *(__int64*)obj;
-    __int64 value = (__int64)&value2;
-    value2 = 0;
-    ((VObject*)obj)->Unk_0C(value);
-    unsigned int value3 = value2;
-    if (value3 != 0) {
-        ptr = DAT_145a05f90;
-        *(__int64*)ptr;
-        *(__int64*)obj2 = ((VObject2*)ptr)->Unk_02((int)value3);
-    } else {
-        *(int*)obj2 = 0;
-        *(int*)((char*)obj2 + 4) = 0;
-    }
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, obj2 + 8);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 8))(obj, obj2 + 16);
-    ((Callback)*(__int64*)((char*)*(__int64*)obj + 8))(obj, obj2 + 20);
-    ((Callback2)*(__int64*)((char*)*(__int64*)obj + 8))(obj, obj2 + 24);
-    return 1;
-}
-}   // namespace f4m_1411f6760
-
 // @f4 0x1411f6820
 // CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::Search   combatpathbuilder.inl:305
 namespace f4m_1411f6830 {

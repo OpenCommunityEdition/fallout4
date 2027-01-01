@@ -18,210 +18,6 @@
 #include "havok_base.h"
 #include "NiObject.h"
 
-// @f4 0x140cf4f00
-// ClearArray<BGSSaveLoadFileEntry,BSTArrayHeapAllocator>   bstarrayalg.h:137
-namespace f4m_140cf4f10 {
-struct Element;
-
-struct ElementList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Element** begin() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data); }
-    Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void BGSSaveLoadFileEntry_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
-
-// Destroys and frees every element, then optionally releases the array's storage.
-void ClearArray_f(ElementList* list, bool freeStorage)
-{
-    for (Element* element : *list) {
-        if (element) {
-            BGSSaveLoadFileEntry_dtor(element);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, element, false);
-        }
-    }
-    if (list->allocator.data) {
-        if (freeStorage)
-            list->allocator.Deallocate();
-        list->base.size = 0;
-    }
-}
-}   // namespace f4m_140cf4f10
-
-// @f4 0x140cf5190
-// Find<BGSSaveLoadFileEntry *,ArrayEqualFunctor<BGSSaveLoadFileEntry *,BGSSaveLoadFileEntry *>,BSTArrayHeapAllocator,BGSSaveLoadFileEntry *>   bstarrayalg.h:197
-namespace f4m_140cf51a0 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_f(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140cf51a0
-
-// @f4 0x140cf51e0
-// FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry *,int __cdecl(BGSSaveLoadFileEntry *,BGSSaveLoadFileEntry *),BSTArrayHeapAllocator,BGSSaveLoadFileEntry *>   bstarrayalg.inl:262
-namespace f4m_140cf51f0 {
-// addr: 0x140cf51f0
-// src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
-
-class BGSSaveLoadFileEntry;
-
-struct BSTArray_140cf51f0 {
-    BGSSaveLoadFileEntry** data;
-    uint32_t capacity;
-    uint32_t pad0c;
-    uint32_t size;
-
-    BGSSaveLoadFileEntry* const& operator[](uint32_t auiIndex) const { return data[auiIndex]; }
-};
-
-// Binary search of a sorted array with a three-way comparison (value against element): the index of an equal
-// element, else the index where the value would be inserted.
-unsigned int FindFirstGreaterEqualSorted_f(const BSTArray_140cf51f0& arArray, BGSSaveLoadFileEntry* const& arValue,
-                           int (&arFunctor)(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*))
-{
-    int iFound = -1;
-    int iLow = 0;
-    if (arArray.size == 0) {
-        iFound = iLow;
-    } else {
-        int iHigh = static_cast<int>(arArray.size) - 1;
-        while (iLow <= iHigh && iFound == -1) {
-            const int iMid = ((iHigh - iLow) >> 1) + iLow;
-            const int iResult = arFunctor(arValue, arArray[iMid]);
-            if (iResult > 0) {
-                iLow = iMid + 1;
-            } else if (iResult < 0) {
-                iHigh = iMid - 1;
-            } else {
-                iFound = iMid;
-            }
-        }
-        if (iFound == -1) {
-            iFound = iLow;
-        }
-    }
-    return iFound;
-}
-}   // namespace f4m_140cf51f0
-
-// @f4 0x140cf5280
-// FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry *,int __cdecl(BGSSaveLoadFileEntry *,BGSSaveLoadFileEntry *),BSTArrayHeapAllocator,BGSSaveLoadFileEntry *>   bstarrayalg.inl:210
-namespace f4m_140cf5290 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
-
-class BGSSaveLoadFileEntry;
-typedef int CompareSaveEntries(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*);
-
-// src: PC_PDB_2019 0x140cf5290
-template <class T, class Compare, class Allocator, class Key>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray,
-    const Key& arValue, const Compare& arFunctor, bool& arbFoundExact);
-
-template <>
-unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntries, BSTArrayHeapAllocator, BGSSaveLoadFileEntry*>(const BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>& arArray,
-    BGSSaveLoadFileEntry* const& arValue, CompareSaveEntries& arFunctor, bool& arbFoundExact) {
-    arbFoundExact = false;
-    int match = -1;
-    int lower = 0;
-    const unsigned int count = arArray.GetSize();
-    if (count == 0) {
-        match = lower;
-    } else {
-        int upper = count - 1;
-        while (lower <= upper && match == -1) {
-            int middle = lower + ((upper - lower) >> 1);
-            int comparison = arFunctor(arValue, arArray[middle]);
-            if (comparison > 0) {
-                lower = middle + 1;
-            } else if (comparison < 0) {
-                upper = middle - 1;
-            } else {
-                match = middle;
-                arbFoundExact = true;
-            }
-        }
-        if (match == -1)
-            match = lower;
-    }
-
-    return match;
-}
-}   // namespace f4m_140cf5290
-
-// @f4 0x140cf5320
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BGSSaveLoadFileEntry> >   bstarray.h:676
-namespace f4m_140cf5330 {
-// BSTArray_ForEach: destroys every item an array points to with BGSSaveLoadFileEntry_dtor and returns its memory to the heap;
-// empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
-// bound by name.
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-class Item;
-
-void BGSSaveLoadFileEntry_dtor(Item* item);
-
-struct ItemArray
-{
-    bool empty() const { return base.size == 0; }
-    Item** begin() { return empty() ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return empty() ? 0 : static_cast<Item**>(allocator.data) + base.size; }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_ForEach(ItemArray* items)
-{
-    for (Item* item : *items)
-    {
-        if (item)
-        {
-            BGSSaveLoadFileEntry_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140cf5330
-
 // @f4 0x140cf59d0
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:342
 namespace f4m_140cf59e0 {
@@ -716,21 +512,6 @@ int32_t SortedInsert_f(SortedArray* entries, SortedObject* const& entry, EntryCo
 }
 }   // namespace f4m_140cf67c0
 
-// @f4 0x140cf6d40
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140cf6d50 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140cf6d50
-
 // @f4 0x140cf7170
 // BSTScatterTableDefaultKVStorage<unsigned int,BSFixedString>::BSTScatterTableDefaultKVStorage<unsigned int,BSFixedString>   bstscattertable.h:1611
 namespace f4m_140cf7180 {
@@ -774,32 +555,6 @@ RefCountedHolder* BSTScatterTableDefaultKVStorage_ctor_2(RefCountedHolder* self,
     return self;
 }
 }   // namespace f4m_140cf71b0
-
-// @f4 0x140cf7a70
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::~BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140cf7a80 {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSSaveLoadFileEntryPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140cf7a80
 
 // @f4 0x140cf7ec0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTable   bstscattertable.h:1024
@@ -913,30 +668,6 @@ void BSTScatterTableEntry_dtor(TargetObject* self) {
 }
 }   // namespace f4m_140cf8020
 
-// @f4 0x140cf8790
-// BSContainer::ArrayElementDeleter<BGSSaveLoadFileEntry>::operator()   bstarrayalg.h:114
-namespace f4m_140cf87a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSSaveLoadFileEntry_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-int BSContainer_ArrayElementDeleter_op_call(void* apArg1, void* apArg2)
-{
-    if (apArg2 != 0)
-    {
-        BGSSaveLoadFileEntry_dtor(apArg2, apArg2);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg2, 0);
-    }
-    return 1;
-}
-}   // namespace f4m_140cf87a0
-
 // @f4 0x140cf8810
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:137
 namespace f4m_140cf8820 {
@@ -992,28 +723,6 @@ void* BSTScatterTableHeapAllocator_Allocate_3(ArrayAllocator*, uint32_t count)
     return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
 }
 }   // namespace f4m_140cf91a0
-
-// @f4 0x140cf9290
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140cf92a0 {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSaveLoadFileEntryPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140cf92a0
 
 // @f4 0x140cf9480
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:209
@@ -1303,44 +1012,6 @@ bool BSTArray_Insert(ItemArray* array, uint32_t index, void* const* value)
     return grown;
 }
 }   // namespace f4m_140cfa950
-
-// @f4 0x140cfaa50
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::InsertUninitialized   bstarray.inl:1024
-namespace f4m_140cfaa60 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
-}
-}   // namespace f4m_140cfaa60
-
-// @f4 0x140cfabb0
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140cfabc0 {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSaveLoadFileEntryPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSSaveLoadFileEntry*));
-}
-}   // namespace f4m_140cfabc0
 
 // @f4 0x140cfaca0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatterTableEntr   bstscattertable.h:148
@@ -1639,28 +1310,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_3() {
     }
 }
 }   // namespace f4m_140cfb950
-
-// @f4 0x140cfbaf0
-// BSTArray<BGSSaveLoadFileEntry *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_140cfbb00 {
-void BSTArray_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_140cfbb00
 
 // @f4 0x140cfbbb0
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSFixedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:681

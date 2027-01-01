@@ -7814,63 +7814,6 @@ uint32_t std_Callable_obj_ApplyX(char* arg0, char* arg1)
 }
 }   // namespace f4m_14137c200
 
-// @f4 0x14137c3e0
-// BSMemStorageAllocated<BSMemStorageHeapAllocator>::BSMemStorageAllocated<BSMemStorageHeapAllocator>   bsmemstorage.h:73
-namespace f4m_14137c3f0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;  // 08
-
-    BSIntrusiveRefCounted() : refCount(0) {}
-};
-
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-    BSStorage() : unk10(0), unk18(false) {}
-
-    virtual void* DeleteThis(uint32_t flags);
-
-    void* unk10;  // 10
-    bool unk18;   // 18
-};
-
-class BSMemStorage : public BSStorage
-{
-public:
-    BSMemStorage() : position(0), data(0) {}
-
-    uint64_t size;      // 20
-    uint64_t position;  // 28
-    void* data;         // 30
-};
-
-class BSMemStorageHeapAllocator;
-
-template <class Allocator>
-class BSMemStorageAllocated : public BSMemStorage
-{
-public:
-    BSMemStorageAllocated(uint64_t bufferSize);
-
-    virtual void* DeleteThis(uint32_t flags);
-};
-
-// Allocates the storage's buffer from the heap.
-template <>
-BSMemStorageAllocated<BSMemStorageHeapAllocator>::BSMemStorageAllocated(uint64_t bufferSize)  // src: RTTI
-{
-    size = bufferSize;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    data = DAT_1438cc980.Allocate(bufferSize, 0, false);
-}
-}   // namespace f4m_14137c3f0
-
 // @f4 0x14137d250
 // BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>::BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>   bstfreelist.h:350
 namespace f4m_14137d260 {
@@ -8543,29 +8486,6 @@ DispatchObject14137da40* BSScript_IStackCallbackSaveInterface_ctor(DispatchObjec
 }
 }   // namespace f4m_14137da40
 
-// @f4 0x14137da40
-// BSScript::IStore::IStore   bsscriptistore.h:26
-namespace f4m_14137da50 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned char u18;
-};
-extern void* DAT_142d912a8[];
-
-Object* BSScript_IStore_ctor(Object* apThis)
-{
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->pVtable = DAT_142d912a8;
-	return apThis;
-}
-}   // namespace f4m_14137da50
-
 // @f4 0x14137da90
 // `anonymous namespace'::LatentCallback::LatentCallback   bgsgamevm.cpp:376
 namespace f4m_14137daa0 {
@@ -9128,64 +9048,6 @@ Store::Store() throw() : unk38(false), unk39(true)
 
 }  // namespace GameScript
 }   // namespace f4m_14137de90
-
-// @f4 0x14137dee0
-// BSMemStorageAllocated<BSMemStorageHeapAllocator>::~BSMemStorageAllocated<BSMemStorageHeapAllocator>   bsmemstorage.h:79
-namespace f4m_14137def0 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
-
-// Allocator for memory storage buffers on the game heap.  src: RTTI (class key)
-class BSMemStorageHeapAllocator
-{
-public:
-    static void Free(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-    }
-};
-
-// In-memory storage stream; its teardown runs out of line.
-class MemStorage
-{
-public:
-    virtual void Read();
-
-    uint8_t pad08[0x28];
-    void* buffer;  // 0x30
-};
-
-void BSMemStorage_dtor(MemStorage* storage) throw();
-
-// Memory storage that owns its buffer, freed through Allocator.  src: RTTI
-template <class Allocator>
-class BSMemStorageAllocated : public MemStorage
-{
-public:
-    virtual ~BSMemStorageAllocated() { Allocator::Free(buffer); }
-};
-
-// Owned heap storage.
-class HeapMemStorage : public BSMemStorageAllocated<BSMemStorageHeapAllocator>
-{
-public:
-    void BSMemStorageAllocated_dtor();
-};
-
-// Destructor: frees the buffer and tears down the storage.
-void HeapMemStorage::BSMemStorageAllocated_dtor()
-{
-    this->BSMemStorageAllocated<BSMemStorageHeapAllocator>::~BSMemStorageAllocated();
-    BSMemStorage_dtor(this);
-}
-}   // namespace f4m_14137def0
 
 // @f4 0x14137e0a0
 // BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::~BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount   bstmessagequeue.h:456
@@ -10371,64 +10233,6 @@ int UserLogDeleteFunctor_op_call(void* a, void* b, Obj_14137fa10* obj)
 }
 }   // namespace f4m_14137fa10
 
-// @f4 0x14137fa90
-// BSMemStorageAllocated<BSMemStorageHeapAllocator>::`scalar deleting destructor'
-namespace f4m_14137faa0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-class BSMemStorageHeapAllocator
-{
-};
-
-class Base_FUN_141b58f10
-{
-public:
-    ~Base_FUN_141b58f10() throw();
-    virtual void Dummy0();
-
-    char pad08[0x30 - 0x8];
-    void* storage;                  // 0x30
-};
-
-inline void FreeMemory_14137faa0(void* memory) throw()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    ((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-}
-
-template <class Allocator>
-class BSMemStorageAllocated : public Base_FUN_141b58f10
-{
-public:
-    virtual ~BSMemStorageAllocated() throw()
-    {
-        FreeMemory_14137faa0(storage);
-    }
-
-    static void operator delete(void* memory)
-    {
-        FreeMemory_14137faa0(memory);
-    }
-
-    void* BSMemStorageAllocated_scalar_deleting_destructor(uint32_t flags);
-};
-
-template <class Allocator>
-void* BSMemStorageAllocated<Allocator>::BSMemStorageAllocated_scalar_deleting_destructor(uint32_t flags)
-{
-    this->BSMemStorageAllocated<Allocator>::~BSMemStorageAllocated();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-
-template class BSMemStorageAllocated<BSMemStorageHeapAllocator>;
-}   // namespace f4m_14137faa0
-
 // @f4 0x14137fcc0
 // BSTEventSink<TESFormDeleteEvent>::`scalar deleting destructor'
 namespace f4m_14137fcd0 {
@@ -11064,30 +10868,6 @@ void* ScalarDeletingDestructor(BSResource::ArchiveFoundStreamCB* object, unsigne
 }
 }   // namespace f4m_1413805d0
 
-// @f4 0x141380610
-// BSCounterStorage::`scalar deleting destructor'
-namespace f4m_141380620 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSStorage_dtor(void*, int);
-
-void* BSCounterStorage_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSStorage_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141380620
-
 // @f4 0x141380670
 // `anonymous namespace'::BaseCallbackAdapter::`scalar deleting destructor'
 namespace f4m_141380680 {
@@ -11538,26 +11318,6 @@ Object* ScriptFoundCallback_scalar_deleting_destructor(Object* apThis, unsigned 
 }
 }   // namespace f4m_141380ce0
 
-// @f4 0x141380ed0
-// BSMemStorageHeapAllocator::Allocate   bsmemstorage.h:88
-namespace f4m_141380ee0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSMemStorageHeapAllocator_Allocate(size_t bytes)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    return MemoryManager_Allocate(&DAT_1438cc980, bytes, 0, false);
-}
-}   // namespace f4m_141380ee0
-
 // @f4 0x141380fc0
 // `anonymous namespace'::BaseCallbackAdapter::CallCanceled   bgsgamevm.cpp:240
 namespace f4m_141380fd0 {
@@ -11665,26 +11425,6 @@ void BSTObjectArena_ClearFront_2(uint8_t* self, bool a1)
     *(uint32_t*)(self + 0x38) = (*(uint32_t*)(self + 0x38) - 1);
 }
 }   // namespace f4m_141381480
-
-// @f4 0x1413817b0
-// BSMemStorageHeapAllocator::Destroy   bsmemstorage.h:89
-namespace f4m_1413817c0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSMemStorageHeapAllocator_Destroy(void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_1413817c0
 
 // @f4 0x141381940
 // BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::DoTryPop   bstmessagequeue.h:513

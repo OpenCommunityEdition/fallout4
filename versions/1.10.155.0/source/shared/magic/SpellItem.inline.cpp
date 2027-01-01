@@ -20,8 +20,8 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template ConcreteFormFactory<SpellItem, 25>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory<SpellItem, 25>();
-template ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::~ConcreteObjectFormFactory<SpellItem, 25, 15, 2>();
+template ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::~ConcreteObjectFormFactory();
 template struct Emit<SpellItem::Data & (SpellItem::Data::*)(const SpellItem::Data &), &SpellItem::Data::operator=>;
 template TESForm * ConcreteFormFactory<SpellItem, 25>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<SpellItem, 25>::GetFormID() const;

@@ -2585,59 +2585,6 @@ extern "C" const NiRTTI* BSAutoCloseController_GetRTTI(const NiObject*)
 }
 }   // namespace f4m_140145190
 
-// @f4 0x140145190
-// NiControllerManager::GetSequenceAt   nicontrollermanager.inl:34
-namespace f4m_1401451a0 {
-// NiControllerManager_GetSequenceAt: returns entry a_index of the pointer array whose data is at +0x50.
-// src: reasoned (name unknown)
-struct Object_1401451a0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    void**   data;  // 50
-
-    void* NiControllerManager_GetSequenceAt(uint32_t a_index);
-};
-
-void* Object_1401451a0::NiControllerManager_GetSequenceAt(uint32_t a_index)
-{
-    return data[a_index];
-}
-}   // namespace f4m_1401451a0
-
-// @f4 0x1401451a0
-// NiControllerManager::GetSequenceCount   nicontrollermanager.inl:17
-namespace f4m_1401451b0 {
-struct Holder
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    unsigned short unk58;
-    unsigned short unk5a;
-};
-
-unsigned short NiControllerManager_GetSequenceCount(Holder* self)
-{
-    return self->unk5a;
-}
-}   // namespace f4m_1401451b0
-
 // @f4 0x1401451d0
 // BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>::Hash   bstscattertable.h:1634
 namespace f4m_1401451e0 {

@@ -4,6 +4,6 @@
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/object/hksingleton.h"
 
-template hkStringMap<hkSingletonInitNode const *, hkContainerHeapAllocator>::hkStringMap<hkSingletonInitNode const *, hkContainerHeapAllocator>();
+template hkStringMap<hkSingletonInitNode const *, hkContainerHeapAllocator>::hkStringMap();
 template hkSingletonInitNode const * hkStringMap<hkSingletonInitNode const *, hkContainerHeapAllocator>::getWithDefault(char const *, hkSingletonInitNode const *) const;
 template void hkStringMap<hkSingletonInitNode const *, hkContainerHeapAllocator>::insert(char const *, hkSingletonInitNode const *);

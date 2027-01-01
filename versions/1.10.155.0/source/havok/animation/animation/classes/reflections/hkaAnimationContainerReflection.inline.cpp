@@ -16,10 +16,10 @@ template hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::hkArray(hkFi
 template hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkaAnimation>>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkRefPtr<hkaAnimationBinding>>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>();
-template hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkaAnimation>>::~hkArrayBase<hkRefPtr<hkaAnimation>>();
-template hkArrayBase<hkRefPtr<hkaAnimationBinding>>::~hkArrayBase<hkRefPtr<hkaAnimationBinding>>();
+template hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRefPtr<hkaAnimation>>::~hkArrayBase();
+template hkArrayBase<hkRefPtr<hkaAnimationBinding>>::~hkArrayBase();
 template void hkRefPtr<hkaAnimation>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkaAnimationBinding>::operator delete(void *, unsigned __int64);
 template void hkArrayBase<hkRefPtr<hkaAnimation>>::_clearAndDeallocate(hkMemoryAllocator &);

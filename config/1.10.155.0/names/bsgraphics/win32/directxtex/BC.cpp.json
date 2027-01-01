@@ -28,7 +28,6 @@
 "s_Scale_f": "s_Scale"
 },
 "6": {
-"??$OptimizeAlpha@$0A@@DirectX@f4m_141d58d00@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z",
 "?D3DXEncodeBC3@DirectX@f4m_141d56290@@YAXPEAEPEBT__m128@@K@Z": "?D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@K@Z",
 "?DirectX_EncodeBC1@f4m_141d56290@@YAXPEAUD3DX_BC1@DirectX@1@PEBVHDRColorA@31@_NMK@Z": "DirectX::EncodeBC1",
 "?DirectX_OptimizeAlpha@f4m_141d56290@@YAXPEAM0PEBM_K@Z": "??$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z",

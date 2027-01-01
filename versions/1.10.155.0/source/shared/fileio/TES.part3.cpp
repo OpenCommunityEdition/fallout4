@@ -275,15 +275,6 @@ void Container::BSTArray_DestructItems_7(uint32_t startIdx, uint32_t count) {
 }
 }   // namespace f4m_140109ab0
 
-// @f4 0x140109b10
-// AddCellGrassTask::Finish   tes.h:170
-namespace f4m_140109b20 {
-// Does nothing (an empty override or callback).
-void AddCellGrassTask_Finish()
-{
-}
-}   // namespace f4m_140109b20
-
 // @f4 0x140109b20
 // FloatToInt   bsutilities.h:163
 namespace f4m_140109b30 {
@@ -413,17 +404,6 @@ unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
 }
 }   // namespace f4m_140109f50
 
-// @f4 0x140109f60
-// TES::GetSky   tes.h:487
-namespace f4m_140109f70 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
-};
-
-void* TES_GetSky(Obj* self) { return self->m_value; }
-}   // namespace f4m_140109f70
-
 // @f4 0x140109f80
 // Sky::GetSun   sky.h:450
 namespace f4m_140109f90 {
@@ -437,45 +417,6 @@ void* Sky_GetSun(Object* obj)
     return obj->field;
 }
 }   // namespace f4m_140109f90
-
-// @f4 0x140109f90
-// Sun::GetSunLight   sun.h:101
-namespace f4m_140109fa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-};
-
-void* Sun_GetSunLight(UnkObject* self) {
-    return &self->unk38;
-}
-}   // namespace f4m_140109fa0
-
-// @f4 0x140109fa0
-// BGSSaveLoadGame::GetThreadAllowChanges   bgssaveloadgame.h:180
-namespace f4m_140109fb0 {
-enum SaveLoadThreadFlags { kDisallowChanges = 1 };
-
-// This query uses only the low byte of the thread's save/load flags.
-extern __declspec(thread) unsigned char BGSSaveLoadGame_iThreadSpecificFlags;
-
-class BGSSaveLoadGame {
-public:
-    bool GetThreadAllowChanges() const;
-};
-
-// src: PC_PDB_2019 0x140109fb0
-bool BGSSaveLoadGame::GetThreadAllowChanges() const {
-    const bool allowed = (BGSSaveLoadGame_iThreadSpecificFlags & kDisallowChanges) == 0;
-    return allowed;
-}
-}   // namespace f4m_140109fb0
 
 // @f4 0x140109fd0
 // BSShaderManager::GetTimer   bsshadermanager.h:297

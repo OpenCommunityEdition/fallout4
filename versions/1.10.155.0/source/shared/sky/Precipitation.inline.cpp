@@ -4,6 +4,8 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4A; }
+class __declspec(dllexport) TESWeather;
+class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) Main;
@@ -16,16 +18,17 @@ class __declspec(dllexport) Main;
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesweather.h"
+#include "shared/water/teswater.h"
 
-template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>();
-template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>();
+template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::BSTObjectArena();
+template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::BSTObjectArena();
 template NiPointer<NiCamera>::NiPointer(NiPointer<NiCamera> const &);
 template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Page::Page(BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Page **&);
-template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::~BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>();
-template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::~BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>();
+template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::~BSTObjectArena();
+template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::~BSTObjectArena();
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(NiPointer<BSGeometry> const &);
 template bool NiPointer<BSGeometry>::operator!=(NiPointer<BSGeometry> const &) const;
-template NiCamera & NiPointer<NiCamera>::operator*() const;
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Clear(bool);
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool);
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::ClearFront(bool);

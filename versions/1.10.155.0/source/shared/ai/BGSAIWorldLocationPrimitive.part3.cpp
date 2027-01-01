@@ -89,18 +89,6 @@ float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
 }
 }   // namespace f4m_140008ff0
 
-// @f4 0x14000af60
-// NiPoint3::Length   nipoint3.h:495
-namespace f4m_14000af60 {
-float NiPoint3_Length(float* v)
-{
-    float a = v[0] * v[0];
-    float b = v[1] * v[1];
-    float c = v[2] * v[2];
-    return sqrtf(a + b + c);
-}
-}   // namespace f4m_14000af60
-
 // @f4 0x14000afa0
 // NiSqrt   nimath.inl:122
 namespace f4m_14000afa0 {

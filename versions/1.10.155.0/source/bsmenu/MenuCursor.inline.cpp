@@ -3,9 +3,9 @@
 #include "bscore/bstsingleton.h"
 #include "bsmenu/menucursor.h"
 
-template BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>();
-template BSTSingletonSDMOpStaticBuffer<MenuCursor>::BSTSingletonSDMOpStaticBuffer<MenuCursor>();
-template BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<MenuCursor>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>::~BSTSingletonSDMBase<BSTSDMTraits<MenuCursor, BSTSingletonSDMOpStaticBuffer<MenuCursor>>>();
-template BSTSingletonSDMOpStaticBuffer<MenuCursor>::~BSTSingletonSDMOpStaticBuffer<MenuCursor>();
+template BSTSingletonSDMOpStaticBuffer<MenuCursor>::~BSTSingletonSDMOpStaticBuffer();

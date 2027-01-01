@@ -16,8 +16,8 @@ template hkFlags<hkFileSystem::Entry::FlagValues, unsigned int>::hkFlags(unsigne
 template hkRefNew<hkFileSystem::Iterator::Impl>::hkRefNew(hkFileSystem::Iterator::Impl *);
 template hkRefNew<hkStreamReader>::hkRefNew(hkStreamReader *);
 template hkRefNew<hkStreamWriter>::hkRefNew(hkStreamWriter *);
-template hkArray<wchar_t, hkContainerTempAllocator>::~hkArray<wchar_t, hkContainerTempAllocator>();
-template hkArrayBase<wchar_t>::~hkArrayBase<wchar_t>();
+template hkArray<wchar_t, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<wchar_t>::~hkArrayBase();
 template char const & hkArrayBase<char>::operator[](int) const;
 template void hkArrayBase<wchar_t>::_clearAndDeallocate(hkMemoryAllocator &);
 template wchar_t const * hkArrayBase<wchar_t>::begin() const;

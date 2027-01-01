@@ -129,28 +129,5 @@
 "SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
 "Setting_dtor": "??1Setting@@UEAA@XZ",
 "TESLevCharacter_iLevCharLevelDifferenceMax": "?iLevCharLevelDifferenceMax@TESLevCharacter@@2V?$SettingT@VGameSettingCollection@@@@A"
-},
-"4": {
-"?RegisterILevCharLevelDifferenceMax@f4m_1429c3e80@@YAHXZ": "`dynamic initializer for 'TESLevCharacter::iLevCharLevelDifferenceMax''",
-"?SettingDestructor_iLevCharLevelDifferenceMax@f4m_142b64160@@YAXXZ": "`dynamic atexit destructor for 'TESLevCharacter::iLevCharLevelDifferenceMax''",
-"?SettingT_InitCollection@f4m_1429c3e80@@YAXXZ": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
-"?SettingT_pCollection@f4m_1429c3e80@@3PEAVGameSettingCollectionForRegistration@1@EA": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
-"?TESLevCharacter_iLevCharLevelDifferenceMax@f4m_1429c3e80@@3PAEA": "?iLevCharLevelDifferenceMax@TESLevCharacter@@2V?$SettingT@VGameSettingCollection@@@@A",
-"?atexit_f@f4m_1429c3e80@@YAHP6AXXZ@Z": "atexit",
-"?destroy_iLevCharLevelDifferenceMax@f4m_1429c3e80@@YAXXZ": "`dynamic atexit destructor for 'TESLevCharacter::iLevCharLevelDifferenceMax''",
-"?etMemContextS@f4m_1429c3e80@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?lambda_3763db3e_ctor@f4m_14031b6a0@@YAPEAUPairB220@1@PEAU21@PEAX1@Z": "<lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>",
-"?lambda_8070c6ed_op_call@Callback_14031b830@f4m_14031b830@@QEAAIPEAXPEAUItem_14031b830@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_14031b7d0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"DAT_142c4a918": "??_7?$SettingT@VGameSettingCollection@@@@6B@",
-"DAT_142c780a8": "??_7TESLevCharacter@@6BTESBoundAnimObject@@@",
-"DAT_142c783e8": "??_7TESLevCharacter@@6BTESLeveledList@@@",
-"DAT_142c78458": "??_7TESLevCharacter@@6BBGSModelMaterialSwap@@@",
-"DAT_1436e3770": "?iLevCharLevelDifferenceMax@TESLevCharacter@@2V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"SettingT_InitCollection": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
-"SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
-"Setting_dtor": "??1Setting@@UEAA@XZ",
-"TESLevCharacter_iLevCharLevelDifferenceMax": "?iLevCharLevelDifferenceMax@TESLevCharacter@@2V?$SettingT@VGameSettingCollection@@@@A"
 }
 }

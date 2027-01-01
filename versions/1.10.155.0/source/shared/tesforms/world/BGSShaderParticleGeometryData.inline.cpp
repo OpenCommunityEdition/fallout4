@@ -13,22 +13,24 @@ class __declspec(dllexport) BSEffectShaderProperty;
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsshaderparticlegeometrydata.h"
 
-template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>();
+template bool TESFile::GetChunkDataArray<SETTING_VALUE>(SETTING_VALUE *, unsigned int);
+template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::BSTArray();
 template ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::ConcreteObjectFormFactory(char const *);
-template BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::~BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>();
-template BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::~BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::~BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::~BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>();
-template BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::~BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>();
-template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::~BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>();
-template ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory<BGSShaderParticleGeometryData, 59>();
-template ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::~ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>();
+template BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::~BSTArray();
+template ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::~ConcreteObjectFormFactory();
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(BSGeometry *);
 template SETTING_VALUE & BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::operator[](unsigned int);
 template SETTING_VALUE const & BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::operator[](unsigned int) const;

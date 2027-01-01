@@ -132,13 +132,3 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr() const
     return &DAT_145ad8390;
 }
 }   // namespace f4m_141089e60
-
-// @f4 0x141089e80
-// CombatController::QLowMovementDelta   combatcontroller.h:217
-namespace f4m_141089e90 {
-// src: reasoned - float at offset 0x90
-float CombatController_QLowMovementDelta(void* self)
-{
-    return *(float*)((char*)self + 0x90);
-}
-}   // namespace f4m_141089e90

@@ -6,4 +6,4 @@ namespace BSResource { class __declspec(dllexport) RemapTable; }
 #include "bscore/bstsingleton.h"
 #include "bsresource/bsresourceid.h"
 
-template BSTSingletonImplicit<BSResource::RemapTable>::BSTSingletonImplicit<BSResource::RemapTable>();
+template BSTSingletonImplicit<BSResource::RemapTable>::BSTSingletonImplicit();

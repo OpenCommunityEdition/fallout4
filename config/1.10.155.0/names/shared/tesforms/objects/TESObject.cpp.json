@@ -99,8 +99,6 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "10": {
-"??0Items@Template@BGSMod@f4m_1403272a0@@QEAA@XZ": "??0Items@Template@BGSMod@@QEAA@XZ",
-"??_7Items@Template@BGSMod@f4m_1403272a0@@6B@": "??_7Items@Template@BGSMod@@6B@",
 "??_7TESObject@f4m_140327510@@6B@": "??_7TESObject@@6B@",
 "??_R0?AVActor@f4m_140325660@@@8": "??_R0?AVActor@@@8",
 "??_R0?AVTESObjectREFR@f4m_140325660@@@8": "??_R0?AVTESObjectREFR@@@8",
@@ -126,8 +124,6 @@
 "?BSResource_Streamer_RescheduleEntry@f4m_140326d30@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_140326ea0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_3@f4m_140326f20@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSTArrayBase_ctor@f4m_1403272a0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1403272a0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArray_Add@f4m_140326e10@@YAXPEAUTarget@1@@Z": "?Add@?$BSTArray@VEquippedItem@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedItem@@@Z",
 "?BSTArray_Add@f4m_140327150@@YAIPEAVFormEntryArray@1@PEBUFormEntry140327150@1@@Z": "?Add@?$BSTArray@VEquippedItem@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedItem@@@Z",
 "?BSTArray_Add_2@f4m_140326e40@@YAXPEAUTarget@1@@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",

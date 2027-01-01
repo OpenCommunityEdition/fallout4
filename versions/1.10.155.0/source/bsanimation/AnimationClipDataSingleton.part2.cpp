@@ -4139,36 +4139,3 @@ uint32_t BSResource_EntryDBBase_DirectoryForEachStream(void* self, uint32_t type
     return none;
 }
 }   // namespace f4m_141613830
-
-// @f4 0x1416182d0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,LoadedGraphData const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatte   bstscattertable.h:209
-namespace f4m_1416182e0 {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* data;
-};
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry(void* a_memory, void* a_owner, const BSFixedString& a_name, const uint64_t& a_value)
-{
-    new (a_memory) NamedEntry(a_owner, a_name, a_value);
-}
-}   // namespace f4m_1416182e0

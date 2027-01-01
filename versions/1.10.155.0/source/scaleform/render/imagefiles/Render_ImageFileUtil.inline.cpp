@@ -3,10 +3,10 @@
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<unsigned char, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<unsigned char, 2, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<unsigned char, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template unsigned char & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned char * Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorLH<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::GetDataPtr();

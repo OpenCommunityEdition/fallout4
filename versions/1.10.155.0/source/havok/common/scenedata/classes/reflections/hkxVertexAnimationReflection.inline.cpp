@@ -15,10 +15,10 @@ template void hkArrayUtil::destruct<hkxVertexDescription::ElementDecl>(hkxVertex
 template void hkArrayUtil::destruct<hkxVertexAnimation::UsageMap>(hkxVertexAnimation::UsageMap *, int, hkTrait::TraitBool<0>);
 template hkArray<hkxVertexAnimation::UsageMap, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkxVertexAnimation::UsageMap>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::~hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>();
-template hkArray<hkxVertexAnimation::UsageMap, hkContainerHeapAllocator>::~hkArray<hkxVertexAnimation::UsageMap, hkContainerHeapAllocator>();
-template hkArrayBase<hkxVertexDescription::ElementDecl>::~hkArrayBase<hkxVertexDescription::ElementDecl>();
-template hkArrayBase<hkxVertexAnimation::UsageMap>::~hkArrayBase<hkxVertexAnimation::UsageMap>();
+template hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkxVertexAnimation::UsageMap, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkxVertexDescription::ElementDecl>::~hkArrayBase();
+template hkArrayBase<hkxVertexAnimation::UsageMap>::~hkArrayBase();
 template void hkArrayBase<hkxVertexDescription::ElementDecl>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkxVertexAnimation::UsageMap>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkxVertexDescription::ElementDecl>::clear();

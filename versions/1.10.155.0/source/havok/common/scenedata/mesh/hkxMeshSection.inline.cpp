@@ -16,14 +16,14 @@
 
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkxIndexBuffer>>(hkRefPtr<hkxIndexBuffer> *, int, hkRefPtr<hkxIndexBuffer> const &, hkTrait::TraitBool<0>);
 template hkRefPtr<hkxIndexBuffer> const * hkAddByteOffsetConst<hkRefPtr<hkxIndexBuffer>>(hkRefPtr<hkxIndexBuffer> const *, __int64);
-template hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>();
-template hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>();
-template hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshBoneIndexMapping>::hkArrayBase<hkMeshBoneIndexMapping>();
-template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::hkArrayBase<hkRefPtr<hkxIndexBuffer>>();
-template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::hkArrayBase<hkRefPtr<hkxVertexAnimation>>();
+template hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkMeshBoneIndexMapping>::hkArrayBase();
+template hkArrayBase<hkRefPtr<hkxIndexBuffer>>::hkArrayBase();
+template hkArrayBase<hkRefPtr<hkxVertexAnimation>>::hkArrayBase();
 template hkRefPtr<hkxIndexBuffer>::hkRefPtr(hkRefPtr<hkxIndexBuffer> const &);
-template hkRefPtr<hkxVertexBuffer>::hkRefPtr<hkxVertexBuffer>();
+template hkRefPtr<hkxVertexBuffer>::hkRefPtr();
 template void hkRefPtr<hkxVertexBuffer>::operator=(hkRefPtr<hkxVertexBuffer> const &);
 template hkBool hkEnum<hkxVertexDescription::DataUsage, unsigned short>::operator==(hkxVertexDescription::DataUsage) const;
 template hkxVertexDescription::ElementDecl & hkArrayBase<hkxVertexDescription::ElementDecl>::operator[](int);

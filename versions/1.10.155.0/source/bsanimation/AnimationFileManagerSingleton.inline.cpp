@@ -16,12 +16,11 @@ class __declspec(dllexport) hkbAnimationBindingWithTriggers;
 
 template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr(hkRefPtr<hkbAnimationBindingWithTriggers> const &);
 template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr(hkbAnimationBindingWithTriggers *);
-template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr<hkbAnimationBindingWithTriggers>();
-template hkRefPtr<hkbAnimationBindingWithTriggers>::~hkRefPtr<hkbAnimationBindingWithTriggers>();
+template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr();
+template hkRefPtr<hkbAnimationBindingWithTriggers>::~hkRefPtr();
 template void hkRefPtr<hkaAnimationBinding>::operator=(hkaAnimationBinding *);
 template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(hkRefPtr<hkbAnimationBindingWithTriggers> const &);
 template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(hkbAnimationBindingWithTriggers *);
-template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::operator->() const;
 template void hkRefPtr<hkbAnimationBindingWithTriggers>::setAndDontIncrementRefCount(hkbAnimationBindingWithTriggers *);
 template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::val() const;
 

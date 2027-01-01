@@ -3446,53 +3446,6 @@ void PassesCombinedCheck(void* first, void* second) {
 }
 }   // namespace f4m_142814570
 
-// @f4 0x142814bb0
-// Find<BSMultiBoundNode *,ArrayEqualFunctor<BSMultiBoundNode *,NiPointer<BSMultiBoundRoom> >,BSTArrayHeapAllocator,NiPointer<BSMultiBoundRoom> >   bstarrayalg.h:197
-namespace f4m_142814bc0 {
-// An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
-class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    int32_t Find_f(void* const& item, uint32_t startIndex) const;
-};
-
-// Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_f(void* const& item, uint32_t startIndex) const
-{
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < size && index == -1; ++i) {
-        if (static_cast<void**>(data)[i] == item) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_142814bc0
-
-// @f4 0x142814c00
-// Find<BSMultiBoundNode *,BSTArrayHeapAllocator,NiPointer<BSMultiBoundRoom> >   bstarrayalg.h:220
-namespace f4m_142814c10 {
-// The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
-
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
-// Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_2(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
-{
-    uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
-        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_142814c10
-
 // @f4 0x142814cf0
 // Find<NiPointer<BSDeferredDecal::BSDFDecal>,ArrayEqualFunctor<NiPointer<BSDeferredDecal::BSDFDecal>,BSDeferredDecal::BSDFDecal *>,BSTArrayHeapAllocator,BSDeferredDecal::BSDFDecal *>   bstarrayalg.h:197
 namespace f4m_142814d00 {
@@ -3847,33 +3800,6 @@ void BSDeferredDecal_BSDFDecal_op_delete(void* block)
 }
 }   // namespace f4m_142816d10
 
-// @f4 0x142816d50
-// NiPointer<BSMultiBoundRoom>::operator=   nismartpointer.h:143
-namespace f4m_142816d60 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_142816d60
-
 // @f4 0x142816f50
 // NiPointer<BSDeferredDecal::BSDFDecal>::`scalar deleting destructor'
 namespace f4m_142816f60 {
@@ -3903,36 +3829,6 @@ void* NiPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_142816f60
-
-// @f4 0x142816fc0
-// NiPointer<BSLight>::`scalar deleting destructor'
-namespace f4m_142816fd0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_142816fd0
 
 // @f4 0x142817030
 // BSDeferredDecal::BSDFDecal::`scalar deleting destructor'
@@ -4095,13 +3991,6 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
     return &ShadowSceneNode_ms_RTTI;
 }
 }   // namespace f4m_142817800
-
-// @f4 0x142817800
-// NiDirectionalLight::GetWorldDirection   nidirectionallight.inl:18
-namespace f4m_142817810 {
-struct Obj { char m_pad[1]; };
-Obj* NiDirectionalLight_GetWorldDirection(Obj* self) { return (Obj*)((char*)self + 0x170); }
-}   // namespace f4m_142817810
 
 // @f4 0x142817870
 // NiCullingProcess::IsExactKindOf   nicullingprocess.h:44

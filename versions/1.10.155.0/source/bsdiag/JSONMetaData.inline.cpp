@@ -17,7 +17,7 @@ template bool BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Val
 template BSTBTree<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTHashMapBase<BSTHashMapTraits<Json::Value *, Json::Value *, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<Json::Value *, Json::Value *, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
-template BSTScrapSet<Json::Value *>::BSTScrapSet<Json::Value *>();
+template BSTScrapSet<Json::Value *>::BSTScrapSet();
 template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template BSTScrapSet<Json::Value *>::Entry::Entry(BSTScrapSet<Json::Value *>::Entry const &);
 template BSTScrapSet<Json::Value *>::Entry::Entry();
@@ -25,7 +25,7 @@ template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>
 template BSTBTree<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
 template BSTHashMapBase<BSTHashMapTraits<Json::Value *, Json::Value *, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase<BSTHashMapTraits<Json::Value *, Json::Value *, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
-template BSTScrapSet<Json::Value *>::~BSTScrapSet<Json::Value *>();
+template BSTScrapSet<Json::Value *>::~BSTScrapSet();
 template BSTScrapSet<Json::Value *>::Entry::~Entry();
 template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
 template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(Json::Value *const &);

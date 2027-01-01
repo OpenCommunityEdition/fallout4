@@ -1485,74 +1485,6 @@ void CompiledScriptLoader::VerifyFunctionSignatures(UnlinkedTypes::Object& arUnl
 }
 }   // namespace f4m_142723e00
 
-// @f4 0x14272ad90
-// BSScript::UnlinkedTypes::PropertyGroupInfo::~PropertyGroupInfo
-namespace f4m_14272ada0 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
-// The scrap-heap block of a BSScrapArray.
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiBufferSize;
-};
-
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* apBase);  // BSTArrayBase::~BSTArrayBase
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    ~BSScrapArray()
-    {
-        T* pItems = static_cast<T*>(pBuffer);
-        if (pItems)
-        {
-            uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-            {
-                pItems[i].~T();
-            }
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-namespace BSScript
-{
-    namespace UnlinkedTypes
-    {
-        struct PropertyGroupInfo
-        {
-            ~PropertyGroupInfo();
-
-            BSFixedString sObjName;                     // 0x00
-            BSFixedString sGroupName;                   // 0x08
-            BSFixedString sDocString;                   // 0x10
-            uint32_t uiUserFlags;                       // 0x18
-            BSScrapArray<BSFixedString> PropertyNamesA; // 0x20
-        };
-    }
-}
-
-// src: PC_PDB_2019 0x14272ada0
-BSScript::UnlinkedTypes::PropertyGroupInfo::~PropertyGroupInfo()
-{
-}
-}   // namespace f4m_14272ada0
-
 // @f4 0x14272c3d0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSScript::UnlinkedTypes::Property *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAlloca   bstscattertable.h:209
 namespace f4m_14272c3e0 {
@@ -1651,47 +1583,6 @@ void BSTScatterTableKernel_ConstructEntry_3(void* a_memory, void* a_owner, const
     new (a_memory) NamedEntry(a_owner, a_name, a_value);
 }
 }   // namespace f4m_14272c480
-
-// @f4 0x14272c4c0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSScript::UnlinkedTypes::ObjVariable,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAlloc   bstscattertable.h:209
-namespace f4m_14272c4d0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    const char* pData;
-};
-
-namespace BSScript { namespace UnlinkedTypes {
-struct ObjVariable
-{
-    BSFixedString kName;
-    uint32_t uiType;
-    bool bFlag;
-};
-}}
-
-
-struct ObjVariableEntry
-{
-    ObjVariableEntry(ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
-        : kKey(aKey), kValue(aValue), pNext(apNext) {}
-
-    BSFixedString kKey;
-    BSScript::UnlinkedTypes::ObjVariable kValue;
-    ObjVariableEntry* pNext;
-};
-
-struct ObjVariableTableKernel
-{
-    static void BSTScatterTableKernel_ConstructEntry_4(ObjVariableEntry* apEntry, ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue);
-};
-
-void ObjVariableTableKernel::BSTScatterTableKernel_ConstructEntry_4(ObjVariableEntry* apEntry, ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
-{
-    new (apEntry) ObjVariableEntry(apNext, aKey, aValue);
-}
-}   // namespace f4m_14272c4d0
 
 // @f4 0x14272ce10
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_48fabceb832c00704fba06b82487f8cc> >::GetErrorMsg   bsscripterrorlogger.h:164

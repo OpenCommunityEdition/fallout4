@@ -34,6 +34,13 @@ class __declspec(dllexport) hkaAnimationControl;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, short>(BSFixedString const &, short);
 template void hkArrayUtil::construct<hkbStateMachine::ActiveTransitionInfo>(hkbStateMachine::ActiveTransitionInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbStateMachine::ActiveTransitionInfo>(hkbStateMachine::ActiveTransitionInfo *, int, hkTrait::TraitBool<0>);
@@ -42,7 +49,7 @@ template BSTTuple<BSFixedString, float>::BSTTuple(BSTTuple<BSFixedString, float>
 template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::hkRefPtr(hkbBehaviorGraph::GlobalTransitionData const *);
 template BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::~hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>();
+template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::~hkRefPtr();
 template void hkEnum<hkbLayerGenerator::LayerInternalState::FadingState, signed char>::operator=(hkbLayerGenerator::LayerInternalState::FadingState);
 template void hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>::operator=(hkbTransitionEffect::SelfTransitionMode);
 template hkBool hkEnum<hkbTransitionEffect::SelfTransitionMode, signed char>::operator!=(hkbTransitionEffect::SelfTransitionMode) const;
@@ -50,9 +57,10 @@ template unsigned char const & hkArrayBase<unsigned char>::operator[](int) const
 template hkbGenerator *const & hkArrayBase<hkbGenerator *>::operator[](int) const;
 template hkbLayer *const & hkArrayBase<hkbLayer *>::operator[](int) const;
 template hkbLayerGenerator::LayerInternalState const & hkArrayBase<hkbLayerGenerator::LayerInternalState>::operator[](int) const;
-template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::operator->() const;
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, float> const &);
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, bool> const &);
+template struct Emit<hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & (hkbManualSelectorGenerator::*)(), &hkbManualSelectorGenerator::QActiveTransitions>;
+template struct Emit<const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & (hkbManualSelectorGenerator::*)() const, &hkbManualSelectorGenerator::QActiveTransitions>;
 template void * BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void * BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template hkbStateMachine::ActiveTransitionInfo & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::_expandOne(hkMemoryAllocator &);

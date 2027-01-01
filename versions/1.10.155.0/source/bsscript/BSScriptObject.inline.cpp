@@ -15,13 +15,11 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 template void * BSAtomicCompareExchange<void *>(void *volatile *, void *, void *);
 template void * BSAtomicCompareExchange<void *>(void *volatile *, void *, void *, BSIntToType<8>);
 template BSScript::Object const & std::forward<BSScript::Object const &>(BSScript::Object const &);
-template BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>();
-template BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>();
-template std::_Func_base<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
-template std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
-template std::function<bool (BSScript::Object const &)>::~function<bool (BSScript::Object const &)>();
-template bool BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template BSScript::Stack * BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template std::_Func_base<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
+template std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
+template std::function<bool (BSScript::Object const &)>::~function();
 template BSScript::Stack * BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSTSmartPointerIntrusiveRefCount<BSScript::Stack>::Release(BSScript::Stack *);
 template bool std::_Func_class<bool, BSScript::Object const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;

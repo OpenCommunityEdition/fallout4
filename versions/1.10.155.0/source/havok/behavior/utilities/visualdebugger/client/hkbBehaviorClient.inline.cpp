@@ -22,11 +22,11 @@ template unsigned __int64 hkPointerMap<unsigned short, hkReferencedObject *, hkC
 template unsigned __int64 hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::StoreCast<hkReferencedObject *>(hkReferencedObject *);
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkbBehaviorGraph>>(hkRefPtr<hkbBehaviorGraph> *, int, hkRefPtr<hkbBehaviorGraph> const &, hkTrait::TraitBool<0>);
 template hkRefPtr<hkbBehaviorGraph> const * hkAddByteOffsetConst<hkRefPtr<hkbBehaviorGraph>>(hkRefPtr<hkbBehaviorGraph> const *, __int64);
-template hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::hkArrayBase<hkRefPtr<hkbBehaviorGraph>>();
-template hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>();
-template hkRefPtr<hkbBehaviorGraphData>::hkRefPtr<hkbBehaviorGraphData>();
-template hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::~hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>();
+template hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::hkArrayBase();
+template hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::hkPointerMap();
+template hkRefPtr<hkbBehaviorGraphData>::hkRefPtr();
+template hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::~hkPointerMap();
 template void * hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::operator new(unsigned __int64);
 template void hkPointerMap<unsigned short, hkReferencedObject *, hkContainerHeapAllocator>::operator delete(void *, unsigned __int64);
 template void hkEnum<hkbVariableInfo::VariableType, unsigned char>::operator=(hkbVariableInfo::VariableType);

@@ -8,8 +8,8 @@
 
 template ConcreteFormFactory<BGSListForm, 94>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSListForm, 94>::~ConcreteFormFactory<BGSListForm, 94>();
-template ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::~ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>();
+template ConcreteFormFactory<BGSListForm, 94>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::~ConcreteObjectFormFactory();
 template TESForm *const & BSTArray<TESForm *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template ENUM_FORM_ID ConcreteFormFactory<BGSListForm, 94>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSListForm, 94>::GetFormName() const;

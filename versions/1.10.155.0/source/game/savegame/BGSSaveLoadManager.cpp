@@ -13,8 +13,10 @@ SettingT<INISettingCollection> bConvertNonUtilitySaves("bConvertNonUtilitySaves:
 SettingT<INISettingCollection> bDisplayMissingContentDialogue("bDisplayMissingContentDialogue:SaveGame", true);
 SettingT<INISettingCollection> bDisableAutoSave("bDisableAutoSave:SaveGame", false);
 SettingT<INISettingCollection> iAutoSaveCount("iAutoSaveCount:SaveGame", 3);
+
 SettingT<INISettingCollection> sSaveGameGameVersionOutdated("sSaveGameGameVersionOutdated:SaveGame",
     "This save game was created on a later version of Fallout 4. Please download any updates.");
+
 SettingT<INISettingCollection> bDownloadOldSaves("bDownloadOldSaves:SaveGame", true);
 SettingT<INISettingCollection> bAsyncDownload("bUseAsyncDownload:SaveGame", false);
 SettingT<INISettingCollection> fSaveGameFadeInDuration("fSaveGameFadeInDuration:SaveGame", -1.0f);

@@ -17,7 +17,6 @@
 "?hkRefCountedProperties_Members@f4m_142ae1bb0@@3PAEA": "?Members@hkRefCountedProperties@@2QBUhkInternalClassMember@@B",
 "?hkRefCountedProperties_ctor@f4m_1417b9e30@@YAXPEAX@Z": "??0hkRefCountedProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkRefCountedProperties_dtor@f4m_1417b9e50@@YAXXZ": "??1hkRefCountedProperties@@QEAA@XZ",
-"?hkRefCountedProperties_op_new@f4m_1417b9e80@@YAPEAX_KPEAX@Z": "??2hkRefCountedProperties@@SAPEAX_KPEAX@Z",
 "?hkRefCountedProperties_staticClass@f4m_1417b9d90@@YAPEAXXZ": "?staticClass@hkRefCountedProperties@@SAAEBVhkClass@@XZ",
 "?init_hkRefCountedPropertiesClass@f4m_142ae1bb0@@YAXXZ": "`dynamic initializer for 'hkRefCountedPropertiesClass''",
 "?init_hkRefCountedPropertiesEntryClass@f4m_142ae1c20@@YAXXZ": "`dynamic initializer for 'hkRefCountedPropertiesEntryClass''",

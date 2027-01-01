@@ -11,6 +11,6 @@ class __declspec(dllexport) hclOperator;
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hclOperatorType, unsigned int>::hkEnum<hclOperatorType, unsigned int>();
+template hkEnum<hclOperatorType, unsigned int>::hkEnum();
 template void hkEnum<hclOperatorType, unsigned int>::operator=(hclOperatorType);
 #endif

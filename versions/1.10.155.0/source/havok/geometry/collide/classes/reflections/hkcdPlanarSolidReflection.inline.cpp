@@ -11,8 +11,8 @@
 template void hkArrayUtil::destruct<hkcdPlanarSolid::Node>(hkcdPlanarSolid::Node *, int, hkTrait::TraitBool<0>);
 template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkcdPlanarSolid::Node>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>();
-template hkArrayBase<hkcdPlanarSolid::Node>::~hkArrayBase<hkcdPlanarSolid::Node>();
+template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkcdPlanarSolid::Node>::~hkArrayBase();
 template void hkArrayBase<hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkcdPlanarSolid::Node>::clear();
 template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();

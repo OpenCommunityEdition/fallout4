@@ -28,6 +28,7 @@ class __declspec(dllexport) PlayerCamera;
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -48,7 +49,13 @@ class __declspec(dllexport) PlayerCamera;
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
+template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(HUDActionPointData *, std::default_delete<HUDActionPointData>);
+template std::default_delete<UIMessage>::default_delete(std::default_delete<HUDActionPointData> const &, void **);
+template std::unique_ptr<UIMessage, std::default_delete<UIMessage>>::unique_ptr(std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>> &&, void **);
 template void UIMessageQueue::AddMessage<HUDActionPointData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>> &);
 template BSUIScaleformData * BSBetaDyncast<BSUIScaleformData *, IUIMessageData *>(IUIMessageData *);
 template void BSTArray<float, BSTSmallArrayHeapAllocator<64>>::ConstructItems<float const &>(unsigned int, unsigned int, float const &);
@@ -65,7 +72,7 @@ template std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointD
 template BSScrapArray<BSTTuple<float, bool>>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<float, BSTSmallArrayHeapAllocator<64>>::BSTArray<float, BSTSmallArrayHeapAllocator<64>>();
 template BSTArray<BSTTuple<float, bool>, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::BSTArray(unsigned int);
+template BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::BSTArray<bool, BSTSmallArrayHeapAllocator<26>>(unsigned int);
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<26> *);
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<896> *);
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<168> *);
@@ -78,44 +85,44 @@ template BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::BSTArrayIterator
 template BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::BSTArrayIterator(BSTEventSink<VATSCommandTargetEvent> **);
 template BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::BSTArrayIterator(BSTEventSink<VATSForcedEnemyHealthPercentEvent> **);
 template BSTArrayIterator<BSTTuple<float, bool>>::BSTArrayIterator(BSTTuple<float, bool> *);
-template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>();
-template BSTSmallArray<float, 16>::BSTSmallArray<float, 16>();
+template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::BSTEventSink();
+template BSTSmallArray<float, 16>::BSTSmallArray();
 template BSTSmallArray<bool, 26>::BSTSmallArray(unsigned int);
-template BSTSmallArrayHeapAllocator<26>::BSTSmallArrayHeapAllocator<26>();
-template BSTSmallArrayHeapAllocator<896>::BSTSmallArrayHeapAllocator<896>();
-template BSTSmallArrayHeapAllocator<168>::BSTSmallArrayHeapAllocator<168>();
-template BSTSmallArrayHeapAllocator<2944>::BSTSmallArrayHeapAllocator<2944>();
-template BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>();
-template BSTTuple<float, bool>::BSTTuple<float, bool>();
+template BSTSmallArrayHeapAllocator<26>::BSTSmallArrayHeapAllocator();
+template BSTSmallArrayHeapAllocator<896>::BSTSmallArrayHeapAllocator();
+template BSTSmallArrayHeapAllocator<168>::BSTSmallArrayHeapAllocator();
+template BSTSmallArrayHeapAllocator<2944>::BSTSmallArrayHeapAllocator();
+template BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTTuple<float, bool>::BSTTuple();
 template BSTValueEventSource<ShowingVATSCritAnim>::BSTValueEventSource(bool const &);
-template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>();
-template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::RefCountBase<Scaleform::GFx::FunctionHandler, 2>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>();
+template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::BSWeightedRandom();
+template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::RefCountBaseStatImpl();
 template std::_Unique_ptr_base<HUDActionPointData, std::default_delete<HUDActionPointData>, 1>::_Unique_ptr_base(HUDActionPointData *);
-template std::default_delete<HUDActionPointData>::default_delete<HUDActionPointData>();
+template std::default_delete<HUDActionPointData>::default_delete();
 template std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::unique_ptr(HUDActionPointData *);
 template BSTArray<float, BSTSmallArrayHeapAllocator<64>>::~BSTArray<float, BSTSmallArrayHeapAllocator<64>>();
-template BSTArray<BSTTuple<float, bool>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<float, bool>, BSScrapArrayAllocator>();
+template BSTArray<BSTTuple<float, bool>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::~BSTArray<bool, BSTSmallArrayHeapAllocator<26>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2944>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2944>>();
-template BSTArrayConstIterator<BSTEventSink<ShowingVATSCritAnim> *>::~BSTArrayConstIterator<BSTEventSink<ShowingVATSCritAnim> *>();
-template BSTArrayConstIterator<BSTEventSink<VATSCommandTargetEvent> *>::~BSTArrayConstIterator<BSTEventSink<VATSCommandTargetEvent> *>();
-template BSTArrayConstIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::~BSTArrayConstIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>();
-template BSTArrayConstIterator<BSTTuple<float, bool>>::~BSTArrayConstIterator<BSTTuple<float, bool>>();
-template BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::~BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>();
-template BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::~BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>();
-template BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::~BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>();
-template BSTArrayIterator<BSTTuple<float, bool>>::~BSTArrayIterator<BSTTuple<float, bool>>();
-template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::~BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>();
-template BSTSmallArray<float, 16>::~BSTSmallArray<float, 16>();
-template BSTValueEventSource<ShowingVATSCritAnim>::~BSTValueEventSource<ShowingVATSCritAnim>();
-template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::~BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>();
-template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::~RefCountBase<Scaleform::GFx::FunctionHandler, 2>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::~RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>();
-template std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::~unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26>>::~BSTArrayAllocatorFunctor();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>>::~BSTArrayAllocatorFunctor();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>>::~BSTArrayAllocatorFunctor();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2944>>::~BSTArrayAllocatorFunctor();
+template BSTArrayConstIterator<BSTEventSink<ShowingVATSCritAnim> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<VATSCommandTargetEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTTuple<float, bool>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTTuple<float, bool>>::~BSTArrayIterator();
+template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::~BSTEventSink();
+template BSTSmallArray<float, 16>::~BSTSmallArray();
+template BSTValueEventSource<ShowingVATSCritAnim>::~BSTValueEventSource();
+template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::~BSWeightedRandom();
+template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::~RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::~RefCountBaseStatImpl();
+template std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::~unique_ptr();
 template BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::operator==(VatsEffectTarget const *) const;
 template bool BSTArrayConstIterator<BSTEventSink<ShowingVATSCritAnim> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ShowingVATSCritAnim> *> const &) const;
@@ -126,16 +133,6 @@ template bool BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount
 template unsigned int & BSTArray<unsigned int, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
 template BSTTuple<float, bool> & BSTArray<BSTTuple<float, bool>, BSScrapArrayAllocator>::operator[](unsigned int);
 template bool & BSTArray<bool, BSTSmallArrayHeapAllocator<26>>::operator[](unsigned int);
-template HUDActionPointData * std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::operator->() const;
-template BSTEventSink<ShowingVATSCritAnim> *& BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::operator*() const;
-template BSTEventSink<VATSCommandTargetEvent> *& BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::operator*() const;
-template BSTEventSink<VATSForcedEnemyHealthPercentEvent> *& BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::operator*() const;
-template BSTTuple<float, bool> & BSTArrayIterator<BSTTuple<float, bool>>::operator*() const;
-template HUDActionPointData & std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::operator*() const;
-template BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *> & BSTArrayIterator<BSTEventSink<ShowingVATSCritAnim> *>::operator++();
-template BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *> & BSTArrayIterator<BSTEventSink<VATSCommandTargetEvent> *>::operator++();
-template BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *> & BSTArrayIterator<BSTEventSink<VATSForcedEnemyHealthPercentEvent> *>::operator++();
-template BSTArrayIterator<BSTTuple<float, bool>> & BSTArrayIterator<BSTTuple<float, bool>>::operator++();
 template void std::default_delete<HUDActionPointData>::operator()(HUDActionPointData *) const;
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<64>>::Add(float const &);
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<64>>::AddUninitialized();
@@ -207,13 +204,11 @@ template BSTArray<int, BSTSmallArrayHeapAllocator<64>>::BSTArray<int, BSTSmallAr
 template BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>();
 template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayConstIterator(BSTSmallArray<unsigned int, 2> const *);
 template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayIterator(BSTSmallArray<unsigned int, 2> *);
-template BSTSmallArray<int, 16>::BSTSmallArray<int, 16>();
-template BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>::BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>();
-template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>();
-template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayIterator<BSTSmallArray<unsigned int, 2>>();
+template BSTSmallArray<int, 16>::BSTSmallArray();
+template BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>::BSTSmallArray();
+template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::operator!=(BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>> const &) const;
-template BSTSmallArray<unsigned int, 2> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator*() const;
-template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator++();
 template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::Add(int &&);
 template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::AddUninitialized();
 template void BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::ConstructDefaultItems(unsigned int, unsigned int);

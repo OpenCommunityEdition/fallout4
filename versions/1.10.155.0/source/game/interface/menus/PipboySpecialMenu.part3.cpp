@@ -232,55 +232,6 @@ extern "C" void PipboySpecialData_ForEachSpecial(ObjectWithValue28_140b99190* se
 }
 }   // namespace f4m_140b9e380
 
-// @f4 0x140b9e3e0
-// PipboyObject::GetPrimitiveMember<BSStringT<char,-1,DynamicMemoryManagementPol> >   pipboyobject.h:126
-namespace f4m_140b9e3f0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140b9e3f0 { uint64_t key; void* value; ScatterEntry_140b9e3f0* next; };
-
-struct ScatterTable_140b9e3f0 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140b9e3f0* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140b9e3f0* entries;
-
-    __forceinline ScatterEntry_140b9e3f0* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_140b9e3f0* result = 0;
-        if (entries) {
-            ScatterEntry_140b9e3f0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140b9e3f0 {
-    uint8_t pad0[0x20];
-    ScatterTable_140b9e3f0 table;
-};
-
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue_140b9e3f0(Owner_140b9e3f0* self, const uint64_t& key)
-{
-    void* value = 0;
-    ScatterEntry_140b9e3f0* e = self->table.find(key);
-    if (e)
-        value = e->value;
-    return value;
-}
-}   // namespace f4m_140b9e3f0
-
 // @f4 0x140b9e470
 // PipboySpecialMenu::`scalar deleting destructor'
 namespace f4m_140b9e480 {

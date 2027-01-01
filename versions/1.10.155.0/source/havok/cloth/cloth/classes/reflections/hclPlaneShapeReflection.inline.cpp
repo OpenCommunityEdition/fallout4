@@ -11,6 +11,6 @@ class __declspec(dllexport) hclShape;
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hclShapeType, int>::hkEnum<hclShapeType, int>();
+template hkEnum<hclShapeType, int>::hkEnum();
 template void hkEnum<hclShapeType, int>::operator=(hclShapeType);
 #endif

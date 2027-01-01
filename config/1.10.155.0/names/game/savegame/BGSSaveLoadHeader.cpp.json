@@ -126,23 +126,5 @@
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"4": {
-"?DEG_15_f@f4m_142a9cac0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142a9cae0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142a9cb00@@3MA": "DEG_1",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a9cac0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142a9cae0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a9cb00@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?fMaxAngleToConsiderForwardC_f@f4m_142a9cac0@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142a9cae0@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142a9cb00@@3MA": "fSmallAngleSpeedS",
-"BGSSaveLoadFileEntry_SetLocation": "?SetLocation@BGSSaveLoadFileEntry@@QEAAXPEAD@Z",
-"BGSSaveLoadHeader_GetFileCreationDate": "?GetFileCreationDate@BGSSaveLoadHeader@@SAXAEAU_FILETIME@@@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

@@ -2582,17 +2582,6 @@ const NiRTTI* BSParticleSystemManager::GetRTTI() const
 }
 }   // namespace f4m_141cd7520
 
-// @f4 0x141cd7520
-// NiParticleSystem::GetWorldSpace   niparticlesystem.inl:80
-namespace f4m_141cd7530 {
-// movzx eax, byte ptr [rcx + 0x19e]. // src: reasoned name
-
-unsigned char NiParticleSystem_GetWorldSpace(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x19e);
-}
-}   // namespace f4m_141cd7530
-
 // @f4 0x141cd7530
 // BSTArray<BSParticleSystemManager::QueuedMPS *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_141cd7540 {

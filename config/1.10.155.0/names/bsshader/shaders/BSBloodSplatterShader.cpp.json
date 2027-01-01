@@ -76,7 +76,6 @@
 "?FormatTextBuffer@f4m_142833450@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
 "?GetTexture@BSShaderManager@f4m_142832b20@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@f4m_142832b20@@@2@111@Z": "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z",
 "?GetXMFromNi@BSShaderUtil@f4m_142833970@@SA?AUXMMATRIX@DirectX@2@AEBUNiTransform@2@@Z": "?GetXMFromNi@BSShaderUtil@@SA?AUXMMATRIX@DirectX@@AEBVNiTransform@@@Z",
-"?ImageSpaceTexture_QIsRenderTarget@Signed_142833a10@f4m_142833a10@@QEAAHXZ": "?QIsRenderTarget@ImageSpaceTexture@@QEBA_NXZ",
 "?MemoryManager_UpdateInitState@MemoryManager@f4m_1428338a0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?RestoreGeometry@BSBloodSplatterShader@f4m_142833440@@UEAAXPEAVBSRenderPass@2@@Z": "?RestoreGeometry@BSBloodSplatterShader@@UEAAXPEAVBSRenderPass@@@Z",
 "?SetupTechnique@BSBloodSplatterShader@f4m_142832cb0@@UEAA_NI@Z": "?SetupTechnique@BSBloodSplatterShader@@UEAA_NI@Z",

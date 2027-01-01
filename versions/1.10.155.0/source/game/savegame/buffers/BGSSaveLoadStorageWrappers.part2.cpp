@@ -418,23 +418,6 @@ unsigned int LoadStorageWrapper_Write(const LoadStorageWrapper*)
 }
 }   // namespace f4m_140d0a6f0
 
-// @f4 0x140d0a720
-// BSStorageDefs::StreamBuffer::StreamBuffer   bsstorage.h:68
-namespace f4m_140d0a730 {
-void MemoryManager_AutoScrapBuffer_ctor(uint64_t, char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStorageDefs_StreamBuffer_ctor(char* arg0, char* arg1)
-{
-    *reinterpret_cast<char**>(arg0) = arg1;
-    uint64_t value1 = reinterpret_cast<uint64_t>(arg0) + 8;
-    MemoryManager_AutoScrapBuffer_ctor(value1, arg1, 8);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = value3;
-    return arg0;
-}
-}   // namespace f4m_140d0a730
-
 // @f4 0x140d0a790
 // LoadStorageWrapper::`scalar deleting destructor'
 namespace f4m_140d0a7a0 {

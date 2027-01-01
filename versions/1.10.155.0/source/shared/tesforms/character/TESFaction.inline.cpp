@@ -3,33 +3,92 @@
 class __declspec(dllexport) AITimeStamp;
 class __declspec(dllexport) TESFaction;
 
+#include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "game/ai/aitimer.h"
+#include "shared/ai/packagelocation.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template unsigned int BSCRC32::CRC<TESNPC const *>(TESNPC const *const &, unsigned int);
+template unsigned int BSCRC32::CRC<TESNPC const *>(TESNPC const *const &, unsigned int, BSIntToType<8>);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, TESNPC const *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESNPC const *const &, unsigned int &) const;
+template bool TESFile::GetChunkDataStruct<FACTION_CRIME_DATA_VALUES>(FACTION_CRIME_DATA_VALUES &);
+template bool TESFile::GetChunkDataStruct<FACTION_VENDOR_DATA_VALUES>(FACTION_VENDOR_DATA_VALUES &);
+template bool TESFile::GetChunkDataStruct<PACK_LOC_FILE>(PACK_LOC_FILE &);
 template bool TESForm::InitItemT<BGSOutfit>(BGSOutfit *&, unsigned int &);
 template bool TESForm::InitItemT<BGSOutfit>(BGSOutfit *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSOutfit, TESForm::DefaultFormIDResolver<BGSOutfit>>(BGSOutfit *&, unsigned int &, TESForm *);
+template void BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESNPC const *const &, unsigned int const &)>(void (&)(TESNPC const *const &, unsigned int const &), bool);
 template BSSimpleList<RANK_DATA *>::BSSimpleList(RANK_DATA *const &);
-template BSSimpleList<RANK_DATA *>::BSSimpleList<RANK_DATA *>();
+template BSSimpleList<RANK_DATA *>::BSSimpleList();
+template BSTDefaultScatterTable<TESNPC const *, unsigned int>::BSTDefaultScatterTable();
+template BSTHashMap<TESNPC const *, unsigned int, BSTDefaultScatterTable>::BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>();
+template BSTScatterTable<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableDefaultHashPolicy<TESNPC const *>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
+template BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template ConcreteFormFactory<TESFaction, 14>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::ConcreteObjectFormFactory(char const *);
-template BSSimpleList<RANK_DATA *>::~BSSimpleList<RANK_DATA *>();
-template ConcreteFormFactory<TESFaction, 14>::~ConcreteFormFactory<TESFaction, 14>();
-template ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::~ConcreteObjectFormFactory<TESFaction, 14, 53, 5>();
+template BSSimpleList<RANK_DATA *>::~BSSimpleList();
+template BSTDefaultScatterTable<TESNPC const *, unsigned int>::~BSTDefaultScatterTable();
+template BSTHashMap<TESNPC const *, unsigned int, BSTDefaultScatterTable>::~BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>::~BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>();
+template BSTScatterTable<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableDefaultHashPolicy<TESNPC const *>::~BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
+template BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template ConcreteFormFactory<TESFaction, 14>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::~ConcreteObjectFormFactory();
 template BGSOutfit * TESForm::DefaultFormIDResolver<BGSOutfit>::operator()(unsigned int &);
-template void BSSimpleList<RANK_DATA *>::AddHead(RANK_DATA *const &, BSSimpleList<RANK_DATA *> * (*)(RANK_DATA *, void *), void *);
-template void BSSimpleList<RANK_DATA *>::AddTail(RANK_DATA *const &, BSSimpleList<RANK_DATA *> * (*)(RANK_DATA *, void *), void *);
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template TESForm * ConcreteFormFactory<TESFaction, 14>::Create();
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *);
 template ENUM_FORM_ID ConcreteFormFactory<TESFaction, 14>::GetFormID() const;
 template char const * ConcreteFormFactory<TESFaction, 14>::GetFormName() const;
 template RANK_DATA *const & BSSimpleList<RANK_DATA *>::GetItem() const;
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *);
 template BSSimpleList<RANK_DATA *> * BSSimpleList<RANK_DATA *>::GetNext() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESFaction, 14, 53, 5>::GetObjectType() const;
+template struct Emit<BSSimpleList<RANK_DATA *> * (TESFaction::*)(), &TESFaction::GetRankDataList>;
+template unsigned int BSTScatterTableDefaultHashPolicy<TESNPC const *>::Hash(TESNPC const *const &) const;
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> *);
 template bool BSSimpleList<RANK_DATA *>::IsEmpty() const;
+template TESNPC const *const & BSTScatterTableDefaultKVStorage<TESNPC const *, unsigned int>::QKey() const;
+template TESNPC const *const & BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
+template unsigned int BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>::QSize() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template unsigned int const & BSTScatterTableDefaultKVStorage<TESNPC const *, unsigned int>::QValue() const;
+template unsigned int const & BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
+template void BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template bool BSTHashMapBase<BSTHashMapTraits<TESNPC const *, unsigned int, BSTDefaultScatterTable<TESNPC const *, unsigned int>>>::Remove(TESNPC const *const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(TESNPC const *const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableDefaultKVStorage<TESNPC const *, unsigned int>::SetValue(unsigned int const &);
+template void BSTScatterTableEntry<TESNPC const *, unsigned int, BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);

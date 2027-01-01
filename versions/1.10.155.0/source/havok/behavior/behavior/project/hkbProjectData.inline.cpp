@@ -8,6 +8,6 @@
 
 template hkEnum<hkbTransitionEffect::EventMode, signed char>::hkEnum(hkbTransitionEffect::EventMode);
 template hkRefPtr<hkbProjectStringData>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbProjectStringData>::hkRefPtr<hkbProjectStringData>();
-template hkRefPtr<hkbProjectStringData>::~hkRefPtr<hkbProjectStringData>();
+template hkRefPtr<hkbProjectStringData>::hkRefPtr();
+template hkRefPtr<hkbProjectStringData>::~hkRefPtr();
 template void hkRefPtr<hkbProjectStringData>::operator=(hkbProjectStringData *);

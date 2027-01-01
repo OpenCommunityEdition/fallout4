@@ -13,6 +13,6 @@ template hkMonitorStream * hkMemDebugBlockAlloc<hkMonitorStream>(int);
 template void hkMemDebugBlockFree<hkMonitorStream>(hkMonitorStream *, int);
 template char * hkMemDebugBufAlloc<char>(int &);
 template void hkMemDebugBufFree<char>(char *, int);
-template hkThreadLocalData<hkMonitorStream *>::hkThreadLocalData<hkMonitorStream *>();
-template hkThreadLocalData<hkMonitorStream *>::~hkThreadLocalData<hkMonitorStream *>();
+template hkThreadLocalData<hkMonitorStream *>::hkThreadLocalData();
+template hkThreadLocalData<hkMonitorStream *>::~hkThreadLocalData();
 template void hkThreadLocalData<hkMonitorStream *>::setData(hkMonitorStream *);

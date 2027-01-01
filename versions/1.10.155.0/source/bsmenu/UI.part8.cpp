@@ -2748,38 +2748,6 @@ ForEachResult FindEntryKeyFunctor::operator()(UIEntry* const& entry) const
 }
 }   // namespace f4m_142045830
 
-// @f4 0x1420458a0
-// BSScrapArray<Scaleform::Ptr<IMenu> >::BSScrapArray<Scaleform::Ptr<IMenu> ><Scaleform::Ptr<IMenu>,BSTArrayHeapAllocator>   bsscraparray.inl:84
-namespace f4m_1420458b0 {
-void BSTArray_ctor(void* apThis);
-
-void* BSScrapArray_ctor(void* apThis)
-{
-	BSTArray_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_1420458b0
-
-// @f4 0x1420459c0
-// Scaleform::Ptr<IMenu>::Ptr<IMenu><IMenu>   sf_refcount.h:409
-namespace f4m_1420459d0 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* destination, ObjectSlot* source)
-{
-    void* object = source->object;
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
-    return destination;
-}
-}   // namespace f4m_1420459d0
-
 // @f4 0x142045bf0
 // UI::EnumerateMenuStack<<lambda_5be6560c4a68d3caf9aff9bec6bf5674> >   ui.cpp:883
 namespace f4m_142045c00 {

@@ -101,7 +101,6 @@
 "?BSTArray_Add_2@f4m_14083faa0@@YAXPEAVVisitedItem@1@@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",
 "?BSTArray_Add_2@f4m_140840000@@YAXPEAVVisitedItem@1@@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",
 "?BSTArray_Add_2@f4m_140840040@@YAXPEAUTarget@1@PEAPEAUForm@1@@Z": "?Add@?$BSTArray@VEquippedWeapon@@VBSScrapArrayAllocator@@@@QEAAIAEBVEquippedWeapon@@@Z",
-"?BSTArray_Add_6@f4m_140840190@@YAIPEAVPointerArray_140840190@1@PEAX@Z": "??$Add@PEAV?$Modifier@UModFuncLookAtObject@VATSCamera@@V?$NiPointer@VNiAVObject@@@@@VATSCamera@@@?$BSTArray@PEAVModifierBase@VATSCamera@@VBSTArrayHeapAllocator@@@@QEAAIPEAV?$Modifier@UModFuncLookAtObject@VATSCamera@@V?$NiPointer@VNiAVObject@@@@@VATSCamera@@@Z",
 "?BSTArray_ForEach@ElementArray@f4m_1408403d0@@QEAAIPEAPEAVElement@2@@Z": "??$ForEach@V<lambda_0a09fba7e12f66b7278c5361cb642f65>@@@?$BSTArray@PEAVModifierBase@VATSCamera@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_0a09fba7e12f66b7278c5361cb642f65>@@@Z",
 "?DAT_142d08128@f4m_14083ebf0@@3PAPEAXA": "??_7BaseState@VATSCamera@@6B@",
 "?DAT_142d08128@f4m_14083f2f0@@3PAEA": "??_7BaseState@VATSCamera@@6B@",

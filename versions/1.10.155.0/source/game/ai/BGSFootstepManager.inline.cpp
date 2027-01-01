@@ -6,12 +6,12 @@
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/bgsfootstepmanager.h"
 
-template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>();
-template BSTEventSource<BGSFootstepEvent>::BSTEventSource<BGSFootstepEvent>();
-template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTEventSource<BGSFootstepEvent>::BSTEventSource();
+template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>();
-template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>();
-template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::~BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>();
+template BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::~BSTSingletonSDMOpStaticBuffer();

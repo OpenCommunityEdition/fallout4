@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) MagicItemTraversalFunctor;
 class __declspec(dllexport) BGSImpactData;
 class __declspec(dllexport) BGSTriggerMineExplosionEvent;
@@ -20,6 +21,7 @@ class __declspec(dllexport) BSMagicShaderParticles;
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 template unsigned int BGSStoryEventManager::AddEvent<BGSTriggerMineExplosionEvent>(BGSTriggerMineExplosionEvent const &);
 template bool BGSLoadGameBuffer::LoadFormID<BGSExplosion>(BGSExplosion *&);

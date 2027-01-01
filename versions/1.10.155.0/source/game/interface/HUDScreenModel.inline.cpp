@@ -7,12 +7,12 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 #include "game/interface/hudscreenmodel.h"
 #include "game/interface/interface3drenderer.h"
 
-template BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>();
-template BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::BSTSingletonSDMOpStaticBuffer<HUDScreenModel>();
-template BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::~BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>();
-template BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::~BSTSingletonSDMOpStaticBuffer<HUDScreenModel>();
+template BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::~BSTSingletonSDMOpStaticBuffer();
 template HUDScreenModel *& BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::QInstancePtr();
 
 #ifdef BETAVERSION

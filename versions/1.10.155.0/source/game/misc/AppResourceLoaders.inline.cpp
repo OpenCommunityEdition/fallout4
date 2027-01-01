@@ -5,6 +5,7 @@
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
@@ -22,6 +23,7 @@ template void BSResource::EntryDB<BSMaterialDB::DBTraits>::SetResourcePriorityBa
 template void BSResource::EntryDB<BSModelDB::DBTraits>::SetResourcePriorityBase(unsigned int);
 template void BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>::SetResourcePriorityBase(unsigned int);
 template void BSResource::EntryDB<BSTextureDB::DBTraits>::SetResourcePriorityBase(unsigned int);
+template void BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>::SetResourcePriorityBase(unsigned int);
 template void BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::SetResourcePriorityBase(unsigned int);
 template void BSResource::EntryDB<LipSynchAnimDB::DBTraits>::SetResourcePriorityBase(unsigned int);
 template void BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>::SetResourcePriorityBase(unsigned int);

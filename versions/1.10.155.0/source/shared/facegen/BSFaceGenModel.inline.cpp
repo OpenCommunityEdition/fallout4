@@ -15,11 +15,11 @@ class __declspec(dllexport) BSFaceGenModelMeshData;
 #include "shared/facegen/bsfacegenmorphdata.h"
 
 template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template NiPointer<BSFaceGenModel>::NiPointer(BSFaceGenModel *);
-template NiPointer<NiGeometryData>::NiPointer<NiGeometryData>();
-template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>();
-template NiPointer<NiGeometryData>::~NiPointer<NiGeometryData>();
+template NiPointer<NiGeometryData>::NiPointer();
+template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template NiPointer<NiGeometryData>::~NiPointer();
 template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::operator=(BSFaceGenModelMeshData *);
 template NiPointer<BSSkin::Instance> & NiPointer<BSSkin::Instance>::operator=(BSSkin::Instance *);
@@ -27,7 +27,6 @@ template BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::
 template bool NiPointer<BSFaceGenMorphData>::operator!=(BSFaceGenMorphData *) const;
 template bool NiPointer<BSSkin::Instance>::operator!=(BSSkin::Instance *) const;
 template bool BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::operator!=(BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>>::CArgs> const *);
-template BSFaceGenModelMeshData * BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSFaceGenModelMeshData * BSTSmartPointerIntrusiveRefCount<BSFaceGenModelMeshData>::Acquire(BSFaceGenModelMeshData *);
 template BSSkin::Instance * NiPointer<BSSkin::Instance>::Acquire(BSSkin::Instance *);
 template void BSTSmartPointerIntrusiveRefCount<BSFaceGenModelMeshData>::Release(BSFaceGenModelMeshData *);

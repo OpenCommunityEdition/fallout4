@@ -19,9 +19,9 @@ template hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocato
 template hkArrayBase<hclClothState::BufferAccess>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hclClothState::TransformSetAccess>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hclTransformSetUsage::TransformTracker>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::~hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>();
-template hkArrayBase<hclClothState::BufferAccess>::~hkArrayBase<hclClothState::BufferAccess>();
-template hkArrayBase<hclClothState::TransformSetAccess>::~hkArrayBase<hclClothState::TransformSetAccess>();
+template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hclClothState::BufferAccess>::~hkArrayBase();
+template hkArrayBase<hclClothState::TransformSetAccess>::~hkArrayBase();
 template void hkArrayBase<hclClothState::BufferAccess>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclClothState::BufferAccess>::clear();
 template void hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::clearAndDeallocate();

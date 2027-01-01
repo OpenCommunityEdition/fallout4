@@ -10,10 +10,10 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::destruct<hclBufferUsageTracker::BufferTracker>(hclBufferUsageTracker::BufferTracker *, int, hkTrait::TraitBool<0>);
-template hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>();
-template hkArrayBase<hclBufferUsageTracker::BufferTracker>::hkArrayBase<hclBufferUsageTracker::BufferTracker>();
-template hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::~hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>();
-template hkArrayBase<hclBufferUsageTracker::BufferTracker>::~hkArrayBase<hclBufferUsageTracker::BufferTracker>();
+template hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclBufferUsageTracker::BufferTracker>::hkArrayBase();
+template hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hclBufferUsageTracker::BufferTracker>::~hkArrayBase();
 template hclClothState::BufferAccess & hkArrayBase<hclClothState::BufferAccess>::operator[](int);
 template hclBufferUsageTracker::BufferTracker & hkArrayBase<hclBufferUsageTracker::BufferTracker>::operator[](int);
 template hclBufferUsageTracker::BufferTracker const & hkArrayBase<hclBufferUsageTracker::BufferTracker>::operator[](int) const;

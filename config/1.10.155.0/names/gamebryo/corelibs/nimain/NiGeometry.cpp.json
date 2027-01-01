@@ -135,5 +135,19 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "NiAVObject_dtor": "??1NiAVObject@@UEAA@XZ",
 "NiGeometry_dtor": "??1NiGeometry@@UEAA@XZ"
+},
+"9": {
+"?BSCRC32_GenerateCRC_2@f4m_141bc9400@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_141bc9400@@YA_NPEAUTable_141bc9400@1@PEBIPEAUValue_141bc9400@1@@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBIAEAUVertexDist@NiGeometry@@@Z",
+"BSTScatterTableKernel_HashToEntry": "?HashToEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@I@Z",
+"BSTScatterTableKernel_HashToEntry_2": "?HashToEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEBAPEBU?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@PEBU2@I@Z",
+"BSTScatterTableKernel_NoOpFunctor": "?NoOpFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUVertexDist@NiGeometry@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXAEBIAEBUVertexDist@NiGeometry@@@Z",
+"DAT_142e18778": "??_7NiGeometry@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiAVObject_dtor": "??1NiAVObject@@UEAA@XZ",
+"NiGeometry_dtor": "??1NiGeometry@@UEAA@XZ"
 }
 }

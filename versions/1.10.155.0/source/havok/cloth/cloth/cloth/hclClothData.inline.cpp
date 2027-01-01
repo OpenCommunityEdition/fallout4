@@ -10,14 +10,14 @@ class __declspec(dllexport) hclClothInstance;
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<hclBufferDefinition const *, hkContainerHeapAllocator>::hkArray<hclBufferDefinition const *, hkContainerHeapAllocator>();
-template hkArray<hclClothState const *, hkContainerHeapAllocator>::hkArray<hclClothState const *, hkContainerHeapAllocator>();
-template hkArray<hclOperator const *, hkContainerHeapAllocator>::hkArray<hclOperator const *, hkContainerHeapAllocator>();
-template hkArray<hclTransformSetDefinition const *, hkContainerHeapAllocator>::hkArray<hclTransformSetDefinition const *, hkContainerHeapAllocator>();
-template hkArrayBase<hclBufferDefinition const *>::hkArrayBase<hclBufferDefinition const *>();
-template hkArrayBase<hclClothState const *>::hkArrayBase<hclClothState const *>();
-template hkArrayBase<hclOperator const *>::hkArrayBase<hclOperator const *>();
-template hkArrayBase<hclTransformSetDefinition const *>::hkArrayBase<hclTransformSetDefinition const *>();
+template hkArray<hclBufferDefinition const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclClothState const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclOperator const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclTransformSetDefinition const *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclBufferDefinition const *>::hkArrayBase();
+template hkArrayBase<hclClothState const *>::hkArrayBase();
+template hkArrayBase<hclOperator const *>::hkArrayBase();
+template hkArrayBase<hclTransformSetDefinition const *>::hkArrayBase();
 template hclBufferDefinition const *& hkArrayBase<hclBufferDefinition const *>::operator[](int);
 template hclClothState const *& hkArrayBase<hclClothState const *>::operator[](int);
 template hclOperator const *& hkArrayBase<hclOperator const *>::operator[](int);

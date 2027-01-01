@@ -4,8 +4,8 @@
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 
 template void BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::ConstructItems<DEFAULT_OBJECT const &>(unsigned int, unsigned int, DEFAULT_OBJECT const &);
-template BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>();
-template BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::~BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>();
+template BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::~BSTArray();
 template DEFAULT_OBJECT & BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::operator[](unsigned int);
 template DEFAULT_OBJECT const & BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>::Clear(bool);

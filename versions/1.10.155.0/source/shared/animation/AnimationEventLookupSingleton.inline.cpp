@@ -12,9 +12,13 @@ class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bsresource/bsresourcearchive2.local.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcesdirectory.h"
+#include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "shared/animation/animationeventlookupsingleton.h"
 #ifdef BETAVERSION
 #include <windows.h>
@@ -38,6 +42,7 @@ template unsigned int Find<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, ArrayEq
 template unsigned int Find<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>(BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const &);
 template unsigned int Find<ImportantEventData, bool (ImportantEventData const &, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<ImportantEventData, BSTArrayHeapAllocator> const &, BSFixedString const &, unsigned int, bool (&)(ImportantEventData const &, BSFixedString const &));
 template unsigned int Find<BSFixedString, ArrayEqualFunctor<BSFixedString, BSFixedString>, BSTSmallArrayHeapAllocator<8>, BSFixedString>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> const &, BSFixedString const &, unsigned int, ArrayEqualFunctor<BSFixedString, BSFixedString> const &);
+template bool BSResource::SDirectory2::Goto<BSResource::SDirectory2::ReaderHandlePolicy>(BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> const &, BSResource::ID const &);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template void BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>>>::InitSDM<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -50,6 +55,7 @@ template bool IsInArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, ArrayEqual
 template bool IsInArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>(BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const &);
 template bool IsInArray<BSFixedString, ArrayEqualFunctor<BSFixedString, BSFixedString>, BSTSmallArrayHeapAllocator<8>, BSFixedString>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> const &, BSFixedString const &, ArrayEqualFunctor<BSFixedString, BSFixedString> const &);
 template bool IsInArray<BSFixedString, BSTSmallArrayHeapAllocator<8>, BSFixedString>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> const &, BSFixedString const &);
+template bool BSResource::SDirectory2::Next<BSResource::SDirectory2::ReaderHandlePolicy>(BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> const &, BSResource::ID &, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &);
 template void BSTGlobalEvent::RegisterSink<AnimationDataCleanupEvent>(BSTEventSink<AnimationDataCleanupEvent> *);
 template void BSTGlobalEvent::RegisterSink<AnimationDataSetupEvent>(BSTEventSink<AnimationDataSetupEvent> *);
 template void BSTGlobalEvent::UnregisterSink<AnimationDataCleanupEvent>(BSTEventSink<AnimationDataCleanupEvent> *);
@@ -57,51 +63,52 @@ template void BSTGlobalEvent::UnregisterSink<AnimationDataSetupEvent>(BSTEventSi
 template unsigned int && std::move<unsigned int &>(unsigned int &);
 template void *&& std::move<void *&>(void *&);
 template BSFixedString && std::move<BSFixedString &>(BSFixedString &);
-template BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<ImportantEventData, BSTArrayHeapAllocator>::BSTArray<ImportantEventData, BSTArrayHeapAllocator>();
-template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::BSTArray(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> const &);
+template BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<ImportantEventData, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> const &);
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<8> *);
 template BSTArrayConstIterator<ImportantEventData>::BSTArrayConstIterator(ImportantEventData const *);
 template BSTArrayConstIterator<BSFixedString>::BSTArrayConstIterator(BSFixedString const *);
 template BSTArrayIterator<ImportantEventData>::BSTArrayIterator(ImportantEventData *);
-template BSTEventSink<BSTGlobalEvent::KillSDMEvent>::BSTEventSink<BSTGlobalEvent::KillSDMEvent>();
-template BSTEventSource<AnimationDataCleanupEvent>::BSTEventSource<AnimationDataCleanupEvent>();
-template BSTEventSource<AnimationDataSetupEvent>::BSTEventSource<AnimationDataSetupEvent>();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>();
+template BSTEventSink<BSTGlobalEvent::KillSDMEvent>::BSTEventSink();
+template BSTEventSource<AnimationDataCleanupEvent>::BSTEventSource();
+template BSTEventSource<AnimationDataSetupEvent>::BSTEventSource();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>>>::BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallArray<BSFixedString, 1>::BSTSmallArray(BSTSmallArray<BSFixedString, 1> const &);
-template BSTSmallArray<BSFixedString, 1>::BSTSmallArray<BSFixedString, 1>();
-template BSTSmallArrayHeapAllocator<8>::BSTSmallArrayHeapAllocator<8>();
+template BSTSmallArray<BSFixedString, 1>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<8>::BSTSmallArrayHeapAllocator();
 template BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<AnimationDataSetupEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
-template BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<ImportantEventData, BSTArrayHeapAllocator>::~BSTArray<ImportantEventData, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<ImportantEventData, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::~BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>();
-template BSTArrayConstIterator<ImportantEventData>::~BSTArrayConstIterator<ImportantEventData>();
-template BSTArrayConstIterator<BSFixedString>::~BSTArrayConstIterator<BSFixedString>();
-template BSTArrayIterator<ImportantEventData>::~BSTArrayIterator<ImportantEventData>();
-template BSTEventSink<AnimationDataCleanupEvent>::~BSTEventSink<AnimationDataCleanupEvent>();
-template BSTEventSink<AnimationDataSetupEvent>::~BSTEventSink<AnimationDataSetupEvent>();
-template BSTEventSink<BSTGlobalEvent::KillSDMEvent>::~BSTEventSink<BSTGlobalEvent::KillSDMEvent>();
-template BSTEventSource<AnimationDataCleanupEvent>::~BSTEventSource<AnimationDataCleanupEvent>();
-template BSTEventSource<AnimationDataSetupEvent>::~BSTEventSource<AnimationDataSetupEvent>();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>::~BSTArrayAllocatorFunctor();
+template BSTArrayConstIterator<ImportantEventData>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSFixedString>::~BSTArrayConstIterator();
+template BSTArrayIterator<ImportantEventData>::~BSTArrayIterator();
+template BSTEventSink<AnimationDataCleanupEvent>::~BSTEventSink();
+template BSTEventSink<AnimationDataSetupEvent>::~BSTEventSink();
+template BSTEventSink<BSTGlobalEvent::KillSDMEvent>::~BSTEventSink();
+template BSTEventSource<AnimationDataCleanupEvent>::~BSTEventSource();
+template BSTEventSource<AnimationDataSetupEvent>::~BSTEventSource();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>();
-template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>();
-template BSTSmallArray<BSFixedString, 1>::~BSTSmallArray<BSFixedString, 1>();
-template BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::~EventSource<AnimationDataCleanupEvent>();
-template BSTGlobalEvent::EventSource<AnimationDataSetupEvent>::~EventSource<AnimationDataSetupEvent>();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSmallArray<BSFixedString, 1>::~BSTSmallArray();
+template BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy>::~BSTSmartPointer();
+template BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::~EventSource();
+template BSTGlobalEvent::EventSource<AnimationDataSetupEvent>::~EventSource();
 template bool BSTArrayConstIterator<ImportantEventData>::operator!=(BSTArrayConstIterator<ImportantEventData> const &) const;
 template bool BSTArrayConstIterator<BSFixedString>::operator!=(BSTArrayConstIterator<BSFixedString> const &) const;
 template BSTEventSink<AnimationDataCleanupEvent> *const & BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -110,10 +117,6 @@ template BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const & BSTArray<BSTEventSi
 template ImportantEventData & BSTArray<ImportantEventData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ImportantEventData const & BSTArray<ImportantEventData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSFixedString const & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
-template BSFixedString const & BSTArrayConstIterator<BSFixedString>::operator*() const;
-template ImportantEventData & BSTArrayIterator<ImportantEventData>::operator*() const;
-template BSTArrayConstIterator<BSFixedString> & BSTArrayConstIterator<BSFixedString>::operator++();
-template BSTArrayIterator<ImportantEventData> & BSTArrayIterator<ImportantEventData>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<AnimationDataCleanupEvent> *, BSTEventSink<AnimationDataCleanupEvent> *>::operator()(BSTEventSink<AnimationDataCleanupEvent> *const &, BSTEventSink<AnimationDataCleanupEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<AnimationDataSetupEvent> *, BSTEventSink<AnimationDataSetupEvent> *>::operator()(BSTEventSink<AnimationDataSetupEvent> *const &, BSTEventSink<AnimationDataSetupEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *>::operator()(BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const &, BSTEventSink<BSTGlobalEvent::KillSDMEvent> *const &) const;
@@ -174,6 +177,7 @@ template bool BSTSmallArrayHeapAllocator<8>::Reallocate(unsigned int, unsigned i
 template void BSTEventSource<AnimationDataCleanupEvent>::RegisterSink(BSTEventSink<AnimationDataCleanupEvent> *);
 template void BSTEventSource<AnimationDataSetupEvent>::RegisterSink(BSTEventSink<AnimationDataSetupEvent> *);
 template void BSTEventSource<BSTGlobalEvent::KillSDMEvent>::RegisterSink(BSTEventSink<BSTGlobalEvent::KillSDMEvent> *);
+template void BSResource::SDirectory2::ReaderHandlePolicy<BSResource::SDirectory2::Cursor>::Release(BSResource::SDirectory2::Cursor *);
 template void BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

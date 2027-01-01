@@ -486,55 +486,6 @@ bool lambda_6b9f353a(ManagedObject* const& object)
 }
 }   // namespace f4m_140b9d750
 
-// @f4 0x140b9d7c0
-// PipboyObject::GetPrimitiveMember<char>   pipboyobject.h:138
-namespace f4m_140b9d7d0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140b9d7d0 { uint64_t key; void* value; ScatterEntry_140b9d7d0* next; };
-
-struct ScatterTable_140b9d7d0 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140b9d7d0* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140b9d7d0* entries;
-
-    __forceinline ScatterEntry_140b9d7d0* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_140b9d7d0* result = 0;
-        if (entries) {
-            ScatterEntry_140b9d7d0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140b9d7d0 {
-    uint8_t pad0[0x20];
-    ScatterTable_140b9d7d0 table;
-};
-
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue_140b9d7d0(Owner_140b9d7d0* self, const uint64_t& key)
-{
-    void* value = 0;
-    ScatterEntry_140b9d7d0* e = self->table.find(key);
-    if (e)
-        value = e->value;
-    return value;
-}
-}   // namespace f4m_140b9d7d0
-
 // @f4 0x140b9da10
 // PipboyPlayerInfoMenu::`scalar deleting destructor'
 namespace f4m_140b9da20 {

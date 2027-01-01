@@ -1,0 +1,7 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkDisplaySerializeOStream.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDisplaySerializeOStream;
+
+#include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/common/visualize/serialize/hkdisplayserializeostream.h"
+

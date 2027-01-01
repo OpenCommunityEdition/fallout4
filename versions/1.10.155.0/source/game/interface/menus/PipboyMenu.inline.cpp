@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PipboyMenu;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 class __declspec(dllexport) PipboyRadioMenu;
 class __declspec(dllexport) PipboyMapMenu;
@@ -10,27 +11,27 @@ class __declspec(dllexport) PipboyMapMenu;
 #include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/menus/pipboymapmenu.h"
+#include "game/interface/menus/pipboymenu.h"
 #include "game/interface/menus/pipboyradiomenu.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<char const *>(BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned short const &, char const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned short const &, char const *const &)>(void (&)(unsigned short const &, char const *const &), bool);
-template BSTDefaultScatterTable<unsigned short, char const *>::BSTDefaultScatterTable<unsigned short, char const *>();
-template BSTEventSink<IdleInputEvent>::BSTEventSink<IdleInputEvent>();
-template BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>::BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>();
+template BSTDefaultScatterTable<unsigned short, char const *>::BSTDefaultScatterTable();
+template BSTEventSink<IdleInputEvent>::BSTEventSink();
+template BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned short, char const *, BSTDefaultScatterTable<unsigned short, char const *>>>::BSTHashMapBase<BSTHashMapTraits<unsigned short, char const *, BSTDefaultScatterTable<unsigned short, char const *>>>();
-template BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultKVStorage<unsigned short, char const *>::BSTScatterTableDefaultKVStorage(unsigned short const &, char const *const &);
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTDefaultScatterTable<unsigned short, char const *>::~BSTDefaultScatterTable<unsigned short, char const *>();
-template BSTEventSink<IdleInputEvent>::~BSTEventSink<IdleInputEvent>();
-template BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>::~BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>();
+template BSTDefaultScatterTable<unsigned short, char const *>::~BSTDefaultScatterTable();
+template BSTEventSink<IdleInputEvent>::~BSTEventSink();
+template BSTHashMap<unsigned short, char const *, BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned short, char const *, BSTDefaultScatterTable<unsigned short, char const *>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned short, char const *, BSTDefaultScatterTable<unsigned short, char const *>>>();
-template BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage> *) const;

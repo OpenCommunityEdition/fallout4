@@ -398,62 +398,6 @@ namespace f4m_141bd1ba0 {
 extern void* DAT_142e1a008[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiFloatsExtraData_ctor_2();};Object* Object::NiFloatsExtraData_ctor_2(){NiExtraData_ctor();vtable=DAT_142e1a008;data=0;count=0;return this;}
 }   // namespace f4m_141bd1ba0
 
-// @f4 0x141bd1bc0
-// NiFloatsExtraData::~NiFloatsExtraData   nifloatsextradata.inl:24
-namespace f4m_141bd1bd0 {
-uint64_t NiFree_f(uint64_t);
-uint64_t NiExtraData_dtor(uint64_t);
-
-extern unsigned char DAT_142e1a008[];
-
-uint64_t NiFloatsExtraData_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e1a008);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    NiFree_f(value2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
-    return NiExtraData_dtor(arg1);
-}
-}   // namespace f4m_141bd1bd0
-
-// @f4 0x141bd1c00
-// NiFloatsExtraData::`scalar deleting destructor'
-namespace f4m_141bd1c10 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    void* m20; // +0x20
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e1a008[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_f(void*, int);
-void* NiExtraData_dtor(void*);
-
-void* NiFloatsExtraData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e1a008;
-    NiFree_f(apArg1->m20, apArg2);
-    apArg1->m20 = 0;
-    NiExtraData_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141bd1c10
-
 // @f4 0x142aeff10
 // `dynamic initializer for 'NiFloatsExtraData::ms_RTTI''   nifloatsextradata.cpp:19
 namespace f4m_142aeff20 {

@@ -6,66 +6,6 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 
-// @f4 0x14104da00
-// CombatInventoryItem::CombatInventoryItem   combatinventoryitem.cpp:177
-namespace f4m_14104da10 {
-// src: PC_PDB_2019 0x14104da10 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-extern long NiRefObject_ms_uiObjects;
-
-class NiRefObject
-{
-public:
-    NiRefObject() : unk08(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
-
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(BGSObjectInstance const&);
-    ~BGSObjectInstance();
-
-    uint8_t data[0x10];
-};
-
-struct CombatFlagsT_int
-{
-    CombatFlagsT_int() : unk00(0) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct CombatInventoryItemSlot
-{
-    CombatInventoryItemSlot() : unk00(0), unk08(0) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
-
-class CombatInventoryItem : public NiRefObject
-{
-public:
-    CombatInventoryItem(BGSObjectInstance const&, float);
-
-    BGSObjectInstance Item;   // 10
-    float fScore;   // 20
-    CombatFlagsT_int Flags;   // 24 CombatFlagsT<int>
-    CombatInventoryItemSlot Slot;   // 28 CombatInventoryItemSlot
-};
-
-CombatInventoryItem::CombatInventoryItem(BGSObjectInstance const& arItem, float afScore)
-    : Item(arItem), fScore(afScore), Flags(), Slot()
-{
-}
-}   // namespace f4m_14104da10
-
 // @f4 0x14104e2e0
 // CombatInventoryItemMelee::Clone   combatinventoryitem.cpp:85
 namespace f4m_14104e2f0 {

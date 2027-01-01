@@ -50,16 +50,6 @@ void* getVtablehkxAttributeHolder_f()
 }
 }   // namespace f4m_141a894f0
 
-// @f4 0x141a894f0
-// hkxAttributeHolder::operator new   hkxattributeholder.h:22
-namespace f4m_141a89500 {
-// src: PC_PDB_2019 0x141a89500  static void* hkxAttributeHolder::operator new(unsigned __int64, void* p)
-void* hkxAttributeHolder_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141a89500
-
 // @f4 0x142ae9050
 // `dynamic initializer for 'hkxAttributeHolderClass''   hkxattributeholderreflection.cpp:60
 namespace f4m_142ae9060 {

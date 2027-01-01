@@ -13,7 +13,7 @@
 #ifdef BETAVERSION
 template void hkArrayUtil::construct<hkMeshMaterial *>(hkMeshMaterial **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkMeshMaterial *>(hkMeshMaterial **, int, hkTrait::TraitBool<1>);
-template hkRefPtr<hkMeshMaterial>::hkRefPtr<hkMeshMaterial>();
+template hkRefPtr<hkMeshMaterial>::hkRefPtr();
 template hkMeshMaterial *& hkArrayBase<hkMeshMaterial *>::operator[](int);
 template hkResult hkArrayBase<hkMeshMaterial *>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkMeshMaterial *>::_setSize(hkMemoryAllocator &, int);

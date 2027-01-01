@@ -2653,13 +2653,6 @@ uint32_t Object_1425707e0::bnet_UgcContent_GetBranchId() const
 }
 }   // namespace f4m_1425707e0
 
-// @f4 0x1425707e0
-// bnet::UgcContent::GetCategories   ugccontent.h:84
-namespace f4m_1425707f0 {
-struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetCategories(Obj* self) { return (Obj*)((char*)self + 0x420); }
-}   // namespace f4m_1425707f0
-
 // @f4 0x1425707f0
 // bnet::UgcContent::GetContentId   ugccontent.h:54
 namespace f4m_142570800 {

@@ -16,7 +16,6 @@
 "?BSCRC32_GenerateCRC@f4m_142b3c400@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSTDerivedCreator_Create@Creator_142535670@f4m_142535670@@QEAAPEAVMovementMessage@2@XZ": "?Create@?$BSTDerivedCreator@VMovementMessageActivateDoor@@VMovementMessage@@@@UEBAPEAVMovementMessage@@XZ",
 "?BSTPathingFactoryManager_Read@f4m_142534b90@@YAXPEAUDoorMessage@1@PEAH@Z": "?Read@?$BSTPathingFactoryManager@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@$0EA@@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?BSTSmartPointer_ctor@f4m_142535150@@YAPEAPEAUCounted_142535150@1@PEAPEAU21@PEBQEAU21@@Z": "??$?0VMovementMessageApproachingDoor@@@?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@AEBV?$BSTSmartPointer@VMovementMessageApproachingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?CopyDwordAt48ToOutput0@f4m_142535140@@YA_NPEBXPEBIPEAI@Z": "?Execute@MovementMessageActivateDoor@@UEAA_NAEBUPathFollowerStateUpdateData@@AEAUPathFollowerActionExecuteData@@@Z",
 "?DAT_142c48d60@f4m_142534ef0@@3MB": "__real@3f800000",
 "?DAT_142d484d8@f4m_142c03160@@3DA": "??_7?$IBSTCreator@VMovementMessage@@@@6B@",

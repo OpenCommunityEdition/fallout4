@@ -14,7 +14,7 @@ class __declspec(dllexport) ModelLoader;
 #include "game/misc/memorylevelmanager.h"
 #include "shared/fileio/modelloader.h"
 
-template BSTSingletonImplicit<MemoryLevelManager>::BSTSingletonImplicit<MemoryLevelManager>();
+template BSTSingletonImplicit<MemoryLevelManager>::BSTSingletonImplicit();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>>::FlushReleaseQueue();
 template void BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>::FlushReleases(bool);
 template bool BSResource::EntryQueue<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> *&);

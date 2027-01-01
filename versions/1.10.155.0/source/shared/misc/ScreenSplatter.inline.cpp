@@ -4,7 +4,6 @@ class __declspec(dllexport) BSSplatterExtraData;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
-#include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -14,15 +13,14 @@ class __declspec(dllexport) BSSplatterExtraData;
 #include "shared/misc/screensplatter.local.h"
 
 template BSTArray<unsigned short, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTSingletonImplicit<ScreenSplatterTextureManager>::BSTSingletonImplicit<ScreenSplatterTextureManager>();
+template BSTSingletonImplicit<ScreenSplatterTextureManager>::BSTSingletonImplicit();
 template NiPointer<NiRefObject>::NiPointer(NiRefObject *);
 template NiGeometryData::TPtrAccessor<NiPoint2>::TPtrAccessor(NiGeometryData::TPtrAllocation<NiPoint2> const &);
 template NiGeometryData::TPtrAccessor<NiPoint3>::TPtrAccessor(NiGeometryData::TPtrAllocation<NiPoint3> const &);
-template BSTArray<unsigned short, BSTArrayHeapAllocator>::~BSTArray<unsigned short, BSTArrayHeapAllocator>();
-template BSTSingletonImplicit<ScreenSplatterTextureManager>::~BSTSingletonImplicit<ScreenSplatterTextureManager>();
-template NiPointer<NiRefObject>::~NiPointer<NiRefObject>();
+template BSTArray<unsigned short, BSTArrayHeapAllocator>::~BSTArray();
+template BSTSingletonImplicit<ScreenSplatterTextureManager>::~BSTSingletonImplicit();
+template NiPointer<NiRefObject>::~NiPointer();
 template unsigned short & BSTArray<unsigned short, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NiCamera * NiPointer<NiCamera>::operator->() const;
 template NiRefObject * NiPointer<NiRefObject>::Acquire(NiRefObject *);
 template void BSTArray<unsigned short, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<unsigned short, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

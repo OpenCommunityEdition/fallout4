@@ -5190,61 +5190,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_140fb48c0
 
-// @f4 0x140fb4990
-// TryAtomicUpdate<ActorCause>   bstsmartpointer.h:91
-namespace f4m_140fb49a0 {
-extern "C" void ActorCause_DecRefCount(void* self);
-
-struct Cls_140fb49a0 {
-    uint8_t unk00[0x14];
-    volatile long refCount;
-};
-
-extern "C" bool TryAtomicUpdate_f(void** slot, void** src, void** dst)
-{
-    Cls_140fb49a0* rdi = static_cast<Cls_140fb49a0*>(*src);
-    if (rdi != nullptr) {
-        _InterlockedIncrement(&rdi->refCount);
-    }
-    Cls_140fb49a0* rbx = static_cast<Cls_140fb49a0*>(*slot);
-    if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
-    }
-    bool sil = false;
-    void** r14 = dst;
-    Cls_140fb49a0* rax = static_cast<Cls_140fb49a0*>(
-        _InterlockedCompareExchangePointer(slot, rdi, rbx));
-    Cls_140fb49a0* rcx = static_cast<Cls_140fb49a0*>(*r14);
-    if (rax != rcx) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&rax->refCount);
-        }
-        *r14 = rax;
-        if (rcx != nullptr) {
-            ActorCause_DecRefCount(rcx);
-        }
-    }
-    if (*r14 == rbx) {
-        if (rbx != rdi) {
-            if (rdi != nullptr) {
-                _InterlockedIncrement(&rdi->refCount);
-            }
-            if (rbx != nullptr) {
-                ActorCause_DecRefCount(rbx);
-            }
-        }
-        sil = true;
-    }
-    if (rbx != nullptr) {
-        ActorCause_DecRefCount(rbx);
-    }
-    if (rdi != nullptr) {
-        ActorCause_DecRefCount(rdi);
-    }
-    return sil;
-}
-}   // namespace f4m_140fb49a0
-
 // @f4 0x140fb4a40
 // `anonymous namespace'::hknpClosestPointFuncs::getClosestPointsFlipped<&`anonymous namespace'::hknpClosestPointFuncs::compoundVsShape>   hknpcollisionquerydispatcher.inl:426
 namespace f4m_140fb4a50 {
@@ -5676,46 +5621,6 @@ void Explosion_ExplosionTarget_dtor(Object_1427d2e90* object)
     DestroyArray_1427d2e90(&object->array);
 }
 }   // namespace f4m_140fb53e0
-
-// @f4 0x140fb5420
-// BSTSmartPointer<ActorCause,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140fb5430 {
-// A reference-counted object with its count at +0x14; ActorCause_DecRefCount drops one reference to it.
-struct CountedObject_140fb5430
-{
-	void*         m_unk00;     // 00
-	unsigned int  m_unk08;     // 08
-	unsigned int  m_unk0C;     // 0C
-	unsigned int  m_unk10;     // 10
-	volatile long m_refCount;  // 14
-};
-
-void ActorCause_DecRefCount(CountedObject_140fb5430* a_object);
-
-// A counted pointer to such an object.
-struct CountedPointer_140fb5430
-{
-	CountedObject_140fb5430* m_object;  // 00
-
-	CountedPointer_140fb5430& BSTSmartPointer_op_assign(CountedObject_140fb5430* a_object);
-};
-
-// Assigns a new object: takes a reference to it, stores it and drops the reference to the old one.
-CountedPointer_140fb5430& CountedPointer_140fb5430::BSTSmartPointer_op_assign(CountedObject_140fb5430* a_object)
-{
-	CountedObject_140fb5430* old = m_object;
-	if (a_object != old) {
-		if (a_object) {
-			_InterlockedIncrement(&a_object->m_refCount);
-		}
-		m_object = a_object;
-		if (old) {
-			ActorCause_DecRefCount(old);
-		}
-	}
-	return *this;
-}
-}   // namespace f4m_140fb5430
 
 // @f4 0x140fb5540
 // ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >,Explosion *>::operator()   bstarrayalg.h:184

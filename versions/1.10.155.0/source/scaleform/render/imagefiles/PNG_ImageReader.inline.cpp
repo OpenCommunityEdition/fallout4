@@ -9,5 +9,5 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ImageFileWr
 #include "scaleform/render/imagefiles/png_imagefile.h"
 #include "scaleform/render/imagefiles/render_imagefile.h"
 
-template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::PNG::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin<Scaleform::Render::PNG::FileReader, Scaleform::Render::ImageFileReader>();
-template Scaleform::Render::ImageFileWriter_Mixin<Scaleform::Render::PNG::FileWriter, Scaleform::Render::ImageFileWriter>::ImageFileWriter_Mixin<Scaleform::Render::PNG::FileWriter, Scaleform::Render::ImageFileWriter>();
+template Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::PNG::FileReader, Scaleform::Render::ImageFileReader>::ImageFileReader_Mixin();
+template Scaleform::Render::ImageFileWriter_Mixin<Scaleform::Render::PNG::FileWriter, Scaleform::Render::ImageFileWriter>::ImageFileWriter_Mixin();

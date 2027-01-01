@@ -27,6 +27,7 @@ class __declspec(dllexport) FreeCameraState;
 #include "game/ai/camera/tweenmenucamerastate.h"
 #include "shared/camera/tescamerastate.h"
 
+template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(ThirdPersonState *);
 template bool BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator==<BleedoutCameraState>(BleedoutCameraState const *) const;
 template bool BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator==<FurnitureCameraState>(FurnitureCameraState const *) const;
 template bool BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator==<TESCameraState, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -44,22 +45,20 @@ template unsigned int Find<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrus
 template BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>();
 template BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const *);
 template BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> *);
-template BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera, BSTSingletonSDMOpStaticBuffer<PlayerCamera>>>::BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera, BSTSingletonSDMOpStaticBuffer<PlayerCamera>>>();
-template BSTSingletonSDMOpStaticBuffer<PlayerCamera>::BSTSingletonSDMOpStaticBuffer<PlayerCamera>();
-template BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13>::BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13>();
+template BSTSingletonSDMOpStaticBuffer<PlayerCamera>::BSTSingletonSDMOpStaticBuffer();
+template BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13>::BSTSmallArray();
 template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(TESCameraState *);
 template BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::~BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>();
-template BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>();
-template BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>();
-template BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>();
+template BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator();
+template BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera, BSTSingletonSDMOpStaticBuffer<PlayerCamera>>>::~BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera, BSTSingletonSDMOpStaticBuffer<PlayerCamera>>>();
-template BSTSingletonSDMOpStaticBuffer<PlayerCamera>::~BSTSingletonSDMOpStaticBuffer<PlayerCamera>();
+template BSTSingletonSDMOpStaticBuffer<PlayerCamera>::~BSTSingletonSDMOpStaticBuffer();
 template bool BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>::operator!=(TESCameraState const *) const;
-template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::operator*() const;
-template BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>::operator++();
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BleedoutCameraState *>::operator()(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &, BleedoutCameraState *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, FurnitureCameraState *>::operator()(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &, FurnitureCameraState *const &) const;
 template bool ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, FurnitureCameraState const *>::operator()(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> const &, FurnitureCameraState const *const &) const;

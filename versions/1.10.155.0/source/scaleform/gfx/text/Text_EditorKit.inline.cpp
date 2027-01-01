@@ -1,37 +1,53 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Text_EditorKit.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Paragraph; } } }
+namespace Scaleform { namespace GFx { namespace Text { class __declspec(dllexport) CompositionString; } } }
+
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/text/text_editorkit.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_autoptr.h"
+#include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_range.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/text/text_docview.h"
+#include "scaleform/render/text/text_fontmanager.h"
+#include "scaleform/render/text/text_styledtext.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::Ptr(Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> &);
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::AutoPtr(Scaleform::GFx::Text::EditorKit::RestrictParams *);
+template Scaleform::Ptr<Scaleform::GFx::Clipboard>::Ptr();
+template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::Ptr();
+template Scaleform::Ptr<Scaleform::Render::Text::DocView>::Ptr(Scaleform::Render::Text::DocView *);
+template Scaleform::Ptr<Scaleform::Render::Text::StyledText>::Ptr(Scaleform::Render::Text::StyledText &);
+template Scaleform::Ptr<Scaleform::GFx::TextKeyMap>::Ptr();
 template Scaleform::RangeData<void *>::RangeData(Scaleform::RangeData<void *> const &);
 template Scaleform::RangeData<void *>::RangeData(__int64, unsigned __int64, void *const &);
+template Scaleform::RefCountBase<Scaleform::Render::Text::CompositionStringBase, 74>::RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::Text::EditorKitBase, 74>::RefCountBase();
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Iterator(Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>> &);
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Iterator(Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator const &);
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::Iterator();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::~AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>();
-template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::~RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::~AutoPtr();
+template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::~RangeDataArray();
+template Scaleform::RefCountBase<Scaleform::Render::Text::CompositionStringBase, 74>::~RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::Text::EditorKitBase, 74>::~RefCountBase();
 template void * Scaleform::NewOverrideBase<325>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
+template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> const & Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::operator=(Scaleform::GFx::Text::CompositionString &);
+template Scaleform::Ptr<Scaleform::GFx::Text::CompositionString> const & Scaleform::Ptr<Scaleform::GFx::Text::CompositionString>::operator=(Scaleform::GFx::Text::CompositionString *);
 template Scaleform::RangeData<void *> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::RangeData<void *> const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::RangeData<void *> & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::GFx::Text::EditorKit::RestrictParams * Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::operator->() const;
-template Scaleform::RangeData<void *> * Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator->();
-template Scaleform::RangeData<void *> & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator*();
-template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator++();
-template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator & Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator--();
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator::operator+(__int64) const;
 template Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Iterator Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::Begin();
 template void Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::CheckIntegrity();

@@ -1,6 +1,7 @@
 #include "shared/misc/xgamesetting.h"
 
 namespace {
+
 SettingT<GameSettingCollection> iLootJoyLevelsPerTier("iLootJoyLevelsPerTier", 5);
 SettingT<GameSettingCollection> iLootJoyLvlsPerTierScaledOffset("iLootJoyLvlsPerTierScaledOffset", 0);
 SettingT<GameSettingCollection> iLootJoyStandardTiersAllowedBelow("iLootJoyStandardTiersAllowedBelow", 10);
@@ -18,8 +19,11 @@ SettingT<GameSettingCollection> sRankSuffix08("sRankSuffix08", "VIII");
 SettingT<GameSettingCollection> sRankSuffix09("sRankSuffix09", "IX");
 SettingT<GameSettingCollection> sRankSuffix10("sRankSuffix10", "X");
 SettingT<GameSettingCollection> sRankSuffixXX("sRankSuffixXX", "X+");
+
 }  // namespace
 
 namespace BGSMod { namespace Attachment {
+
 SettingT<GameSettingCollection> iDefaultObjectModKeywordChance("iDefaultObjectModKeywordChance", 50);
+
 }}  // namespace BGSMod::Attachment

@@ -188,8 +188,10 @@ SettingT<GameSettingCollection> iObjectivesWaitTime("iObjectivesWaitTime:Interfa
 SettingT<GameSettingCollection> iQuestWaitTime("iQuestWaitTime:Interface", 1000);
 SettingT<GameSettingCollection> sConfirmContainerTakeAll("sConfirmContainerTakeAll", "Are you sure you want to take all?");
 SettingT<GameSettingCollection> sFatigueWarningString("sFatigueWarningString", "+FATIGUE");
+
 SettingT<GameSettingCollection> sConfirmDeleteContent("sConfirmDeleteContent",
     "Are you sure you want to delete this DLC? Game data will be reset.");
+
 SettingT<GameSettingCollection> fQuestCinematicCharacterFadeIn("fQuestCinematicCharacterFadeIn", 2.0f);
 SettingT<GameSettingCollection> fQuestCinematicCharacterFadeOut("fQuestCinematicCharacterFadeOut", 2.0f);
 SettingT<GameSettingCollection> fQuestCinematicCharacterRemain("fQuestCinematicCharacterRemain", 4.0f);
@@ -393,8 +395,10 @@ SettingT<GameSettingCollection> sNoSpareParts("sNoSpareParts", "NO USABLE SPARE 
 SettingT<GameSettingCollection> sRepairSkillTooLow("sRepairSkillTooLow", "%d%s REPAIR SKILL NEEDED");
 SettingT<GameSettingCollection> sCantRepairPastMax("sCantRepairPastMax", "CANNOT REPAIR PAST %.0f%s");
 SettingT<GameSettingCollection> sNoRepairInCombat("sNoRepairInCombat", "You cannot repair items while in combat.");
+
 SettingT<GameSettingCollection> sNoRepairHostileActorsNear("sNoRepairHostileActorsNear",
     "You cannot repair items when enemies are nearby.");
+
 SettingT<GameSettingCollection> sNoWaitDefault("sNoWaitDefault", "You cannot wait at this time.");
 SettingT<GameSettingCollection> sNoWaitTrespass("sNoWaitTrespass", "You cannot wait while trespassing.");
 SettingT<GameSettingCollection> sNoWaitWarnToLeave("sNoWaitWarnToLeave", "You cannot wait while being asked to leave.");
@@ -438,8 +442,10 @@ SettingT<GameSettingCollection> fVATSCamZoomInTime("fVATSCamZoomInTime", 0.75f);
 SettingT<GameSettingCollection> fVATSLimbSelectCamPanTime("fVATSLimbSelectCamPanTime", 0.3f);
 SettingT<GameSettingCollection> fVATSMaxEngageDistance("fVATSMaxEngageDistance", 5000.0f);
 SettingT<GameSettingCollection> sVATSMessageLowAP("sVATSMessageLowAP", "Not enough AP.");
+
 SettingT<GameSettingCollection> sVATSMsgRemoveMeleeCommand("sVATSMsgRemoveMeleeCommand",
     "Melee target out of range. Removing attack commands.");
+
 SettingT<GameSettingCollection> sVATSMessageZeroChance("sVATSMessageZeroChance", "You have zero chance to hit.");
 SettingT<GameSettingCollection> sVATSMessageNoAmmo("sVATSMessageNoAmmo", "You don't have enough ammo.");
 SettingT<GameSettingCollection> sVATSRestrictedTarget("sVATSFollowerTarget", "Invalid Target.");
@@ -450,8 +456,10 @@ SettingT<GameSettingCollection> fVATSCriticalChargeLimit("fVATSCriticalChargeLim
 SettingT<GameSettingCollection> sWeaponBreak("sWeaponBreak", "Your weapon has broken.");
 SettingT<GameSettingCollection> sCantRemoveWornItem("sCantRemoveWornItem", "Unable to remove the worn item.");
 SettingT<GameSettingCollection> sDropQuestItemWarning("sDropQuestItemWarning", "You cannot remove Quest Items from your Inventory.");
+
 SettingT<GameSettingCollection> sAnimatonCanNotDropItem("sDropEquippedItemWarning",
     "You cannot drop an equipped item until you complete your current action.");
+
 SettingT<GameSettingCollection> sNotEnoughRoomWarning("sNotEnoughRoomWarning", "You do not have enough room to drop this object.");
 SettingT<GameSettingCollection> sNoJumpWarning("sNoJumpWarning", "You can not drop objects while in the air.");
 SettingT<GameSettingCollection> sNoKeyDropWarning("sNoKeyDropWarning", "You cannot drop keys.");
@@ -471,10 +479,13 @@ SettingT<GameSettingCollection> sCantPlaceItemInContainer("sCantPlaceItemInConta
 SettingT<GameSettingCollection> sOverEncumbered("sOverEncumbered", "You are carrying too much to be able to run.");
 SettingT<GameSettingCollection> sHeavyArmorNoJump("sHeavyArmorNoJump", "Your heavy armor prevents you from jumping.");
 SettingT<GameSettingCollection> sHeavyArmorSink("sHeavyArmorSink", "Your heavy armor is causing you to sink.");
+
 SettingT<GameSettingCollection> sLostController("sLostController",
     "The controller has been disconnected. Click OK to use the Keyboard/Mouse, or reconnect the controller and press the A Button.");
+
 SettingT<GameSettingCollection> sControllerOption("sControllerOption",
     "Turn off controller in the Controls section of the Settings menu to switch back to Keyboard/Mouse.");
+
 SettingT<GameSettingCollection> sDisableXBoxController("sDisableXBoxController", "Please connect a controller to continue.");
 SettingT<GameSettingCollection> sImpossibleLock("sImpossibleLock", "This lock cannot be picked. It requires a key to open.");
 SettingT<GameSettingCollection> sLockpickInsufficientPerks("sLockpickInsufficientPerks", "You lack the required perk to pick this lock.");
@@ -514,13 +525,18 @@ SettingT<GameSettingCollection> iTerminalDisplayRate("iTerminalDisplayRate", 60)
 SettingT<GameSettingCollection> sTerminalChooseHolotape("sTerminalChooseHolotape", "Choose Holotape To Load");
 SettingT<GameSettingCollection> sTerminalNoHolotapes("sTerminalNoHolotapes", "You have no holotapes in your inventory.");
 SettingT<GameSettingCollection> sTerminalLoadHolotape("sTerminalLoadHolotape", "Load Holotape");
+
 SettingT<GameSettingCollection> sAutoSaveDisabledDueToLackOfSpace("sAutoSaveDisabledDueToLackOfSpace",
     "Save location full. Disabling Autosave.");
+
 SettingT<GameSettingCollection> sSaveGameContentIsMissing("sSaveGameContentIsMissing",
     "This save relies on content that is no longer present. Some objects may no longer be available. Continue Loading?");
+
 SettingT<GameSettingCollection> sSaveNotAvailable("sSaveNotAvailable", "No valid save game found.");
+
 SettingT<GameSettingCollection> sMenuDisplayXBoxSaveMessage("sMenuDisplayXBoxSaveMessage",
     "Saving content. Please don't turn off your console.");
+
 SettingT<GameSettingCollection> sMenuDisplayShortXBoxSaveMessage("sMenuDisplayShortXBoxSaveMessage", "Saving...");
 SettingT<GameSettingCollection> sMenuDisplaySave("sMenuDisplaySave", "Save");
 SettingT<GameSettingCollection> sMenuDisplayPlayTime("sMenuDisplayPlayTime", "Play Time");
@@ -538,20 +554,27 @@ SettingT<GameSettingCollection> sMenuDispalyMinuteAbbreviation("sMenuDispalyMinu
 SettingT<GameSettingCollection> sMenuDispalyDays("sMenuDispalyDays", " days");
 SettingT<GameSettingCollection> sMenuDispalyHours("sMenuDispalyHours", " hours");
 SettingT<GameSettingCollection> sMenuDispalyMinutes("sMenuDispalyMinutes", " minutes");
+
 SettingT<GameSettingCollection> sSaveGameNoMasterFilesFound("sSaveGameNoMasterFilesFound",
     "None of the master files used in this save game are loaded.  Returning to game.");
+
 SettingT<GameSettingCollection> sSaveGameIsCorrupt("sSaveGameIsCorrupt", "The save game is corrupt.  Returning to game.");
 SettingT<GameSettingCollection> sSaveGameCorrupt("sSaveGameCorrupt", "SAVE CORRUPT");
 SettingT<GameSettingCollection> sSaveGameOldVersion("sSaveGameOldVersion", "SAVE OBSOLETE");
+
 SettingT<GameSettingCollection> sSaveGameNoLongerAvailable("sSaveGameNoLongerAvailable",
     "The save game is no longer available.  Returning to game.");
+
 SettingT<GameSettingCollection> sSaveGameCorruptMenuMessage("sSaveGameCorruptMenuMessage",
     "The save game is corrupt and cannot be loaded.");
+
 SettingT<GameSettingCollection> sSaveOverSaveGame("sSaveOverSaveGame", "Are you sure you want to overwrite this save game?");
 SettingT<GameSettingCollection> sDeleteSaveGame("sDeleteSaveGame", "Are you sure you want to delete this save game?");
 SettingT<GameSettingCollection> sLoadFromMainMenu("sLoadFromMainMenu", "Are you sure you want to load this game?");
+
 SettingT<GameSettingCollection> sLoadWhilePlaying("sLoadWhilePlaying",
     "Are you sure you want to load this game?  All unsaved progress will be lost.");
+
 SettingT<GameSettingCollection> sCantSaveNow("sCantSaveNow", "You cannot save right now.");
 SettingT<GameSettingCollection> sQuickSaving("sQuickSaving", "Quicksaving...");
 SettingT<GameSettingCollection> sQuickLoading("sQuickLoading", "Quickloading...");
@@ -566,24 +589,34 @@ SettingT<GameSettingCollection> sLoading("sLoading", "Loading...");
 SettingT<GameSettingCollection> sSaveSuccessful("sSaveSuccessful", "Save successful.");
 SettingT<GameSettingCollection> sSaveFailed("sSaveFailed", "Save failed.");
 SettingT<GameSettingCollection> sDeleteSuccessful("sDeleteSuccessful", "Save game deleted.");
+
 SettingT<GameSettingCollection> sDeviceRemoved("sDeviceRemoved",
     "The save device you selected is no longer available.  You will need to select a new device the next time you save.  Until then, Autosave is disabled.");
+
 SettingT<GameSettingCollection> sRestartToUseNewContent("sRestartToUseNewContent",
     "New content has been added.  You will need to restart to use this content.  All unsaved progress will be lost.");
+
 SettingT<GameSettingCollection> sYesRestart("sYesRestart", "Yes, restart the game.");
 SettingT<GameSettingCollection> sNoRestart("sNoRestart", "No, keep playing.");
+
 SettingT<GameSettingCollection> sCorruptContentMessage("sCorruptContentMessage",
     "Some of your downloaded content is corrupt and could not be loaded.");
+
 SettingT<GameSettingCollection> sRestartToUseProfileContent("sRestartToUseProfileContent",
     "In order to use the downloaded content associated with this profile, you will need to restart.");
+
 SettingT<GameSettingCollection> sRestartBecauseContentRemoved("sRestartBecauseContentRemoved",
     "The game must restart now because downloaded content has been removed.");
+
 SettingT<GameSettingCollection> sRestartSignedOut("sRestartSignedOut",
     "You have signed out of your profile and will now be returned to the main menu.");
+
 SettingT<GameSettingCollection> sLoadingContentMessage("sLoadingContentMessage", "Loading extra content. Please wait.");
 SettingT<GameSettingCollection> sFindingContentMessage("sFindingContentMessage", "Looking for content.  Please wait.");
+
 SettingT<GameSettingCollection> sOutOfUserDiskSpace("sOutOfUserDiskSpace",
     "The maximum number of saves has been reached. Please delete older saves in order to be able to create a new one.");
+
 SettingT<GameSettingCollection> sPoisonNoWeaponMessage("sPoisonNoWeaponMessage", "You must first equip a weapon to poison it.");
 SettingT<GameSettingCollection> sPoisonAlreadyPoisonedMessage("sPoisonAlreadyPoisonedMessage", "The current weapon is already poisoned.");
 SettingT<GameSettingCollection> sPoisonConfirmMessage("sPoisonConfirmMessage", "Do you want to poison the ");
@@ -637,22 +670,32 @@ SettingT<GameSettingCollection> sActivationChoiceMessage("sActivationChoiceMessa
 SettingT<GameSettingCollection> sPowerArmorNoBatteryMessage("sNoBatteryMessage", "Power armor requires a fusion cell to use.");
 SettingT<GameSettingCollection> sNoFastTravelDefault("sNoFastTravelDefault", "You cannot fast travel at this time.");
 SettingT<GameSettingCollection> sNoFastTravelCombat("sNoFastTravelCombat", "You cannot fast travel during combat!");
+
 SettingT<GameSettingCollection> sNoFastTravelHostileActorsNear("sNoFastTravelHostileActorsNear",
     "You cannot fast travel when enemies are nearby.");
+
 SettingT<GameSettingCollection> sNoFastTravelCell("sNoFastTravelCell", "You cannot fast travel from this location.");
+
 SettingT<GameSettingCollection> sNoFastTravelScriptBlock("sNoFastTravelScriptBlock",
     "Fast travel is currently unavailable from this location.");
+
 SettingT<GameSettingCollection> sNoFastTravelOverencumbered("sNoFastTravelOverencumbered", "You cannot fast travel while overencumbered.");
+
 SettingT<GameSettingCollection> sFastTravelNoTravelHealthDamage("sFastTravelNoTravelHealthDamage",
     "You can't fast travel while taking health damage");
+
 SettingT<GameSettingCollection> sNoFastTravelUndiscovered("sNoFastTravelUndiscovered", "You have not discovered this location yet.");
 SettingT<GameSettingCollection> sNoFastTravelAlarm("sNoFastTravelAlarm", "You cannot fast travel while guards are pursuing you.");
 SettingT<GameSettingCollection> sNoFastTravelInAir("sNoFastTravelInAir", "You can't fast travel while jumping or falling.");
+
 SettingT<GameSettingCollection> sNoFastTravelVertibirdExterior("sNoFastTravelVertibirdExterior",
     "You can only travel to an exterior location on a Vertibird.");
+
 SettingT<GameSettingCollection> sNoFastTravelSurvivalMode("sNoFastTravelSurvivalMode", "You cannot fast travel to this location.");
+
 SettingT<GameSettingCollection> sNoFastTravelSurvivalModeOfferToPlaceMarker("sNoFastTravelSurvivalModeOfferToPlaceMarker",
     "You cannot fast travel to this location. Place marker?");
+
 SettingT<GameSettingCollection> sPlayerLeavingBorderRegion("sPlayerLeavingBorderRegion", "You cannot go that way.");
 SettingT<GameSettingCollection> sLoadingArea("sLoadingArea", "Loading area...");
 SettingT<GameSettingCollection> sDiscoveredText("sDiscoveredText", "Discovered");
@@ -664,8 +707,10 @@ SettingT<GameSettingCollection> sWNPCConfirmDefault("sWorkshopNPCConfirmDefault"
 SettingT<GameSettingCollection> sWorkshopNPCMoveFail("sWorkshopNPCMoveFail", "This person cannot be moved from this settlement.");
 SettingT<GameSettingCollection> sWorkshopNPCCommandFail("sWorkshopNPCCommandFail", "This person cannot be commanded by you.");
 SettingT<GameSettingCollection> sWorkshopNPCCaravanFail("sWorkshopNPCCaravanFail", "This person cannot be assigned to a caravan.");
+
 SettingT<GameSettingCollection> sNotAllowedToUseAutoDoorsWhileonHorse("sNotAllowedToUseAutoDoorsWhileonHorse",
     "Dismount Horse before going through door.");
+
 SettingT<GameSettingCollection> sRadioSignalLost("sRadioSignalLost", "%s signal lost.");
 SettingT<GameSettingCollection> sRadioStationDiscovered("sRadioStationDiscovered", "%s signal found.");
 SettingT<GameSettingCollection> sRadioStationDefaultName("sRadioStationDefaultName", "Radio");
@@ -682,8 +727,10 @@ SettingT<GameSettingCollection> sRewardXP("sRewardXP", "Experience Points Earned
 SettingT<GameSettingCollection> sRewardXPIcon("sRewardXPIcon", "Interface\\Shared\\Messages\\glow_XP_Gain.dds");
 SettingT<GameSettingCollection> sDungeonCleared("sDungeonCleared", "Dungeon Cleared!");
 SettingT<GameSettingCollection> sMagicEnhanceWeaponNoWeapon("sMagicEnhanceWeaponNoWeapon", "You must have a weapon drawn.");
+
 SettingT<GameSettingCollection> sMagicEnhanceWeaponWeaponEnchanted("sMagicEnhanceWeaponWeaponEnchanted",
     "Your current weapon is already enchanted.");
+
 SettingT<GameSettingCollection> sPCRelationshipPositiveChangeText("sPCRelationshipPositiveChangeText", " is now your ");
 SettingT<GameSettingCollection> sPCRelationshipNegativeChangeText("sPCRelationshipNegativeChangeText", " is no longer your ");
 SettingT<GameSettingCollection> sAddCrimeGold("sAddCrimeGold", "crimegold added to");
@@ -694,10 +741,13 @@ SettingT<GameSettingCollection> sStealAttack("sStealAttack", "You've been caught
 SettingT<GameSettingCollection> sTrespassing("sTrespassing", "You're currently trespassing. Owner will become hostile if you stay.");
 SettingT<GameSettingCollection> sLockpickingCaught("sLockpickingCaught", "You've been caught lockpicking. The owner is now hostile.");
 SettingT<GameSettingCollection> sKinectAllyTooFarToTrade("sKinectAllyTooFarToTrade", "Your follower is too far to trade with.");
+
 SettingT<GameSettingCollection> sKinectNotCalibrated("sKinectNotCalibrated",
     "Your Kinect Sensor has not been calibrated. Voice commands have been disabled. Please use the Kinect Tuner to calibrate your Kinect Sensor.");
+
 SettingT<GameSettingCollection> sKinectCantInit("sKinectCantInit",
     "The Kinect Sensor has failed to initialize. Voice commands have been disabled. Ensure that your Kinect Sensor is connected and updated.");
+
 SettingT<GameSettingCollection> sCraft("sCraft", "Craft");
 SettingT<GameSettingCollection> sRequirements("sRequirements", "Requirements");
 SettingT<GameSettingCollection> sConfirmExitWorkshopMessage("sConfirmExitWorkshopMessage", "Do you want to exit Workshop mode?");
@@ -710,8 +760,10 @@ SettingT<GameSettingCollection> sWorkshopThousandsAbbreviation("sWorkshopThousan
 SettingT<GameSettingCollection> sWorkshopNotEnoughCopper("sWorkshopNotEnoughCopper", "You lack the required copper to string wire.");
 SettingT<GameSettingCollection> sWorkshopCanBuildNoMore("sWorkshopCanBuildNoMore", "Nothing more can be built.");
 SettingT<GameSettingCollection> iWorkshopSettlerPopulationMax("iWorkshopSettlerPopulationMax", 10);
+
 SettingT<GameSettingCollection> sWorkshopOutsideBuildableAreaMessage("sWorkshopOutsideBuildableAreaMessage",
     "Outside buildable area. Workshop Auto exit in %.0fs.");
+
 SettingT<GameSettingCollection> sWorkshopLeaveWorkshopModeMessage("sWorkshopLeaveWorkshopModeMessage", "Leaving Workshop mode.");
 SettingT<GameSettingCollection> sWorkshopAutExitCanceledMessage("sWorkshopAutExitCanceledMessage", "Workshop auto exit canceled.");
 SettingT<GameSettingCollection> fCookingExpMult("fCookingExpMult", 0.5f);
@@ -753,20 +805,26 @@ SettingT<GameSettingCollection> sArmorSmithing("sArmorSmithing", "Armor Smithing
 SettingT<GameSettingCollection> sSmithingMenuDescription("sSmithingMenuDescription", "Choose an item to improve");
 SettingT<GameSettingCollection> sImprovement("sImprovement", "Improvement");
 SettingT<GameSettingCollection> sLackRequiredToImprove("sLackRequiredToImprove", "You lack the required components to improve this item");
+
 SettingT<GameSettingCollection> sLackRequiredSkillToImprove("sLackRequiredSkillToImprove",
     "You lack the required skill to improve this item");
+
 SettingT<GameSettingCollection> sLackRequiredPerksToImprove("sLackRequiredPerksToImprove",
     "You lack the required perks to improve this item");
+
 SettingT<GameSettingCollection> sLackRequiredPerkToImproveMagical("sLackRequiredPerkToImproveMagical",
     "You lack the perk to improve magical items");
+
 SettingT<GameSettingCollection> sSmithingConfirm("sSmithingConfirm", "Do you want to improve this item?");
 SettingT<GameSettingCollection> sWeaponEnchantments("sWeaponEnchantments", "WEAPON ENCHANTMENTS");
 SettingT<GameSettingCollection> sArmorEnchantments("sArmorEnchantments", "ARMOR ENCHANTMENTS");
 SettingT<GameSettingCollection> sSoulGems("sSoulGems", "SOUL GEMS");
 SettingT<GameSettingCollection> sArmor("sArmor", "ARMOR");
 SettingT<GameSettingCollection> sEnchanting("sEnchanting", "Enchanting");
+
 SettingT<GameSettingCollection> sEnchantMenuDescription("sEnchantMenuDescription",
     "Choose an item to destroy and learn its Enchantment, or combine an Item, Enchantment, and Soul Gem to create magic items");
+
 SettingT<GameSettingCollection> sItem("sItem", "Item");
 SettingT<GameSettingCollection> sEnchantment("sEnchantment", "Enchantment");
 SettingT<GameSettingCollection> sSoulGem("sSoulGem", "Soul Gem");
@@ -778,10 +836,13 @@ SettingT<GameSettingCollection> sEnterItemName("sEnterItemName", "Enter Item Nam
 SettingT<GameSettingCollection> sLearn("sLearn", "Learn");
 SettingT<GameSettingCollection> sLearningEnchantments("sLearningEnchantments", "Learning Enchantments");
 SettingT<GameSettingCollection> sEnchantmentsLearned("sEnchantmentsLearned", "You learned the %s enchantment from destroying this item.");
+
 SettingT<GameSettingCollection> sEnchantDeconstructMenuDescription("sEnchantDeconstructMenuDescription",
     "Choose an item to destroy and learn its effects");
+
 SettingT<GameSettingCollection> sConfirmDisenchant("sConfirmDisenchant",
     "Are you sure you want to destroy this item and learn its enchantment?");
+
 SettingT<GameSettingCollection> sDisenchant("sDisenchant", "Disenchant");
 SettingT<GameSettingCollection> sEnchantmentKnown("sEnchantmentKnown", "The enchantment on this item is already known");
 SettingT<GameSettingCollection> sEnchantMustChooseItems("sEnchantMustChooseItems", "Choose an item, enchantment, and soul gem");

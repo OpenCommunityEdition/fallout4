@@ -4355,17 +4355,6 @@ void NiControllerManager_BlendFromSequence(void* unused, void* first, void* seco
 }
 }   // namespace f4m_141c10c50
 
-// @f4 0x141c11c90
-// NiQuatTransform::SetTranslateValid   niquattransform.inl:145
-namespace f4m_141c11ca0 {
-// src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
-void InitializeLowestFloat(float* value, bool preserve)
-{
-    if (!preserve)
-        *value = -FLT_MAX;
-}
-}   // namespace f4m_141c11ca0
-
 // @f4 0x142af0760
 // `dynamic initializer for 'NiControllerManager::ms_RTTI''   nicontrollermanager.cpp:30
 namespace f4m_142af0770 {

@@ -5795,56 +5795,6 @@ void* TESForm_AllFormsByEditorID_scalar_deleting_destructor(void* object, uint32
 }
 }   // namespace f4m_140157b80
 
-// @f4 0x140157bd0
-// BSMemStorage::`scalar deleting destructor'
-namespace f4m_140157be0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSMemStorage_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSMemStorage_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSMemStorage_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140157be0
-
-// @f4 0x140157c30
-// BSStorage::`scalar deleting destructor'
-namespace f4m_140157c40 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSStorage_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSStorage_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSStorage_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140157c40
-
 // @f4 0x140157c90
 // BSVMLoadTask::`scalar deleting destructor'
 namespace f4m_140157ca0 {
@@ -6050,51 +6000,6 @@ bool BSVMLoadTask::BSVMLoadTask_GetDescription(char* buffer, uint32_t size) cons
     return true;
 }
 }   // namespace f4m_140158420
-
-// @f4 0x1401584a0
-// BSTSetBase<BSTSetTraits<unsigned int,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_1401584b0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct Entry_1401584b0 { uint32_t key; Entry_1401584b0* next; };
-
-struct Table_1401584b0 {
-    uint8_t pad0[0x4];
-    uint32_t capacity;
-    uint8_t pad8[0x8];
-    Entry_1401584b0* sentinel;
-    uint8_t pad18[0x8];
-    Entry_1401584b0* entries;
-
-    __forceinline Entry_1401584b0* find(const uint32_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        Entry_1401584b0* result = 0;
-        if (entries) {
-            Entry_1401584b0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_1401584b0 {
-    uint8_t pad0[0x8];
-    Table_1401584b0 table;
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterSetContains_1401584b0(Owner_1401584b0* table, const uint32_t& key)
-{
-    return table->table.find(key) ? true : false;
-}
-}   // namespace f4m_1401584b0
 
 // @f4 0x1401586d0
 // `anonymous namespace'::InitializeFactories   tesform.cpp:322

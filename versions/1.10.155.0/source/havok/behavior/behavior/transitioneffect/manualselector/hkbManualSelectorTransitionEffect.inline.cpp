@@ -17,12 +17,12 @@ template hkbTransitionEffect ** hkMemoryAllocator::_bufAlloc<hkbTransitionEffect
 template void hkMemoryAllocator::_bufFree<hkbTransitionEffect *>(void *, int);
 template void hkArrayUtil::destruct<hkbTransitionEffect *>(hkbTransitionEffect **, int, hkTrait::TraitBool<1>);
 template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>();
+template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkbTransitionEffect *>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkbTransitionEffect *>::hkArrayBase<hkbTransitionEffect *>();
+template hkArrayBase<hkbTransitionEffect *>::hkArrayBase();
 template hkRefPtr<hkbCustomIdSelector>::hkRefPtr(hkRefPtr<hkbCustomIdSelector> const &);
-template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::~hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbTransitionEffect *>::~hkArrayBase<hkbTransitionEffect *>();
+template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbTransitionEffect *>::~hkArrayBase();
 template hkArray<hkbTransitionEffect *, hkContainerHeapAllocator> & hkArray<hkbTransitionEffect *, hkContainerHeapAllocator>::operator=(hkArray<hkbTransitionEffect *, hkContainerHeapAllocator> const &);
 template hkbTransitionEffect *& hkArrayBase<hkbTransitionEffect *>::operator[](int);
 template hkbTransitionEffect *const & hkArrayBase<hkbTransitionEffect *>::operator[](int) const;

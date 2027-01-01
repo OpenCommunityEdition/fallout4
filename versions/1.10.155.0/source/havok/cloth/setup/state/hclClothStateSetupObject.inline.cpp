@@ -12,10 +12,10 @@ class __declspec(dllexport) hclClothState;
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>();
-template hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>();
-template hkArrayBase<hclClothState::BufferAccess>::hkArrayBase<hclClothState::BufferAccess>();
-template hkArrayBase<hclClothState::TransformSetAccess>::hkArrayBase<hclClothState::TransformSetAccess>();
+template hkArray<hclClothState::BufferAccess, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclClothState::BufferAccess>::hkArrayBase();
+template hkArrayBase<hclClothState::TransformSetAccess>::hkArrayBase();
 template hclClothState::TransformSetAccess & hkArrayBase<hclClothState::TransformSetAccess>::_expandOne(hkMemoryAllocator &);
 template hclClothState::TransformSetAccess & hkArray<hclClothState::TransformSetAccess, hkContainerHeapAllocator>::expandOne();
 #endif

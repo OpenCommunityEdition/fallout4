@@ -12,10 +12,10 @@ class __declspec(dllexport) hkVector4fComparison;
 
 template void hkArrayUtil::construct<Match>(Match *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<Match>(Match *, int, hkTrait::TraitBool<0>);
-template hkArray<Match, hkContainerHeapAllocator>::hkArray<Match, hkContainerHeapAllocator>();
-template hkArrayBase<Match>::hkArrayBase<Match>();
-template hkArray<Match, hkContainerHeapAllocator>::~hkArray<Match, hkContainerHeapAllocator>();
-template hkArrayBase<Match>::~hkArrayBase<Match>();
+template hkArray<Match, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<Match>::hkArrayBase();
+template hkArray<Match, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<Match>::~hkArrayBase();
 template Match & hkArrayBase<Match>::operator[](int);
 template void hkArrayBase<Match>::_clearAndDeallocate(hkMemoryAllocator &);
 template Match & hkArrayBase<Match>::_expandOne(hkMemoryAllocator &);

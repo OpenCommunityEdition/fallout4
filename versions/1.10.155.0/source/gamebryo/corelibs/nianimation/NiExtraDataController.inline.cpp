@@ -6,5 +6,5 @@ class __declspec(dllexport) NiExtraDataController;
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template NiPointer<NiExtraData>::NiPointer<NiExtraData>();
+template NiPointer<NiExtraData>::NiPointer();
 template NiPointer<NiExtraData> & NiPointer<NiExtraData>::operator=(NiExtraData *);

@@ -8,9 +8,11 @@ class __declspec(dllexport) DialogueResponse;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "game/dialogue/dialogueresponse.h"
+#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
 
+template void BSSwap<TESQuest *>(TESQuest *&, TESQuest *&);
 template void BSSwap<TESTopic *>(TESTopic *&, TESTopic *&);
 template void BSSwap<TESTopicInfo *>(TESTopicInfo *&, TESTopicInfo *&);
 template void BSSwap<bool>(bool &, bool &);
@@ -20,18 +22,16 @@ template unsigned int Find<DialogueResponse *, BSTArrayHeapAllocator, DialogueRe
 template BSContainer::ForEachResult BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<DialogueResponse>>(BSContainer::ArrayElementDeleter<DialogueResponse> &);
 template TESTopic *&& std::move<TESTopic *&>(TESTopic *&);
 template TESTopicInfo *&& std::move<TESTopicInfo *&>(TESTopicInfo *&);
-template BSContainer::ArrayElementDeleter<DialogueResponse>::ArrayElementDeleter<DialogueResponse>();
-template BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::BSTArray<DialogueResponse *, BSTArrayHeapAllocator>();
+template BSContainer::ArrayElementDeleter<DialogueResponse>::ArrayElementDeleter();
+template BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<DialogueResponse *>::BSTArrayConstIterator(DialogueResponse *const *);
 template BSTArrayIterator<DialogueResponse *>::BSTArrayIterator(DialogueResponse **);
-template BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::~BSTArray<DialogueResponse *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<DialogueResponse *>::~BSTArrayConstIterator<DialogueResponse *>();
-template BSTArrayIterator<DialogueResponse *>::~BSTArrayIterator<DialogueResponse *>();
+template BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<DialogueResponse *>::~BSTArrayConstIterator();
+template BSTArrayIterator<DialogueResponse *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<DialogueResponse *>::operator!=(BSTArrayConstIterator<DialogueResponse *> const &) const;
 template DialogueResponse *& BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template DialogueResponse *const & BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template DialogueResponse *& BSTArrayIterator<DialogueResponse *>::operator*() const;
-template BSTArrayIterator<DialogueResponse *> & BSTArrayIterator<DialogueResponse *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<DialogueResponse>::operator()(DialogueResponse *);
 template bool ArrayEqualFunctor<DialogueResponse *, DialogueResponse *>::operator()(DialogueResponse *const &, DialogueResponse *const &) const;
 template unsigned int BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::Add(DialogueResponse *const &);

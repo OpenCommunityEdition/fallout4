@@ -42,13 +42,11 @@ template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::
 template DifficultyLevel && std::move<DifficultyLevel &>(DifficultyLevel &);
 template BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::BSTArrayConstIterator(BSTEventSink<ColorUpdateEvent> *const *);
 template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::BSTArrayIterator(BSTEventSink<ColorUpdateEvent> **);
-template BSTOptional<DifficultyLevel>::BSTOptional<DifficultyLevel>();
-template BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>();
-template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>();
-template BSTOptional<DifficultyLevel>::~BSTOptional<DifficultyLevel>();
+template BSTOptional<DifficultyLevel>::BSTOptional();
+template BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::~BSTArrayIterator();
+template BSTOptional<DifficultyLevel>::~BSTOptional();
 template bool BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ColorUpdateEvent> *> const &) const;
-template BSTEventSink<ColorUpdateEvent> *& BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *> & BSTArrayIterator<BSTEventSink<ColorUpdateEvent> *>::operator++();
 template void BSTOptional<DifficultyLevel>::Create(DifficultyLevel &&);
 template void BSTEventSource<ColorUpdateEvent>::Notify(ColorUpdateEvent const &);
 template void BSTOptional<DifficultyLevel>::OnCreated();

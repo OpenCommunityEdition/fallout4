@@ -3,4 +3,4 @@
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 
-template Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>();
+template Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>::List();

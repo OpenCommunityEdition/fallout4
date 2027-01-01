@@ -8,4 +8,4 @@ class __declspec(dllexport) hkbJigglerGroup;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkbBoneIndexArray>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbBoneIndexArray>::~hkRefPtr<hkbBoneIndexArray>();
+template hkRefPtr<hkbBoneIndexArray>::~hkRefPtr();

@@ -6,11 +6,11 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
-template AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::AutoRegisterFactory(BSFixedString const &);
-template BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>();
+template AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>(BSFixedString const &);
+template BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::~AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::~AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>();
-template BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::~BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>();
+template BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::~BSTDerivedCreator();
 template MovementArbiter * BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::Create() const;
 template void BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>::Destroy(MovementArbiter const *) const;

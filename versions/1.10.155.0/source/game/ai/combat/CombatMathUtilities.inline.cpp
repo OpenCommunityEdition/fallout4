@@ -18,11 +18,19 @@ namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatmathutilities.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::GenericShape>(CombatMathUtilities::GenericShape const &);
 template void BSSwap<NiPoint3>(NiPoint3 &, NiPoint3 &);
@@ -1381,23 +1389,23 @@ template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::BSTArray<NiPoint3, 
 template BSTArrayConstIterator<CombatMathUtilities::GenericShape>::BSTArrayConstIterator(BSTArrayConstIterator<CombatMathUtilities::GenericShape> const &);
 template BSTArrayIterator<CombatMathUtilities::GenericShape>::BSTArrayIterator(CombatMathUtilities::GenericShape *);
 template BSTArrayIterator<CombatMathUtilities::GenericShape>::BSTArrayIterator(BSTArrayIterator<CombatMathUtilities::GenericShape> const &);
-template BSTSmallArray<NiPoint3, 4>::BSTSmallArray<NiPoint3, 4>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::AABB>::ShapeT<CombatMathUtilities::AABB>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::HalfSpace>::ShapeT<CombatMathUtilities::HalfSpace>();
+template BSTSmallArray<NiPoint3, 4>::BSTSmallArray();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::HalfSpace>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Point>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::AABB>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::HalfSpace>::ShapeT();
 template CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>::SweptShape(CombatMathUtilities::SweptShape<CombatMathUtilities::AABB> const &, NiPoint3 const &, bool);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>::SweptShape(CombatMathUtilities::SweptShape<CombatMathUtilities::Box> const &, NiPoint3 const &, bool);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>::SweptShape(CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> const &, NiPoint3 const &, bool);
@@ -1420,14 +1428,12 @@ template CombatMathUtilities::SweptShape<CombatMathUtilities::Point>::SweptShape
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>::SweptShape(CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere> const &);
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>::SweptShape(CombatMathUtilities::Sphere const &, NiPoint3 const &, bool);
 template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::~BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>();
-template BSTArrayIterator<CombatMathUtilities::GenericShape>::~BSTArrayIterator<CombatMathUtilities::GenericShape>();
-template BSTSmallArray<NiPoint3, 4>::~BSTSmallArray<NiPoint3, 4>();
+template BSTArrayIterator<CombatMathUtilities::GenericShape>::~BSTArrayIterator();
+template BSTSmallArray<NiPoint3, 4>::~BSTSmallArray();
 template BSTArrayIterator<CombatMathUtilities::GenericShape> const & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator=(BSTArrayIterator<CombatMathUtilities::GenericShape> const &);
 template CombatMathUtilities::GenericShape const & BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::operator[](unsigned int) const;
 template NiPoint3 & BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int);
 template NiPoint3 const & BSTArray<NiPoint3, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template CombatMathUtilities::GenericShape & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator*() const;
-template BSTArrayIterator<CombatMathUtilities::GenericShape> & BSTArrayIterator<CombatMathUtilities::GenericShape>::operator++();
 template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Add(NiPoint3 &&);
 template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();
 template float CombatMathUtilities::CalculateDistanceDispatcher2<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>::CalculateDistance(CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &, CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>> const &);
@@ -3911,6 +3917,8 @@ template void CombatMathUtilities::SweptShape<CombatMathUtilities::Point>::GetLo
 template void CombatMathUtilities::SweptShape<CombatMathUtilities::Sphere>::GetLocation(NiPoint3 &) const;
 template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<CombatFlagsT<char> & (CombatMathUtilities::Shape::*)(), &CombatMathUtilities::Shape::QFlags>;
+template struct Emit<const CombatFlagsT<char> & (CombatMathUtilities::Shape::*)() const, &CombatMathUtilities::Shape::QFlags>;
 template CombatMathUtilities::SweptShape<CombatMathUtilities::AABB> const & CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>::QShape() const;
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Box> const & CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>::QShape() const;
 template CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> const & CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>::QShape() const;

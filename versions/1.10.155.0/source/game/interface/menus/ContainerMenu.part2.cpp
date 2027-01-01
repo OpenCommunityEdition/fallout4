@@ -3982,19 +3982,3 @@ void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::DestructIte
         next->~InventoryUserUIInterfaceEntry();
 }
 }   // namespace f4m_141269ba0
-
-// @f4 0x142ac7b00
-// `dynamic initializer for 'uConfirmContainerTakeAllMinimumItems''   containermenu.cpp:558
-namespace f4m_142ac7b10 {
-// src: PC_PDB_2019 0x142ac7b10: uConfirmContainerTakeAllMinimumItems. One definition, two functions: its dynamic initializer 0x142ac7b10 and its atexit
-// destructor 0x142bf1040.
-SettingT<INISettingCollection> uConfirmContainerTakeAllMinimumItems("uConfirmContainerTakeAllMinimumItems:Interface", 11u);
-}   // namespace f4m_142ac7b10
-
-// @f4 0x142bf1030
-// `dynamic atexit destructor for 'uConfirmContainerTakeAllMinimumItems''
-namespace f4m_142bf1040 {
-// src: PC_PDB_2019 0x142ac7b10: uConfirmContainerTakeAllMinimumItems. One definition, two functions: its dynamic initializer 0x142ac7b10 and its atexit
-// destructor 0x142bf1040.
-SettingT<INISettingCollection> uConfirmContainerTakeAllMinimumItems("uConfirmContainerTakeAllMinimumItems:Interface", 11u);
-}   // namespace f4m_142bf1040

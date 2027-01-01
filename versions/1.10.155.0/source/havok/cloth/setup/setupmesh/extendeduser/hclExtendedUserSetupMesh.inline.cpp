@@ -11,7 +11,7 @@
 #ifdef BETAVERSION
 template hkGeometry const * hkAddByteOffsetConst<hkGeometry>(hkGeometry const *, __int64);
 template hkInplaceArray<unsigned int, 16, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<unsigned int, 16, hkContainerHeapAllocator>::~hkInplaceArray<unsigned int, 16, hkContainerHeapAllocator>();
+template hkInplaceArray<unsigned int, 16, hkContainerHeapAllocator>::~hkInplaceArray();
 template void hkArrayBase<hkGeometry>::_pushBack(hkMemoryAllocator &, hkGeometry const &);
 template void hkArray<hkGeometry, hkContainerHeapAllocator>::pushBack(hkGeometry const &);
 #endif

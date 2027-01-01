@@ -11,10 +11,10 @@ class __declspec(dllexport) hclPointContactPlanesShape;
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::destruct<hclActionSpuDispatchId>(hclActionSpuDispatchId *, int, hkTrait::TraitBool<0>);
-template hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>::hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>();
-template hkArrayBase<hclActionSpuDispatchId>::hkArrayBase<hclActionSpuDispatchId>();
-template hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>::~hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>();
-template hkArrayBase<hclActionSpuDispatchId>::~hkArrayBase<hclActionSpuDispatchId>();
+template hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclActionSpuDispatchId>::hkArrayBase();
+template hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hclActionSpuDispatchId>::~hkArrayBase();
 template void hkArrayBase<hclActionSpuDispatchId>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclActionSpuDispatchId>::clear();
 template void hkArray<hclActionSpuDispatchId, hkContainerHeapAllocator>::clearAndDeallocate();

@@ -5749,13 +5749,6 @@ uint8_t BSCuller_QVis(FlagTable* object, uint32_t index)
 }
 }   // namespace f4m_141cd2d60
 
-// @f4 0x141cd2d70
-// BSCombinedTriShape::QWorldDatas   bscombinedtrishape.h:110
-namespace f4m_141cd2d80 {
-struct Obj { char m_pad[1]; };
-Obj* BSCombinedTriShape_QWorldDatas(Obj* self) { return (Obj*)((char*)self + 0x1c0); }
-}   // namespace f4m_141cd2d80
-
 // @f4 0x141cd2eb0
 // BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::RemoveHeadPage   bstobjectarena.h:105
 namespace f4m_141cd2ec0 {

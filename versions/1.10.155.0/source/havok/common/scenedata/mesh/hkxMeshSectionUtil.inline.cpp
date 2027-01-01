@@ -21,8 +21,8 @@ class __declspec(dllexport) hkxVertexBuffer;
 
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkArray<short, hkContainerHeapAllocator> *>(hkArray<short, hkContainerHeapAllocator> **, int, hkArray<short, hkContainerHeapAllocator> *const &, hkTrait::TraitBool<1>);
-template hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>();
-template hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase<hkxVertexDescription::ElementDecl>();
+template hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase();
 template hkEnum<hkxIndexBuffer::IndexType, signed char>::hkEnum(hkxIndexBuffer::IndexType);
 template hkRefPtr<hkxIndexBuffer>::hkRefPtr(hkxIndexBuffer *);
 template void hkEnum<hkxVertexDescription::DataType, unsigned short>::operator=(hkxVertexDescription::DataType);

@@ -5,6 +5,7 @@
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
+#include "bspathfinding/movementmessage.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 template unsigned int BSTArray<BSPathingNode, BSScrapArrayAllocator>::Add<BSPathingLocation, NiPoint3>(BSPathingLocation, NiPoint3);

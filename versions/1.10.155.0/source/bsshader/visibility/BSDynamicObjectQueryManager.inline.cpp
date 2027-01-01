@@ -8,19 +8,19 @@
 #include "sdk/umbra/interface/umbradefs.hpp"
 
 template BSDynamicObjectQueryManager::QueryData && std::move<BSDynamicObjectQueryManager::QueryData &>(BSDynamicObjectQueryManager::QueryData &);
-template BSScrapArray<BSDynamicObjectQueryManager::QueryData>::BSScrapArray<BSDynamicObjectQueryManager::QueryData>();
-template BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>();
-template BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>();
-template BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>();
-template BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>();
-template BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>();
+template BSScrapArray<BSDynamicObjectQueryManager::QueryData>::BSScrapArray();
+template BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::BSTArray();
+template BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena();
+template BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena();
 template BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::Page::Page(BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::Page **&);
 template BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::Page::Page(BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::Page **&);
-template BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::~BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>();
-template BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::~BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>();
-template BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::~BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>();
-template BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>();
-template BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>();
+template BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::~BSTArray();
+template BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
+template BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
 template BSPreCulledObjects::ObjectRecord const & BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSDynamicObjectQueryManager::QueryData & BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::operator[](unsigned int);
 template Umbra::Vector3 const & BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::operator[](unsigned int) const;

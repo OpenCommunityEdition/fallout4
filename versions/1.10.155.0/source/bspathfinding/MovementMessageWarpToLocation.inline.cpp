@@ -6,14 +6,14 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
-template AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory(unsigned int const &);
-template AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing(unsigned int);
-template BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>();
+template AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int const &);
+template AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>(unsigned int);
+template BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
 template AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
-template BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::~BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>();
+template BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::Destroy(MovementMessage const *) const;
 
 #ifdef BETAVERSION

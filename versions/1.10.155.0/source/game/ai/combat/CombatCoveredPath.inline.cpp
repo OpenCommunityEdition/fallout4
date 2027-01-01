@@ -1,5 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatCoveredPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace CombatMathUtilities { class __declspec(dllexport) Cone; }
+namespace CombatMathUtilities { class __declspec(dllexport) Cylinder; }
+namespace CombatMathUtilities { class __declspec(dllexport) GenericShape; }
+namespace CombatMathUtilities { class __declspec(dllexport) Point; }
+class __declspec(dllexport) AITimer;
+namespace CombatMathUtilities { class __declspec(dllexport) ShapeCollection; }
+class __declspec(dllexport) CombatSuppressiveFireRequest;
+class __declspec(dllexport) CombatSuppressiveFireBehavior;
+namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
@@ -7,6 +17,7 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdelegate.h"
@@ -14,9 +25,11 @@
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combattacticalutilities.h"
+#include "game/ai/combat/combatthreatmap.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template unsigned int BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::Add<CombatMathUtilities::Cone>(CombatMathUtilities::Cone);
 template unsigned int BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::Add<NiPoint3, float>(NiPoint3, float);
@@ -27,29 +40,35 @@ template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAlloc
 template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::ConstructItems<CombatMathUtilities::Cone>(unsigned int, unsigned int, CombatMathUtilities::Cone);
 template void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<NiPoint3, float>(unsigned int, unsigned int, NiPoint3, float);
 template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::ConstructItems<CombatMathUtilities::Sphere>(unsigned int, unsigned int, CombatMathUtilities::Sphere);
+template void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load<CombatSuppressiveFireBehavior>(BGSLoadGameBuffer *, NiPointer<CombatSuppressiveFireBehavior> &);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> &) const;
 template BSScrapArray<BSTTuple<NiPoint3, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<320> *);
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::BSTArrayConstIterator(BSFastNavmeshEdgeHandle const *);
-template BSTSmallArray<CombatMathUtilities::GenericShape, 2>::BSTSmallArray<CombatMathUtilities::GenericShape, 2>();
-template BSTSmallArrayHeapAllocator<320>::BSTSmallArrayHeapAllocator<320>();
+template BSTSmallArray<CombatMathUtilities::GenericShape, 2>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<320>::BSTSmallArrayHeapAllocator();
 template BSTTuple<NiPoint3, float>::BSTTuple(NiPoint3 const &, float const &);
-template CombatDelegate<void (CombatSuppressiveFireRequest &)>::CombatDelegate<void (CombatSuppressiveFireRequest &)>(void const *, void (*)(CombatPtr const &, CombatSuppressiveFireRequest &));
-template CombatMathUtilities::ShapeT<CombatMathUtilities::Cone>::ShapeT<CombatMathUtilities::Cone>();
-template CombatMathUtilities::ShapeT<CombatMathUtilities::Point>::ShapeT<CombatMathUtilities::Point>();
-template BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>();
+template CombatDelegate<void (CombatSuppressiveFireRequest &)>::CombatDelegate(void const *, void (*)(CombatPtr const &, CombatSuppressiveFireRequest &));
+template NiPointer<CombatSuppressiveFireBehavior>::NiPointer();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::Cone>::ShapeT();
+template CombatMathUtilities::ShapeT<CombatMathUtilities::Point>::ShapeT();
+template BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::~BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>();
-template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::~BSTArrayConstIterator<BSFastNavmeshEdgeHandle>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::~BSTArrayAllocatorFunctor();
+template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::~BSTArrayConstIterator();
+template BSTSmallArray<CombatMathUtilities::GenericShape, 2>::~BSTSmallArray();
+template NiPointer<CombatSuppressiveFireBehavior>::~NiPointer();
+template NiPointer<CombatSuppressiveFireBehavior> & NiPointer<CombatSuppressiveFireBehavior>::operator=(NiPointer<CombatSuppressiveFireBehavior> const &);
+template NiPointer<CombatSuppressiveFireBehavior> & NiPointer<CombatSuppressiveFireBehavior>::operator=(CombatSuppressiveFireBehavior *);
 template bool BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator!=(BSTArrayConstIterator<BSFastNavmeshEdgeHandle> const &) const;
+template bool NiPointer<CombatSuppressiveFireBehavior>::operator!=(CombatSuppressiveFireBehavior *) const;
 template BSTTuple<NiPoint3, float> & BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSFastNavmeshEdgeHandle & BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatMathUtilities::GenericShape & BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::operator[](unsigned int);
-template BSFastNavmeshEdgeHandle const & BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator*() const;
-template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> & BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator++();
+template CombatSuppressiveFireBehavior * NiPointer<CombatSuppressiveFireBehavior>::Acquire(CombatSuppressiveFireBehavior *);
 template unsigned int BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Add(BSPathingNode const &);
 template unsigned int BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::Add(CombatMathUtilities::GenericShape const &);
 template unsigned int BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::AddUninitialized();
@@ -74,6 +93,7 @@ template unsigned int BSTSmallArrayHeapAllocator<320>::QAllocSize() const;
 template void * BSTSmallArrayHeapAllocator<320>::QBuffer();
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<320>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+template void NiPointer<CombatSuppressiveFireBehavior>::Release(CombatSuppressiveFireBehavior *);
 template bool BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::SetAllocSize(unsigned int);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::SetSize(unsigned int);

@@ -9,8 +9,7 @@ class __declspec(dllexport) hkbExpressionCondition;
 #include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkbCompiledExpressionSet>::hkRefPtr<hkbCompiledExpressionSet>();
-template hkRefPtr<hkbCompiledExpressionSet>::~hkRefPtr<hkbCompiledExpressionSet>();
-template hkbCompiledExpressionSet * hkRefPtr<hkbCompiledExpressionSet>::operator->() const;
+template hkRefPtr<hkbCompiledExpressionSet>::hkRefPtr();
+template hkRefPtr<hkbCompiledExpressionSet>::~hkRefPtr();
 template void hkRefPtr<hkbCompiledExpressionSet>::setAndDontIncrementRefCount(hkbCompiledExpressionSet *);
 template hkbCompiledExpressionSet * hkRefPtr<hkbCompiledExpressionSet>::val() const;

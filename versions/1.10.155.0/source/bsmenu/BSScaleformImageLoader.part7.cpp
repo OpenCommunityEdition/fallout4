@@ -412,20 +412,6 @@ void* BSScaleformImageLoader_scalar_deleting_destructor(Object* apArg1, int apAr
 }
 }   // namespace f4m_1422e6950
 
-// @f4 0x1422e6bd0
-// Scaleform::GFx::ImageCreator::GetBindKey   gfx_imagecreator.h:161
-namespace f4m_1422e6be0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int GFx_ImageCreator_GetBindKey();
-};
-
-int BGSActionData::GFx_ImageCreator_GetBindKey() {
-    return 0;
-}
-}   // namespace f4m_1422e6be0
-
 // @f4 0x1422e6cf0
 // BSScaleformExternalTexture::QRenderTarget   bsscaleformexternaltexture.h:47
 namespace f4m_1422e6d00 {

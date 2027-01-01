@@ -13,11 +13,11 @@ class __declspec(dllexport) BSCyclicBlendTransitionGenerator;
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkArrayUtil::destruct<hkbBlenderGenerator *>(hkbBlenderGenerator **, int, hkTrait::TraitBool<1>);
-template hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>::hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbBlenderGenerator *>::hkArrayBase<hkbBlenderGenerator *>();
+template hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbBlenderGenerator *>::hkArrayBase();
 template hkEnum<BSCyclicBlendTransitionGenerator::CurrentBlendMode, signed char>::hkEnum(BSCyclicBlendTransitionGenerator::CurrentBlendMode);
-template hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>::~hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbBlenderGenerator *>::~hkArrayBase<hkbBlenderGenerator *>();
+template hkArray<hkbBlenderGenerator *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbBlenderGenerator *>::~hkArrayBase();
 template void hkEnum<BSCyclicBlendTransitionGenerator::CurrentBlendMode, signed char>::operator=(BSCyclicBlendTransitionGenerator::CurrentBlendMode);
 template hkBool hkEnum<BSCyclicBlendTransitionGenerator::CurrentBlendMode, signed char>::operator==(BSCyclicBlendTransitionGenerator::CurrentBlendMode) const;
 template hkBool hkEnum<BSCyclicBlendTransitionGenerator::CurrentBlendMode, signed char>::operator!=(BSCyclicBlendTransitionGenerator::CurrentBlendMode) const;

@@ -9,5 +9,5 @@ template hkArray<hkBool, hkContainerHeapAllocator>::hkArray(hkBool *, int, int);
 template hkArrayBase<hkBool>::hkArrayBase(hkBool *, int, int);
 template hkInplaceArray<float, 32, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<hkBool, 32, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<float, 32, hkContainerHeapAllocator>::~hkInplaceArray<float, 32, hkContainerHeapAllocator>();
-template hkInplaceArray<hkBool, 32, hkContainerHeapAllocator>::~hkInplaceArray<hkBool, 32, hkContainerHeapAllocator>();
+template hkInplaceArray<float, 32, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkInplaceArray<hkBool, 32, hkContainerHeapAllocator>::~hkInplaceArray();

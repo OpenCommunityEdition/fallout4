@@ -1135,33 +1135,6 @@ void BSScaleformAllocatorPaged_Alloc(Object* apArg1)
 }
 }   // namespace f4m_142112ef0
 
-// @f4 0x142112ef0
-// BSStreamParser<char>::BeginParse   bsstreamparser.h:53
-namespace f4m_142112f00 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x100];
-    void* m100; // +0x100
-    Object2* m108; // +0x108
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-};
-
-
-void BSStreamParser_BeginParse(Object* apArg1)
-{
-    apArg1->m100 = apArg1;
-    apArg1->m108->vf1();
-}
-}   // namespace f4m_142112f00
-
 // @f4 0x142112f10
 // BSStreamParser<char>::BufferStream   bsstreamparser.inl:47
 namespace f4m_142112f20 {
@@ -1286,34 +1259,6 @@ void GFx_MovieDef_CreateInstance(Object_142113000* __restrict self, uint8_t flag
     self->unkc0(config, flag, arg4, arg5);
 }
 }   // namespace f4m_142113000
-
-// @f4 0x142113100
-// BSStreamParser<char>::EndParse   bsstreamparser.h:54
-namespace f4m_142113110 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x100];
-    void* m100; // +0x100
-    Object2* m108; // +0x108
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-
-void BSStreamParser_EndParse(Object* apArg1)
-{
-    apArg1->m108->vf2();
-    apArg1->m100 = 0;
-}
-}   // namespace f4m_142113110
 
 // @f4 0x142113130
 // `anonymous namespace'::BSScaleformAllocatorPaged::Free   bsscaleformmanager.cpp:205

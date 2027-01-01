@@ -79,8 +79,6 @@
 "?RegisterStreamables@f4m_141c29d20@@YA_NPEAVNiBlendInterpolator@1@AEAVNiStream@1@@Z": "?RegisterStreamables@NiBlendInterpolator@@UEAA_NAEAVNiStream@@@Z",
 "?RemoveInterpInfo@NiBlendInterpolator@f4m_141c2a300@@UEAAXE@Z": "?RemoveInterpInfo@NiBlendInterpolator@@UEAAXE@Z",
 "?init_ms_RTTI@f4m_142af0fd0@@YAXXZ": "`dynamic initializer for 'NiBlendInterpolator::ms_RTTI''",
-"?std_numeric_limits_lowest@f4m_141c2b5a0@@YAMXZ": "?lowest@?$numeric_limits@M@std@@SAMXZ",
-"?std_numeric_limits_max@f4m_141c2b5b0@@YAMXZ": "?max@?$numeric_limits@M@std@@SAMXZ",
 "DAT_142e1eea8": "??_7NiBlendInterpolator@@6B@",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

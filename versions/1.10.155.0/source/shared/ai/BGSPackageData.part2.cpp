@@ -429,43 +429,6 @@ BGSPackageDataPointerTemplate_1406ab230* BGSPackageDataPointerTemplate_ctor(BGSP
 }
 }   // namespace f4m_1406ab230
 
-// @f4 0x1406ab750
-// BGSNamedPackageData<IPackageData>::~BGSNamedPackageData<IPackageData>   bgsnamedpackagedata.h:221
-namespace f4m_1406ab760 {
-// The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;
-};
-
-// Package data interface.  src: RTTI (class and vtable)
-class IPackageData {
-public:
-    virtual ~IPackageData() {}
-};
-
-// Package data with a name.  src: RTTI (class template and vtable)
-template <class T>
-class BGSNamedPackageData : public T {
-public:
-    ~BGSNamedPackageData()
-    {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
-    }
-
-    BSFixedString name;
-};
-
-// BGSNamedPackageData_dtor: a second copy of the BGSNamedPackageData<IPackageData> destructor (the named one is bound to
-// 0x1406ab880).  src: RTTI (vtable of the class), placeholder name
-void BGSNamedPackageData_dtor(BGSNamedPackageData<IPackageData>* self)
-{
-    self->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
-}
-}   // namespace f4m_1406ab760
-
 // @f4 0x1406ab7e0
 // BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,kPackageDataRefTypeName,0>::~BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUn   bgsnamedpackagedata.h:341
 namespace f4m_1406ab7f0 {

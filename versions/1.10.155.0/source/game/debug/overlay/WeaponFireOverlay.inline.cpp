@@ -8,8 +8,8 @@
 #endif
 
 #ifdef BETAVERSION
-template BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSScrapArray(unsigned int, unsigned int);
-template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
+template BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>(unsigned int, unsigned int);
+template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>(unsigned int, unsigned int);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template bool BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 #endif

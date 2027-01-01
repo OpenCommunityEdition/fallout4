@@ -35,6 +35,7 @@ SettingT<GameSettingCollection> fEyeProjectionDistance("fEyeProjectionDistance",
 SettingT<INISettingCollection> bBlendPCapEmotions("bBlendPCapEmotions:Dialogue", false);
 
 namespace {
+
 SettingT<GameSettingCollection> fSpeechDelay("fSpeechDelay", 0.1f);
 SettingT<GameSettingCollection> fBlinkDownTime("fBlinkDownTime", 0.2f);
 SettingT<GameSettingCollection> fBlinkUpTime("fBlinkUpTime", 0.17f);
@@ -54,4 +55,5 @@ SettingT<GameSettingCollection> fDefaultEmotionTransitionTime("fDefaultEmotionTr
 SettingT<GameSettingCollection> fDefaultDialogueEmotionTransitionTime("fDefaultDialogueEmotionTransitionTime", 0.5f);
 SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond("fAllowedBlendLipMorphOutSpeedPerSecond", 5.0f);
 SettingT<GameSettingCollection> fBlendOutTimeAtEndOfLine("fBlendOutTimeAtEndOfLine", 0.5f);
+
 }  // namespace

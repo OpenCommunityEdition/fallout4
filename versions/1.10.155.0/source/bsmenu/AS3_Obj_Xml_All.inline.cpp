@@ -13,7 +13,7 @@ template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::f
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLDocument>::Pickable(Scaleform::GFx::AS3::Instances::fl_xml::XMLDocument *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::Pickable(Scaleform::GFx::AS3::Instances::fl_xml::XMLNode *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::SPtr(Scaleform::GFx::AS3::Instances::fl_xml::XMLNode *);
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::~SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>();
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::~SPtr();
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::AddRef() const;
 template Scaleform::GFx::AS3::Instances::fl_xml::XMLDocument * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLDocument>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_xml::XMLNode * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode>::GetPtr() const;

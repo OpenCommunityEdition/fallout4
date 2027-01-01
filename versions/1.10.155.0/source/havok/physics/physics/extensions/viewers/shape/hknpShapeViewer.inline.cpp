@@ -10,7 +10,7 @@
 
 #ifdef BETAVERSION
 template void hkAlgorithm::explicitStackQuickSort<hknpBodyId>(hknpBodyId *, int);
-template hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator>::~hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator>();
+template hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator>::~hkInplaceArray();
 template unsigned int hkAlgorithm::less<hknpBodyId>::operator()(hknpBodyId const &, hknpBodyId const &);
 template hknpBodyId & hkArrayBase<hknpBodyId>::back();
 #endif

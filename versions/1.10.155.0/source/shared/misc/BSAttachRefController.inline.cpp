@@ -7,7 +7,7 @@
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #endif
 
-template NiTFlags<unsigned short, BSAttachRefController>::NiTFlags<unsigned short, BSAttachRefController>();
+template NiTFlags<unsigned short, BSAttachRefController>::NiTFlags();
 template NiTFlags<unsigned short, BSAttachRefController> & NiTFlags<unsigned short, BSAttachRefController>::operator=(unsigned short const &);
 
 #ifdef BETAVERSION

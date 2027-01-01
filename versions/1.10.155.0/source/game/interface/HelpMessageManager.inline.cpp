@@ -26,15 +26,13 @@ template unsigned int HelpMessageManager::FindDataAndPreventCompletionEvent<BSFi
 template bool BGSLoadGameBuffer::LoadFormID<BGSMessage const>(BGSMessage const *&);
 template BSTArrayConstIterator<HelpMessageManager::Data>::BSTArrayConstIterator(HelpMessageManager::Data const *);
 template BSTArrayIterator<HelpMessageManager::Data>::BSTArrayIterator(HelpMessageManager::Data *);
-template BSTArrayConstIterator<HelpMessageManager::Data>::~BSTArrayConstIterator<HelpMessageManager::Data>();
-template BSTArrayIterator<HelpMessageManager::Data>::~BSTArrayIterator<HelpMessageManager::Data>();
+template BSTArrayConstIterator<HelpMessageManager::Data>::~BSTArrayConstIterator();
+template BSTArrayIterator<HelpMessageManager::Data>::~BSTArrayIterator();
 template struct Emit<bool (HelpMessageManager::Data::*)(const BSFixedString &) const, &HelpMessageManager::Data::operator==>;
 template struct Emit<bool (HelpMessageManager::Data::*)(const BGSMessage *) const, &HelpMessageManager::Data::operator==>;
 template bool BSTArrayConstIterator<HelpMessageManager::Data>::operator!=(BSTArrayConstIterator<HelpMessageManager::Data> const &) const;
 template HelpMessageManager::Data & BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HelpMessageManager::Data const & BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template HelpMessageManager::Data & BSTArrayIterator<HelpMessageManager::Data>::operator*() const;
-template BSTArrayIterator<HelpMessageManager::Data> & BSTArrayIterator<HelpMessageManager::Data>::operator++();
 template bool ArrayEqualFunctor<HelpMessageManager::Data, BGSMessage const *>::operator()(HelpMessageManager::Data const &, BGSMessage const *const &) const;
 template bool ArrayEqualFunctor<HelpMessageManager::Data, BSFixedString>::operator()(HelpMessageManager::Data const &, BSFixedString const &) const;
 template unsigned int BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Add(HelpMessageManager::Data const &);

@@ -1391,35 +1391,6 @@ uint32_t lambda_0e022c9f_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_1424a8740
 
-// @f4 0x1424a8760
-// BSCRC32::CRC<BSPathingRequest *>   bscrc32.h:107
-namespace f4m_1424a8770 {
-extern "C" {
-void BSCRC32_GenerateCRC(uint32_t* out, uint64_t value, uint32_t seed);
-}
-
-// BSCRC32_CRC: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC(uint64_t* value, uint32_t seed)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *value, seed);
-    return hash;
-}
-}   // namespace f4m_1424a8770
-
-// @f4 0x1424a8780
-// BSCRC32::CRC<BSPathingRequest *>   bscrc32.h:96
-namespace f4m_1424a8790 {
-void BSCRC32_GenerateCRC(uint32_t*, uint64_t, uint32_t);
-
-uint32_t BSCRC32_CRC_2(uint64_t* source, uint32_t scale, uint32_t count)
-{
-    uint32_t value;
-    BSCRC32_GenerateCRC(&value, *source, scale);
-    return value;
-}
-}   // namespace f4m_1424a8790
-
 // @f4 0x1424a87c0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPath   bstscattertable.h:606
 namespace f4m_1424a87d0 {
@@ -1476,60 +1447,6 @@ bool ScatterTable_Remove_1424a87d0(ScatterTable1424a87d0* table, ScatterTableEnt
     return removed;
 }
 }   // namespace f4m_1424a87d0
-
-// @f4 0x1424a8980
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::ConstructItems<BSPathingNode const &>   bstarray.inl:1352
-namespace f4m_1424a8990 {
-struct FormatResource;
-struct FormatName;
-
-struct FormatStyle;
-FormatStyle* BSPathingNode_ctor(FormatStyle* destination, const FormatStyle& source) throw();
-
-struct FormatStyle
-{
-    __forceinline FormatStyle(const FormatStyle& source) throw()
-    {
-        BSPathingNode_ctor(this, source);
-    }
-
-    uint32_t color;
-    float size;
-    float spacing;
-    const FormatName* name;
-    const FormatName* alternateName;
-    FormatResource* resource;
-    uint16_t attributes;
-    uint8_t alignment;
-    uint8_t styleFlags;
-    FormatResource* overrideResource;
-    uint32_t overrideColor;
-    float overrideSize;
-    uint32_t overrideFlags;
-};
-
-struct StyleArray
-{
-    void* heap;
-    FormatStyle* entries;
-};
-
-
-void BSTArray_ConstructItems(StyleArray* array, uint32_t start, uint32_t count, const FormatStyle& source)
-{
-    FormatStyle* destination = array->entries + start;
-    if (count != 0)
-    {
-        size_t remaining = count;
-        do
-        {
-            new (destination) FormatStyle(source);
-            ++destination;
-        }
-        while (--remaining != 0);
-    }
-}
-}   // namespace f4m_1424a8990
 
 // @f4 0x1424a8a20
 // BSTArray<BSPathingNode,BSTArrayHeapAllocator>::CopyTo<BSPathingNode,BSScrapArrayAllocator>   bstarray.inl:166
@@ -2451,77 +2368,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
 }
 }   // namespace f4m_1424a9370
 
-// @f4 0x1424a93f0
-// BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>::BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1424a9400 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor: construct the array allocator and base, then return it.
-void* BSTArray_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1424a9400
-
-// @f4 0x1424a9410
-// BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>::BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1424a9420 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_2: construct the array allocator and base, then return it.
-void* BSTArray_ctor_2(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1424a9420
-
-// @f4 0x1424a9450
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>   bstmessagequeue.h:237
-namespace f4m_1424a9460 {
-extern "C" void BSTLocklessQueue_ObjQueueBase_ctor(void* queue);
-extern "C" char DAT_14302e378[];  // vtable of BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 0xBAA>
-
-// The queue storage embedded in the object.  src: reasoned name
-struct MessageQueue {
-    char data[0x2c00];
-};
-
-// A static message queue that keeps a pointer to its own inline storage.
-// src: reasoned name
-struct StaticMessageQueue {
-    void* vfptr;             // +0x00
-    char pad08[0x78];        // +0x08
-    MessageQueue queue;      // +0x80
-    MessageQueue* pQueue;    // +0x2c80
-};
-
-// src: reasoned name
-StaticMessageQueue* BSTCommonStaticMessageQueue_ctor(StaticMessageQueue* self)
-{
-    self->vfptr = DAT_14302e378;
-
-    MessageQueue* queue = &self->queue;
-    if (queue != NULL) {
-        BSTLocklessQueue_ObjQueueBase_ctor(queue);
-        self->pQueue = queue;
-    } else {
-        self->pQueue = NULL;
-    }
-
-    return self;
-}
-}   // namespace f4m_1424a9460
-
 // @f4 0x1424a9520
 // BSTObjectArena<BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTObjec   bstobjectarena.h:145
 namespace f4m_1424a9530 {
@@ -2553,18 +2399,6 @@ void* BSTObjectArena_ctor(void* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1424a9530
-
-// @f4 0x1424a9660
-// BSTLocklessQueue::ObjMultiProdCons<NiPointer<NiAVObject>,256,0>::ObjMultiProdCons<NiPointer<NiAVObject>,256,0>
-namespace f4m_1424a9670 {
-void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_1424a9670
 
 // @f4 0x1424a9680
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>,NiPointer<NiAVObject>,256,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0   bstlocklessqueue.h:386
@@ -2638,35 +2472,6 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace f4m_1424a9690
 
-// @f4 0x1424a9850
-// BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>   bstlocklessqueue.h:193
-namespace f4m_1424a9860 {
-// A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x1000];
-    uint32_t count1000;
-    char unknown1004[0x7c];
-    uint32_t count1080;
-    char unknown1084[0x7c];
-    uint32_t count1100;
-    char unknown1104[0x7c];
-    uint32_t count1180;
-
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor();
-};
-
-// Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor()
-{
-    memset(data, 0, sizeof(data));
-    count1000 = 0;
-    count1100 = 0;
-    count1080 = 0;
-    count1180 = 0;
-    return this;
-}
-}   // namespace f4m_1424a9860
-
 // @f4 0x1424a98f0
 // `anonymous namespace'::PathManagerServer::PathManagerServer   bspathmanager.cpp:340
 namespace f4m_1424a9900 {
@@ -2710,58 +2515,6 @@ void* PathManagerServer_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1424a9900
-
-// @f4 0x1424a9960
-// BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>::~BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1424a9970 {
-struct BSRayCastPath;  // BSRayCastPath
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSRayCastPathPtrArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1424a9970
-
-// @f4 0x1424a99a0
-// BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>::~BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1424a99b0 {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSRayCastPathRequestPtrArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1424a99b0
 
 // @f4 0x1424a99e0
 // BSTArray<PathManagerMessage,BSTArrayHeapAllocator>::~BSTArray<PathManagerMessage,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -2878,61 +2631,6 @@ void BSTSmartPointer_dtor(RefCountedBlock** slot)
 }
 }   // namespace f4m_1424a9d70
 
-// @f4 0x1424a9dc0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>,NiPointer<NiAVObject>,256,0>::~ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,
-namespace f4m_1424a9dd0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-
-// Two hundred and fifty-six reference-counted pointers; BSTLocklessQueue_ObjQueueBase_dtor releases them last to first.
-struct PointerArray256_1424a9dd0
-{
-	NiPointer<NiRefObject> m_items[256];  // 000
-
-	void BSTLocklessQueue_ObjQueueBase_dtor();
-};
-
-void PointerArray256_1424a9dd0::BSTLocklessQueue_ObjQueueBase_dtor()
-{
-	NiPointer<NiRefObject>* item = m_items + 256;
-	for (int i = 255; i >= 0; --i) {
-		--item;
-		item->Release();
-	}
-}
-}   // namespace f4m_1424a9dd0
-
 // @f4 0x1424a9e30
 // `anonymous namespace'::PathManagerServer::~PathManagerServer   bspathmanager.cpp:343
 namespace f4m_1424a9e40 {
@@ -3038,61 +2736,6 @@ void** BSTSmartPointer_op_assign_3(void** self, long* rhs) {
     return self;
 }
 }   // namespace f4m_1424a9f00
-
-// @f4 0x1424aa220
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::`scalar deleting destructor'
-namespace f4m_1424aa230 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302e348[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTCommonStaticMessageQueue_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[1424] = nullptr;
-    self[0] = DAT_14302e348;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1424aa230
-
-// @f4 0x1424aa280
-// BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor'
-namespace f4m_1424aa290 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302e348[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTMessageQueue_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_14302e348;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1424aa290
 
 // @f4 0x1424aa2d0
 // BSTScatterTableEntry<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
@@ -3358,50 +3001,6 @@ void* PathingTaskData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1424aa5f0
 
-// @f4 0x1424aa650
-// BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1424aa660 {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSRayCastPath* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPath*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPath**>(data)[index]) BSRayCastPath*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1424aa660
-
-// @f4 0x1424aa6b0
-// BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1424aa6c0 {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSRayCastPathRequest* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPathRequest*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPathRequest**>(data)[index]) BSRayCastPathRequest*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1424aa6c0
-
 // @f4 0x1424aa710
 // BSTArray<BSActorPathingMessage,BSTSmallArrayHeapAllocator<24> >::Add   bstarray.inl:584
 namespace f4m_1424aa720 {
@@ -3444,48 +3043,6 @@ uint32_t BSTArray_Add(void* rcx, Elem_1424aa720* rdx) {
     return idx;
 }
 }   // namespace f4m_1424aa720
-
-// @f4 0x1424aa7b0
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_1424aa7c0 {
-extern void* DAT_142c49db8;
-extern void* DAT_142c496c8;
-
-struct Functor_1424aa7c0 {
-    void* vftable;
-    void* m_o08;
-};
-
-struct Elem_1424aa7c0 {
-    uint8_t m_o00[0x48];
-};
-
-struct Array_1424aa7c0 {
-    uint8_t m_o00[8];
-    Elem_1424aa7c0* m_o08;
-    uint32_t m_o10;
-    uint32_t m_o14;
-    uint8_t m_o18[1];
-};
-
-extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor_1424aa7c0* a2, uint32_t a3, uint32_t a4);
-extern void BSPathingNode_ctor(void* a1, const void* a2);
-
-uint32_t BSTArray_Add_3(Array_1424aa7c0* a1, const void* a2) {
-    Functor_1424aa7c0 functor;
-    functor.vftable = &DAT_142c49db8;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o18, &functor, a1->m_o10, 0x48);
-    functor.vftable = &DAT_142c496c8;
-    if (idx != 0xFFFFFFFF) {
-        Elem_1424aa7c0* dst = a1->m_o08 + idx;
-        if (dst) {
-            BSPathingNode_ctor(dst, a2);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_1424aa7c0
 
 // @f4 0x1424aa830
 // BSTArray<PathManagerMessage,BSTArrayHeapAllocator>::Add   bstarray.inl:584
@@ -3578,180 +3135,6 @@ uint32_t BSTObjectArena_Add(Owner_1424aa8c0* owner, RefHolder_1424aa8c0* source)
     return owner->count - 1;
 }
 }   // namespace f4m_1424aa8c0
-
-// @f4 0x1424aa8f0
-// BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>::Add   bstlocklessqueue.h:218
-namespace f4m_1424aa900 {
-struct LockFreeQueue_1424aa900 {
-    void* items[0x200];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeTail;
-    uint32_t pad02;
-    uint64_t gap3_00;
-    uint64_t gap3_01;
-    uint64_t gap3_02;
-    uint64_t gap3_03;
-    uint64_t gap3_04;
-    uint64_t gap3_05;
-    uint64_t gap3_06;
-    uint64_t gap3_07;
-    uint64_t gap3_08;
-    uint64_t gap3_09;
-    uint64_t gap3_10;
-    uint64_t gap3_11;
-    uint64_t gap3_12;
-    uint64_t gap3_13;
-    uint64_t gap3_14;
-    volatile long writeHead;
-
-    void BSTLocklessQueue_PtrMultiProdCons_Add(void* item);
-};
-
-// Pushes an item into a lock-free ring buffer and advances the write tail.
-// src: reasoned name
-void LockFreeQueue_1424aa900::BSTLocklessQueue_PtrMultiProdCons_Add(void* item) {
-    long head;
-    for (head = writeHead; ; head = writeHead) {
-        if (((readTail ^ (head + 1)) & 0x1ff) == 0) {
-            Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
-            break;
-        }
-    }
-    items[head & 0x1ff] = item;
-    long tail = writeTail;
-    if (items[tail & 0x1ff]) {
-        do {
-            if (writeTail == writeHead) {
-                break;
-            }
-            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
-                break;
-            }
-            tail = writeTail;
-        } while (items[tail & 0x1ff]);
-    }
-}
-}   // namespace f4m_1424aa900
-
-// @f4 0x1424aa9c0
-// BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424aa9d0 {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSRayCastPathPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSRayCastPath*));
-}
-}   // namespace f4m_1424aa9d0
-
-// @f4 0x1424aaa00
-// BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424aaa10 {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSRayCastPathRequestPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSRayCastPathRequest*));
-}
-}   // namespace f4m_1424aaa10
-
-// @f4 0x1424aaa40
-// BSTArray<BSActorPathingMessage,BSTSmallArrayHeapAllocator<24> >::AddUninitialized   bstarray.inl:731
-namespace f4m_1424aaa50 {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 24);
-}
-}   // namespace f4m_1424aaa50
-
-// @f4 0x1424aaa80
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1424aaa90 {
-struct BSPathingNode;  // BSPathingNode
-class ScrapHeap;
-
-// BSTArray<BSPathingNode, BSScrapArrayAllocator>
-struct BSPathingNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingNodeArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 72  /* sizeof(BSPathingNode) */);
-}
-}   // namespace f4m_1424aaa90
 
 // @f4 0x1424aaac0
 // BSTArray<PathManagerMessage,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -3924,50 +3307,6 @@ unsigned char BSPathManager_CheckUpdateTime(Object* apThis)
 	return 0;
 }
 }   // namespace f4m_1424aacb0
-
-// @f4 0x1424aacd0
-// BSTArray<BSRayCastPath *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1424aace0 {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1424aace0
-
-// @f4 0x1424aad00
-// BSTArray<BSRayCastPathRequest *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1424aad10 {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathRequestPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1424aad10
 
 // @f4 0x1424aad30
 // BSTArray<PathManagerMessage,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
@@ -4163,34 +3502,6 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
     }
 }
 }   // namespace f4m_1424aadb0
-
-// @f4 0x1424aaf30
-// BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>::Clear   bstlocklessqueue.h:202
-namespace f4m_1424aaf40 {
-// BSTLocklessQueue_PtrMultiProdCons_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
-// src: reasoned (name unknown)
-
-struct Bucket_1424aaf40 {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
-struct Object_1424aaf40 {
-    void BSTLocklessQueue_PtrMultiProdCons_Clear();
-
-    uint64_t       table[0x200];  // 0
-    Bucket_1424aaf40 buckets[4];    // 1000
-};
-
-void Object_1424aaf40::BSTLocklessQueue_PtrMultiProdCons_Clear()
-{
-    memset(table, 0, sizeof(table));
-    buckets[0].count = 0;
-    buckets[2].count = 0;
-    buckets[1].count = 0;
-    buckets[3].count = 0;
-}
-}   // namespace f4m_1424aaf40
 
 // @f4 0x1424aaf70
 // BSTObjectArena<BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -4478,103 +3789,6 @@ bool PathManagerServer_GetNextTask(S* self, void* arg2)
 }
 }   // namespace f4m_1424ab340
 
-// @f4 0x1424ab450
-// BSTScatterTableDefaultHashPolicy<BSPathingRequest *>::Hash   bstscattertable.h:1634
-namespace f4m_1424ab460 {
-void BSCRC32_GenerateCRC(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_Hash(void* unused, const uint64_t* value)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *value, 0);
-    return hash;
-}
-}   // namespace f4m_1424ab460
-
-// @f4 0x1424ab4e0
-// BSTArray<BSActorPathingMessage,BSTSmallArrayHeapAllocator<24> >::MoveItems   bstarray.inl:1478
-namespace f4m_1424ab4f0 {
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, dest, source, count, 0x18);
-}
-}   // namespace f4m_1424ab4f0
-
-// @f4 0x1424ab520
-// BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>,512,0>::Next   bstlocklessqueue.h:289
-namespace f4m_1424ab530 {
-struct LockFreeQueue_1424ab530 {
-    void* items[0x200];
-    volatile long readHead;
-    uint32_t pad00;
-    uint64_t gap1_00;
-    uint64_t gap1_01;
-    uint64_t gap1_02;
-    uint64_t gap1_03;
-    uint64_t gap1_04;
-    uint64_t gap1_05;
-    uint64_t gap1_06;
-    uint64_t gap1_07;
-    uint64_t gap1_08;
-    uint64_t gap1_09;
-    uint64_t gap1_10;
-    uint64_t gap1_11;
-    uint64_t gap1_12;
-    uint64_t gap1_13;
-    uint64_t gap1_14;
-    volatile long readTail;
-    uint32_t pad01;
-    uint64_t gap2_00;
-    uint64_t gap2_01;
-    uint64_t gap2_02;
-    uint64_t gap2_03;
-    uint64_t gap2_04;
-    uint64_t gap2_05;
-    uint64_t gap2_06;
-    uint64_t gap2_07;
-    uint64_t gap2_08;
-    uint64_t gap2_09;
-    uint64_t gap2_10;
-    uint64_t gap2_11;
-    uint64_t gap2_12;
-    uint64_t gap2_13;
-    uint64_t gap2_14;
-    volatile long writeHead;
-
-    void* BSTLocklessQueue_PtrMultiProdCons_Next();
-};
-
-// Pops the next item from a lock-free ring buffer and advances the read tail.
-// src: reasoned name
-void* LockFreeQueue_1424ab530::BSTLocklessQueue_PtrMultiProdCons_Next() {
-    for (;;) {
-        long head = readHead;
-        if (head == writeHead) {
-            return nullptr;
-        }
-        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
-            void* item = items[head & 0x1ff];
-            items[head & 0x1ff] = nullptr;
-            long tail = readTail;
-            if (!items[readTail & 0x1ff]) {
-                do {
-                    if (readTail == readHead) {
-                        break;
-                    }
-                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
-                        break;
-                    }
-                    tail = readTail;
-                } while (!items[readTail & 0x1ff]);
-            }
-            return item;
-        }
-    }
-}
-}   // namespace f4m_1424ab530
-
 // @f4 0x1424ab5e0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPath   bstscattertable.h:148
 namespace f4m_1424ab5f0 {
@@ -4727,22 +3941,6 @@ void BSTCommonStaticMessageQueue_Push(void)
     return;
 }
 }   // namespace f4m_1424ab740
-
-// @f4 0x1424ab740
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_1424ab750 {
-struct Object_1424ab750
-{
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Returns the 32-bit field at offset 0x10.
-uint32_t BSTArray_QAllocSize(const Object_1424ab750* object)
-{
-    return object->value;
-}
-}   // namespace f4m_1424ab750
 
 // @f4 0x1424ab750
 // PathingTaskData::QAttachFailed   bspathmanager.cpp:229
@@ -4977,62 +4175,6 @@ void ReleaseReferencedResourceStorage_1424abb20(ReferencedResourceStorag1424abb2
 }
 }   // namespace f4m_1424abb20
 
-// @f4 0x1424abb60
-// BSTArray<BSActorPathingMessage,BSTSmallArrayHeapAllocator<24> >::Remove   bstarray.inl:1040
-namespace f4m_1424abb70 {
-// BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
-union SmallArrayBuffer {
-    unsigned char InternalA[8];
-    void* pExternal;
-};
-
-// BSTSmallArrayHeapAllocatorCore  // src: PDB 1.10.155
-struct SmallArrayCore {
-    uint32_t uiUsingInternalBuffer;
-    SmallArrayBuffer Buffer;
-};
-
-// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>  // src: PDB 1.10.155
-struct BSTArray_BSActorPathingMessage {
-    SmallArrayCore Core;
-    char pad[0x10];
-    BSTArrayBase Base;
-};
-
-extern "C" {
-// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::DestructItems  // src: PDB 1.10.155
-void BSTArray_DestructItems_2(BSTArray_BSActorPathingMessage* pThis, uint32_t aiIndex, uint32_t aiHowMany);
-}
-
-// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::Remove  // src: PDB 1.10.155
-void BSTArray_Remove(BSTArray_BSActorPathingMessage* pThis, uint32_t aiIndex, uint32_t aiHowMany) {
-    uint32_t iSize = pThis->Base.size;
-    if (aiHowMany == iSize) {
-        void* pBuffer;
-        if (pThis->Core.uiUsingInternalBuffer & 0x80000000)
-            pBuffer = (void*)&pThis->Core.Buffer;
-        else
-            pBuffer = pThis->Core.Buffer.pExternal;
-
-        if (pBuffer != nullptr) {
-            BSTArray_DestructItems_2(pThis, 0, iSize);
-            pThis->Base.size = 0;
-        }
-    } else {
-        BSTArray_DestructItems_2(pThis, aiIndex, aiHowMany);
-        uint32_t count = pThis->Base.size - aiIndex - aiHowMany;
-        unsigned __int64 pExternal;
-        if (pThis->Core.uiUsingInternalBuffer & 0x80000000)
-            pExternal = reinterpret_cast<unsigned __int64>(&pThis->Core.Buffer);
-        else
-            pExternal = reinterpret_cast<unsigned __int64>(pThis->Core.Buffer.pExternal);
-
-        pThis->Base.MoveItems(reinterpret_cast<void*>(pExternal), aiIndex, aiIndex + aiHowMany, count, 0x18u);
-        pThis->Base.size -= aiHowMany;
-    }
-}
-}   // namespace f4m_1424abb70
-
 // @f4 0x1424abc10
 // BSTHashMapBase<BSTHashMapTraits<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartP   bsthashmap.h:238
 namespace f4m_1424abc20 {
@@ -5203,35 +4345,6 @@ void** BSTObjectArena_Reserve(BlockPool_1424abd60* pool)
 }
 }   // namespace f4m_1424abd60
 
-// @f4 0x1424abde0
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_1424abdf0 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 72);
-}
-}   // namespace f4m_1424abdf0
-
 // @f4 0x1424abe30
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPathingRequest *,BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPath   bstscattertable.h:370
 namespace f4m_1424abe40 {
@@ -5387,144 +4500,6 @@ uint32_t PathManagerServer_Shutdown(Task* task)
     return WaitForSingleObjectEx(task->waitObject, (uint32_t)-1, FALSE);
 }
 }   // namespace f4m_1424ac100
-
-// @f4 0x1424ac410
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::TryPop   bstmessagequeue.h:279
-namespace f4m_1424ac420 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
-
-struct Object
-{
-    uint8_t pad0[0x2c80];
-    Object2* m2c80;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x800];
-    unsigned char m800;
-    uint8_t pad801[0x11ff];
-    unsigned char m1a00;
-};
-
-struct Object3
-{
-    Object6* m0;
-};
-
-struct Object4
-{
-    Object5* m0;
-};
-
-struct Object5
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8;
-};
-
-struct Object6
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8;
-};
-
-void BSTLocklessQueue_PtrMultiProdCons_Add(void*, Object4*);
-Object4* BSTLocklessQueue_PtrMultiProdCons_Next(void*, void*);
-
-bool BSTCommonStaticMessageQueue_TryPop(Object* apArg1, Object3* apArg2)
-{
-    Object4* value2;
-    if (apArg1->m2c80 != 0)
-    {
-        value2 = BSTLocklessQueue_PtrMultiProdCons_Next((uint8_t*)apArg1->m2c80 + 0x800, apArg2);
-    }
-    else
-    {
-        value2 = 0;
-    }
-    bool value3 = value2 != 0;
-    if (value3)
-    {
-        Object6* oldValue = apArg2->m0;
-        Object5* newValue = value2->m0;
-        int refCount = -1;
-        if (oldValue != (Object6*)newValue)
-        {
-            if (newValue != 0)
-            {
-                _InterlockedIncrement((long*)&newValue->m8);
-            }
-            apArg2->m0 = (Object6 *)(newValue);
-            if (oldValue != 0)
-            {
-                int result = _InterlockedExchangeAdd((long*)&oldValue->m8, refCount);
-                if (result - 1 == 0)
-                {
-                    oldValue->vf1();
-                }
-            }
-        }
-        if (value2->m0 != 0)
-        {
-            Object5* value9 = value2->m0;
-            long count0 = _InterlockedDecrement((long*)&value2->m0->m8);
-            if (count0 == 0)
-            {
-                value9->vf1();
-            }
-        }
-        BSTLocklessQueue_PtrMultiProdCons_Add((uint8_t*)apArg1->m2c80 + 0x1a00, value2);
-    }
-    return value3;
-}
-}   // namespace f4m_1424ac420
-
-// @f4 0x1424ac4d0
-// BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::TryPush   bstmessagequeue.h:253
-namespace f4m_1424ac4e0 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* self);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* ptr);
-
-struct Cls_1424ac4e0 {
-    uint8_t unk00[0x2c80];
-    void* unk_2c80;
-};
-
-struct RefCounted_1424ac4e0 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" bool BSTCommonStaticMessageQueue_TryPush(Cls_1424ac4e0* self, void** src)
-{
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x1a00);
-    void* rdx = rax;
-    bool bl = (rax != nullptr);
-    if (bl) {
-        if (rax != nullptr) {
-            void* val = *src;
-            *reinterpret_cast<void**>(rdx) = val;
-            void* val2 = *src;
-            if (val2 != nullptr) {
-                _InterlockedIncrement(&reinterpret_cast<RefCounted_1424ac4e0*>(val2)->refCount);
-            }
-            *reinterpret_cast<void**>(rdx) = val2;
-        } else {
-            rdx = nullptr;
-        }
-        BSTLocklessQueue_PtrMultiProdCons_Add(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x800, rdx);
-    }
-    return bl;
-}
-}   // namespace f4m_1424ac4e0
 
 // @f4 0x142b38e30
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247

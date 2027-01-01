@@ -165,24 +165,6 @@ void GFx_MorphCharacterDef_dtor(uint8_t* a0)
 }
 }   // namespace f4m_14231fce0
 
-// @f4 0x14231fd30
-// Scaleform::Ptr<Scaleform::GFx::ConstShapeWithStyles>::operator=   sf_refcount.h:462
-namespace f4m_14231fd40 {
-uint64_t Scaleform_RefCountImpl_Release(uint64_t);
-
-uint64_t Scaleform_Ptr_op_assign(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value1 == 0)) {
-        Scaleform_RefCountImpl_Release(value1);
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
-        return arg1;
-    }
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    return arg1;
-}
-}   // namespace f4m_14231fd40
-
 // @f4 0x14231fd80
 // Scaleform::GFx::MorphCharacterDef::`scalar deleting destructor'
 namespace f4m_14231fd90 {
@@ -259,13 +241,6 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
     return self;
 }
 }   // namespace f4m_14231fd90
-
-// @f4 0x14231fed0
-// Scaleform::GFx::MorphCharacterDef::ComputeGeometryHash   gfx_morphcharacter.h:53
-namespace f4m_14231fee0 {
-// Returns zero.
-int GFx_MorphCharacterDef_ComputeGeometryHash() { return 0; }
-}   // namespace f4m_14231fee0
 
 // @f4 0x142320110
 // Scaleform::GFx::MorphCharacterDef::GetRectBoundsLocal   gfx_morphcharacter.h:46

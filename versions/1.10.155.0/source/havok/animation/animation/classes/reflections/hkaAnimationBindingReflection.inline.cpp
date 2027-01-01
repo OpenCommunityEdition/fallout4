@@ -12,5 +12,5 @@ class __declspec(dllexport) hkaAnimationBinding;
 
 template hkArray<short, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<short>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkaAnimationBinding::BlendHint, signed char>::hkEnum<hkaAnimationBinding::BlendHint, signed char>();
+template hkEnum<hkaAnimationBinding::BlendHint, signed char>::hkEnum();
 template hkRefPtr<hkaAnimation>::hkRefPtr(hkFinishLoadedObjectFlag);

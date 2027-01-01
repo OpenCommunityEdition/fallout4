@@ -2707,20 +2707,6 @@ namespace BGSMod
 }
 }   // namespace f4m_14004d610
 
-// @f4 0x14004db00
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::BSTDataBuffer<2,BSDataBufferHeapAllocator>   bsdatabuffer.h:97
-namespace f4m_14004db00 {
-extern "C" void BSTDataBuffer_AllocateBuffer(void*);
-struct S { uint64_t f00; uint32_t f08; };
-S* BSTDataBuffer_ctor(S* self)
-{
-    self->f00 = 0;
-    self->f08 = 0;
-    BSTDataBuffer_AllocateBuffer(self);
-    return self;
-}
-}   // namespace f4m_14004db00
-
 // @f4 0x14004dd10
 // BSScrapArray<BSTTuple<BGSKeyword const *,unsigned int> >::~BSScrapArray<BSTTuple<BGSKeyword const *,unsigned int> >
 namespace f4m_14004dd10 {
@@ -2842,34 +2828,6 @@ void BSTObjectArena<BGSMod_Attachment_InstanceItem, BSTObjectArenaScrapAlloc, 32
 }
 }   // namespace f4m_14004e540
 
-// @f4 0x14004e630
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::FreeBuffer   bsdatabuffer.h:267
-namespace f4m_14004e630 {
-struct Object
-{
-    void* allocation;
-    uint32_t size;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
-void BSTDataBuffer_FreeBuffer(Object* object)
-{
-    void* allocation = object->allocation;
-    if (allocation != NULL)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(allocation, false);
-    }
-    object->allocation = NULL;
-    object->size = 0;
-}
-}   // namespace f4m_14004e630
-
 // @f4 0x14004e6a0
 // BGSMod::Container::GetData   bgsmod_container.h:190
 namespace f4m_14004e6a0 {
@@ -2963,20 +2921,6 @@ uint64_t Attachment_Mod_GetData(uint64_t arg1, uint64_t arg2)
     return arg2;
 }
 }   // namespace f4m_14004e770
-
-// @f4 0x14004ea50
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::SetSize   bsdatabuffer.h:128
-namespace f4m_14004ea50 {
-extern "C" void BSTDataBuffer_AllocateBuffer(void* a);
-
-bool BSTDataBuffer_SetSize(uint32_t* self)
-{
-    bool empty = (*(uint32_t*)((char*)self + 8) == 0);
-    if (empty)
-        BSTDataBuffer_AllocateBuffer(self);
-    return empty;
-}
-}   // namespace f4m_14004ea50
 
 // @f4 0x14004eaa0
 // BSTDataBuffer<2,BSDataBufferHeapAllocator>::_AllocateBlock   bsdatabuffer.h:369

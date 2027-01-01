@@ -1189,54 +1189,6 @@ void MainMenu::ShowEngagementPrompt()
 }
 }   // namespace f4m_1412a2a70
 
-// @f4 0x1412a2d20
-// <lambda_27ab0f2ec97908dec4203701ba08d4c4>::operator()   bgsbasealias.h:166
-namespace f4m_1412a2d30 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_27ab0f2e_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412a2d30
-
-// @f4 0x1412a2d50
-// <lambda_27ab0f2ec97908dec4203701ba08d4c4>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1412a2d60 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_27ab0f2e(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1412a2d60
-
 // @f4 0x1412a2d80
 // nsMainMenu::ApplyMainMenuMusicCategory   mainmenu.cpp:275
 namespace f4m_1412a2d90 {

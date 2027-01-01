@@ -137,29 +137,6 @@ template bool Viewport::GetClippedRect<int>(Rect<int>* prect, bool orient) const
 }
 }   // namespace f4m_142323070
 
-// @f4 0x142323300
-// Scaleform::Ptr<Scaleform::Render::HAL>::Ptr<Scaleform::Render::HAL>   sf_refcount.h:397
-namespace f4m_142323310 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor(Object* other);
-};
-
-// Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142323310
-
 // @f4 0x142323410
 // Scaleform::Render::MeshGenerator::MeshGenerator   render_tessgen.h:63
 namespace f4m_142323420 {
@@ -682,118 +659,6 @@ void Render_StrokeGenerator_dtor(Object* apThis)
 	Render_LinearHeap_ClearAndRelease(apThis);
 }
 }   // namespace f4m_142324210
-
-// @f4 0x142324320
-// Scaleform::Ptr<Scaleform::Render::GlyphCache>::operator=   sf_refcount.h:462
-namespace f4m_142324330 {
-struct Object;
-void Scaleform_RefCountImpl_Release(Object* object);
-
-// An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign(Object* other);
-};
-
-// Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign(Object* other)
-{
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142324330
-
-// @f4 0x142324360
-// Scaleform::Ptr<Scaleform::Render::MeshKeyManager>::operator=   sf_refcount.h:462
-namespace f4m_142324370 {
-struct Object;
-void Scaleform_RefCountImpl_Release(Object* object);
-
-// An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign_2(Object* other);
-};
-
-// Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_2(Object* other)
-{
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142324370
-
-// @f4 0x1423243c0
-// Scaleform::RefCountBase<Scaleform::Render::MeshKeyManager,65>::`scalar deleting destructor'
-namespace f4m_1423243d0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423243d0
-
-// @f4 0x142324400
-// Scaleform::RefCountBase<Scaleform::Render::PrimitiveFillManager,71>::`scalar deleting destructor'
-namespace f4m_142324410 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142324410
 
 // @f4 0x142324440
 // Scaleform::Render::HALNotify::`scalar deleting destructor'
@@ -1511,15 +1376,6 @@ Owner_142325090* ComplexMesh_UpdateNode_GetMesh(Member_142325090* member)
 }
 }   // namespace f4m_142325090
 
-// @f4 0x142325090
-// Scaleform::Render::VertexPath::GetMesh   render_tessdefs.h:135
-namespace f4m_1423250a0 {
-// Does nothing (an empty override or callback).
-void Render_VertexPath_GetMesh()
-{
-}
-}   // namespace f4m_1423250a0
-
 // @f4 0x1423250a0
 // Scaleform::Render::Renderer2DImpl::GetMeshCacheConfig   renderer2dimpl.cpp:66
 namespace f4m_1423250b0 {
@@ -1612,37 +1468,6 @@ void* FUN_1423250b0_Object::Render_Renderer2DImpl_GetMeshCacheConfig() const
 }
 }   // namespace f4m_1423250b0
 
-// @f4 0x1423250d0
-// Scaleform::Render::VertexPath::GetMeshCount   render_tessdefs.h:132
-namespace f4m_1423250e0 {
-// Returns zero.
-int Render_VertexPath_GetMeshCount() { return 0; }
-}   // namespace f4m_1423250e0
-
-// @f4 0x1423250e0
-// Scaleform::Render::VertexPath::GetMeshTriangleCount   render_tessdefs.h:134
-namespace f4m_1423250f0 {
-// Returns zero.
-int Render_VertexPath_GetMeshTriangleCount() { return 0; }
-}   // namespace f4m_1423250f0
-
-// @f4 0x1423250f0
-// Scaleform::Render::VertexPath::GetMeshVertexCount   render_tessdefs.h:133
-namespace f4m_142325100 {
-// Returns zero.
-int Render_VertexPath_GetMeshVertexCount() { return 0; }
-}   // namespace f4m_142325100
-
-// @f4 0x142325100
-// Scaleform::Render::TreeCacheRoot::GetThis   render_treecachenode.h:518
-namespace f4m_142325110 {
-// Returns its argument unchanged.
-void* Render_TreeCacheRoot_GetThis(void* object)
-{
-    return object;
-}
-}   // namespace f4m_142325110
-
 // @f4 0x142325110
 // Scaleform::Render::HAL::GetThreadCommandQueue   render_hal.h:700
 namespace f4m_142325120 {
@@ -1676,29 +1501,6 @@ void* Unk142325120::Render_HAL_GetThreadCommandQueue()
     return unk78;
 }
 }   // namespace f4m_142325120
-
-// @f4 0x142325120
-// Scaleform::Render::VertexPath::GetTrianglesI16   render_tessdefs.h:137
-namespace f4m_142325130 {
-// Does nothing (an empty override or callback).
-void Render_VertexPath_GetTrianglesI16()
-{
-}
-}   // namespace f4m_142325130
-
-// @f4 0x142325130
-// Scaleform::Render::VertexPath::GetVertexCount   render_tessdefs.h:131
-namespace f4m_142325140 {
-// Returns zero.
-int Render_VertexPath_GetVertexCount() { return 0; }
-}   // namespace f4m_142325140
-
-// @f4 0x142325140
-// Scaleform::Render::VertexPath::GetVertices   render_tessdefs.h:136
-namespace f4m_142325150 {
-// Returns zero.
-int Render_VertexPath_GetVertices() { return 0; }
-}   // namespace f4m_142325150
 
 // @f4 0x142325150
 // Scaleform::Render::TreeRoot::NodeData::HasViewport   render_treenode.h:586
@@ -1761,24 +1563,6 @@ uint8_t Render_Rect_IntersectRect(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return 0;
 }
 }   // namespace f4m_142325180
-
-// @f4 0x142325230
-// Scaleform::Render::TreeCacheNode::IsMaskNode   render_treecachenode.h:271
-namespace f4m_142325240 {
-// An object with packed flags at +0x4a.  src: reasoned name
-struct Flags {
-    char unknown000[0x4a];
-    uint16_t bits;
-
-    uint32_t Render_TreeCacheNode_IsMaskNode() const;
-};
-
-// The 1-bit field at bit 5.
-uint32_t Flags::Render_TreeCacheNode_IsMaskNode() const
-{
-    return (bits >> 5) & 1;
-}
-}   // namespace f4m_142325240
 
 // @f4 0x142325250
 // Scaleform::Render::Viewport::IsValid   render_viewport.h:127
@@ -1917,15 +1701,6 @@ Arg1* Render_VertexPath_StretchTo(void*, Arg1* apArg1)
 	return apArg1;
 }
 }   // namespace f4m_142325520
-
-// @f4 0x142325530
-// Scaleform::Render::VertexPath::Transform   render_tessdefs.h:128
-namespace f4m_142325540 {
-// Does nothing (an empty override or callback).
-void Render_VertexPath_Transform()
-{
-}
-}   // namespace f4m_142325540
 
 // @f4 0x142325540
 // Scaleform::Render::Renderer2DImpl::UpdateComplexMeshes   renderer2dimpl.cpp:433

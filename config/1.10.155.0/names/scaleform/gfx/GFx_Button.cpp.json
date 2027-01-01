@@ -48,7 +48,6 @@
 "?GFx_Button_GetCharacterDef@f4m_142273f20@@YAPEAXPEAUObject@1@@Z": "?GetCharacterDef@Button@GFx@Scaleform@@UEBAPEAVCharacterDef@23@XZ",
 "?GFx_Button_GetCharacters@f4m_142273f30@@YAPEAUElement_142273f30@1@PEAUContainer_142273f30@1@H@Z": "?GetCharacters@Button@GFx@Scaleform@@QEBAAEBUStateCharacters@123@W4MouseState@ButtonRecord@23@@Z",
 "?GFx_Button_GetRectBounds@Button@GFx@Scaleform@f4m_1422742c0@@QEBA?AV?$RectData@M@Render@34@AEBV?$Matrix2x4@M@634@PEAVButtonRecord@234@@Z": "?GetRectBounds@Button@GFx@Scaleform@@QEBA?AV?$Rect@M@Render@3@AEBV?$Matrix2x4@M@53@PEAVDisplayObjectBase@23@@Z",
-"?GFx_Button_GetType@f4m_1422745a0@@YAHXZ": "?GetType@Button@GFx@Scaleform@@UEBA?AW4CharacterDefType@CharacterDef@23@XZ",
 "?GFx_Button_OnEventLoad@f4m_1422745b0@@YAX_J@Z": "?OnEventLoad@Button@GFx@Scaleform@@UEAAXXZ",
 "?GFx_Button_OnEventUnload@f4m_1422745f0@@YAX_J@Z": "?OnEventUnload@Button@GFx@Scaleform@@UEAAXXZ",
 "?GFx_Button_OnGettingKeyboardFocus@f4m_142274640@@YAXPEAVButton@GFx@Scaleform@1@IW4FocusMovedType@341@@Z": "?OnGettingKeyboardFocus@Button@GFx@Scaleform@@UEAAXIW4FocusMovedType@23@@Z",

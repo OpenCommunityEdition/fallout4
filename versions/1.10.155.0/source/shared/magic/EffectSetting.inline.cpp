@@ -13,6 +13,7 @@ class __declspec(dllexport) BGSReferenceEffect;
 #include "bscore/bstarray.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmenudisplayobject.h"
 #include "shared/formcomponents/tesform.h"
@@ -24,6 +25,7 @@ class __declspec(dllexport) BGSReferenceEffect;
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/gameplay/bgsimpactdataset.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/teseffectshader.h"
@@ -32,6 +34,13 @@ class __declspec(dllexport) BGSReferenceEffect;
 #include "shared/tesforms/world/bgsreferenceeffect.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><MagicSystem::SoundID>(MagicSystem::SoundID &) const;
 template unsigned int BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::Add<MagicSystem::SoundID, BGSSoundDescriptorForm *>(MagicSystem::SoundID, BGSSoundDescriptorForm *);
 template int BSAbs<int>(int);
@@ -39,6 +48,8 @@ template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::Constru
 template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::ConstructItems<MagicSystem::SoundID, BGSSoundDescriptorForm *>(unsigned int, unsigned int, MagicSystem::SoundID, BGSSoundDescriptorForm *);
 template void TESForm::CopyMember<ActorValueInfo>(ActorValueInfo *, ActorValueInfo *&);
 template void TESForm::CopyMember<ActorValueInfo>(ActorValueInfo *, ActorValueInfo *&, TESForm *);
+template void TESForm::CopyMember<BGSArtObject>(BGSArtObject *, BGSArtObject *&);
+template void TESForm::CopyMember<BGSArtObject>(BGSArtObject *, BGSArtObject *&, TESForm *);
 template void TESForm::CopyMember<BGSDualCastData>(BGSDualCastData *, BGSDualCastData *&);
 template void TESForm::CopyMember<BGSDualCastData>(BGSDualCastData *, BGSDualCastData *&, TESForm *);
 template void TESForm::CopyMember<BGSExplosion>(BGSExplosion *, BGSExplosion *&);
@@ -61,6 +72,7 @@ template void TESForm::CopyMember<TESImageSpaceModifier>(TESImageSpaceModifier *
 template void TESForm::CopyMember<TESImageSpaceModifier>(TESImageSpaceModifier *, TESImageSpaceModifier *&, TESForm *);
 template void TESForm::CopyMember<TESObjectLIGH>(TESObjectLIGH *, TESObjectLIGH *&);
 template void TESForm::CopyMember<TESObjectLIGH>(TESObjectLIGH *, TESObjectLIGH *&, TESForm *);
+template bool TESFile::GetChunkDataStruct<EffectSettingDataSaveStruct>(EffectSettingDataSaveStruct &);
 template bool TESForm::InitItemT<ActorValueInfo>(ActorValueInfo *&, unsigned int &);
 template bool TESForm::InitItemT<ActorValueInfo>(ActorValueInfo *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<BGSDualCastData>(BGSDualCastData *&, unsigned int &);
@@ -83,14 +95,14 @@ template bool TESForm::InitItemTT<TESForm, TESForm::DefaultFormIDResolver<TESFor
 template bool TESForm::InitItemTT<TESImageSpaceModifier, TESForm::DefaultFormIDResolver<TESImageSpaceModifier>>(TESImageSpaceModifier *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESObjectLIGH, TESForm::DefaultFormIDResolver<TESObjectLIGH>>(TESObjectLIGH *&, unsigned int &, TESForm *);
 template BSSimpleList<EffectSetting *>::BSSimpleList(EffectSetting *const &);
-template BSSimpleList<EffectSetting *>::BSSimpleList<EffectSetting *>();
-template BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>();
+template BSSimpleList<EffectSetting *>::BSSimpleList();
+template BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::BSTArray();
 template ConcreteFormFactory<EffectSetting, 21>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::ConcreteObjectFormFactory(char const *);
-template BSSimpleList<EffectSetting *>::~BSSimpleList<EffectSetting *>();
-template BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::~BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>();
-template ConcreteFormFactory<EffectSetting, 21>::~ConcreteFormFactory<EffectSetting, 21>();
-template ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::~ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>();
+template BSSimpleList<EffectSetting *>::~BSSimpleList();
+template BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::~BSTArray();
+template ConcreteFormFactory<EffectSetting, 21>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::~ConcreteObjectFormFactory();
 template EffectSetting::SoundPair & BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::operator[](unsigned int);
 template EffectSetting::SoundPair const & BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template ActorValueInfo * TESForm::DefaultFormIDResolver<ActorValueInfo>::operator()(unsigned int &);
@@ -115,5 +127,6 @@ template char const * ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::GetOb
 template OBJECT_TYPE ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::GetObjectType() const;
 template unsigned int BSSimpleList<EffectSetting *>::ItemsInList() const;
 template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<const BSSimpleList<EffectSetting *> & (EffectSetting::*)() const, &EffectSetting::QCounterEffects>;
 template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSSimpleList<EffectSetting *>::RemoveAll(void (*)(BSSimpleList<EffectSetting *> *, void *), void *);

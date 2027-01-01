@@ -18,7 +18,7 @@ template std::default_delete<char[]> && std::move<std::default_delete<char[]> &>
 template std::unique_ptr<char[], std::default_delete<char[]>> && std::move<std::unique_ptr<char[], std::default_delete<char[]>> &>(std::unique_ptr<char[], std::default_delete<char[]>> &);
 template std::_Unique_ptr_base<char, std::default_delete<char[]>, 1>::_Unique_ptr_base(char *);
 template std::_Unique_ptr_base<char, std::default_delete<char[]>, 1>::_Unique_ptr_base(char *, std::default_delete<char[]>);
-template std::default_delete<char[]>::default_delete<char[]>();
+template std::default_delete<char[]>::default_delete();
 template std::unique_ptr<char[], std::default_delete<char[]>>::unique_ptr(std::unique_ptr<char[], std::default_delete<char[]>> &&);
 template std::unique_ptr<char[], std::default_delete<char[]>>::unique_ptr(std::nullptr_t);
 template std::unique_ptr<char[], std::default_delete<char[]>> & std::unique_ptr<char[], std::default_delete<char[]>>::operator=(std::unique_ptr<char[], std::default_delete<char[]>> &&);

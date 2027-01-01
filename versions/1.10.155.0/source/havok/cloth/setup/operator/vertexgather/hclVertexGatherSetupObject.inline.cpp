@@ -24,9 +24,9 @@ template void hkArrayUtil::constructWithCopy<hclGatherSomeVerticesOperator::Vert
 template void hkArrayUtil::destruct<hkArray<hkBool, hkContainerHeapAllocator>>(hkArray<hkBool, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template hclGatherSomeVerticesOperator::VertexPair const * hkAddByteOffsetConst<hclGatherSomeVerticesOperator::VertexPair>(hclGatherSomeVerticesOperator::VertexPair const *, __int64);
 template hkArray<int, hkContainerHeapAllocator> const * hkAddByteOffsetConst<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> const *, __int64);
-template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>();
-template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>();
+template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::hkArrayBase();
+template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<hkBool>::operator delete(void *, unsigned __int64);
 template hkArray<hkBool, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::operator[](int);
 template void hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);

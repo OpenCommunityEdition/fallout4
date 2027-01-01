@@ -13,6 +13,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
+template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator> const &);
 template unsigned int BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::Add<unsigned int, float, NiPoint3>(unsigned int, float, NiPoint3);
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add<BSPathingLocation, unsigned char>(BSPathingLocation, unsigned char);
 template void BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple3<unsigned int, float, NiPoint3> const &>(unsigned int, unsigned int, BSTTuple3<unsigned int, float, NiPoint3> const &);
@@ -26,25 +27,23 @@ template unsigned int SortedInsert<BSTTuple<NiPoint3, float>, TupleUtils::Second
 template BSTTuple3<unsigned int, float, NiPoint3> && std::move<BSTTuple3<unsigned int, float, NiPoint3> &>(BSTTuple3<unsigned int, float, NiPoint3> &);
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(BSTArray<float, BSTArrayHeapAllocator> const &);
 template BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator> const &);
-template BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator> const &);
-template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::BSTArrayConstIterator(BSTTuple3<unsigned int, float, NiPoint3> const *);
 template BSTTuple3<unsigned int, float, NiPoint3>::BSTTuple3(unsigned int const &, float const &, NiPoint3 const &);
 template BSTTuple3<unsigned int, float, NiPoint3>::BSTTuple3(BSTTuple3<unsigned int, float, NiPoint3> const &);
 template BSTTuple<BGSWorldLocation, float>::BSTTuple(BSTTuple<BGSWorldLocation, float> const &);
 template BSTTuple<NiPoint3, float>::BSTTuple(BSTTuple<NiPoint3, float> const &);
-template BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::~BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>();
+template BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::~BSTArrayConstIterator();
 template BSTTuple3<unsigned int, float, NiPoint3> & BSTTuple3<unsigned int, float, NiPoint3>::operator=(BSTTuple3<unsigned int, float, NiPoint3> &&);
 template bool BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::operator!=(BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>> const &) const;
 template BSTTuple3<unsigned int, float, NiPoint3> & BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple3<unsigned int, float, NiPoint3> const & BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<BGSWorldLocation, float> const & BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTTuple<NiPoint3, float> const & BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template BSTTuple3<unsigned int, float, NiPoint3> const & BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::operator*() const;
-template BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>> & BSTArrayConstIterator<BSTTuple3<unsigned int, float, NiPoint3>>::operator++();
 template unsigned int BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::Add(BSTTuple3<unsigned int, float, NiPoint3> const &);
 template unsigned int BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::Add(BSTTuple<BGSWorldLocation, float> const &);
 template unsigned int BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();

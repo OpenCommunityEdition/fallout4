@@ -6,4 +6,4 @@ class __declspec(dllexport) hkxAnimatedFloat;
 #include "havok/source/common/scenedata/attributes/hkxanimatedfloat.h"
 #include "havok/source/common/scenedata/attributes/hkxattribute.h"
 
-template hkEnum<hkxAttribute::Hint, unsigned char>::hkEnum<hkxAttribute::Hint, unsigned char>();
+template hkEnum<hkxAttribute::Hint, unsigned char>::hkEnum();

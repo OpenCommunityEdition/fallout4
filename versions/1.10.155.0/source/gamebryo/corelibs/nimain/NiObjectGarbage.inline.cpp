@@ -4,11 +4,10 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>();
+template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::BSTObjectArena();
 template NiPointer<NiRefObject>::NiPointer(NiPointer<NiRefObject> const &);
 template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Page::Page(BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Page **&);
-template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>();
-template NiRefObject * NiPointer<NiRefObject>::operator->() const;
+template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template unsigned int BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Add(NiPointer<NiRefObject> const &);
 template void BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
 template void BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);

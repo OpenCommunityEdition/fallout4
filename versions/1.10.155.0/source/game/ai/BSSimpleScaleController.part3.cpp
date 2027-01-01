@@ -209,22 +209,6 @@ void NiTimeController_SetAnimType(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140e91c40
 
-// @f4 0x140e91c80
-// NiTimeController::SetField   nitimecontroller.h:48
-namespace f4m_140e91c90 {
-struct Object_141bd23d0 {
-    char unk00[0x10];
-    unsigned short flags;  // 10
-};
-
-// src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
-Object_141bd23d0* NiTimeController_SetField(Object_141bd23d0* object, unsigned short value, unsigned short mask, unsigned char shift)
-{
-    object->flags = (value << shift) | (object->flags & ~mask);
-    return object;
-}
-}   // namespace f4m_140e91c90
-
 // @f4 0x142aa9640
 // `dynamic initializer for 'BSSimpleScaleController::ms_RTTI''   bssimplescalecontroller.cpp:26
 namespace f4m_142aa9650 {

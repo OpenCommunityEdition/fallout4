@@ -293,18 +293,6 @@ bool lambda_69bb7b41(void* const& item)
 }
 }   // namespace f4m_1407cb140
 
-// @f4 0x1407cb160
-// BSTIOStream::TIStream<BSIOStreamTraits>::operator>>   bstiostream.h:73
-namespace f4m_1407cb170 {
-void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
-
-unsigned __int64 BSTIOStream_TIStream_op_shift_right(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 2);
-	return auiArg0;
-}
-}   // namespace f4m_1407cb170
-
 // @f4 0x142a67d10
 // `dynamic initializer for 'BGSTerrainUtils::LandMutex''   bgsterrainutils.cpp:23
 namespace f4m_142a67d20 {

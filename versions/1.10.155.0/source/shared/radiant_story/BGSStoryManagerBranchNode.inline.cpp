@@ -13,7 +13,7 @@ template void BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator>::Constr
 template unsigned int Find<BGSStoryManagerNodeBase *, ArrayEqualFunctor<BGSStoryManagerNodeBase *, BGSStoryManagerNodeBase *>, BSTArrayHeapAllocator, BGSStoryManagerNodeBase *>(BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> const &, BGSStoryManagerNodeBase *const &, unsigned int, ArrayEqualFunctor<BGSStoryManagerNodeBase *, BGSStoryManagerNodeBase *> const &);
 template unsigned int Find<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator, BGSStoryManagerNodeBase *>(BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> const &, BGSStoryManagerNodeBase *const &);
 template ConcreteFormFactory<BGSStoryManagerBranchNode, 116>::ConcreteFormFactory(char const *);
-template ConcreteFormFactory<BGSStoryManagerBranchNode, 116>::~ConcreteFormFactory<BGSStoryManagerBranchNode, 116>();
+template ConcreteFormFactory<BGSStoryManagerBranchNode, 116>::~ConcreteFormFactory();
 template BGSStoryManagerNodeBase *& BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSStoryManagerNodeBase *const & BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BGSStoryManagerNodeBase *, BGSStoryManagerNodeBase *>::operator()(BGSStoryManagerNodeBase *const &, BGSStoryManagerNodeBase *const &) const;

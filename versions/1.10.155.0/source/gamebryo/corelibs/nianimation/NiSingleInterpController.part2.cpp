@@ -1085,35 +1085,6 @@ bool NiSingleInterpController::NiSingleInterpController_TargetIsRequiredType() c
 }
 }   // namespace f4m_141c1fb40
 
-// @f4 0x141c1fb40
-// NiSingleInterpController::~NiSingleInterpController
-namespace f4m_141c1fb50 {
-extern "C" long _InterlockedDecrement(long* value);
-
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
-};
-
-struct Owner
-{
-    uint8_t unknown000[0x48];
-    RefCounted* refCounted;
-};
-
-void NiTimeController_dtor(Owner* object);
-
-void NiSingleInterpController_dtor(Owner* object)
-{
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
-        refCounted->unknown008();
-    NiTimeController_dtor(object);
-}
-}   // namespace f4m_141c1fb50
-
 // @f4 0x141c1fb70
 // NiSingleInterpController::`scalar deleting destructor'
 namespace f4m_141c1fb80 {
@@ -1204,24 +1175,6 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
     return object;
 }
 }   // namespace f4m_141c1fb80
-
-// @f4 0x141c1fbe0
-// NiSingleInterpController::GetRTTI   nisingleinterpcontroller.h:27
-namespace f4m_141c1fbf0 {
-struct NiRTTI;
-extern const NiRTTI NiSingleInterpController_ms_RTTI;
-
-class NiSingleInterpController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiSingleInterpController::GetRTTI() const
-{
-    return &NiSingleInterpController_ms_RTTI;
-}
-}   // namespace f4m_141c1fbf0
 
 // @f4 0x142af0a90
 // `dynamic initializer for 'NiSingleInterpController::ms_RTTI''   nisingleinterpcontroller.cpp:21

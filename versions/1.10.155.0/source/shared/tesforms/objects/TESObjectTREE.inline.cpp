@@ -12,10 +12,10 @@ class __declspec(dllexport) TESObjectTREE;
 
 template ConcreteFormFactory<TESObjectTREE, 40>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESObjectTREE, 40, 10, 3>::ConcreteObjectFormFactory(char const *);
-template BSTArray<BoneData, BSTArrayHeapAllocator>::~BSTArray<BoneData, BSTArrayHeapAllocator>();
-template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::~BSTArray<NiMatrix3, BSTArrayHeapAllocator>();
-template ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory<TESObjectTREE, 40>();
-template ConcreteObjectFormFactory<TESObjectTREE, 40, 10, 3>::~ConcreteObjectFormFactory<TESObjectTREE, 40, 10, 3>();
+template BSTArray<BoneData, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::~BSTArray();
+template ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESObjectTREE, 40, 10, 3>::~ConcreteObjectFormFactory();
 template void BSTArray<BoneData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiMatrix3, BSTArrayHeapAllocator>::Clear(bool);
 template TESForm * ConcreteFormFactory<TESObjectTREE, 40>::Create();

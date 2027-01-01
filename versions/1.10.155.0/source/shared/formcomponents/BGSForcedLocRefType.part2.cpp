@@ -73,35 +73,3 @@ void BGSForcedLocRefType_CopyComponent(void* self, void* arg)
     }
 }
 }   // namespace f4m_140049e30
-
-// @f4 0x140049f50
-// BGSForcedLocRefType::`scalar deleting destructor'
-namespace f4m_140049f50 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void CopyFrom(const BaseFormComponent* source);
-};
-
-BaseFormComponent* BGSForcedLocRefType_scalar_deleting_destructor(BaseFormComponent* component, uint32_t flags)
-{
-    component->BaseFormComponent::~BaseFormComponent();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, component, false);
-    }
-    return component;
-}
-}   // namespace f4m_140049f50

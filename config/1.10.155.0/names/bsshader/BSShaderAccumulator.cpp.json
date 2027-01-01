@@ -113,7 +113,6 @@
 "?BSInstanceGroup_ms_RTTI@f4m_14282d000@@3VNiRTTI@1@A": "?ms_RTTI@BSInstanceGroup@@2VNiRTTI@@B",
 "?BSInstanceGroup_ms_RTTI@f4m_14282d800@@3VNiRTTI@1@A": "?ms_RTTI@BSInstanceGroup@@2VNiRTTI@@B",
 "?BSInstanceGroup_ms_RTTI@f4m_14282daf0@@3EB": "?ms_RTTI@BSInstanceGroup@@2VNiRTTI@@B",
-"?BSMultiIndexTriShape_QAdditionalShaderProperty@f4m_14282fa50@@YAPEAUObj@1@PEAU21@@Z": "?QAdditionalShaderProperty@BSMultiIndexTriShape@@QEBAAEBV?$NiPointer@VBSShaderProperty@@@@XZ",
 "?BSPointerAllocator_Allocate@f4m_14282d670@@YA_K_K@Z": "?Allocate@BSPointerAllocator@@QEAAPEAXXZ",
 "?BSResource_EntryDB_Force@f4m_14282f820@@YAXPEAXAEBQEAX@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
 "?BSResource_EntryDB_Force@f4m_14282f840@@YAXPEAUResourceRegistry@1@AEBQEAUResourceEntry@1@@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",

@@ -19,7 +19,7 @@ template unsigned int Find<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAl
 template bool IsInArray<BSTEventSink<BSProceduralGeomEvent> *, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BSProceduralGeomEvent> *>(BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSProceduralGeomEvent> *const &, ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *> const &);
 template bool IsInArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator, BSTEventSink<BSProceduralGeomEvent> *>(BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSProceduralGeomEvent> *const &);
 template SettingT<INISettingCollection>::SettingT(char const *, char);
-template BSTEventSink<BSProceduralGeomEvent>::~BSTEventSink<BSProceduralGeomEvent>();
+template BSTEventSink<BSProceduralGeomEvent>::~BSTEventSink();
 template BSTEventSink<BSProceduralGeomEvent> *const & BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent> *, BSTEventSink<BSProceduralGeomEvent> *>::operator()(BSTEventSink<BSProceduralGeomEvent> *const &, BSTEventSink<BSProceduralGeomEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSProceduralGeomEvent> *const &);

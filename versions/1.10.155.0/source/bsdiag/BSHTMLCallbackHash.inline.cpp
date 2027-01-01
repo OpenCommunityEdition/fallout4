@@ -6,8 +6,8 @@
 
 #ifdef BETAVERSION
 template void BSTArray<void (*)(), BSTArrayHeapAllocator>::ConstructItems<void (*const &)()>(unsigned int, unsigned int, void (*const &)());
-template BSTArray<void (*)(), BSTArrayHeapAllocator>::BSTArray<void (*)(), BSTArrayHeapAllocator>();
-template BSTArray<void (*)(), BSTArrayHeapAllocator>::~BSTArray<void (*)(), BSTArrayHeapAllocator>();
+template BSTArray<void (*)(), BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<void (*)(), BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<void (*)(), BSTArrayHeapAllocator>::Add(void (*const &)());
 template unsigned int BSTArray<void (*)(), BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<void (*)(), BSTArrayHeapAllocator>::Clear(bool);

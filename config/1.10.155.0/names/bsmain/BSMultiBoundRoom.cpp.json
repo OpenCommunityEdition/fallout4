@@ -60,16 +60,5 @@
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
 "NiTPointerListBase_AddTail": "?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@_K@@PEAVBSOcclusionShape@@@@QEAAXAEBQEAVBSOcclusionShape@@@Z"
-},
-"3": {
-"?BSPointerAllocator_Deallocate@EntryList@f4m_141cab610@@QEAAXPEAUListEntry@2@@Z": "?Deallocate@BSPointerAllocator@@QEAAXPEAX@Z",
-"?BSPointerAllocator_Deallocate@f4m_141cab780@@YAXPEAUNiTListPool@1@PEAUNiTListItem@1@@Z": "?Deallocate@BSPointerAllocator@@QEAAXPEAX@Z",
-"?NiTPointerListBase_DeleteItem@EntryListOwner_141cab610@f4m_141cab610@@QEAAXPEAUListEntry@2@@Z": "?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@_K@@V?$NiPointer@VBSMultiBound@@@@@@IEAAXPEAV?$NiTListItem@V?$NiPointer@VBSMultiBound@@@@@@@Z",
-"?NiTPointerListBase_RemoveAll_2@f4m_141cab780@@YAXPEAUNiTList@1@@Z": "?RemoveAll@?$NiTPointerListBase@V?$NiTPointerAllocator@_K@@V?$NiPointer@VBSMultiBound@@@@@@QEAAXXZ",
-"BSPointerAllocator_Allocate": "?Allocate@BSPointerAllocator@@QEAAPEAXXZ",
-"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
-"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
-"NiTPointerListBase_AddTail": "?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@_K@@PEAVBSOcclusionShape@@@@QEAAXAEBQEAVBSOcclusionShape@@@Z"
 }
 }

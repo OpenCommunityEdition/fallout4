@@ -693,77 +693,6 @@ void CreateNS_NiMeshParticleSystem_Create(void)
 }
 }   // namespace f4m_141c61980
 
-// @f4 0x141c61980
-// NiMeshParticleSystem::~NiMeshParticleSystem
-namespace f4m_141c61990 {
-// NiMeshParticleSystem_dtor: runs NiTPointerListBase_RemoveAll on its part at +0x170, then NiParticles_dtor on itself.
-// src: reasoned (name unknown)
-struct Inner_141c61990 {
-    uint64_t unk00;  // 00
-
-    void NiTPointerListBase_RemoveAll();
-};
-
-struct Object_141c61990 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    Inner_141c61990 part;  // 170
-
-    void NiParticles_dtor();
-    void NiMeshParticleSystem_dtor();
-};
-
-void Object_141c61990::NiMeshParticleSystem_dtor()
-{
-    part.NiTPointerListBase_RemoveAll();
-    NiParticles_dtor();
-}
-}   // namespace f4m_141c61990
-
 // @f4 0x141c619b0
 // NiMeshParticleSystem::`scalar deleting destructor'
 namespace f4m_141c619c0 {
@@ -797,24 +726,6 @@ void* NiMeshParticleSystem_scalar_deleting_destructor(Object* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_141c619c0
-
-// @f4 0x141c61a30
-// NiMeshParticleSystem::GetRTTI   nimeshparticlesystem.h:24
-namespace f4m_141c61a40 {
-struct NiRTTI;
-extern const NiRTTI NiMeshParticleSystem_ms_RTTI;
-
-class NiMeshParticleSystem {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiMeshParticleSystem::GetRTTI() const
-{
-    return &NiMeshParticleSystem_ms_RTTI;
-}
-}   // namespace f4m_141c61a40
 
 // @f4 0x142af2650
 // `dynamic initializer for 'NiMeshParticleSystem::ms_RTTI''   nimeshparticlesystem.cpp:28

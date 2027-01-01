@@ -238,7 +238,6 @@
 "?outputStatsForFrame_f@f4m_141aa4900@@YAXPEAUMonitorNode@1@MMHAEAUNodeArray@1@H@Z": "outputStatsForFrame",
 "?printSingleNodeValues@f4m_141aa4460@@YAXPEAUhkOstream@1@MPEBUhkMonitorNode@1@@Z": "printSingleNodeValues",
 "?printf@hkOstream@f4m_141aa4460@@QEAAXPEBDZZ": "?printf@hkOstream@@QEAAXPEBDZZ",
-"?quickSortRecursive_141aa5a90@f4m_141aa5a90@@YAXPEAPEBXHHP6A_NPEBX1@Z@Z": "??$quickSortRecursive@PEAUhkMonitorStreamAnalyzerPrintByTypeInfo@@P6A_NPEBU1@0@Z@hkAlgorithm@@YAXPEAPEAUhkMonitorStreamAnalyzerPrintByTypeInfo@@HHP6A_NPEBU1@1@Z@Z",
 "?rebase@f4m_141aa5240@@YAXPEAUMonitorRebaseTarget140aa5240@1@NN@Z": "_rebase",
 "?reduceMainTree_f@FUN_141aa3720_Object@f4m_141aa3720@@QEAAXHM@Z": "reduceMainTree",
 "?reduceMainTree_f@f4m_141aa0580@@YAXPEAUNode@hkMonitorStreamAnalyzer@1@HM@Z": "reduceMainTree",

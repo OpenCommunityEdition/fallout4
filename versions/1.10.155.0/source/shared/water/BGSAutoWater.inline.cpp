@@ -8,16 +8,16 @@
 
 template unsigned int BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::Add<BSMultiBoundAABB *>(BSMultiBoundAABB *);
 template void BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::ConstructItems<BSMultiBoundAABB *>(unsigned int, unsigned int, BSMultiBoundAABB *);
-template BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>();
-template BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>();
+template BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::BSTArray();
+template BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::BSTSingletonSDMOpStaticBuffer<BGSAutoWater>();
+template BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::BSTSingletonSDMOpStaticBuffer();
 template NiPointer<BSMultiBoundAABB>::NiPointer(BSMultiBoundAABB *);
-template BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>();
-template BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>();
+template BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>();
-template BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::~BSTSingletonSDMOpStaticBuffer<BGSAutoWater>();
-template NiPointer<BSMultiBoundAABB>::~NiPointer<BSMultiBoundAABB>();
+template BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::~BSTSingletonSDMOpStaticBuffer();
+template NiPointer<BSMultiBoundAABB>::~NiPointer();
 template BSMultiBoundAABB * NiPointer<BSMultiBoundAABB>::Acquire(BSMultiBoundAABB *);
 template unsigned int BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::Clear(bool);

@@ -27,36 +27,34 @@ class __declspec(dllexport) PathingRequestFlyHover;
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/pathfinding/searches/pathingrequestflytakeoff.h"
 
+template BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::ConstructItems<PathBuilderFlight::ActionInfo const &>(unsigned int, unsigned int, PathBuilderFlight::ActionInfo const &);
 template BSScrapArray<PathBuilderFlight::ActionInfo>::BSScrapArray(unsigned int);
 template BSScrapArray<NiPoint3>::BSScrapArray(unsigned int);
 template BSScrapArray<NiPoint3>::BSScrapArray(unsigned int, unsigned int);
-template BSScrapList<PathBuilderFlight::ActionPathData>::BSScrapList<PathBuilderFlight::ActionPathData>();
+template BSScrapList<PathBuilderFlight::ActionPathData>::BSScrapList();
 template BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<NiPoint3, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<NiPoint3, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>::BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>();
+template BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>::BSTList();
 template BSTListConstIterator<PathBuilderFlight::ActionPathData>::BSTListConstIterator(BSTListNode<PathBuilderFlight::ActionPathData> *);
 template BSTListConstIterator<PathBuilderFlight::ActionPathData>::BSTListConstIterator(BSTListConstIterator<PathBuilderFlight::ActionPathData> const &);
 template BSTListIterator<PathBuilderFlight::ActionPathData>::BSTListIterator(BSTListNode<PathBuilderFlight::ActionPathData> *);
 template BSTListIterator<PathBuilderFlight::ActionPathData>::BSTListIterator(BSTListIterator<PathBuilderFlight::ActionPathData> const &);
-template BSTListScrapAllocator<PathBuilderFlight::ActionPathData>::BSTListScrapAllocator<PathBuilderFlight::ActionPathData>();
-template BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>();
+template BSTListScrapAllocator<PathBuilderFlight::ActionPathData>::BSTListScrapAllocator();
+template BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestFlyTakeOff *);
-template BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::~BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>();
-template BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>::~BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>();
-template BSTListConstIterator<PathBuilderFlight::ActionPathData>::~BSTListConstIterator<PathBuilderFlight::ActionPathData>();
-template BSTListIterator<PathBuilderFlight::ActionPathData>::~BSTListIterator<PathBuilderFlight::ActionPathData>();
-template BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>();
-template BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>();
+template BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::~BSTArray();
+template BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>::~BSTList();
+template BSTListConstIterator<PathBuilderFlight::ActionPathData>::~BSTListConstIterator();
+template BSTListIterator<PathBuilderFlight::ActionPathData>::~BSTListIterator();
+template BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template bool BSTListConstIterator<PathBuilderFlight::ActionPathData>::operator!=(BSTListConstIterator<PathBuilderFlight::ActionPathData> const &) const;
 template PathBuilderFlight::ActionInfo & BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::operator[](unsigned int);
-template PathingRequestFlyTakeOff * BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>::operator->() const;
-template PathingRequestFlyAction & BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template PathingRequestFlyLand & BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template PathingRequestFlyOrbit & BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template PathingRequestFlyTakeOff & BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount>::operator*() const;
-template BSTListIterator<PathBuilderFlight::ActionPathData> & BSTListIterator<PathBuilderFlight::ActionPathData>::operator++();
 template PathingRequestFlyTakeOff * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyTakeOff>::Acquire(PathingRequestFlyTakeOff *);
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(float &&);
 template unsigned int BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::Add(PathBuilderFlight::ActionInfo const &);
@@ -89,10 +87,3 @@ template void BSTSmartPointerIntrusiveRefCount<PathingRequestFlyTakeOff>::Releas
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::RemoveLast();
 template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::SetAllocSize(unsigned int);
-
-#ifdef BETAVERSION
-template bool BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template bool BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template bool BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template bool BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-#endif

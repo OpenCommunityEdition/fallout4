@@ -641,25 +641,6 @@ bool CopyDwordAt48ToOutput0(const void*, const uint32_t* fields, uint32_t* outpu
 }
 }   // namespace f4m_142535140
 
-// @f4 0x142535140
-// BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount><MovementMessageApproachingDoor>   bstsmartpointer.h:152
-namespace f4m_142535150 {
-struct Counted_142535150 {
-    void* vtable;
-    volatile long refCount;
-};
-
-// Copies a reference-counted pointer into the target and adds a reference to the object it points to; returns the target.
-Counted_142535150** BSTSmartPointer_ctor(Counted_142535150** target, Counted_142535150* const* source)
-{
-    *target = *source;
-    if (*source) {
-        _InterlockedIncrement(&(*source)->refCount);
-    }
-    return target;
-}
-}   // namespace f4m_142535150
-
 // @f4 0x1425354b0
 // MovementMessageActivateDoor::`scalar deleting destructor'
 namespace f4m_1425354c0 {

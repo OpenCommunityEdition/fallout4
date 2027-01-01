@@ -9,7 +9,6 @@ class __declspec(dllexport) BSCubeMapCamera;
 
 template BSScrapArray<BSCullingGroup>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<BSCullingGroup, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSCullingGroup * BSTArrayIterator<BSCullingGroup>::operator->() const;
 template bool BSTArray<BSCullingGroup, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template BSTArrayIterator<BSCullingGroup> BSTArray<BSCullingGroup, BSScrapArrayAllocator>::begin();
 

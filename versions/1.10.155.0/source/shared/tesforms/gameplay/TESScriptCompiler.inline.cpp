@@ -5,13 +5,23 @@ class __declspec(dllexport) CExpression;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "shared/tesforms/gameplay/expression.h"
+#include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptcompiler.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSSimpleList<SCRIPT_LINE *>::BSSimpleList(SCRIPT_LINE *const &);
-template BSSimpleList<SCRIPT_LINE *>::BSSimpleList<SCRIPT_LINE *>();
-template BSSimpleList<SCRIPT_LINE *>::~BSSimpleList<SCRIPT_LINE *>();
+template BSSimpleList<SCRIPT_LINE *>::BSSimpleList();
+template BSSimpleList<SCRIPT_LINE *>::~BSSimpleList();
 template void BSSimpleList<SCRIPT_LINE *>::AddTail(SCRIPT_LINE *const &, BSSimpleList<SCRIPT_LINE *> * (*)(SCRIPT_LINE *, void *), void *);
 template SCRIPT_LINE *const & BSSimpleList<SCRIPT_LINE *>::GetItem() const;
 template BSSimpleList<SCRIPT_LINE *> * BSSimpleList<SCRIPT_LINE *>::GetNext() const;
+template struct Emit<BSSimpleList<SCRIPT_LINE *> * (ScriptCompileData::*)(), &ScriptCompileData::GetScriptLineList>;
 template bool BSSimpleList<SCRIPT_LINE *>::IsEmpty() const;
+template struct Emit<void (Script::*)(bool), &Script::SetIsCompiled>;
 template int BSStringT<char, -1, DynamicMemoryManagementPol>::StrCmp(char const *, bool) const;

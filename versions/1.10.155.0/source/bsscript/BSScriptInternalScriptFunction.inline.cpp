@@ -6,4 +6,4 @@ namespace BSScript { class __declspec(dllexport) StackFrame; }
 #include "bsscript/bsscriptstack.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<BSScript::Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSScript::Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<BSScript::Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();

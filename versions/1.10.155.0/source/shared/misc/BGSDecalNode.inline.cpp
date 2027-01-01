@@ -15,7 +15,6 @@ template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConstructItems<BSTempEffect *>(unsigned int, unsigned int, BSTempEffect *);
 template bool NiPointer<BSTempEffect>::operator==(BSTempEffect *) const;
 template NiPointer<BSTempEffect> & BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSTArrayConstIterator<NiPointer<BSTempEffect>> & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator--();
 template unsigned int BSTArray<unsigned int, BSTArrayHeapAllocator>::Add(unsigned int &&);
 template void BSTArray<unsigned int, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template BSTArrayIterator<NiPointer<BSTempEffect>> BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::RBegin();

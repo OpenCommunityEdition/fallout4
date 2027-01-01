@@ -394,9 +394,11 @@ SettingT<GameSettingCollection> fDialoguePaddedAudioSubtitlePercent("fDialoguePa
 SettingT<GameSettingCollection> fDialoguePaddedAudioLengthMin("fDialoguePaddedAudioLengthMin", 2.5f);
 
 namespace PowerArmor {
+
 SettingT<GameSettingCollection> fNewBatteryCapacity("fNewBatteryCapacity", 100.0f);
 SettingT<GameSettingCollection> fPowerArmorNPCArmorDamageMultiplier("fPowerArmorNPCArmorDamageMultiplier", 2.0f);
 SettingT<GameSettingCollection> fPowerArmorPCArmorDamageMultiplier("fPowerArmorPCArmorDamageMultiplier", 1.0f);
+
 }  // namespace PowerArmor
 
 SettingT<GameSettingCollection> fAPRestoredOnPowerArmorExit("fAPRestoredOnPowerArmorExit", 30.0f);

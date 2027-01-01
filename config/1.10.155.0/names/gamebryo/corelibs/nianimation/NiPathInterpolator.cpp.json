@@ -152,7 +152,6 @@
 "?NiPosData_ctor@f4m_141c236d0@@YAPEAUObject@1@PEAU21@@Z": "??0NiPosData@@QEAA@XZ",
 "?NiPosData_dtor@f4m_141c237f0@@YAXPEAXH@Z": "??1NiPosData@@UEAA@XZ",
 "?NiPosData_scalar_deleting_destructor@f4m_141c237f0@@YAPEAXPEAXH@Z": "??_ENiPosData@@UEAAPEAXI@Z",
-"?NiQuatTransform_MakeInvalid@f4m_141c23a90@@YAXPEAUAnimationTransform@1@@Z": "?MakeInvalid@NiQuatTransform@@QEAAXXZ",
 "?NiRTTI_ctor@f4m_142af0b30@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiStream_GetObjectFromLinkID@f4m_141c214a0@@YAPEAUSharedObject_141c214a0@1@PEAX@Z": "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
 "?NiStream_ReadLinkID@f4m_141c213c0@@YA_K_K@Z": "?ReadLinkID@NiStream@@QEAAXXZ",

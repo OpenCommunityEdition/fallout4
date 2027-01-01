@@ -5,9 +5,9 @@
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_radixtree.h"
 
-template Scaleform::List2<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegListAccessor>::List2<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegListAccessor>();
-template Scaleform::List<Scaleform::HeapPT::HdrPage, Scaleform::HeapPT::HdrPage>::List<Scaleform::HeapPT::HdrPage, Scaleform::HeapPT::HdrPage>();
-template Scaleform::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor>::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor>();
+template Scaleform::List2<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegListAccessor>::List2();
+template Scaleform::List<Scaleform::HeapPT::HdrPage, Scaleform::HeapPT::HdrPage>::List();
+template Scaleform::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor>::RadixTree();
 template Scaleform::HeapPT::TreeSeg const * Scaleform::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor>::FindEqual(unsigned __int64) const;
 template Scaleform::HeapPT::TreeSeg const * Scaleform::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor>::FindLeEq(unsigned __int64) const;
 template Scaleform::HeapPT::TreeSeg * Scaleform::List2<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegListAccessor>::GetFirst();

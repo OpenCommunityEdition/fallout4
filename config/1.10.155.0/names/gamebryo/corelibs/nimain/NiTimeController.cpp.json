@@ -44,7 +44,6 @@
 "?NiTimeController_ProcessClone@NiTimeController@f4m_141ba6f70@@QEAAXAEAVNiCloningProcess@2@@Z": "?ProcessClone@NiTimeController@@UEAAXAEAVNiCloningProcess@@@Z",
 "?NiTimeController_RegisterStreamables@NiTimeController@f4m_141ba66e0@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiTimeController@@UEAA_NAEAVNiStream@@@Z",
 "?NiTimeController_SaveBinary@f4m_141ba6730@@YAXPEAUNiTimeController@1@PEAUNiStream@1@@Z": "?SaveBinary@NiTimeController@@UEAAXAEAVNiStream@@@Z",
-"?NiTimeController_SetCycleType@f4m_141ba7180@@YAXPEAUObject_141ba7180@1@G@Z": "?SetCycleType@NiTimeController@@QEAAXW4CycleType@1@@Z",
 "?NiTimeController_SetForceUpdate@Object_141ba71a0@f4m_141ba71a0@@QEAAX_N@Z": "?SetForceUpdate@NiTimeController@@IEAAX_N@Z",
 "?NiTimeController_SetTarget@f4m_141ba69f0@@YAXPEAUObject@1@PEAUObject3@1@@Z": "?SetTarget@NiTimeController@@UEAAXPEAVNiObjectNET@@@Z",
 "?NiTimeController_Start@NiTimeController@f4m_141ba69a0@@QEAAXM@Z": "?Start@NiTimeController@@UEAAXM@Z",

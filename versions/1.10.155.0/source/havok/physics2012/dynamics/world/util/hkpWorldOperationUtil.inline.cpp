@@ -14,9 +14,9 @@ class __declspec(dllexport) hkReferencedObject;
 
 #ifdef BETAVERSION
 template void hkDeallocateStack<signed char>(signed char *, int);
-template hkFixedArray<signed char>::hkFixedArray<signed char>();
-template hkPadSpu<signed char *>::hkPadSpu<signed char *>();
-template hkLocalBuffer<signed char>::~hkLocalBuffer<signed char>();
+template hkFixedArray<signed char>::hkFixedArray();
+template hkPadSpu<signed char *>::hkPadSpu();
+template hkLocalBuffer<signed char>::~hkLocalBuffer();
 template void hkPadSpu<signed char *>::operator=(signed char *);
 template signed char & hkFixedArray<signed char>::operator[](int);
 template hkPadSpu<signed char *>::operator signed char *() const;

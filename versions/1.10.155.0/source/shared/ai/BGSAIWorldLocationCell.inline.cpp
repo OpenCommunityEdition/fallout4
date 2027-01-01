@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAIWorldLocationCell.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) AutoMemContext;
+class __declspec(dllexport) BGSWorldLocation;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BGSAIWorldLocationInteriorCell;
 class __declspec(dllexport) BGSLoadGameBuffer;
@@ -14,8 +15,11 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationcell.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
+template bool BGSLoadGameBuffer::LoadFormID<TESObjectCELL>(TESObjectCELL *&);
 template void BGSSaveGameBuffer::SaveSimpleData<NiPoint3>(NiPoint3);
-template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>();
-template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::~BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>();
+template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::BGSTypedItem();
+template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::~BGSTypedItem();
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::QType() const;

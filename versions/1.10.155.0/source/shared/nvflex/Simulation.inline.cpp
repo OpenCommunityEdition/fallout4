@@ -6,50 +6,59 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "sdk/nvidia/include/flex.h"
 #include "sdk/nvidia/include/flexext.h"
 #include "shared/nvflex/debrisrenderer.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::ConstructItems<FlexExtForceField const &>(unsigned int, unsigned int, FlexExtForceField const &);
 template void BSTArray<hknpBodyId, BSTArrayHeapAllocator>::ConstructItems<hknpBodyId const &>(unsigned int, unsigned int, hknpBodyId const &);
-template BSTArray<int, BSTArrayHeapAllocator>::BSTArray<int, BSTArrayHeapAllocator>();
+template BSTArray<int, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<int, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<int, NVFlex::PinnedArrayAllocator>::BSTArray<int, NVFlex::PinnedArrayAllocator>();
-template BSTArray<float, NVFlex::PinnedArrayAllocator>::BSTArray<float, NVFlex::PinnedArrayAllocator>();
+template BSTArray<int, NVFlex::PinnedArrayAllocator>::BSTArray();
+template BSTArray<float, NVFlex::PinnedArrayAllocator>::BSTArray();
 template BSTArray<FlexCollisionGeometry, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>::BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>();
-template BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>();
-template BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>();
+template BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::BSTArray();
+template BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>::BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>();
+template BSTArray<NVFlex::Quaternion, NVFlex::PinnedArrayAllocator>::BSTArray();
 template BSTArray<NVFlex::Triangle, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<hknpBodyId, BSTArrayHeapAllocator>::BSTArray<hknpBodyId, BSTArrayHeapAllocator>();
+template BSTArray<hknpBodyId, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>();
-template BSTArray<NiPoint4, BSTArrayHeapAllocator>::BSTArray<NiPoint4, BSTArrayHeapAllocator>();
+template BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::BSTArray();
+template BSTArray<NiPoint4, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPoint4, NVFlex::PinnedArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator>::BSTArrayAllocatorFunctor(NVFlex::PinnedArrayAllocator *);
-template BSTDefaultScatterTable<hknpBodyId, unsigned int>::BSTDefaultScatterTable<hknpBodyId, unsigned int>();
-template BSTHashMap<hknpBodyId, unsigned int, BSTDefaultScatterTable>::BSTHashMap<hknpBodyId, unsigned int, BSTDefaultScatterTable>();
+template BSTDefaultScatterTable<hknpBodyId, unsigned int>::BSTDefaultScatterTable();
+template BSTHashMap<hknpBodyId, unsigned int, BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<hknpBodyId, unsigned int, BSTDefaultScatterTable<hknpBodyId, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<hknpBodyId, unsigned int, BSTDefaultScatterTable<hknpBodyId, unsigned int>>>();
-template BSTScatterTable<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>::BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>();
-template BSTScatterTableDefaultHashPolicy<hknpBodyId>::BSTScatterTableDefaultHashPolicy<hknpBodyId>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableDefaultHashPolicy<FlexTriangleMesh *>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableDefaultHashPolicy<hknpBodyId>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template NiPointer<NVFlex::DebrisRenderer>::NiPointer<NVFlex::DebrisRenderer>();
-template BSTArray<int, BSTArrayHeapAllocator>::~BSTArray<int, BSTArrayHeapAllocator>();
-template BSTArray<float, NVFlex::PinnedArrayAllocator>::~BSTArray<float, NVFlex::PinnedArrayAllocator>();
-template BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::~BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>();
-template BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::~BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>();
-template BSTArray<hknpBodyId, BSTArrayHeapAllocator>::~BSTArray<hknpBodyId, BSTArrayHeapAllocator>();
-template BSTArray<NiPoint4, BSTArrayHeapAllocator>::~BSTArray<NiPoint4, BSTArrayHeapAllocator>();
-template BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator>::~BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator>();
-template NiPointer<NVFlex::DebrisRenderer>::~NiPointer<NVFlex::DebrisRenderer>();
+template NiPointer<NVFlex::DebrisRenderer>::NiPointer();
+template BSTArray<int, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<float, NVFlex::PinnedArrayAllocator>::~BSTArray();
+template BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::~BSTArray();
+template BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<hknpBodyId, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiPoint4, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator>::~BSTArrayAllocatorFunctor();
+template NiPointer<NVFlex::DebrisRenderer>::~NiPointer();
 template NiPointer<NVFlex::DebrisRenderer> & NiPointer<NVFlex::DebrisRenderer>::operator=(NVFlex::DebrisRenderer *);
 template int & BSTArray<int, BSTArrayHeapAllocator>::operator[](unsigned int);
 template float & BSTArray<float, NVFlex::PinnedArrayAllocator>::operator[](unsigned int);
@@ -57,7 +66,6 @@ template FlexExtForceField & BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllo
 template NVFlex::Quaternion & BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPoint3 & BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::operator[](unsigned int);
 template NiPoint4 & BSTArray<NiPoint4, BSTArrayHeapAllocator>::operator[](unsigned int);
-template NVFlex::DebrisRenderer * NiPointer<NVFlex::DebrisRenderer>::operator->() const;
 template NVFlex::DebrisRenderer * NiPointer<NVFlex::DebrisRenderer>::Acquire(NVFlex::DebrisRenderer *);
 template unsigned int BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add(FlexExtForceField const &);
 template unsigned int BSTArray<hknpBodyId, BSTArrayHeapAllocator>::Add(hknpBodyId const &);
@@ -98,3 +106,4 @@ template bool BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::SetSize(unsig
 template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint4, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template struct Emit<bool (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::isValid>;

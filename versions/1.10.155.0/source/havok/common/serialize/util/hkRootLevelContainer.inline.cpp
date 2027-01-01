@@ -17,8 +17,8 @@ template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::
 template hkArrayBase<hkRootLevelContainer::NamedVariant>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkEnum<hkContentPredicate::PredicateIdEnum, unsigned short>::hkEnum(hkContentPredicate::PredicateIdEnum);
 template hkRefPtr<hkReferencedObject>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::~hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>();
-template hkArrayBase<hkRootLevelContainer::NamedVariant>::~hkArrayBase<hkRootLevelContainer::NamedVariant>();
+template hkArray<hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRootLevelContainer::NamedVariant>::~hkArrayBase();
 template hkRootLevelContainer::NamedVariant const & hkArrayBase<hkRootLevelContainer::NamedVariant>::operator[](int) const;
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkRootLevelContainer::NamedVariant>::clear();

@@ -10,8 +10,8 @@ class __declspec(dllexport) hkTrackerTypeTreeCache;
 #include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
-template hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>();
-template hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::~hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>();
+template hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::hkStringMap();
+template hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::~hkStringMap();
 template char & hkFixedArray<char>::operator[](int);
 template void hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::clear();
 template Dummy * hkStringMap<hkTrackerTypeTreeNode const *, hkContainerHeapAllocator>::findKey(char const *) const;

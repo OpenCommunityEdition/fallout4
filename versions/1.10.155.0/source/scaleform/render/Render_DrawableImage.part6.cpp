@@ -7,32 +7,6 @@
 #include <string.h>
 #include <stddef.h>
 
-// @f4 0x1422d0bd0
-// Scaleform::Ptr<Scaleform::Render::ImageBase>::Ptr<Scaleform::Render::ImageBase><Scaleform::Render::ImageBase>   sf_refcount.h:409
-namespace f4m_1422d0be0 {
-struct RefObject_1422d0be0 {
-    virtual void unk00();
-    virtual void unk08();
-};
-
-struct Source_1422d0be0 {
-    RefObject_1422d0be0* ref;
-};
-
-struct Holder_1422d0be0 {
-    RefObject_1422d0be0* ref;
-};
-
-Holder_1422d0be0* Scaleform_Ptr_ctor(Holder_1422d0be0* holder, Source_1422d0be0* source)
-{
-    RefObject_1422d0be0* previous = source->ref;
-    if (previous != 0)
-        previous->unk08();
-    holder->ref = source->ref;
-    return holder;
-}
-}   // namespace f4m_1422d0be0
-
 // @f4 0x1422d0c40
 // Scaleform::Render::DICommandQueue::AddCommand<Scaleform::Render::DICommand_ApplyFilter>   render_drawableimage_queue.h:320
 namespace f4m_1422d0c50 {

@@ -18,7 +18,7 @@ template PipboyPrimitiveValue<char> & PipboyObject::CreateMember<char>(BSFixedSt
 template PipboyPrimitiveValue<char> * PipboyObject::GetMember<PipboyPrimitiveValue<char>>(BSFixedString const &);
 template unsigned __int64 BSBinarySerializer::Serialize<char>(char const &);
 template PipboyPrimitiveValue<char>::PipboyPrimitiveValue(char, PipboyValue *);
-template PipboyPrimitiveValue<char>::~PipboyPrimitiveValue<char>();
+template PipboyPrimitiveValue<char>::~PipboyPrimitiveValue();
 template PipboyPrimitiveValue<char> & PipboyPrimitiveValue<char>::operator=(char);
 template void PipboyPrimitiveValue<char>::OnValueChanged();
 template void PipboyPrimitiveValue<char>::Serialize(BSBinarySerializer &) const;

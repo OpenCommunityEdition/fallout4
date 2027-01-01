@@ -498,51 +498,6 @@ bool BGSConveyorBelt_SetReverse(ObjectReference* reference, bool enabled)
 }
 }   // namespace f4m_140057400
 
-// @f4 0x1400574d0
-// <lambda_378a527e35f7a6443586be663a80c380>::operator()   extrainitactions.h:136
-namespace f4m_1400574d0 {
-bool lambda_378a527e_op_call(void** a, void* b)
-{
-    void** vt = *(void***)b;
-    ((bool (*)(void*, void*))vt[1])(b, *a);
-    return true;
-}
-}   // namespace f4m_1400574d0
-
-// @f4 0x140057500
-// <lambda_583494ea1f0bef33b88a316bcf1e22ad>::operator()   extrainitactions.h:139
-namespace f4m_140057500 {
-struct Visitor
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Visit(void* object);
-};
-
-struct ObjectHolder
-{
-    void* object;
-};
-
-// Hands the held object to the visitor; always reports success.
-bool lambda_583494ea_op_call(ObjectHolder* holder, Visitor* visitor)
-{
-    visitor->Visit(holder->object);
-    return true;
-}
-}   // namespace f4m_140057500
-
-// @f4 0x140057530
-// <lambda_352a25d8d761b7cea1dadf458ddf5311>::operator()   extrainitactions.h:150
-namespace f4m_140057530 {
-bool lambda_352a25d8_op_call(void** a, void* b)
-{
-    void** vt = *(void***)b;
-    ((bool (*)(void*, void*))vt[5])(b, *a);
-    return true;
-}
-}   // namespace f4m_140057530
-
 // @f4 0x1400577d0
 // <lambda_9ecf11c3dcddbc5a925bb21a0e6b71da>::operator()   bgsconveyorbelt.cpp:196
 namespace f4m_1400577d0 {
@@ -1534,60 +1489,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_140058a30
-
-// @f4 0x140058a90
-// InitActionI::`scalar deleting destructor'
-namespace f4m_140058a90 {
-// InitActionI_scalar_deleting_destructor: InitActionI, virtual function slot 0 (the deleting destructor). Deletes the
-// owned action, then returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-class OwnedAction
-{
-public:
-    virtual ~OwnedAction();
-};
-
-class InitActionI
-{
-public:
-    virtual ~InitActionI()
-    {
-        delete action;
-    }
-
-    InitActionI* InitActionI_scalar_deleting_destructor(unsigned int a_flags);
-
-    OwnedAction* action;
-};
-
-InitActionI* InitActionI::InitActionI_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->InitActionI::~InitActionI();
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140058a90
 
 // @f4 0x140058bd0
 // BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt,InitActionI>::Destroy   bstcreatefactory.h:111

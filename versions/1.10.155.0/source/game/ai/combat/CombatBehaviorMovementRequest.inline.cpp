@@ -9,6 +9,7 @@ class __declspec(dllexport) CombatStaticBlackboardMemberBase;
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatbehaviorcontroller.h"
 #include "game/ai/combat/combatbehaviorexpression.h"
 #include "game/ai/combat/combatbehaviorresource.h"
 #include "game/ai/combat/combatbehaviorstack.h"
@@ -24,22 +25,30 @@ class __declspec(dllexport) CombatStaticBlackboardMemberBase;
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorAcquireResource>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>> const &, bool);
 template CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>> CombatBehaviorTree::CreateExpression<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>(bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *const &);
 template void CombatBehaviorStack::Deallocate<CombatBehaviorAcquireResource>();
 template unsigned int Find<CombatStaticBlackboardMemberBase const *, bool (CombatBlackboardMemberBase const *, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<CombatStaticBlackboardMemberBase const *, BSTArrayHeapAllocator> const &, BSFixedString const &, unsigned int, bool (&)(CombatBlackboardMemberBase const *, BSFixedString const &));
+template struct Emit<CombatBlackboard * (*)(), &CombatBehaviorController::GetClass<class CombatBlackboard>>;
 template unsigned int CombatEventUtilities::GetEventID<CombatMovementRequestEvent const>();
 template CombatBehaviorAcquireResource * CombatBehaviorStack::GetObjectA<CombatBehaviorAcquireResource>(unsigned int) const;
 template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorAcquireResource>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorAcquireResource>();
 template void CombatEventSource::Register<CombatMovementRequestEvent const>(CombatDelegate<void (CombatMovementRequestEvent const &)> const &);
 template void CombatEventSource::Unregister<CombatMovementRequestEvent const>(CombatPtr const &);
-template CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>::CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>(CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *> const &);
-template CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>::CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>(bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *const &);
-template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>::CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>> const &, bool);
-template CombatDelegate<void (CombatMovementRequestEvent const &)>::CombatDelegate<void (CombatMovementRequestEvent const &)>(CombatBehaviorThread *, void const *, void (*)(CombatPtr const &, CombatMovementRequestEvent const &));
-template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>::~CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>();
+template CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>::CombatBehaviorExpression(CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *> const &);
+template CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>::CombatBehaviorMemberFunc1(bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *const &);
+template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>::CombatBehaviorTreeConditionalNode(CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>> const &, bool);
+template CombatDelegate<void (CombatMovementRequestEvent const &)>::CombatDelegate(CombatBehaviorThread *, void const *, void (*)(CombatPtr const &, CombatMovementRequestEvent const &));
+template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>::~CombatBehaviorTreeConditionalNode();
 template CombatStaticBlackboardMemberBase const *const & BSTArray<CombatStaticBlackboardMemberBase const *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard, bool (CombatBlackboard::*)(CombatBlackboardFlag const *) const, CombatBlackboardFlag *>>>::Enter(CombatBehaviorThread *) const;

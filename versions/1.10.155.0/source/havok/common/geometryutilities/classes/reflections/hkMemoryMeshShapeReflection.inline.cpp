@@ -10,5 +10,5 @@ class __declspec(dllexport) hkMemoryMeshShape;
 
 template hkRefPtr<hkMeshMaterial>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkMeshVertexBuffer>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkMeshMaterial>::~hkRefPtr<hkMeshMaterial>();
-template hkRefPtr<hkMeshVertexBuffer>::~hkRefPtr<hkMeshVertexBuffer>();
+template hkRefPtr<hkMeshMaterial>::~hkRefPtr();
+template hkRefPtr<hkMeshVertexBuffer>::~hkRefPtr();

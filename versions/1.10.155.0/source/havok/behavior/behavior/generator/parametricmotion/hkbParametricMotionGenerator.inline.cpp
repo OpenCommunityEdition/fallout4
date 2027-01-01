@@ -19,11 +19,11 @@ template void hkArrayUtil::constructWithArray<hkRefPtr<hkbGenerator>>(hkRefPtr<h
 template void hkArrayUtil::constructWithArray<hkSimdFloat32>(hkSimdFloat32 *, int, hkSimdFloat32 const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRefPtr<hkbGenerator>>(hkRefPtr<hkbGenerator> *, int, hkTrait::TraitBool<0>);
 template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
-template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>();
+template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkRefPtr<hkbGenerator>>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArrayBase<hkRefPtr<hkbGenerator>>::hkArrayBase<hkRefPtr<hkbGenerator>>();
-template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::~hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkbGenerator>>::~hkArrayBase<hkRefPtr<hkbGenerator>>();
+template hkArrayBase<hkRefPtr<hkbGenerator>>::hkArrayBase();
+template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRefPtr<hkbGenerator>>::~hkArrayBase();
 template void hkRefPtr<hkbGenerator>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkbGenerator>::operator=(hkRefPtr<hkbGenerator> const &);
 template hkBool hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum, signed char>::operator==(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum) const;

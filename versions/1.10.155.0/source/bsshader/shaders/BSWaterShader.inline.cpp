@@ -3,4 +3,7 @@
 class __declspec(dllexport) BSLight;
 
 #include "bsshader/bslight.h"
+#ifdef BETAVERSION
+#include "bsshader/debrisinstancegroup.h"
+#endif
 

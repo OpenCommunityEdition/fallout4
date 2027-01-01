@@ -90,5 +90,23 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "TESForm_dtor": "??1TESForm@@UEAA@XZ"
+},
+"5": {
+"?BSCRC32_GenerateCRC@f4m_1402dabc0@@YAXPEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSTScatterTableBase_Rehash@f4m_1402dabc0@@YAXPEAUHashMap_1402dabc0@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"?BSTScatterTableBase_SetAtImpl_2@f4m_1402dabc0@@YAXPEAUHashMap_1402dabc0@1@PEAPEAX1@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBQEAVBGSSoundCategory@@AEBM@Z",
+"?BSTScatterTableKernel_SetAt@f4m_1402dabc0@@YA_NPEAUHashMap_1402dabc0@1@PEAXIPEAPEAX2PEA_N@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@IAEBQEAVBGSSoundCategory@@AEBMAEAUNoOpPreviousValueFunctor@0@@Z",
+"?GetAtImpl@ScatterTable1402da690@f4m_1402da690@@QEBA_NAEBQEAUBGSSoundCategory@2@AEAM@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBQEAVBGSSoundCategory@@AEAM@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSTScatterTableBase_dtor": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
+"DAT_142c6d6d8": "??_7BGSSoundCategorySnapshot@@6B@",
+"DAT_1436cb140": "??_R0?AVTESForm@@@8",
+"DAT_1436d14d8": "??_R0?AVBGSSoundCategory@@@8",
+"DAT_1436e0f78": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVBGSSoundCategory@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAPEAU?$BSTScatterTableEntry@PEAVBGSSoundCategory@@MUBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"TESForm_dtor": "??1TESForm@@UEAA@XZ"
 }
 }

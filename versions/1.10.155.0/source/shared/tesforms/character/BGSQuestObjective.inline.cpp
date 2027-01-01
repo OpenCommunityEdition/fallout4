@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSQuestObjective.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace ObjectiveState { struct __declspec(dllexport) Event; }
+class __declspec(dllexport) TESQuestTarget;
+class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) BGSQuestObjective;
 
 #include "bscore/bsscraparray.h"
@@ -8,8 +11,10 @@ class __declspec(dllexport) BGSQuestObjective;
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
+#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquesttarget.h"
 
+template BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::BSTArray(BSTArray<TESQuestTarget *, BSScrapArrayAllocator> const &);
 template void BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ObjectiveState::Event> *const &>(unsigned int, unsigned int, BSTEventSink<ObjectiveState::Event> *const &);
 template void BSTArray<TESQuestTarget *, BSScrapArrayAllocator>::ConstructItems<TESQuestTarget *const &>(unsigned int, unsigned int, TESQuestTarget *const &);
 template void BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::ConstructItems<TESQuestTarget *const &>(unsigned int, unsigned int, TESQuestTarget *const &);
@@ -21,30 +26,24 @@ template unsigned int Find<TESQuestTarget *, BSScrapArrayAllocator, TESQuestTarg
 template unsigned int Find<TESQuestTarget *, BSTArrayHeapAllocator, TESQuestTarget *>(BSTArray<TESQuestTarget *, BSTArrayHeapAllocator> const &, TESQuestTarget *const &, unsigned int);
 template bool IsInArray<BSTEventSink<ObjectiveState::Event> *, ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event> *, BSTEventSink<ObjectiveState::Event> *>, BSTArrayHeapAllocator, BSTEventSink<ObjectiveState::Event> *>(BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ObjectiveState::Event> *const &, ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event> *, BSTEventSink<ObjectiveState::Event> *> const &);
 template bool IsInArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator, BSTEventSink<ObjectiveState::Event> *>(BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<ObjectiveState::Event> *const &);
-template BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *>::BSTArrayConstIterator(BSTEventSink<ObjectiveState::Event> *const *);
 template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::BSTArrayIterator(BSTEventSink<ObjectiveState::Event> **);
-template BSTEventSource<ObjectiveState::Event>::BSTEventSource<ObjectiveState::Event>();
-template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>();
+template BSTEventSource<ObjectiveState::Event>::BSTEventSource();
+template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSQuestObjective **, BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
-template BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::~BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *>::~BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *>();
-template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::~BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>();
-template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>();
+template BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::~BSTArrayIterator();
+template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template bool BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ObjectiveState::Event> *> const &) const;
 template bool BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template BSTEventSink<ObjectiveState::Event> *const & BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESQuestTarget *const & BSTArray<TESQuestTarget *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESQuestTarget *const & BSTArray<TESQuestTarget *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template TESQuestTarget *const & BSTArrayConstIterator<TESQuestTarget *>::operator*() const;
-template BSTEventSink<ObjectiveState::Event> *& BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::operator*() const;
-template BGSQuestObjective *& BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
-template BSTArrayConstIterator<TESQuestTarget *> & BSTArrayConstIterator<TESQuestTarget *>::operator++();
-template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *> & BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *>::operator++();
-template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event> *, BSTEventSink<ObjectiveState::Event> *>::operator()(BSTEventSink<ObjectiveState::Event> *const &, BSTEventSink<ObjectiveState::Event> *const &) const;
 template bool ArrayEqualFunctor<TESQuestTarget *, TESQuestTarget *>::operator()(TESQuestTarget *const &, TESQuestTarget *const &) const;
 template unsigned int BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<ObjectiveState::Event> *const &);

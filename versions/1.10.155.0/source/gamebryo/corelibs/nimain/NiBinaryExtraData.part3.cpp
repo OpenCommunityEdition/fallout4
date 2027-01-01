@@ -246,63 +246,6 @@ Object* NiBinaryExtraData_ctor(Object* apThis)
 }
 }   // namespace f4m_141bd0150
 
-// @f4 0x141bd0170
-// NiBinaryExtraData::~NiBinaryExtraData   nibinaryextradata.inl:30
-namespace f4m_141bd0180 {
-extern "C" void* DAT_142e19808;
-extern "C" void NiFree(void* ptr);
-extern "C" void NiExtraData_dtor(void* self);
-
-struct NiBinaryExtraData_141bd0180 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-extern "C" void NiBinaryExtraData_dtor(NiBinaryExtraData_141bd0180* self)
-{
-    self->vtable = &DAT_142e19808;
-    NiFree(self->unk18);
-    self->unk18 = nullptr;
-    NiExtraData_dtor(self);
-}
-}   // namespace f4m_141bd0180
-
-// @f4 0x141bd01b0
-// NiBinaryExtraData::`scalar deleting destructor'
-namespace f4m_141bd01c0 {
-extern "C" void* DAT_142e19808;
-extern "C" void NiFree(void* self);
-extern "C" void NiExtraData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct NiBinaryExtraData_141bd01c0 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* ptr18;
-};
-
-extern "C" NiBinaryExtraData_141bd01c0* NiBinaryExtraData_scalar_deleting_destructor(NiBinaryExtraData_141bd01c0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142e19808;
-    NiFree(self->ptr18);
-    self->ptr18 = nullptr;
-    NiExtraData_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_141bd01c0
-
 // @f4 0x142aefe20
 // `dynamic initializer for 'NiBinaryExtraData::ms_RTTI''   nibinaryextradata.cpp:19
 namespace f4m_142aefe30 {

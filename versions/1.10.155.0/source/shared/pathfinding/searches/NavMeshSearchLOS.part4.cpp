@@ -229,43 +229,6 @@ extern "C" Cls_14078bc40* BSTSmartPointer_op_assign(Cls_14078bc40* self, void* v
 }
 }   // namespace f4m_14078bc40
 
-// @f4 0x14078bca0
-// BSTSmartPointer<PathingRequestLOS,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_14078bcb0 {
-// A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted14078bcb0 {
-    virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
-};
-
-// NiPointer / BSTSmartPointer.
-struct SmartPointer14078bcb0 {
-    RefCounted14078bcb0* object;
-
-    SmartPointer14078bcb0* BSTSmartPointer_op_assign_2(const SmartPointer14078bcb0& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer14078bcb0* SmartPointer14078bcb0::BSTSmartPointer_op_assign_2(const SmartPointer14078bcb0& other)
-{
-    RefCounted14078bcb0* newObject = other.object;
-    RefCounted14078bcb0* oldObject = object;
-    if (newObject != oldObject)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->refCount);
-        }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
-        {
-            oldObject->DeleteThis(1);
-        }
-    }
-    return this;
-}
-}   // namespace f4m_14078bcb0
-
 // @f4 0x14078bd30
 // BSPathingLOSMap::`scalar deleting destructor'
 namespace f4m_14078bd40 {

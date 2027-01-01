@@ -13,15 +13,14 @@ class __declspec(dllexport) hkbEventsFromRangeModifier;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template void hkArrayUtil::construct<hkBool>(hkBool *, int, hkTrait::TraitBool<1>);
-template hkArray<hkbEventRangeData, hkContainerHeapAllocator>::hkArray<hkbEventRangeData, hkContainerHeapAllocator>();
-template hkArrayBase<hkbEventRangeData>::hkArrayBase<hkbEventRangeData>();
+template hkArray<hkbEventRangeData, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbEventRangeData>::hkArrayBase();
 template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr(hkRefPtr<hkbEventRangeDataArray> const &);
 template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr<hkbEventRangeDataArray>();
-template hkRefPtr<hkbEventRangeDataArray>::~hkRefPtr<hkbEventRangeDataArray>();
+template hkRefPtr<hkbEventRangeDataArray>::hkRefPtr();
+template hkRefPtr<hkbEventRangeDataArray>::~hkRefPtr();
 template hkBool hkEnum<hkbEventRangeData::EventRangeMode, signed char>::operator==(hkbEventRangeData::EventRangeMode) const;
 template hkbEventRangeData & hkArrayBase<hkbEventRangeData>::operator[](int);
-template hkbEventRangeDataArray * hkRefPtr<hkbEventRangeDataArray>::operator->() const;
 template hkResult hkArrayBase<hkbEventRangeData>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBool>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkBool>::_setSize(hkMemoryAllocator &, int);

@@ -5,10 +5,10 @@
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
 template Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>::WeakPtr(Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject> const &);
 template Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Scaleform::AllocatorLH<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>>::Construct(void *);

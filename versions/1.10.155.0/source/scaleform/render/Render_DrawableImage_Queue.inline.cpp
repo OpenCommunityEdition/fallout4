@@ -1,13 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_DrawableImage_Queue.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "scaleform/kernel/sf_list.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_buffer.h"
+#include "scaleform/render/render_drawableimage.h"
 #include "scaleform/render/render_drawableimage_queue.h"
+#include "scaleform/render/render_sync.h"
 
+template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr(Scaleform::Ptr<Scaleform::Render::DrawableImage> &);
 template void Scaleform::Destruct<Scaleform::Render::DICommand>(Scaleform::Render::DICommand *);
-template Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>();
+template Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::List();
+template Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr();
+template Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::Ptr(Scaleform::Render::DICommandQueue::ExecuteCommand &);
+template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::RefCountBase();
+template Scaleform::Ptr<Scaleform::Render::DICommandQueue::ExecuteCommand>::~Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::DICommandQueue, 2>::~RefCountBase();
+template bool Scaleform::Ptr<Scaleform::Render::DrawableImage>::operator!=(Scaleform::Ptr<Scaleform::Render::DrawableImage> const &) const;
 template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::Clear();
 template Scaleform::Render::DIQueuePage * Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::GetFirst();
 template Scaleform::Render::DIQueuePage * Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::GetLast();
+template Scaleform::Render::DrawableImage * Scaleform::Ptr<Scaleform::Render::DrawableImage>::GetPtr() const;
 template bool Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::IsEmpty() const;
 template bool Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::IsNull(Scaleform::Render::DIQueuePage const *) const;
 template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::PushBack(Scaleform::Render::DIQueuePage *);

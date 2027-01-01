@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSCraftingUseSound;
 
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgscraftingusesound.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -10,14 +11,16 @@ class __declspec(dllexport) BGSCraftingUseSound;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
 
+template bool TESFile::GetChunkFormID<TESGlobal>(TESGlobal *&);
+template bool TESFile::GetChunkFormID<TESObjectMISC>(TESObjectMISC *&);
 template bool TESForm::InitItemT<TESGlobal>(TESGlobal *&, unsigned int &);
 template bool TESForm::InitItemT<TESObjectMISC>(TESObjectMISC *&, unsigned int &);
 template bool TESForm::InitItemT<TESObjectMISC>(TESObjectMISC *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESObjectMISC, TESForm::DefaultFormIDResolver<TESObjectMISC>>(TESObjectMISC *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<BGSComponent, 8>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSComponent, 8, 109, 4>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory<BGSComponent, 8>();
-template ConcreteObjectFormFactory<BGSComponent, 8, 109, 4>::~ConcreteObjectFormFactory<BGSComponent, 8, 109, 4>();
+template ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSComponent, 8, 109, 4>::~ConcreteObjectFormFactory();
 template TESObjectMISC * TESForm::DefaultFormIDResolver<TESObjectMISC>::operator()(unsigned int &);
 template TESForm * ConcreteFormFactory<BGSComponent, 8>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSComponent, 8>::GetFormID() const;

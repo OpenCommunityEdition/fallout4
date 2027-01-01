@@ -7,7 +7,17 @@ class __declspec(dllexport) FutBinaryFileC;
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
+#include "bsresource/bsresourcestream.h"
+#include "bssystem/bstsmartpointer.h"
 #include "facegen/binaryfile.hpp"
+#include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool std::operator==<char, char>(std::allocator<char> const &, std::allocator<char> const &);
 template bool std::operator==<std::allocator<char>, std::allocator<char>>(std::_Wrap_alloc<std::allocator<char>> const &, std::_Wrap_alloc<std::allocator<char>> const &);
@@ -33,7 +43,7 @@ template char const & std::forward<char const &>(char const &);
 template std::_Vector_alloc<0, std::_Vec_base_types<char, std::allocator<char>>>::_Vector_alloc(std::allocator<char> const &);
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::_Vector_const_iterator(char *, std::_Container_base0 const *);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::_Vector_iterator(char *, std::_Container_base0 const *);
-template std::_Vector_val<std::_Simple_types<char>>::_Vector_val<std::_Simple_types<char>>();
+template std::_Vector_val<std::_Simple_types<char>>::_Vector_val();
 template std::_Wrap_alloc<std::allocator<char>>::_Wrap_alloc(std::allocator<char> const &);
 template std::allocator<char>::allocator(std::allocator<char> const &);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &);
@@ -44,11 +54,11 @@ template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<ch
 template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> const &) const;
 template char & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::operator[](unsigned __int64);
 template char & std::vector<char, std::allocator<char>>::operator[](unsigned __int64);
-template char const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator*() const;
-template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator++();
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+(__int64) const;
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+=(__int64);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>>::operator+=(__int64);
+template struct Emit<const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & (BSResourceNiBinaryStream::*)() const, &BSResourceNiBinaryStream::QResourceStream>;
+template bool std::vector<char, std::allocator<char>>::_Buy(unsigned __int64);
 template void std::_String_alloc<0, std::_String_base_types<char, std::allocator<char>>>::_Change_alloc(std::_Wrap_alloc<std::allocator<char>> const &);
 template void std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>>::_Compat(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> const &) const;
 template void std::vector<char, std::allocator<char>>::_Destroy(char *, char *);
@@ -65,6 +75,7 @@ template char const * std::basic_string<char, std::char_traits<char>, std::alloc
 template unsigned __int64 std::vector<char, std::allocator<char>>::capacity() const;
 template int std::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(char const *) const;
 template int std::basic_string<char, std::char_traits<char>, std::allocator<char>>::compare(unsigned __int64, unsigned __int64, char const *, unsigned __int64) const;
+template struct Emit<int (*)(const char *, const char *, unsigned __int64), &std::char_traits<char>::compare>;
 template void std::allocator<char>::construct(char *, char const &);
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char>>> std::vector<char, std::allocator<char>>::end();
 template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<char>>> std::vector<char, std::allocator<char>>::end() const;

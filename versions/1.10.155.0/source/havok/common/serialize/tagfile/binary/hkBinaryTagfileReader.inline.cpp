@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkBinaryTagfileReader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkBinaryTagfileReader;
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -8,8 +10,10 @@
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
+#include "havok/common/serialize/tagfile/binary/hkbinarytagfilereader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkArrayUtil::construct<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int, hkTrait::TraitBool<1>);
@@ -26,33 +30,33 @@ template _hkDataObject_MemberHandle const ** hkAllocateStack<_hkDataObject_Membe
 template hkDataClass_MemberInfo * hkAllocateStack<hkDataClass_MemberInfo>(int, char const *);
 template void hkDeallocateStack<_hkDataObject_MemberHandle const *>(_hkDataObject_MemberHandle const **, int);
 template void hkDeallocateStack<hkDataClass_MemberInfo>(hkDataClass_MemberInfo *, int);
-template hkArray<unsigned char, hkContainerTempAllocator>::hkArray<unsigned char, hkContainerTempAllocator>();
-template hkArray<int, hkContainerTempAllocator>::hkArray<int, hkContainerTempAllocator>();
-template hkArray<float, hkContainerTempAllocator>::hkArray<float, hkContainerTempAllocator>();
-template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::hkArray<hkDataClassImpl *, hkContainerHeapAllocator>();
-template hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>();
-template hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>::hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>();
-template hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>();
-template hkArray<hkDataArray_Value, hkContainerHeapAllocator>::hkArray<hkDataArray_Value, hkContainerHeapAllocator>();
-template hkArray<hkDataObject_Value, hkContainerHeapAllocator>::hkArray<hkDataObject_Value, hkContainerHeapAllocator>();
-template hkArrayBase<_hkDataObject_MemberHandle const *>::hkArrayBase<_hkDataObject_MemberHandle const *>();
-template hkArrayBase<hkDataArray_Value>::hkArrayBase<hkDataArray_Value>();
-template hkArrayBase<hkDataObject_Value>::hkArrayBase<hkDataObject_Value>();
+template hkArray<unsigned char, hkContainerTempAllocator>::hkArray();
+template hkArray<int, hkContainerTempAllocator>::hkArray();
+template hkArray<float, hkContainerTempAllocator>::hkArray();
+template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::hkArray();
+template hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataArray_Value, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataObject_Value, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<_hkDataObject_MemberHandle const *>::hkArrayBase();
+template hkArrayBase<hkDataArray_Value>::hkArrayBase();
+template hkArrayBase<hkDataObject_Value>::hkArrayBase();
 template hkLocalArray<_hkDataObject_MemberHandle const *>::hkLocalArray(int);
 template hkLocalArray<hkDataClass_MemberInfo>::hkLocalArray(int);
-template hkArray<unsigned char, hkContainerTempAllocator>::~hkArray<unsigned char, hkContainerTempAllocator>();
-template hkArray<float, hkContainerTempAllocator>::~hkArray<float, hkContainerTempAllocator>();
-template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::~hkArray<hkDataClassImpl *, hkContainerHeapAllocator>();
-template hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::~hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>();
-template hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>::~hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>();
-template hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::~hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>();
-template hkArray<hkDataArray_Value, hkContainerHeapAllocator>::~hkArray<hkDataArray_Value, hkContainerHeapAllocator>();
-template hkArray<hkDataObject_Value, hkContainerHeapAllocator>::~hkArray<hkDataObject_Value, hkContainerHeapAllocator>();
-template hkArrayBase<_hkDataObject_MemberHandle const *>::~hkArrayBase<_hkDataObject_MemberHandle const *>();
-template hkArrayBase<hkDataArray_Value>::~hkArrayBase<hkDataArray_Value>();
-template hkArrayBase<hkDataObject_Value>::~hkArrayBase<hkDataObject_Value>();
-template hkLocalArray<_hkDataObject_MemberHandle const *>::~hkLocalArray<_hkDataObject_MemberHandle const *>();
-template hkLocalArray<hkDataClass_MemberInfo>::~hkLocalArray<hkDataClass_MemberInfo>();
+template hkArray<unsigned char, hkContainerTempAllocator>::~hkArray();
+template hkArray<float, hkContainerTempAllocator>::~hkArray();
+template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkDataObjectImpl *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<_hkDataObject_MemberHandle const *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkDataArray_Value, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkDataObject_Value, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<_hkDataObject_MemberHandle const *>::~hkArrayBase();
+template hkArrayBase<hkDataArray_Value>::~hkArrayBase();
+template hkArrayBase<hkDataObject_Value>::~hkArrayBase();
+template hkLocalArray<_hkDataObject_MemberHandle const *>::~hkLocalArray();
+template hkLocalArray<hkDataClass_MemberInfo>::~hkLocalArray();
 template hkBool hkEnum<hkDataWorld::DataWorldType, int>::operator==(hkDataWorld::DataWorldType) const;
 template _hkDataObject_MemberHandle const *& hkArrayBase<_hkDataObject_MemberHandle const *>::operator[](int);
 template hkDataClass::Cinfo::Member & hkArrayBase<hkDataClass::Cinfo::Member>::operator[](int);

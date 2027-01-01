@@ -2737,15 +2737,6 @@ void *ObjectStub::PipboyMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140b97920
 
-// @f4 0x140b97cd0
-// PipboyMenu::QInputDisabled   pipboymenu.h:92
-namespace f4m_140b97ce0 {
-// src: REASONED compares the selected unsigned field with zero.
-bool IsByteAt258Positive(const uint8_t* fields) {
-    return fields[600] > 0;
-}
-}   // namespace f4m_140b97ce0
-
 // @f4 0x140b97d30
 // UserEvents::QQuickData   usereventdefines.h:164
 namespace f4m_140b97d40 {

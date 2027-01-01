@@ -4,6 +4,6 @@
 #include "bscore/bstarray.h"
 #include "bssystem/bstsmartpointer.h"
 
-template BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSAudioDataSrcBase * BSTSmartPointerIntrusiveRefCount<BSAudioDataSrcBase>::Acquire(BSAudioDataSrcBase *);
 template unsigned int const & BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast() const;

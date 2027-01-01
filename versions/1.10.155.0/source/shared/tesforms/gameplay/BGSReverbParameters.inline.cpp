@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSReverbParameters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsreverbparameters.h"
@@ -9,10 +10,11 @@
 #include "bssystem/bsfixedstring.h"
 #endif
 
+template bool TESFile::GetChunkDataStruct<BGSReverbParameters::ReverbParams>(BGSReverbParameters::ReverbParams &);
 template ConcreteFormFactory<BGSReverbParameters, 138>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSReverbParameters, 138>::~ConcreteFormFactory<BGSReverbParameters, 138>();
-template ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>::~ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>();
+template ConcreteFormFactory<BGSReverbParameters, 138>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>::~ConcreteObjectFormFactory();
 template ENUM_FORM_ID ConcreteFormFactory<BGSReverbParameters, 138>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSReverbParameters, 138>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>::GetObjectCategory() const;
@@ -22,8 +24,8 @@ template OBJECT_TYPE ConcreteObjectFormFactory<BGSReverbParameters, 138, 102, 8>
 #ifdef BETAVERSION
 template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Add<char *>(char *);
 template void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::ConstructItems<char *>(unsigned int, unsigned int, char *);
-template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>();
-template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::~BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>();
+template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Add(BSFixedStringCS &&);
 template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::Clear(bool);

@@ -819,51 +819,6 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140ca0f70
 
-// @f4 0x140ca1160
-// <lambda_1bceda6b19ae206d350437f8e4f3ef5c>::operator()   bgsbasealias.h:166
-namespace f4m_140ca1170 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_1bceda6b_op_call: notify the optional object, then report success.
-int lambda_1bceda6b_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140ca1170
-
-// @f4 0x140ca1190
-// <lambda_1bceda6b19ae206d350437f8e4f3ef5c>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140ca11a0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_1bceda6b(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140ca11a0
-
 // @f4 0x140ca11d0
 // <lambda_fef9c23c0a8f55f3508d2c95a774ade3>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140ca11e0 {

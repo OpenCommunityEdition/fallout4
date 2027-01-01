@@ -9690,51 +9690,6 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
 }
 }   // namespace f4m_1409f4920
 
-// @f4 0x1409f5040
-// BSTSetBase<BSTSetTraits<BGSMod::Attachment::Mod const *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_1409f5050 {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_1409f5050 { uint64_t key; ScatterEntry_1409f5050* next; };
-
-struct ScatterTable_1409f5050 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_1409f5050* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_1409f5050* entries;
-
-    __forceinline ScatterEntry_1409f5050* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry_1409f5050* result = 0;
-        if (entries) {
-            ScatterEntry_1409f5050* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_1409f5050 {
-    uint8_t pad0[0x8];
-    ScatterTable_1409f5050 table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains_1409f5050(Owner_1409f5050* owner, const uint64_t& key)
-{
-    return owner->table.find(key) ? true : false;
-}
-}   // namespace f4m_1409f5050
-
 // @f4 0x1409f5270
 // BSInputEventUser::HandleInputEvent   bsinputevent.h:381
 namespace f4m_1409f5280 {

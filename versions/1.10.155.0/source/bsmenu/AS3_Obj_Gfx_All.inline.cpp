@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Obj_Gfx_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) DisplayObjectContainer; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class __declspec(dllexport) IMECandidateListStyle; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class __declspec(dllexport) TextField; } } } } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) IMECandidateListStyle; } }
+
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
@@ -12,18 +17,50 @@
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_sprite.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_displayobjectex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_extensions.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focuseventex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focusmanager.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imecandidateliststyle.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_interactiveobjectex.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_keyboardeventex.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_mousecursorevent.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_mouseeventex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_systemex.h"
+#include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_texteventex.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_textfieldex.h"
 #include "scaleform/gfx/as3/obj/text/as3_obj_text_textfield.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
+#include "scaleform/gfx/gfx_moviedef.h"
+#include "scaleform/gfx/gfx_textfield.h"
+#include "scaleform/gfx/ime/gfx_imemanager.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_hash.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
+#include "scaleform/kernel/sf_stringhash.h"
+#include "scaleform/render/render_filters.h"
+#include "scaleform/render/text/text_core.h"
+#include "scaleform/render/text/text_fontmanager.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>);
+template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle> const &);
 template void Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *&, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *&, Scaleform::GFx::AS3::Value const &);
@@ -33,6 +70,10 @@ template Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer * Sc
 template Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle * Scaleform::GFx::AS3::DefaultValue<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::Instances::fl_text::TextField * Scaleform::GFx::AS3::DefaultValue<Scaleform::GFx::AS3::Instances::fl_text::TextField *>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle> Scaleform::GFx::AS3::DefaultValue<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>>(Scaleform::GFx::AS3::StringManager &);
+template bool Scaleform::GFx::G_Is3WayFlagSet<24>(unsigned long);
+template bool Scaleform::GFx::G_Is3WayFlagSet<30>(unsigned long);
+template void Scaleform::GFx::G_SetFlag<2048>(unsigned long &, bool);
+template Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor> * Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::GetAlt<Scaleform::String>(Scaleform::String const &);
 template Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::DisplayObjectEx, 1, 0, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::ASString Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::DisplayObjectEx, 2, 1, Scaleform::GFx::ASString const &>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::DisplayObjectEx, 2, 0, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>(Scaleform::GFx::AS3::StringManager &);
@@ -136,13 +177,23 @@ template Scaleform::GFx::AS3::Instances::fl_text::TextField * Scaleform::GFx::AS
 template unsigned long Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 14, 1, unsigned long>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::Instances::fl_text::TextField * Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 14, 0, Scaleform::GFx::AS3::Instances::fl_text::TextField *>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::Instances::fl_text::TextField * Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 15, 0, Scaleform::GFx::AS3::Instances::fl_text::TextField *>(Scaleform::GFx::AS3::StringManager &);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>);
+template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>);
 template void Scaleform::GFx::AS3::ReadArg<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *>(Scaleform::GFx::AS3::VM &, unsigned int, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *&, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ReadArg<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>(Scaleform::GFx::AS3::VM &, unsigned int, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *&, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ReadArg<Scaleform::GFx::AS3::Instances::fl_text::TextField *>(Scaleform::GFx::AS3::VM &, unsigned int, Scaleform::GFx::AS3::Instances::fl_text::TextField *&, unsigned int, Scaleform::GFx::AS3::Value const *);
-template Scaleform::Array<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy>::Array<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>();
+template __int64 Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::findIndexAlt<Scaleform::String>(Scaleform::String const &) const;
+template __int64 Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::findIndexCore<Scaleform::String>(Scaleform::String const &, unsigned __int64) const;
+template Scaleform::Array<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy>::Array();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
 template Scaleform::GFx::AS3::Impl::Coerce<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *>::Coerce(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *&, Scaleform::GFx::AS3::Value const &);
 template Scaleform::GFx::AS3::Impl::Coerce<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>::Coerce(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *&, Scaleform::GFx::AS3::Value const &);
 template Scaleform::GFx::AS3::Impl::Coerce<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::Coerce(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_text::TextField *&, Scaleform::GFx::AS3::Value const &);
@@ -174,6 +225,14 @@ template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scalefo
 template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::DefArgs4(Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long);
 template Scaleform::GFx::AS3::DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::DefArgs5(Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool);
 template Scaleform::GFx::AS3::DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::DefArgs6(Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>::Pickable(Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::SPtr(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::SPtr(Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *);
 template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
@@ -214,56 +273,56 @@ template Scaleform::GFx::AS3::UnboxArgV4<Scaleform::GFx::AS3::SPtr<Scaleform::GF
 template Scaleform::GFx::AS3::UnboxArgV4<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::UnboxArgV4(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long> const &);
 template Scaleform::GFx::AS3::UnboxArgV5<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::UnboxArgV5(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool> const &);
 template Scaleform::GFx::AS3::UnboxArgV6<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject>, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::UnboxArgV6(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long> const &);
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, unsigned long>::~DefArgs2<Scaleform::GFx::ASString const &, unsigned long>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *>::~DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>::~DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>::~DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>::~DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>::~DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>();
-template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool>::~DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool>();
-template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>();
-template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>::~DefArgs3<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>::~DefArgs3<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>();
-template Scaleform::GFx::AS3::DefArgs3<bool, unsigned long, Scaleform::GFx::ASString const &>::~DefArgs3<bool, unsigned long, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>();
-template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::~DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>();
-template Scaleform::GFx::AS3::DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>();
-template Scaleform::GFx::AS3::DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::~DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>();
-template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::~SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>();
-template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>::~UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>();
-template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *>();
-template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, unsigned long>::~UnboxArgV1<unsigned long, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>::~UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>();
-template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>();
-template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_text::TextField *>();
-template Scaleform::GFx::AS3::UnboxArgV1<double, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>::~UnboxArgV1<double, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>();
-template Scaleform::GFx::AS3::UnboxArgV1<bool, unsigned long>::~UnboxArgV1<bool, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>();
-template Scaleform::GFx::AS3::UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_text::TextField *>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::ASString const &, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::ASString const &, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, double>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, double>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, bool>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, bool>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, bool>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, bool>();
-template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, bool, unsigned long>::~UnboxArgV2<Scaleform::GFx::AS3::Value const, bool, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV2<bool, unsigned long, unsigned long>::~UnboxArgV2<bool, unsigned long, unsigned long>();
-template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>::~UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>();
-template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>::~UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>();
-template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, bool, unsigned long, Scaleform::GFx::ASString const &>::~UnboxArgV3<Scaleform::GFx::AS3::Value const, bool, unsigned long, Scaleform::GFx::ASString const &>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, unsigned long>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs2<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>::~DefArgs2();
+template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool>::~DefArgs3();
+template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~DefArgs3();
+template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>::~DefArgs3();
+template Scaleform::GFx::AS3::DefArgs3<Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>::~DefArgs3();
+template Scaleform::GFx::AS3::DefArgs3<bool, unsigned long, Scaleform::GFx::ASString const &>::~DefArgs3();
+template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~DefArgs4();
+template Scaleform::GFx::AS3::DefArgs4<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::~DefArgs4();
+template Scaleform::GFx::AS3::DefArgs5<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~DefArgs5();
+template Scaleform::GFx::AS3::DefArgs6<Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer *, bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool, unsigned long>::~DefArgs6();
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::~SPtr();
+template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, unsigned long>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<unsigned long, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<double, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<bool, unsigned long>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV1<bool, Scaleform::GFx::AS3::Instances::fl_text::TextField *>::~UnboxArgV1();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::ASString const &, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::ASString const &>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, double>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, bool>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject *, bool>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::AS3::Value const &>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, bool>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<Scaleform::GFx::AS3::Value const, bool, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV2<bool, unsigned long, unsigned long>::~UnboxArgV2();
+template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_display::Sprite *, Scaleform::GFx::ASString const &, Scaleform::GFx::ASString const &>::~UnboxArgV3();
+template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, Scaleform::GFx::ASString const &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *>::~UnboxArgV3();
+template Scaleform::GFx::AS3::UnboxArgV3<Scaleform::GFx::AS3::Value const, bool, unsigned long, Scaleform::GFx::ASString const &>::~UnboxArgV3();
+template void Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>::operator=(Scaleform::Ptr<Scaleform::GFx::InteractiveObject> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, Scaleform::AllocatorGH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::operator->() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::AddRef() const;
 template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Classes::fl_gfx::Extensions, 2, Scaleform::GFx::AS3::Value const, bool>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Classes::fl_gfx::Extensions, 0, Scaleform::GFx::AS3::Value const, bool>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
@@ -292,6 +351,17 @@ template void Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Classes::fl_g
 template void Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 20, Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, unsigned long>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 12, Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, bool>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx, 14, Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_text::TextField *, unsigned long>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
+template Scaleform::Ptr<Scaleform::Render::Text::ImageDesc> * Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Get(Scaleform::String const &);
+template struct Emit<Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > * (Scaleform::GFx::TextField::*)() const, &Scaleform::GFx::TextField::GetImageDescAssoc>;
+template Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::KeyboardEventEx>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx>::GetPtr() const;
+template Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>::GetPtr() const;
+template Scaleform::Render::Text::ImageDesc * Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>::GetPtr() const;
 template Scaleform::GFx::AS3::StringManager & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>>::GetStringManager() const;
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle>>::GetVM() const;

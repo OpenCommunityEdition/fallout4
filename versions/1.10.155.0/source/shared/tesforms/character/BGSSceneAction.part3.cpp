@@ -896,26 +896,6 @@ BGSSceneActionDialogue::BGSSceneActionDialogue()
 }
 }   // namespace f4m_140597d10
 
-// @f4 0x140597d90
-// BGSSceneActionNPCResponseDialogue::BGSSceneActionNPCResponseDialogue   bgssceneactionnpcresponsedialogue.h:23
-namespace f4m_140597da0 {
-extern char DAT_142cb7608;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void BGSSceneActionConversationBase_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* BGSSceneActionNPCResponseDialogue_ctor(VtableObject* object)
-{
-    BGSSceneActionConversationBase_ctor(object);
-    object->vtable = &DAT_142cb7608;
-    return object;
-}
-}   // namespace f4m_140597da0
-
 // @f4 0x140597e80
 // BGSSceneActionDialogue::~BGSSceneActionDialogue   bgssceneactiondialogue.h:60
 namespace f4m_140597e90 {
@@ -1045,44 +1025,6 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
 }
 }   // namespace f4m_140597e90
 
-// @f4 0x140597fb0
-// BGSSceneActionNPCResponseDialogue::~BGSSceneActionNPCResponseDialogue
-namespace f4m_140597fc0 {
-extern "C" void* DAT_142c6b658[];
-extern "C" void BSTArrayBase_dtor(void* p);
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);
-
-struct _140597fc0_Arr {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    uint32_t pad14;
-
-    void Clear() {
-        if (alloc.data) {
-            alloc.Deallocate();
-            base.size = 0;
-        }
-    }
-};
-
-struct _140597fc0_ExtraObj {
-    void* vtbl;
-    uint64_t pad08[12];
-    _140597fc0_Arr arr;
-
-    // Releases array storage and restores the base vtable.
-    // src: reasoned name
-    ~_140597fc0_ExtraObj();
-};
-
-_140597fc0_ExtraObj::~_140597fc0_ExtraObj() {
-    arr.Clear();
-    BSTArrayBase_dtor(&arr.base);
-    BSTArrayHeapAllocator_dtor(&arr.alloc);
-    vtbl = DAT_142c6b658;
-}
-}   // namespace f4m_140597fc0
-
 // @f4 0x140598000
 // BGSSceneActionPackage::~BGSSceneActionPackage
 namespace f4m_140598010 {
@@ -1145,47 +1087,6 @@ void* BGSSceneActionDialogue_scalar_deleting_destructor(void* object, uint32_t f
     return object;
 }
 }   // namespace f4m_1405980d0
-
-// @f4 0x140598120
-// BGSSceneActionNPCResponseDialogue::`scalar deleting destructor'
-namespace f4m_140598130 {
-// Unnamed engine helpers called by this routine.
-extern "C" void BSTArrayBase_dtor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
-
-// Engine globals: the base-class vtable and the scene-action registration lists.
-extern "C" {
-extern void* DAT_142c6b658;   // src: RTTI, BGSSceneAction vtable
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-}
-
-struct BGSSceneActionNPCResponseDialogue {
-    void* vtable;                       // +0x00
-    uint8_t reserved[0x60];             // +0x08
-    BSTArrayHeapAllocator items;        // +0x68
-    uint32_t count;                     // +0x78
-};
-
-void* BGSSceneActionNPCResponseDialogue_scalar_deleting_destructor(BGSSceneActionNPCResponseDialogue* self, uint32_t flags) {
-    if (self->items.data) {
-        self->items.Deallocate();
-        self->count = 0;
-    }
-    BSTArrayBase_dtor(&self->count);
-    BSTArrayHeapAllocator_dtor(&self->items);
-    self->vtable = &DAT_142c6b658;
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_140598130
 
 // @f4 0x1405981b0
 // BGSSceneActionPackage::`scalar deleting destructor'

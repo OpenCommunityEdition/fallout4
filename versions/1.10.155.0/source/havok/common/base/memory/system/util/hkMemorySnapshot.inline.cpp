@@ -17,11 +17,12 @@ template void hkArrayUtil::destruct<hkMemorySnapshot::Allocation>(hkMemorySnapsh
 template void hkArrayUtil::destruct<hkMemorySnapshot::Provider>(hkMemorySnapshot::Provider *, int, hkTrait::TraitBool<0>);
 template hkMemorySnapshot::Allocation const * hkAddByteOffsetConst<hkMemorySnapshot::Allocation>(hkMemorySnapshot::Allocation const *, __int64);
 template void hkAlgorithm::quickSort<hkMemorySnapshot::Allocation, unsigned int (*)(hkMemorySnapshot::Allocation const &, hkMemorySnapshot::Allocation const &)>(hkMemorySnapshot::Allocation *, int, unsigned int (*)(hkMemorySnapshot::Allocation const &, hkMemorySnapshot::Allocation const &));
-template hkArrayBase<hkMemorySnapshot::Allocation>::hkArrayBase<hkMemorySnapshot::Allocation>();
-template hkArrayBase<hkMemorySnapshot::Provider>::hkArrayBase<hkMemorySnapshot::Provider>();
-template hkEnum<hkMemorySnapshot::StatusBits, signed char>::hkEnum<hkMemorySnapshot::StatusBits, signed char>();
-template hkArrayBase<hkMemorySnapshot::Allocation>::~hkArrayBase<hkMemorySnapshot::Allocation>();
-template hkArrayBase<hkMemorySnapshot::Provider>::~hkArrayBase<hkMemorySnapshot::Provider>();
+template void hkAlgorithm::quickSortRecursive<hkMemorySnapshot::Allocation, unsigned int (*)(hkMemorySnapshot::Allocation const &, hkMemorySnapshot::Allocation const &)>(hkMemorySnapshot::Allocation *, int, int, unsigned int (*)(hkMemorySnapshot::Allocation const &, hkMemorySnapshot::Allocation const &));
+template hkArrayBase<hkMemorySnapshot::Allocation>::hkArrayBase();
+template hkArrayBase<hkMemorySnapshot::Provider>::hkArrayBase();
+template hkEnum<hkMemorySnapshot::StatusBits, signed char>::hkEnum();
+template hkArrayBase<hkMemorySnapshot::Allocation>::~hkArrayBase();
+template hkArrayBase<hkMemorySnapshot::Provider>::~hkArrayBase();
 template hkMemorySnapshot::Allocation & hkArrayBase<hkMemorySnapshot::Allocation>::operator[](int);
 template hkMemorySnapshot::Provider & hkArrayBase<hkMemorySnapshot::Provider>::operator[](int);
 template hkMemorySnapshot::Provider const & hkArrayBase<hkMemorySnapshot::Provider>::operator[](int) const;

@@ -7,8 +7,8 @@
 
 template ConcreteFormFactory<TESImageSpace, 92>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESImageSpace, 92, 59, 6>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory<TESImageSpace, 92>();
-template ConcreteObjectFormFactory<TESImageSpace, 92, 59, 6>::~ConcreteObjectFormFactory<TESImageSpace, 92, 59, 6>();
+template ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESImageSpace, 92, 59, 6>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<TESImageSpace, 92>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESImageSpace, 92>::GetFormID() const;
 template char const * ConcreteFormFactory<TESImageSpace, 92>::GetFormName() const;

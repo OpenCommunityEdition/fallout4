@@ -9,7 +9,7 @@ class __declspec(dllexport) BGSDialogueBranch;
 #include "shared/tesforms/character/testopic.h"
 
 template ConcreteFormFactory<BGSDialogueBranch, 119>::ConcreteFormFactory(char const *);
-template ConcreteFormFactory<BGSDialogueBranch, 119>::~ConcreteFormFactory<BGSDialogueBranch, 119>();
+template ConcreteFormFactory<BGSDialogueBranch, 119>::~ConcreteFormFactory();
 template TESTopic *& BSTArray<TESTopic *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template ENUM_FORM_ID ConcreteFormFactory<BGSDialogueBranch, 119>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSDialogueBranch, 119>::GetFormName() const;

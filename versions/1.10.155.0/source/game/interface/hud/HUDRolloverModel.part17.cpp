@@ -17725,24 +17725,6 @@ void* UserEvents_QSpecialActivate()
 }
 }   // namespace f4m_140ad11e0
 
-// @f4 0x140ad1230
-// ActorValue::QTELEKINESIS   actorvalue.h:267
-namespace f4m_140ad1240 {
-// src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
-struct GotRecord258 {
-    char unk00[0x258];
-    void* field;  // 258
-};
-
-GotRecord258* BSTSingletonImplicit_QInstance(void* source);  // the record for the source
-
-// src: reasoned name (one instance of a getter template). Returns the word at +0x258 of the source's record.
-void* ActorValue_QTELEKINESIS(void* source)
-{
-    return BSTSingletonImplicit_QInstance(source)->field;
-}
-}   // namespace f4m_140ad1240
-
 // @f4 0x140ad2300
 // BSTEventSource<InventoryUpdateEvent>::RegisterSink   bstevent.h:131
 namespace f4m_140ad2310 {

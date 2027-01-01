@@ -172,7 +172,6 @@
 "?NiNode_dtor@f4m_141cd7260@@YAPEAXPEAUObject@1@@Z": "??1NiNode@@UEAA@XZ",
 "?NiNode_ms_RTTI@f4m_142af4d30@@3UTypeInfo@1@A": "?ms_RTTI@NiNode@@2VNiRTTI@@B",
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_141cd6950@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
-"?NiParticleSystem_GetWorldSpace@f4m_141cd7530@@YAEPEAX0@Z": "?GetWorldSpace@NiParticleSystem@@QEBA_NXZ",
 "?NiParticleSystem_ms_RTTI@f4m_141cd6830@@3QBEB": "?ms_RTTI@NiParticleSystem@@2VNiRTTI@@B",
 "?NiParticleSystem_ms_RTTI@f4m_141cd6950@@3UNiRTTI@1@B": "?ms_RTTI@NiParticleSystem@@2VNiRTTI@@B",
 "?NiParticles_GetActiveVertexCount@f4m_141cd7470@@YAIPEBUObject_141cd7470@1@@Z": "?GetActiveVertexCount@NiParticles@@QEBAIXZ",

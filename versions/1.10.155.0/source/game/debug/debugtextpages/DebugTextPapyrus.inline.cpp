@@ -8,9 +8,9 @@
 #endif
 
 #ifdef BETAVERSION
-template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>();
-template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::~BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>();
-template BSTEventSink<BSScript::LogEvent>::~BSTEventSink<BSScript::LogEvent>();
+template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::~BSTArray();
+template BSTEventSink<BSScript::LogEvent>::~BSTEventSink();
 template BSScript::ErrorLogger::Severity & BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::operator[](unsigned int);
 template void BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

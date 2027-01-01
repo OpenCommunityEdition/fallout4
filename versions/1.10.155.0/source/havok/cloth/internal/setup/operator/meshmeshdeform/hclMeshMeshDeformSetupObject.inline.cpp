@@ -7,8 +7,8 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkBool, hkContainerTempAllocator>::hkArray<hkBool, hkContainerTempAllocator>();
-template hkArray<hkBool, hkContainerTempAllocator>::~hkArray<hkBool, hkContainerTempAllocator>();
+template hkArray<hkBool, hkContainerTempAllocator>::hkArray();
+template hkArray<hkBool, hkContainerTempAllocator>::~hkArray();
 template hkArray<unsigned short, hkContainerHeapAllocator> & hkArray<unsigned short, hkContainerHeapAllocator>::operator=(hkArrayBase<unsigned short> const &);
 template void hkArray<hkBool, hkContainerTempAllocator>::clearAndDeallocate();
 template hkBool hkArrayBase<int>::isEmpty() const;

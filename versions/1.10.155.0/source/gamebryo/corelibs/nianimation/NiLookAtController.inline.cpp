@@ -11,7 +11,7 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiLookAtController>>(N
 template void NiBinaryStreamSave<NiTFlags<unsigned short, NiLookAtController>>(NiBinaryStream &, NiTFlags<unsigned short, NiLookAtController> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, NiLookAtController>>(NiStream &, NiTFlags<unsigned short, NiLookAtController> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiLookAtController>>(NiStream &, NiTFlags<unsigned short, NiLookAtController> const &);
-template NiTFlags<unsigned short, NiLookAtController>::NiTFlags<unsigned short, NiLookAtController>();
+template NiTFlags<unsigned short, NiLookAtController>::NiTFlags();
 template NiTFlags<unsigned short, NiLookAtController> & NiTFlags<unsigned short, NiLookAtController>::operator=(unsigned short const &);
 template void NiTFlags<unsigned short, NiLookAtController>::SetBit(bool, unsigned short);
 template void NiTFlags<unsigned short, NiLookAtController>::SetField(unsigned short, unsigned short, unsigned short);

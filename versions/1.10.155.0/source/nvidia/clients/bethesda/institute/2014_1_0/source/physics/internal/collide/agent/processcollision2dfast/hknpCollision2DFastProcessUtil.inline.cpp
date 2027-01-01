@@ -8,5 +8,5 @@
 template hkVector4fComparison const * hkAddByteOffsetConst<hkVector4fComparison>(hkVector4fComparison const *, __int64);
 
 #ifdef BETAVERSION
-template hkDebugOnlyMember<int>::hkDebugOnlyMember<int>();
+template hkDebugOnlyMember<int>::hkDebugOnlyMember();
 #endif

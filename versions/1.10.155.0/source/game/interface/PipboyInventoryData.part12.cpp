@@ -8391,51 +8391,6 @@ uint32_t BSTEventSinkPerkValueEvents_PerkValueChangedEventPtrArray::AddUninitial
 }
 }   // namespace f4m_140c19930
 
-// @f4 0x140c1a390
-// BSTSetBase<BSTSetTraits<BGSInventoryItem::Stack const *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_140c1a3a0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140c1a3a0 { uint64_t key; ScatterEntry_140c1a3a0* next; };
-
-struct ScatterTable_140c1a3a0 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140c1a3a0* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140c1a3a0* entries;
-
-    __forceinline ScatterEntry_140c1a3a0* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_140c1a3a0* result = 0;
-        if (entries) {
-            ScatterEntry_140c1a3a0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140c1a3a0 {
-    uint8_t pad0[0x8];
-    ScatterTable_140c1a3a0 table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains_140c1a3a0(Owner_140c1a3a0* owner, const uint64_t& key)
-{
-    return owner->table.find(key) ? true : false;
-}
-}   // namespace f4m_140c1a3a0
-
 // @f4 0x140c1a7d0
 // `anonymous namespace'::ItemEntrySorter::HealthSorter   pipboyinventorydata.cpp:1153
 namespace f4m_140c1a7e0 {
@@ -8851,76 +8806,6 @@ void BSTArray_RemoveFast_3(void* storage, uint32_t first, uint32_t count)
     array->elements.size -= count;
 }
 }   // namespace f4m_140c1bf50
-
-// @f4 0x140c1c6b0
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSInventoryItem::Stack const *,BGSInventoryItem::Stack const *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<BGSInventoryItem::Stack const *>,BSTSc   bstscattertable.h:370
-namespace f4m_140c1c6c0 {
-struct SetEntry
-{
-    uint64_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_6(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_140c1c6c0
 
 // @f4 0x140c1ccd0
 // `anonymous namespace'::ItemEntrySorter::StackCountSorter   pipboyinventorydata.cpp:1119

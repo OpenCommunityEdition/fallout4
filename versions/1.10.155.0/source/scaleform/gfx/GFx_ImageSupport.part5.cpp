@@ -104,25 +104,6 @@ Object* Render_ImageScanlineBuffer_ctor_4(Object* apThis, unsigned __int64 auiAr
 }
 }   // namespace f4m_142301ca0
 
-// @f4 0x142301cc0
-// Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::Ptr<Scaleform::GFx::ZlibSupportBase>   sf_refcount.h:397
-namespace f4m_142301cd0 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* slot, void* replacement)
-{
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
-    return slot;
-}
-}   // namespace f4m_142301cd0
-
 // @f4 0x142301d00
 // Scaleform::GFx::MemoryBufferZlibImage::MemoryBufferZlibImage   gfx_imagesupport.h:116
 namespace f4m_142301d10 {
@@ -838,12 +819,6 @@ void* Render_ImageCreateArgs_GetHeap(Object* object)
 namespace f4m_142302720 {
 int Render_MemoryBufferImage_GetMipmapCount(void* self) { return 1; }
 }   // namespace f4m_142302720
-
-// @f4 0x142302720
-// Scaleform::GFx::ZlibImageSource::GetMipmapCount   gfx_imagesupport.h:98
-namespace f4m_142302730 {
-int GFx_ZlibImageSource_GetMipmapCount(void* self) { return 1; }
-}   // namespace f4m_142302730
 
 // @f4 0x142302730
 // Scaleform::Render::ImageScanlineBufferImpl::GetReadBuffer   render_imagefileutil.h:177

@@ -1,58 +1,74 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PowerArmor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <limits>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/queuedfiles.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/powerarmor.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
+#include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Add<BGSMod::Attachment::Mod *>(BGSMod::Attachment::Mod *);
+template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject *, BGSInventoryItem::Stack const &>(TESBoundObject *, BGSInventoryItem::Stack const &);
 template unsigned int BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::Add<TESObjectARMO *, unsigned int>(TESObjectARMO *, unsigned int);
 template unsigned int AddUnique<NiAVObject *, BSScrapArrayAllocator>(BSTArray<NiAVObject *, BSScrapArrayAllocator> &, NiAVObject *const &);
 template TESObjectARMO::InstanceData const * BSBetaDyncast<TESObjectARMO::InstanceData const *, TBO_InstanceData *>(TBO_InstanceData *);
 template void BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::ConstructItems<TESObjectARMO *const &>(unsigned int, unsigned int, TESObjectARMO *const &);
+template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ConstructItems<BGSInventoryItem const &>(unsigned int, unsigned int, BGSInventoryItem const &);
 template void BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::ConstructItems<BGSMod::Attachment::Mod *>(unsigned int, unsigned int, BGSMod::Attachment::Mod *);
+template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ConstructItems<TESBoundObject *, BGSInventoryItem::Stack const &>(unsigned int, unsigned int, TESBoundObject *, BGSInventoryItem::Stack const &);
 template void BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<TESObjectARMO *, unsigned int>(unsigned int, unsigned int, TESObjectARMO *, unsigned int);
 template unsigned int Find<NiAVObject *, ArrayEqualFunctor<NiAVObject *, NiAVObject *>, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &, unsigned int, ArrayEqualFunctor<NiAVObject *, NiAVObject *> const &);
 template unsigned int Find<NiAVObject *, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &);
+template void BGSOutfit::ForEachItem<PowerArmor::CheckOutfitKeywordFunctor>(PowerArmor::CheckOutfitKeywordFunctor &);
 template BGSMod::Attachment::Mod const *&& std::move<BGSMod::Attachment::Mod const *&>(BGSMod::Attachment::Mod const *&);
-template BSScrapArray<float>::BSScrapArray<float>();
+template BSScrapArray<float>::BSScrapArray();
 template BSScrapArray<TESForm *>::BSScrapArray(unsigned int);
 template BSScrapArray<TESObjectARMO *>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<TESObjectARMO *, unsigned int>>::BSScrapArray(unsigned int);
-template BSTArray<float, BSScrapArrayAllocator>::BSTArray<float, BSScrapArrayAllocator>();
+template BSTArray<float, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<TESForm *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<TESObjectARMO *>::BSTArrayConstIterator(TESObjectARMO *const *);
 template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::BSTArrayConstIterator(BSTTuple<TESObjectARMO *, unsigned int> const *);
 template BSTArrayIterator<TESObjectARMO *>::BSTArrayIterator(TESObjectARMO **);
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::BSTArrayIterator(BSTTuple<TESObjectARMO *, unsigned int> *);
 template BSTTuple<TESObjectARMO *, unsigned int>::BSTTuple(TESObjectARMO *const &, unsigned int const &);
-template BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::~BSTArray<TESObjectARMO *, BSScrapArrayAllocator>();
-template BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>();
-template BSTArrayConstIterator<TESObjectARMO *>::~BSTArrayConstIterator<TESObjectARMO *>();
-template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>();
-template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator<TESObjectARMO *>();
-template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>();
+template BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArrayConstIterator<TESObjectARMO *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayConstIterator();
+template BSTArrayIterator<TESObjectARMO *>::~BSTArrayIterator();
+template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::~BSTArrayIterator();
+template bool BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator==(ExtraDataList const *) const;
 template bool BSTArrayConstIterator<TESObjectARMO *>::operator!=(BSTArrayConstIterator<TESObjectARMO *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator!=(BSTArrayConstIterator<BSTTuple<TESObjectARMO *, unsigned int>> const &) const;
+template bool BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator!=(ExtraDataList const *) const;
 template bool NiPointer<QueuedFile>::operator!=(QueuedFile *) const;
 template NiAVObject *const & BSTArray<NiAVObject *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template TESObjectARMO *& BSTArrayIterator<TESObjectARMO *>::operator*() const;
-template BSTTuple<TESObjectARMO *, unsigned int> & BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator*() const;
-template QueuedFile & NiPointer<QueuedFile>::operator*() const;
-template BSTArrayIterator<TESObjectARMO *> & BSTArrayIterator<TESObjectARMO *>::operator++();
-template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> & BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator++();
 template bool ArrayEqualFunctor<NiAVObject *, NiAVObject *>::operator()(NiAVObject *const &, NiAVObject *const &) const;
 template unsigned int BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::Add(TESObjectARMO *const &);
 template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod const *&&);
+template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add(BGSInventoryItem const &);
 template unsigned int BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::Clear(bool);
@@ -62,9 +78,11 @@ template void BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllo
 template bool BSTArray<TESForm *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template void BSTArray<float, BSScrapArrayAllocator>::SetAt(unsigned int, float const &);
 template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::end();
+template struct Emit<unsigned char (*)(), &std::numeric_limits<unsigned char>::max>;

@@ -12,12 +12,12 @@
 template void hkArrayUtil::destruct<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkTrait::TraitBool<0>);
 template hkbNodeChildInfo * hkAllocateStack<hkbNodeChildInfo>(int, char const *);
 template void hkDeallocateStack<hkbNodeChildInfo>(hkbNodeChildInfo *, int);
-template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkbNodeChildInfo>::hkArrayBase<hkbNodeChildInfo>();
+template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbNodeChildInfo>::hkArrayBase();
 template hkLocalArray<hkbNodeChildInfo>::hkLocalArray(int);
-template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::~hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkbNodeChildInfo>::~hkArrayBase<hkbNodeChildInfo>();
-template hkLocalArray<hkbNodeChildInfo>::~hkLocalArray<hkbNodeChildInfo>();
+template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbNodeChildInfo>::~hkArrayBase();
+template hkLocalArray<hkbNodeChildInfo>::~hkLocalArray();
 template hkbNodeChildInfo & hkArrayBase<hkbNodeChildInfo>::operator[](int);
 template void hkArrayBase<hkbNodeChildInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbNodeChildInfo>::clear();

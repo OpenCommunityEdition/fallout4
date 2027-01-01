@@ -8,6 +8,6 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>();
-template hkArrayBase<hkRefPtr<hkxMesh>>::hkArrayBase<hkRefPtr<hkxMesh>>();
+template hkArray<hkRefPtr<hkxMesh>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkRefPtr<hkxMesh>>::hkArrayBase();
 #endif

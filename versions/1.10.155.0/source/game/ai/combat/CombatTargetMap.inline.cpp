@@ -9,8 +9,8 @@ template BSScrapArray<BSTTuple<float, unsigned int>>::BSScrapArray(unsigned int)
 template BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTTuple<float, unsigned int>::BSTTuple(float const &, unsigned int const &);
 template BSTTuple<float, unsigned int>::BSTTuple(BSTTuple<float, unsigned int> const &);
-template TupleUtils::FirstObjectSortingFunctor<float, unsigned int>::FirstObjectSortingFunctor<float, unsigned int>();
-template BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>();
+template TupleUtils::FirstObjectSortingFunctor<float, unsigned int>::FirstObjectSortingFunctor();
+template BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::~BSTArray();
 template BSTTuple<float, unsigned int> & BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSTTuple<float, unsigned int> const & BSTArray<BSTTuple<float, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template int TupleUtils::FirstObjectSortingFunctor<float, unsigned int>::operator()(BSTTuple<float, unsigned int> const &, BSTTuple<float, unsigned int> const &) const;

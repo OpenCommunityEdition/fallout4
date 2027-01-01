@@ -8,7 +8,7 @@
 #ifdef BETAVERSION
 template unsigned int BSCRC32::CRC<void const *>(void const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<void const *>(void const *const &, unsigned int, BSIntToType<8>);
-template BSTScatterTableDefaultHashPolicy<void const *>::BSTScatterTableDefaultHashPolicy<void const *>();
-template BSTScatterTableDefaultHashPolicy<void const *>::~BSTScatterTableDefaultHashPolicy<void const *>();
+template BSTScatterTableDefaultHashPolicy<void const *>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableDefaultHashPolicy<void const *>::~BSTScatterTableDefaultHashPolicy();
 template unsigned int BSTScatterTableDefaultHashPolicy<void const *>::Hash(void const *const &) const;
 #endif

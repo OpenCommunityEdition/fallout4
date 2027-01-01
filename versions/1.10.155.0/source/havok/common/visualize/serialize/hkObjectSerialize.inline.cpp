@@ -14,10 +14,10 @@
 template void hkArrayUtil::construct<hkObjectSerialize::GlobalFixup>(hkObjectSerialize::GlobalFixup *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkObjectSerialize::LocalFixup>(hkObjectSerialize::LocalFixup *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkObjectSerialize::LocalFixup>(hkObjectSerialize::LocalFixup *, int, hkTrait::TraitBool<0>);
-template hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>::hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>();
-template hkArrayBase<hkObjectSerialize::LocalFixup>::hkArrayBase<hkObjectSerialize::LocalFixup>();
-template hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>::~hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>();
-template hkArrayBase<hkObjectSerialize::LocalFixup>::~hkArrayBase<hkObjectSerialize::LocalFixup>();
+template hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkObjectSerialize::LocalFixup>::hkArrayBase();
+template hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkObjectSerialize::LocalFixup>::~hkArrayBase();
 template hkObjectSerialize::GlobalFixup & hkArrayBase<hkObjectSerialize::GlobalFixup>::operator[](int);
 template hkRelocationInfo::Local const & hkArrayBase<hkRelocationInfo::Local>::operator[](int) const;
 template hkObjectSerialize::LocalFixup & hkArrayBase<hkObjectSerialize::LocalFixup>::operator[](int);

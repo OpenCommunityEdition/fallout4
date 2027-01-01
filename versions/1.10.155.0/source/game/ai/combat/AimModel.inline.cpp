@@ -12,7 +12,7 @@ template void BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::Construct
 template BSScrapArray<BSTTuple<float, float>>::BSScrapArray(unsigned int);
 template BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTTuple<float, float>::BSTTuple(float const &, float const &);
-template BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>();
+template BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::~BSTArray();
 template BSTTuple<float, float> & BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::Clear(bool);

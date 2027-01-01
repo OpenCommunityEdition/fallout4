@@ -4,46 +4,6 @@
 #include <stdarg.h>
 #include <string.h>
 
-// @f4 0x142318680
-// Scaleform::HashSet<unsigned int,Scaleform::FixedSizeHash<unsigned int>,Scaleform::FixedSizeHash<unsigned int>,Scaleform::AllocatorLH<unsigned int,2>,Scaleform::HashsetCachedEntry<unsigned int,Scalefor   sf_hash.h:933
-namespace f4m_142318690 {
-extern void Scaleform_HashSetBase_add(uint64_t, uint64_t, uint64_t, uint64_t);
-
-void Scaleform_HashSet_Add(uint64_t argument1,int64_t argument2)
-{
-  int64_t value1;
-  int64_t value2;
-  int64_t value3;
-
-  value2 = 4;
-  value3 = 0x1505;
-  do {
-    value1 = value2 + -1;
-    value2 = value2 + -1;
-    value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + argument2);
-  } while (value2 != 0);
-  Scaleform_HashSetBase_add((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value3));
-  return;
-}
-}   // namespace f4m_142318690
-
-// @f4 0x1423186c0
-// Scaleform::HashSetBase<unsigned int,Scaleform::FixedSizeHash<unsigned int>,Scaleform::FixedSizeHash<unsigned int>,Scaleform::AllocatorLH<unsigned int,2>,Scaleform::HashsetCachedEntry<unsigned int,Scal   sf_hash.h:283
-namespace f4m_1423186d0 {
-void Scaleform_HashSetBase_add(const void* object, const void* key, const uint8_t* source, uint64_t hash);
-
-void Scaleform_HashSetBase_Add(const void* object, const void* key, const uint8_t* source)
-{
-    uint64_t count = 4;
-    uint64_t hash = 0x1505;
-    do {
-        uint8_t value = source[--count];
-        hash = hash * 0x1003f + value;
-    } while (count != 0);
-    Scaleform_HashSetBase_add(object, key, source, hash);
-}
-}   // namespace f4m_1423186d0
-
 // @f4 0x1423186f0
 // Scaleform::Render::ComputeBoundsFill<Scaleform::Render::Matrix2x4<float> >   render_boundbox.h:234
 namespace f4m_142318700 {
@@ -59,149 +19,6 @@ uint64_t Scaleform_Render_ComputeBoundsFill(uint64_t arg1, uint64_t arg2, uint64
     return arg1;
 }
 }   // namespace f4m_142318700
-
-// @f4 0x142318740
-// Scaleform::Construct<Scaleform::Render::FillStyleType>   sf_allocator.h:73
-namespace f4m_142318750 {
-uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
-
-uint64_t Scaleform_Construct(uint64_t arg1, uint64_t arg2)
-{
-    if (!(arg1 == 0)) {
-        const uint32_t value211 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg1) = value211;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        if (!(value251 == 0)) {
-            Scaleform_RefCountImpl_AddRef(value251);
-        }
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value391;
-        return arg1;
-    } else {
-        return static_cast<uint64_t>(0);
-    }
-}
-}   // namespace f4m_142318750
-
-// @f4 0x1423187a0
-// Scaleform::HashSetBase<unsigned int,Scaleform::FixedSizeHash<unsigned int>,Scaleform::FixedSizeHash<unsigned int>,Scaleform::AllocatorLH<unsigned int,2>,Scaleform::HashsetCachedEntry<unsigned int,Scal   sf_hash.h:741
-namespace f4m_1423187b0 {
-// Open-addressing hash set with cached hashes (Scaleform GFx HashSetBase layout).
-struct HashEntry
-{
-    int64_t nextInChain;  // -2 empty, -1 end of chain
-    uint64_t hashValue;
-    uint32_t value;
-
-    HashEntry(const uint32_t& key, int64_t next) : nextInChain(next), value(key) {}
-    HashEntry(const HashEntry& other) : nextInChain(other.nextInChain), hashValue(other.hashValue), value(other.value) {}
-
-    bool IsEmpty() const { return nextInChain == -2; }
-};
-
-struct HashTable
-{
-    uint64_t entryCount;
-    uint64_t sizeMask;
-    // entries follow
-
-    HashEntry& E(uint64_t index) { return reinterpret_cast<HashEntry*>(this + 1)[index]; }
-};
-
-struct HashSetUInt32
-{
-    HashTable* table;
-
-    void SetRawCapacity(void* heapAddr, uint64_t newSize);
-    void Add(void* heapAddr, const uint32_t& key, uint64_t hashValue);
-};
-
-void Scaleform_HashSetBase_setRawCapacity(HashSetUInt32* set, void* heapAddr, uint64_t newSize);
-
-// src: reasoned name (Scaleform HashSetBase::add with CheckExpand inlined)
-void HashSetUInt32::Add(void* heapAddr, const uint32_t& key, uint64_t hashValue)
-{
-    if (table == nullptr) {
-        Scaleform_HashSetBase_setRawCapacity(this, heapAddr, 8);
-    } else if (table->entryCount * 5 > (table->sizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity(this, heapAddr, (table->sizeMask + 1) * 2);
-    }
-
-    hashValue &= table->sizeMask;
-    table->entryCount++;
-
-    int64_t index = hashValue;
-    HashEntry* naturalEntry = &table->E(index);
-
-    if (naturalEntry->IsEmpty()) {
-        new (naturalEntry) HashEntry(key, -1);
-    } else {
-        int64_t blankIndex = index;
-        do {
-            blankIndex = (blankIndex + 1) & table->sizeMask;
-        } while (!table->E(blankIndex).IsEmpty());
-
-        HashEntry* blankEntry = &table->E(blankIndex);
-
-        if (naturalEntry->hashValue == (uint64_t)index) {
-            new (blankEntry) HashEntry(*naturalEntry);
-            naturalEntry->value = key;
-            naturalEntry->nextInChain = blankIndex;
-        } else {
-            int64_t collidedIndex = naturalEntry->hashValue;
-            HashEntry* prev = &table->E(collidedIndex);
-            while (prev->nextInChain != index) {
-                prev = &table->E(prev->nextInChain);
-            }
-            new (blankEntry) HashEntry(*naturalEntry);
-            prev->nextInChain = blankIndex;
-            naturalEntry->value = key;
-            naturalEntry->nextInChain = -1;
-        }
-    }
-
-    naturalEntry->hashValue = hashValue;
-}
-}   // namespace f4m_1423187b0
-
-// @f4 0x142318a20
-// Scaleform::Ptr<Scaleform::Render::GradientData>::Ptr<Scaleform::Render::GradientData>   sf_refcount.h:402
-namespace f4m_142318a30 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor(ObjectSlot* destination, ObjectSlot* source)
-{
-    void* object = source->object;
-    if (object)
-        Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
-    return destination;
-}
-}   // namespace f4m_142318a30
-
-// @f4 0x142318a70
-// Scaleform::Ptr<Scaleform::GFx::ShapeDataBase>::Ptr<Scaleform::GFx::ShapeDataBase>   sf_refcount.h:397
-namespace f4m_142318a80 {
-void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor_2(ObjectSlot* slot, void* replacement)
-{
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
-    return slot;
-}
-}   // namespace f4m_142318a80
 
 // @f4 0x142318ac0
 // Scaleform::Render::ComplexFill::ComplexFill   render_shapedatadefs.h:131
@@ -702,170 +519,6 @@ void Scaleform_Array_dtor_2(void)
 }
 }   // namespace f4m_142319750
 
-// @f4 0x142319750
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy> >::~ArrayBase<Scaleform::ArrayDat
-namespace f4m_142319760 {
-void Scaleform_ArrayDataBase_dtor_2();
-
-void Scaleform_ArrayBase_dtor(void)
-{
-    Scaleform_ArrayDataBase_dtor_2();
-    return;
-}
-}   // namespace f4m_142319760
-
-// @f4 0x142319760
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy> >::~ArrayBase<Scaleform::Arra
-namespace f4m_142319770 {
-void Scaleform_ArrayDataBase_dtor();
-
-void Scaleform_ArrayBase_dtor_2(void)
-{
-    Scaleform_ArrayDataBase_dtor();
-    return;
-}
-}   // namespace f4m_142319770
-
-// @f4 0x142319770
-// Scaleform::ArrayData<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::FillStyleType,Scaleform
-namespace f4m_142319780 {
-void Scaleform_ArrayDataBase_dtor_2();
-
-void Scaleform_ArrayData_dtor(void)
-{
-    Scaleform_ArrayDataBase_dtor_2();
-    return;
-}
-}   // namespace f4m_142319780
-
-// @f4 0x142319780
-// Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::StrokeStyleType,Sca
-namespace f4m_142319790 {
-void Scaleform_ArrayDataBase_dtor();
-
-void Scaleform_ArrayData_dtor_2(void)
-{
-    Scaleform_ArrayDataBase_dtor();
-    return;
-}
-}   // namespace f4m_142319790
-
-// @f4 0x142319790
-// Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::FillStyleType,S   sf_array.h:94
-namespace f4m_1423197a0 {
-struct SharedObject;
-
-// Heap interface; only Free (slot 12) is used here.
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* memory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountImpl_Release(SharedObject* object);
-
-// Key paired with a reference to a shared object.
-struct KeyedReference
-{
-    uint64_t key;
-    SharedObject* object;  // 0x08
-};
-
-// Plain array of keyed references on the global heap.
-struct KeyedReferenceArray
-{
-    KeyedReference* data;  // 0x00
-    uint64_t size;         // 0x08
-
-    void Scaleform_ArrayDataBase_dtor_2();
-};
-
-// Drops the references, last first, then frees the storage.
-void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_2()
-{
-    KeyedReference* entry = data + size - 1;
-    for (uint64_t count = size; count; --count)
-    {
-        if (entry->object)
-            Scaleform_RefCountImpl_Release(entry->object);
-        --entry;
-    }
-    if (data)
-        Scaleform_Memory_pGlobalHeap->Free(data);
-}
-}   // namespace f4m_1423197a0
-
-// @f4 0x142319810
-// Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::StrokeStyle   sf_array.h:94
-namespace f4m_142319820 {
-struct Allocator_14231e5d0;
-
-struct Object_142319820
-{
-    uint8_t unk00[0x18];     
-    void* unk18;             
-    void* unk20;             
-};
-
-struct Owner_142319820
-{
-    Object_142319820* data;   
-    uint64_t count;          
-};
-
-void Scaleform_RefCountImpl_Release(void* ptr);
-
-struct Manager_142319820
-{
-    virtual void unk00();           
-    virtual void unk08();           
-    virtual void unk10();           
-    virtual void unk18();           
-    virtual void unk20();           
-    virtual void unk28();           
-    virtual void unk30();           
-    virtual void unk38();           
-    virtual void unk40();           
-    virtual void unk48();           
-    virtual void unk50();           
-    virtual void unk58();           
-    virtual void unk60(void* data); 
-};
-
-extern Allocator_14231e5d0* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_ArrayDataBase_dtor(Owner_142319820* owner)
-{
-    uint64_t count = owner->count;
-    Object_142319820* entry = owner->data + count - 1;
-    while (count != 0)
-    {
-        if (entry->unk20)
-            Scaleform_RefCountImpl_Release(entry->unk20);
-        if (entry->unk18)
-            Scaleform_RefCountImpl_Release(entry->unk18);
-        --entry;
-        --count;
-    }
-    if (owner->data)
-        (*reinterpret_cast<Manager_142319820**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
-}
-}   // namespace f4m_142319820
-
 // @f4 0x1423198a0
 // Scaleform::GFx::ConstShapeWithStyles::~ConstShapeWithStyles   gfx_shapeswf.cpp:1369
 namespace f4m_1423198b0 {
@@ -1033,64 +686,6 @@ void GFx_ShapeSwfReader_dtor(Object* apThis)
 }
 }   // namespace f4m_1423199f0
 
-// @f4 0x142319a80
-// Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider>::operator=   sf_refcount.h:462
-namespace f4m_142319a90 {
-struct HandleOwner_142319a90;
-
-struct HandleInner_142319a90 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg);
-};
-
-struct HandleTarget_142319a90 {
-    uint64_t unk00;
-    uint64_t unk08;
-    HandleInner_142319a90 inner;
-};
-
-struct HandleHolder_142319a90 {
-    HandleTarget_142319a90* target;
-};
-
-HandleHolder_142319a90* Scaleform_Ptr_op_assign(HandleHolder_142319a90* holder, void* value)
-{
-    HandleTarget_142319a90* current = holder->target;
-    if (current) {
-        current->inner.unk10(value);
-    }
-    holder->target = (HandleTarget_142319a90*)value;
-    return holder;
-}
-}   // namespace f4m_142319a90
-
-// @f4 0x142319af0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy> >::operator[]   sf_array.h:487
-namespace f4m_142319b00 {
-struct BSTArrayBase_142319b00 {
-    void* data;
-};
-
-void* Scaleform_ArrayBase_op_at(const BSTArrayBase_142319b00* array, uint64_t index)
-{
-    return (char*)array->data + index * 5 * 8;
-}
-}   // namespace f4m_142319b00
-
-// @f4 0x142319b00
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy> >::operator[]   sf_array.h:492
-namespace f4m_142319b10 {
-struct BSTArrayBase_142319b10 {
-    void* data;
-};
-
-void* Scaleform_ArrayBase_op_at_2(const BSTArrayBase_142319b10* array, uint64_t index)
-{
-    return (char*)array->data + index * 5 * 8;
-}
-}   // namespace f4m_142319b10
-
 // @f4 0x142319b10
 // Scaleform::Ptr<Scaleform::Render::Scale9GridInfo>::operator->   sf_refcount.h:532
 namespace f4m_142319b20 {
@@ -1099,15 +694,6 @@ __int64 Scaleform_Ptr_op_arrow(const __int64* value)
     return *value;
 }
 }   // namespace f4m_142319b20
-
-// @f4 0x142319b20
-// Scaleform::Ptr<Scaleform::GFx::ShapeDataBase>::operator->   sf_refcount.h:532
-namespace f4m_142319b30 {
-__int64 Scaleform_Ptr_op_arrow_2(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_142319b30
 
 // @f4 0x142319b30
 // Scaleform::Ptr<Scaleform::Render::ComplexFill>::operator*   sf_refcount.h:531
@@ -1259,36 +845,6 @@ void* GFx_ShapeBaseCharacterDef_scalar_deleting_destructor(ShapeBaseCharacterDef
 }
 }   // namespace f4m_142319bc0
 
-// @f4 0x142319ca0
-// Scaleform::AllocatorBaseGH<259>::Alloc   sf_allocator.h:242
-namespace f4m_142319cb0 {
-class DispatchInterface142319cb0_1b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
-};
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-uint64_t Scaleform_AllocatorBaseGH_Alloc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    uint32_t outputValue1;
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface142319cb0_1b*>(value1)->Invoke(arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
-    return callResult1;
-}
-}   // namespace f4m_142319cb0
-
 // @f4 0x142319f70
 // Scaleform::GFx::ShapeBaseCharacterDef::BindResourcesInStyles   gfx_shape.h:139
 namespace f4m_142319f80 {
@@ -1355,66 +911,6 @@ uint8_t * GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self,uint8_t *
     return a1;
 }
 }   // namespace f4m_142319fc0
-
-// @f4 0x14231a0a0
-// Scaleform::HashSetBase<unsigned int,Scaleform::FixedSizeHash<unsigned int>,Scaleform::FixedSizeHash<unsigned int>,Scaleform::AllocatorLH<unsigned int,2>,Scaleform::HashsetCachedEntry<unsigned int,Scal   sf_hash.h:236
-namespace f4m_14231a0b0 {
-class HeapAllocator
-{
-public:
-    virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
-    virtual void Func09();
-    virtual void Func10();
-    virtual void Func11();
-    virtual void Deallocate(void* block);
-};
-
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
-
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
-
-struct TableData_14231a0b0
-{
-    void* reserved;
-    unsigned long long lastIndex;
-    TableEntry entries[1];
-};
-
-struct TableOwner
-{
-    TableData_14231a0b0* data;
-};
-
-void Scaleform_HashSetBase_Clear(TableOwner* owner)
-{
-    if (owner->data != 0)
-    {
-        unsigned long long lastIndex = owner->data->lastIndex;
-        for (unsigned long long i = 0; i <= lastIndex; ++i)
-        {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
-            {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
-            }
-        }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
-        owner->data = 0;
-    }
-}
-}   // namespace f4m_14231a0b0
 
 // @f4 0x14231a100
 // Scaleform::GFx::ConstShapeNoStyles::Clone   gfx_shapeswf.cpp:1354
@@ -1525,26 +1021,12 @@ uint64_t GFx_ConstShapeWithStyles_Clone(uint64_t arg1)
 }
 }   // namespace f4m_14231a190
 
-// @f4 0x14231a320
-// Scaleform::GFx::ImageShapeCharacterDef::ComputeGeometryHash   gfx_shapeswf.h:285
-namespace f4m_14231a330 {
-// Returns zero.
-int GFx_ImageShapeCharacterDef_ComputeGeometryHash() { return 0; }
-}   // namespace f4m_14231a330
-
 // @f4 0x14231a330
 // Scaleform::GFx::ShapeDataBase::ComputeGeometryHash   gfx_shapeswf.cpp:1287
 namespace f4m_14231a340 {
 // Returns zero.
 int GFx_ShapeDataBase_ComputeGeometryHash() { return 0; }
 }   // namespace f4m_14231a340
-
-// @f4 0x14231a340
-// Scaleform::GFx::SwfShapeCharacterDef::ComputeGeometryHash   gfx_shapeswf.h:251
-namespace f4m_14231a350 {
-// Returns zero.
-int GFx_SwfShapeCharacterDef_ComputeGeometryHash() { return 0; }
-}   // namespace f4m_14231a350
 
 // @f4 0x14231a350
 // Scaleform::GFx::ConvertSwfLineStyles   gfx_shapeswf.cpp:400
@@ -1712,12 +1194,6 @@ void* GFx_ImageShapeCharacterDef_GetRectBoundsLocal(Object_14231a860* object, vo
 }
 }   // namespace f4m_14231a860
 
-// @f4 0x14231a940
-// Scaleform::GFx::ShapeBaseCharacterDef::GetResourceTypeCode   gfx_shape.h:134
-namespace f4m_14231a950 {
-int GFx_ShapeBaseCharacterDef_GetResourceTypeCode(void* self) { return 34048; }
-}   // namespace f4m_14231a950
-
 // @f4 0x14231a950
 // Scaleform::GFx::ImageShapeCharacterDef::GetShape   gfx_shapeswf.h:292
 namespace f4m_14231a960 {
@@ -1755,40 +1231,6 @@ long long GFx_SwfShapeCharacterDef_GetShape(Self14231a970* self)
     return self->value;
 }
 }   // namespace f4m_14231a970
-
-// @f4 0x14231a970
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy> >::GetSize   sf_array.h:451
-namespace f4m_14231a980 {
-// Scaleform_ArrayBase_GetSize: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
-struct Self14231a980 {
-    long long unk00;
-    long long value;
-};
-
-long long Scaleform_ArrayBase_GetSize(Self14231a980* self)
-{
-    return self->value;
-}
-}   // namespace f4m_14231a980
-
-// @f4 0x14231a980
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy> >::GetSize   sf_array.h:451
-namespace f4m_14231a990 {
-// Stand-in for the class this getter belongs to; only the field it reads is known.
-class Unk14231a990 {
-public:
-    void* unk00;
-    void* unk08;
-
-    void* Scaleform_ArrayBase_GetSize_2();
-};
-
-// Returns the pointer stored at offset 8.
-void* Unk14231a990::Scaleform_ArrayBase_GetSize_2()
-{
-    return unk08;
-}
-}   // namespace f4m_14231a990
 
 // @f4 0x14231a990
 // Scaleform::GFx::ConstShapeWithStyles::GetStrokeStyle   gfx_shapeswf.cpp:1397
@@ -1881,12 +1323,6 @@ struct Obj {
 
 void* GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
 }   // namespace f4m_14231a9e0
-
-// @f4 0x14231a9e0
-// Scaleform::GFx::ShapeBaseCharacterDef::GetType   gfx_shape.h:118
-namespace f4m_14231a9f0 {
-int GFx_ShapeBaseCharacterDef_GetType(void* self) { return 1; }
-}   // namespace f4m_14231a9f0
 
 // @f4 0x14231a9f0
 // Scaleform::GFx::FillStyleSwfReader::HasTextureFill   gfx_shapeswf.cpp:63
@@ -1995,16 +1431,6 @@ bool BitReader_14231aa40::GFx_SwfShapeDecoder_IsEdgeNext() const
 }
 }   // namespace f4m_14231aa40
 
-// @f4 0x14231aa60
-// Scaleform::GFx::ImageShapeCharacterDef::IsEqualGeometry   gfx_shapeswf.h:287
-namespace f4m_14231aa70 {
-// Always false (a trivial override).
-bool GFx_ImageShapeCharacterDef_IsEqualGeometry()
-{
-    return false;
-}
-}   // namespace f4m_14231aa70
-
 // @f4 0x14231aa70
 // Scaleform::GFx::ShapeDataBase::IsEqualGeometry   gfx_shapeswf.cpp:1292
 namespace f4m_14231aa80 {
@@ -2015,16 +1441,6 @@ bool GFx_ShapeDataBase_IsEqualGeometry()
 }
 }   // namespace f4m_14231aa80
 
-// @f4 0x14231aa80
-// Scaleform::GFx::SwfShapeCharacterDef::IsEqualGeometry   gfx_shapeswf.h:253
-namespace f4m_14231aa90 {
-// Always false (a trivial override).
-bool GFx_SwfShapeCharacterDef_IsEqualGeometry()
-{
-    return false;
-}
-}   // namespace f4m_14231aa90
-
 // @f4 0x14231aa90
 // Scaleform::GFx::Stream::LogParseClass   gfx_stream.h:179
 namespace f4m_14231aaa0 {
@@ -2033,27 +1449,6 @@ void GFx_Stream_LogParseClass()
 {
 }
 }   // namespace f4m_14231aaa0
-
-// @f4 0x14231aaa0
-// Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::LogParseShape   gfx_log.h:253
-namespace f4m_14231aab0 {
-void GFx_LogBase_LogParseShape(void* a, void* b, ...)
-{
-    va_list arguments;
-    va_start(arguments, b);
-    va_end(arguments);
-}
-}   // namespace f4m_14231aab0
-
-// @f4 0x14231aae0
-// Scaleform::GFx::ShapeBaseCharacterDef::NeedsResolving   gfx_shape.h:145
-namespace f4m_14231aaf0 {
-// Always false (a trivial override).
-bool GFx_ShapeBaseCharacterDef_NeedsResolving()
-{
-    return false;
-}
-}   // namespace f4m_14231aaf0
 
 // @f4 0x14231aaf0
 // Scaleform::GFx::StrokeStyleSwfReader::NeedsResolving   gfx_shapeswf.cpp:299
@@ -2122,16 +1517,6 @@ unsigned int GFx_SwfShapeCharacterDef_NeedsResolving(Object* apThis)
 	return (apThis->p28->u18 >> 2) & 1;
 }
 }   // namespace f4m_14231ab20
-
-// @f4 0x14231ab20
-// Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::P_IsVerboseParseShape   gfx_log.h:142
-namespace f4m_14231ab30 {
-// Always false (a trivial override).
-bool GFx_LogBase_P_IsVerboseParseShape()
-{
-    return false;
-}
-}   // namespace f4m_14231ab30
 
 // @f4 0x14231ab30
 // Scaleform::GFx::ConstShapeNoStyles::Read   gfx_shapeswf.cpp:1348
@@ -3974,422 +3359,6 @@ int    ShapeSwfReader::ReadStrokeStyles(LoadProcess* p, TagType tagType)
 }
 }}
 }   // namespace f4m_14231d380
-
-// @f4 0x14231d8a0
-// Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_14231d8b0 {
-namespace Scaleform {
-	typedef unsigned __int64 UPInt;
-
-	struct AllocInfo {
-		unsigned StatId;
-		AllocInfo(unsigned statId = 0) : StatId(statId) {}
-	};
-
-	class MemoryHeap {
-	public:
-		virtual void v0();
-		virtual void v1();
-		virtual void v2();
-		virtual void v3();
-		virtual void v4();
-		virtual void v5();
-		virtual void v6();
-		virtual void v7();
-		virtual void v8();
-		virtual void v9();
-		virtual void* Alloc(UPInt size, const AllocInfo* info);
-		virtual void* Realloc(void* oldPtr, UPInt newSize);
-		virtual void Free(void* ptr);
-	};
-
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
-
-namespace Scaleform {
-	class Memory {
-	public:
-		static void* Alloc(UPInt size, const AllocInfo& info) { return Scaleform_Memory_pGlobalHeap->Alloc(size, &info); }
-		static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-		static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-	};
-
-	template <int Stat>
-	class AllocatorBaseGH {
-	public:
-		static void* Alloc(const void*, UPInt size) { return Memory::Alloc(size, AllocInfo(Stat)); }
-		static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-		static void Free(void* p) { Memory::Free(p); }
-	};
-
-	template <class T, int Stat>
-	struct AllocatorGH : AllocatorBaseGH<Stat> {
-		static bool IsMovable() { return true; }
-	};
-
-	namespace Render { struct FillStyleType { char data[16]; }; }
-
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
-
-	template <class T, class Allocator, class SizePolicy>
-	struct ArrayDataBase {
-		T* Data;
-		UPInt Size;
-		SizePolicy Policy;
-
-		void Reserve(const void* pheapAddr, UPInt newCapacity);
-	};
-
-	// src: PC_PDB_2019 0x14231d8b0
-	template <>
-	void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity)
-	{
-		if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-			return;
-		if (newCapacity < Policy.GetMinCapacity())
-			newCapacity = Policy.GetMinCapacity();
-		if (newCapacity == 0) {
-			if (Data) {
-				AllocatorGH<Render::FillStyleType, 259>::Free(Data);
-				Data = 0;
-			}
-			Policy.SetCapacity(0);
-		} else {
-			UPInt gran = Policy.GetGranularity();
-			newCapacity = (newCapacity + gran - 1) / gran * gran;
-			if (Data)
-				Data = (Render::FillStyleType*)AllocatorGH<Render::FillStyleType, 259>::Realloc(Data, sizeof(Render::FillStyleType) * newCapacity);
-			else
-				Data = (Render::FillStyleType*)AllocatorGH<Render::FillStyleType, 259>::Alloc(pheapAddr, sizeof(Render::FillStyleType) * newCapacity);
-			Policy.SetCapacity(newCapacity);
-		}
-	}
-}
-}   // namespace f4m_14231d8b0
-
-// @f4 0x14231d940
-// Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_14231d950 {
-namespace Scaleform {
-	typedef unsigned __int64 UPInt;
-
-	struct AllocInfo {
-		unsigned StatId;
-		AllocInfo(unsigned statId = 0) : StatId(statId) {}
-	};
-
-	class MemoryHeap {
-	public:
-		virtual void v0();
-		virtual void v1();
-		virtual void v2();
-		virtual void v3();
-		virtual void v4();
-		virtual void v5();
-		virtual void v6();
-		virtual void v7();
-		virtual void v8();
-		virtual void v9();
-		virtual void* Alloc(UPInt size, const AllocInfo* info);
-		virtual void* Realloc(void* oldPtr, UPInt newSize);
-		virtual void Free(void* ptr);
-	};
-
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
-
-namespace Scaleform {
-	class Memory {
-	public:
-		static void* Alloc(UPInt size, const AllocInfo& info) { return Scaleform_Memory_pGlobalHeap->Alloc(size, &info); }
-		static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-		static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-	};
-
-	template <int Stat>
-	class AllocatorBaseGH {
-	public:
-		static void* Alloc(const void*, UPInt size) { return Memory::Alloc(size, AllocInfo(Stat)); }
-		static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-		static void Free(void* p) { Memory::Free(p); }
-	};
-
-	template <class T, int Stat>
-	struct AllocatorGH : AllocatorBaseGH<Stat> {
-		static bool IsMovable() { return true; }
-	};
-
-	namespace Render { struct StrokeStyleType { char data[40]; }; }
-
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
-
-	template <class T, class Allocator, class SizePolicy>
-	struct ArrayDataBase {
-		T* Data;
-		UPInt Size;
-		SizePolicy Policy;
-
-		void Reserve(const void* pheapAddr, UPInt newCapacity);
-	};
-
-	// src: PC_PDB_2019 0x14231d950
-	template <>
-	void ArrayDataBase<Render::StrokeStyleType, AllocatorGH<Render::StrokeStyleType, 259>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity)
-	{
-		if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-			return;
-		if (newCapacity < Policy.GetMinCapacity())
-			newCapacity = Policy.GetMinCapacity();
-		if (newCapacity == 0) {
-			if (Data) {
-				AllocatorGH<Render::StrokeStyleType, 259>::Free(Data);
-				Data = 0;
-			}
-			Policy.SetCapacity(0);
-		} else {
-			UPInt gran = Policy.GetGranularity();
-			newCapacity = (newCapacity + gran - 1) / gran * gran;
-			if (Data)
-				Data = (Render::StrokeStyleType*)AllocatorGH<Render::StrokeStyleType, 259>::Realloc(Data, sizeof(Render::StrokeStyleType) * newCapacity);
-			else
-				Data = (Render::StrokeStyleType*)AllocatorGH<Render::StrokeStyleType, 259>::Alloc(pheapAddr, sizeof(Render::StrokeStyleType) * newCapacity);
-			Policy.SetCapacity(newCapacity);
-		}
-	}
-}
-}   // namespace f4m_14231d950
-
-// @f4 0x14231d9e0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy> >::Resize   sf_array.h:458
-namespace f4m_14231d9f0 {
-struct Element
-{
-    uint8_t unknown000[8];
-    uint64_t unknown008;
-};
-
-struct Object
-{
-    Element* elements;
-    uint64_t count;
-};
-
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct(Object* object, Object* other, uint64_t count);
-
-void Scaleform_ArrayBase_Resize(Object* object, uint64_t count)
-{
-    uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(object, object, count);
-    if (count > oldCount)
-    {
-        Element* element = object->elements + oldCount;
-        uint64_t remaining = count - oldCount;
-        while (remaining != 0)
-        {
-            if (element)
-                element->unknown008 = 0;
-            ++element;
-            --remaining;
-        }
-    }
-}
-}   // namespace f4m_14231d9f0
-
-// @f4 0x14231da50
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy> >::Resize   sf_array.h:458
-namespace f4m_14231da60 {
-struct Element
-{
-    uint8_t unknown000[0x18];
-    uint64_t unknown018;
-    uint64_t unknown020;
-};
-
-struct ElementArray
-{
-    Element* elements;
-    uint64_t count;
-};
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct_2(ElementArray* array, ElementArray* other, uint64_t count);
-
-void Scaleform_ArrayBase_Resize_2(ElementArray* array, uint64_t count)
-{
-    uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(array, array, count);
-    if (count <= oldCount)
-        return;
-    Element* element = array->elements + oldCount;
-    uint64_t remaining = count - oldCount;
-    while (remaining != 0)
-    {
-        if (element)
-        {
-            element->unknown018 = 0;
-            element->unknown020 = 0;
-        }
-        ++element;
-        --remaining;
-    }
-}
-}   // namespace f4m_14231da60
-
-// @f4 0x14231dac0
-// Scaleform::ArrayData<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_14231dad0 {
-// Sixteen-byte array element; construction clears its second field.
-struct PairEntry
-{
-    uint64_t key;
-    void* value;  // 0x08
-
-    PairEntry() : value(0) {}
-};
-
-struct PairArrayData;
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct(PairArrayData* array, const void* heapAddress, size_t newSize);
-
-// Constructs count default entries at items.
-inline void ConstructEntries(PairEntry* items, size_t count)
-{
-    for (size_t i = 0; i < count; ++i)
-        new (&items[i]) PairEntry;
-}
-
-// Scaleform-style array storage: data, size, policy.
-struct PairArrayData
-{
-    PairEntry* data;  // 0x00
-    size_t size;      // 0x08
-
-    void Scaleform_ArrayData_Resize(size_t newSize);
-};
-
-// Resizes the storage and default-constructs any entries added at the end.
-void PairArrayData::Scaleform_ArrayData_Resize(size_t newSize)
-{
-    size_t oldSize = size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct(this, this, newSize);
-    if (newSize > oldSize)
-        ConstructEntries(data + oldSize, newSize - oldSize);
-}
-}   // namespace f4m_14231dad0
-
-// @f4 0x14231db30
-// Scaleform::ArrayData<Scaleform::Render::StrokeStyleType,Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType,259>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
-namespace f4m_14231db40 {
-struct EntryResource;
-
-struct Entry
-{
-    uint64_t key;
-    uint64_t value;
-    uint64_t flags;
-    EntryResource* name;
-    EntryResource* payload;
-
-    Entry() : name(0), payload(0) {}
-};
-
-struct EntryArray
-{
-    Entry* entries;
-    size_t count;
-    size_t capacity;
-};
-
-void Scaleform_ArrayDataBase_ResizeNoConstruct_2(EntryArray* array, EntryArray* allocator, size_t count);
-
-void Scaleform_ArrayData_Resize_2(EntryArray* array, size_t count)
-{
-    const size_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(array, array, count);
-    if (count > oldCount)
-    {
-        Entry* entry = &array->entries[oldCount];
-        for (size_t remaining = count - oldCount; remaining; --remaining, ++entry)
-            new (entry) Entry;
-    }
-}
-}   // namespace f4m_14231db40
-
-// @f4 0x14231dba0
-// Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType,Scaleform::AllocatorGH<Scaleform::Render::FillStyleType,259>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176
-namespace f4m_14231dbb0 {
-void Scaleform_RefCountImpl_Release(void* object);   // Scaleform::RefCountVImpl::Release
-
-namespace Scaleform {
-
-template<class T, int N> struct AllocatorGH {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
-
-namespace Render {
-struct FillStyleType
-{
-    ~FillStyleType()
-    {
-        if (pFill)
-            Scaleform_RefCountImpl_Release(pFill);
-    }
-    uint64_t Type;
-    void* pFill;
-};
-}
-
-template<class T, class A, class P>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, uint64_t newCapacity);
-    void ResizeNoConstruct(const void* pheapAddr, uint64_t newSize);
-    T* Data;
-    uint64_t Size;
-    P Policy;
-};
-
-// src: PC_PDB_2019 0x14231dbb0
-template<>
-void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259>, ArrayDefaultPolicy>::ResizeNoConstruct(const void* pheapAddr, uint64_t newSize)
-{
-    uint64_t oldSize = Size;
-    if (newSize < oldSize)
-    {
-        uint64_t count = oldSize - newSize;
-        Render::FillStyleType* p = Data + newSize - 1 + count;
-        while (count != 0)
-        {
-            p->~FillStyleType();
-            --p;
-            --count;
-        }
-        if (newSize < (Policy.Capacity >> 1))
-            Reserve(pheapAddr, newSize);
-    }
-    else if (newSize > Policy.Capacity)
-    {
-        Reserve(pheapAddr, newSize + (newSize >> 2));
-    }
-    Size = newSize;
-}
-
-}
-}   // namespace f4m_14231dbb0
 
 // @f4 0x14231dd40
 // Scaleform::GFx::SwfShapeCharacterDef::SetRectBoundsLocal   gfx_shapeswf.h:245

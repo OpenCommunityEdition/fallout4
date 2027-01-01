@@ -12,7 +12,7 @@ class __declspec(dllexport) IMenu;
 
 template int BSCompare<float>(float, float);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Movie, char const[22]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Movie &, char const (&)[22]);
-template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>();
-template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::~BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>();
+template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::~BSTArray();
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

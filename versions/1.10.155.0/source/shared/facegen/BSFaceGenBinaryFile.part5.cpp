@@ -769,56 +769,6 @@ bool BSFaceGenUtils_Read(Object* object, void* source, uint32_t size, uint32_t c
 }
 }   // namespace f4m_14066acf0
 
-// @f4 0x14066ad40
-// std::vector<char,std::allocator<char> >::_Buy   vector:1459
-namespace f4m_14066ad50 {
-struct Object_14066ad50
-{
-    void* begin;        
-    void* end;          
-    void* endCap;       
-};
-
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-extern char DAT_142c67f50[];
-
-extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t count, unsigned int itemSize, bool aligned);
-
-namespace std {
-    __declspec(dllimport, noreturn) void _Xlength_error(const char* message);
-    __declspec(dllimport, noreturn) void _Xbad_alloc();
-}
-
-bool std_vector_Buy(Object_14066ad50* vector, size_t count)
-{
-    vector->begin = 0;
-    vector->end = 0;
-    vector->endCap = 0;
-
-    if (count == 0)
-        return false;
-
-    if (count > (size_t)-1)
-        std::_Xlength_error(DAT_142c67f50);
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, count, 0, false);
-    if (memory != 0)
-    {
-        vector->begin = memory;
-        vector->end = memory;
-        vector->endCap = (char*)memory + count;
-        return true;
-    }
-
-    std::_Xbad_alloc();
-}
-}   // namespace f4m_14066ad50
-
 // @f4 0x14066b010
 // std::vector<char,std::allocator<char> >::_Tidy   vector:1535
 namespace f4m_14066b020 {

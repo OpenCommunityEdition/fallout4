@@ -1,10 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSEffectShaderProperty.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) BSEffectShaderProperty;
+class __declspec(dllexport) BSShaderManager;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSEffectShaderMaterial;
+#endif
+
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshaderproperty.h"
+#include "bsshader/debrisinstancegroup.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "bsshader/shaders/bseffectshadermaterial.h"
+#endif
 
 template void NiBinaryStreamLoad<NiColorA>(NiBinaryStream &, NiColorA *, unsigned int);
 template void NiBinaryStreamSave<NiColorA>(NiBinaryStream &, NiColorA const *, unsigned int);
 template void NiStreamLoadBinary<NiColorA>(NiStream &, NiColorA &);
 template void NiStreamSaveBinary<NiColorA>(NiStream &, NiColorA const &);
+template bool NiPointer<NiTexture>::operator!=(NiPointer<NiTexture> const &) const;

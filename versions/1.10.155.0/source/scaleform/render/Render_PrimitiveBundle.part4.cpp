@@ -7,52 +7,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142397c40
-// Scaleform::Ptr<Scaleform::Render::ComplexMesh>::Ptr<Scaleform::Render::ComplexMesh>   sf_refcount.h:397
-namespace f4m_142397c50 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor_2(Object* other);
-};
-
-// Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor_2(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142397c50
-
-// @f4 0x142397cc0
-// Scaleform::Ptr<Scaleform::Render::FilterSet>::Ptr<Scaleform::Render::FilterSet>   sf_refcount.h:397
-namespace f4m_142397cd0 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor_3(Object* other);
-};
-
-// Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor_3(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142397cd0
-
 // @f4 0x142397e10
 // Scaleform::Render::BlendModeBundle::BlendModeBundle   render_primitivebundle.cpp:246
 namespace f4m_142397e20 {
@@ -1747,92 +1701,6 @@ void DestroyAlternateManagedDisplayNode(void *object) {
 }
 }   // namespace f4m_142399340
 
-// @f4 0x1423993a0
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,67>::operator new   sf_refcount.h:223
-namespace f4m_1423993b0 {
-struct VTableObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
-};
-
-extern VTableObject* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountBaseStatImpl_op_new(uint64_t object, uint64_t source)
-{
-    uint32_t code = 0x43;
-    Scaleform_Memory_pGlobalHeap->unknown070(source, object, &code);
-}
-}   // namespace f4m_1423993b0
-
-// @f4 0x1423993f0
-// Scaleform::Ptr<Scaleform::Render::Bundle>::operator=   sf_refcount.h:455
-namespace f4m_142399400 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
-
-struct Holder
-{
-    RefCounted* object;
-};
-
-void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
-
-Holder* Scaleform_Ptr_op_assign(Holder* holder, RefCounted* replacement)
-{
-    if (replacement != NULL)
-        ++replacement->refCount;
-
-    RefCounted* previous = holder->object;
-    if (previous != NULL)
-        Scaleform_RefCountNTSImpl_Release(previous);
-
-    holder->object = replacement;
-    return holder;
-}
-}   // namespace f4m_142399400
-
-// @f4 0x142399440
-// Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator=   sf_refcount.h:455
-namespace f4m_142399450 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-void Scaleform_RefCountImpl_Release(Object* object);
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign_2(Object* other);
-};
-
-// Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_2(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_142399450
-
 // @f4 0x1423994a0
 // Scaleform::Render::operator!=   render_matrix2x4.h:314
 namespace f4m_1423994b0 {
@@ -1848,204 +1716,6 @@ bool Scaleform_Render_op_differs(const void* param_rdi, const void* param_rsi, c
     return (result != 0);
 }
 }   // namespace f4m_1423994b0
-
-// @f4 0x1423995d0
-// Scaleform::RefCountBase<Scaleform::Render::MaskPrimitive,67>::`scalar deleting destructor'
-namespace f4m_1423995e0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423995e0
-
-// @f4 0x142399610
-// Scaleform::RefCountBase<Scaleform::Render::ProjectionMatrix3DPrimitive,67>::`scalar deleting destructor'
-namespace f4m_142399620 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399620
-
-// @f4 0x142399650
-// Scaleform::RefCountBase<Scaleform::Render::UserDataPrimitive,67>::`scalar deleting destructor'
-namespace f4m_142399660 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_3(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399660
-
-// @f4 0x142399690
-// Scaleform::RefCountBase<Scaleform::Render::ViewMatrix3DPrimitive,67>::`scalar deleting destructor'
-namespace f4m_1423996a0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_4(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423996a0
-
-// @f4 0x1423996d0
-// Scaleform::RefCountBaseNTS<Scaleform::Render::Bundle,67>::`scalar deleting destructor'
-namespace f4m_1423996e0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBaseNTS_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountNTSImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423996e0
-
-// @f4 0x142399710
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,67>::`scalar deleting destructor'
-namespace f4m_142399720 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountNTSImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399720
 
 // @f4 0x142399750
 // Scaleform::Render::BlendModeBundle::`scalar deleting destructor'
@@ -3018,28 +2688,6 @@ void FUN_14239a050_Owner::Render_SKI_ComplexPrimitive_AddRef(FUN_14239a050_Objec
         object->Unk01();
 }
 }   // namespace f4m_14239a050
-
-// @f4 0x14239a060
-// Scaleform::Render::SortKeyInterface::AddRef   render_bundle.h:180
-namespace f4m_14239a070 {
-// Does nothing (an empty override or callback).
-void Render_SortKeyInterface_AddRef()
-{
-}
-}   // namespace f4m_14239a070
-
-// @f4 0x14239a070
-// Scaleform::Render::SortKeyInterface_RefCountImpl::AddRef   render_bundle.h:195
-namespace f4m_14239a080 {
-void Scaleform_RefCountImpl_AddRef(void*);
-
-void Render_SortKeyInterface_RefCountImpl_AddRef(void*, void* object)
-{
-    if (object != 0) {
-        Scaleform_RefCountImpl_AddRef(object);
-    }
-}
-}   // namespace f4m_14239a080
 
 // @f4 0x14239a250
 // Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::Construct   sf_allocator.h:326
@@ -4520,15 +4168,6 @@ void Render_SKI_ViewMatrix3D_DrawBundleEntry(void* unused1, void* unused2, Owner
 }
 }   // namespace f4m_14239a860
 
-// @f4 0x14239a8a0
-// Scaleform::Render::SortKeyInterface::DrawBundleEntry   render_bundle.h:186
-namespace f4m_14239a8b0 {
-// Does nothing (an empty override or callback).
-void Render_SortKeyInterface_DrawBundleEntry()
-{
-}
-}   // namespace f4m_14239a8b0
-
 // @f4 0x14239a8b0
 // Scaleform::Render::ComplexPrimitiveBundle::EmitToHAL   render_primitivebundle.cpp:173
 namespace f4m_14239a8c0 {
@@ -5310,27 +4949,6 @@ void* Render_RenderQueueProcessor_GetMeshCache(UnkObject* self) {
 }
 }   // namespace f4m_14239aaa0
 
-// @f4 0x14239aaa0
-// Scaleform::Render::RenderQueueProcessor::GetPrepareItemBuffer   render_queue.h:218
-namespace f4m_14239aab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
-};
-
-void* Render_RenderQueueProcessor_GetPrepareItemBuffer(UnkObject* self) {
-    return &self->unk48;
-}
-}   // namespace f4m_14239aab0
-
 // @f4 0x14239aab0
 // Scaleform::Render::SortKey::GetPrimitiveFill   render_bundle.h:245
 namespace f4m_14239aac0 {
@@ -5527,13 +5145,6 @@ int32_t FUN_14239ab90_Rule::Render_SKI_ViewMatrix3D_GetRangeTransition(void* unu
     return 0;
 }
 }   // namespace f4m_14239ab90
-
-// @f4 0x14239aba0
-// Scaleform::Render::SortKeyInterface::GetRangeTransition   render_bundle.h:182
-namespace f4m_14239abb0 {
-// Returns zero.
-int Render_SortKeyInterface_GetRangeTransition() { return 0; }
-}   // namespace f4m_14239abb0
 
 // @f4 0x14239abc0
 // Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry,2>,Scaleform::ArrayDe   sf_array.h:597
@@ -5842,28 +5453,6 @@ void FUN_14239b020_Owner::Render_SKI_ComplexPrimitive_Release(FUN_14239b020_Obje
         object->Unk02();
 }
 }   // namespace f4m_14239b020
-
-// @f4 0x14239b030
-// Scaleform::Render::SortKeyInterface::Release   render_bundle.h:181
-namespace f4m_14239b040 {
-// Does nothing (an empty override or callback).
-void Render_SortKeyInterface_Release()
-{
-}
-}   // namespace f4m_14239b040
-
-// @f4 0x14239b040
-// Scaleform::Render::SortKeyInterface_RefCountImpl::Release   render_bundle.h:196
-namespace f4m_14239b050 {
-void Scaleform_RefCountImpl_Release(void*);
-
-void Render_SortKeyInterface_RefCountImpl_Release(void*, void* object)
-{
-    if (object != 0) {
-        Scaleform_RefCountImpl_Release(object);
-    }
-}
-}   // namespace f4m_14239b050
 
 // @f4 0x14239b050
 // Scaleform::Render::BlendModeBundle::RemoveEntries   render_primitivebundle.cpp:258
@@ -6704,16 +6293,6 @@ bool ChildFactory::Render_SKI_ViewMatrix3D_UpdateBundleEntry(void* source, Paren
     return parent->child != 0;
 }
 }   // namespace f4m_14239ba50
-
-// @f4 0x14239bad0
-// Scaleform::Render::SortKeyInterface::UpdateBundleEntry   render_bundle.h:185
-namespace f4m_14239bae0 {
-// Always false (a trivial override).
-bool Render_SortKeyInterface_UpdateBundleEntry()
-{
-    return false;
-}
-}   // namespace f4m_14239bae0
 
 // @f4 0x14239bae0
 // Scaleform::Render::ComplexPrimitiveBundle::UpdateMesh   render_primitivebundle.cpp:129

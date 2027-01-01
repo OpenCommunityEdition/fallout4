@@ -4,14 +4,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DI
 
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "scaleform/render/render_hal.h"
 #include "scaleform/render/renderer2d.h"
 #include "scaleform/render/renderer2dimpl.h"
 
-template Scaleform::RefCountBase<Scaleform::Render::Renderer2D, 65>::RefCountBase<Scaleform::Render::Renderer2D, 65>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>();
-template Scaleform::RefCountBase<Scaleform::Render::Renderer2D, 65>::~RefCountBase<Scaleform::Render::Renderer2D, 65>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::~RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>();
+template Scaleform::RefCountBase<Scaleform::Render::Renderer2D, 65>::RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::RefCountBaseStatImpl();
+template Scaleform::RefCountBase<Scaleform::Render::Renderer2D, 65>::~RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::~RefCountBaseStatImpl();
 template void * Scaleform::NewOverrideBase<65>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::operator delete(void *);
-template Scaleform::Render::HAL * Scaleform::Ptr<Scaleform::Render::HAL>::operator->() const;

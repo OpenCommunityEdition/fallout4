@@ -4421,24 +4421,6 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 }
 }   // namespace f4m_14250ae30
 
-// @f4 0x14250b090
-// BSPathingStreamRead::Read<NiPoint3A>   bspathingstream.h:122
-namespace f4m_14250b0a0 {
-struct Stream_14250b0a0 {
-    virtual void Unused0();
-    virtual void Transfer(void* value);
-};
-
-// Passes the three 32-bit values of the point through the stream's second virtual function; answers true.
-bool BSPathingStreamRead_Read(Stream_14250b0a0* stream, uint32_t* point)
-{
-    stream->Transfer(point);
-    stream->Transfer(point + 1);
-    stream->Transfer(point + 2);
-    return true;
-}
-}   // namespace f4m_14250b0a0
-
 // @f4 0x14250b0d0
 // BSPathingStreamRead::ReadEnum<enum MovementAgentPathFollowerStandard::CANNED_TURN_STATE>   bspathingstream.h:142
 namespace f4m_14250b0e0 {
@@ -4482,28 +4464,6 @@ void* BSPathingStreamRead_ReadEnum_2(Source14250b100* source, uint32_t* value)
     return status;
 }
 }   // namespace f4m_14250b100
-
-// @f4 0x14250b120
-// BSPathingStreamWrite::Write<NiPoint3A>   bspathingstream.h:215
-namespace f4m_14250b130 {
-struct FUN_140281900_Struct
-{
-    void** vtable;
-};
-
-typedef void (*FUN_140281900_VFunc)(void*, float);
-
-extern "C" bool BSPathingStreamWrite_Write(FUN_140281900_Struct* self, float* values)
-{
-    FUN_140281900_VFunc fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
-    return true;
-}
-}   // namespace f4m_14250b130
 
 // @f4 0x14250b180
 // AutoRegisterCreator<MovementAgentPathFollowerStandard,BSTCreateFactoryManager<BSFixedString,MovementAgent,64> >::AutoRegisterCreator<MovementAgentPathFollowerStandard,BSTCreateFactoryManager<BSFixedSt   bstcreatefactory.h:124
@@ -5506,46 +5466,6 @@ bool Object_14250c150::BSPathingNode_HasActionAtNode() const
     return value != NULL;
 }
 }   // namespace f4m_14250c150
-
-// @f4 0x14250c210
-// BSPathingStream::Trait<NiPoint3A>::Read   bspathingstreamhelper.h:339
-namespace f4m_14250c220 {
-struct Stream_14250c220 {
-    virtual void Unused0();
-    virtual void Transfer(void* value);
-};
-
-// Hands each of the point's three 32-bit values to the stream's second virtual function in turn; answers true.
-bool BSPathingStream_Trait_Read(Stream_14250c220* stream, uint32_t* point)
-{
-    stream->Transfer(point);
-    stream->Transfer(point + 1);
-    stream->Transfer(point + 2);
-    return true;
-}
-}   // namespace f4m_14250c220
-
-// @f4 0x14250c2d0
-// BSPathingStream::Trait<NiPoint3A>::Write   bspathingstreamhelper.h:332
-namespace f4m_14250c2e0 {
-struct FUN_140281900_Struct
-{
-    void** vtable;
-};
-
-typedef void (*FUN_140281900_VFunc)(void*, float);
-
-extern "C" bool BSPathingStream_Trait_Write(FUN_140281900_Struct* self, float* values)
-{
-    FUN_140281900_VFunc fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
-    return true;
-}
-}   // namespace f4m_14250c2e0
 
 // @f4 0x142b3acf0
 // `dynamic initializer for 'IMovementQueryPathFollowing::TypeString''   movementagentpathfollowerstandard.cpp:255

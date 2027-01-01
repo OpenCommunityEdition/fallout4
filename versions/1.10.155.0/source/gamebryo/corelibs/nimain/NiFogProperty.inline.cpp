@@ -12,9 +12,9 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, NiFogProperty>>(NiBina
 template void NiBinaryStreamSave<NiTFlags<unsigned short, NiFogProperty>>(NiBinaryStream &, NiTFlags<unsigned short, NiFogProperty> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, NiFogProperty>>(NiStream &, NiTFlags<unsigned short, NiFogProperty> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiFogProperty>>(NiStream &, NiTFlags<unsigned short, NiFogProperty> const &);
-template NiPointer<NiFogProperty>::NiPointer<NiFogProperty>();
-template NiTFlags<unsigned short, NiFogProperty>::NiTFlags<unsigned short, NiFogProperty>();
-template NiPointer<NiFogProperty>::~NiPointer<NiFogProperty>();
+template NiPointer<NiFogProperty>::NiPointer();
+template NiTFlags<unsigned short, NiFogProperty>::NiTFlags();
+template NiPointer<NiFogProperty>::~NiPointer();
 template NiPointer<NiFogProperty> & NiPointer<NiFogProperty>::operator=(NiFogProperty *);
 template NiTFlags<unsigned short, NiFogProperty> & NiTFlags<unsigned short, NiFogProperty>::operator=(unsigned short const &);
 template NiFogProperty * NiPointer<NiFogProperty>::Acquire(NiFogProperty *);

@@ -13,7 +13,7 @@
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkbBehaviorContextWorldListener *>(hkbBehaviorContextWorldListener **, int, hkbBehaviorContextWorldListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkbBehaviorContextWorldListener *>(hkbBehaviorContextWorldListener **, int, hkTrait::TraitBool<1>);
-template hkArray<hkbBehaviorContextWorldListener *, hkContainerHeapAllocator>::hkArray<hkbBehaviorContextWorldListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkbBehaviorContextWorldListener *>::hkArrayBase<hkbBehaviorContextWorldListener *>();
+template hkArray<hkbBehaviorContextWorldListener *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbBehaviorContextWorldListener *>::hkArrayBase();
 template hkRefPtr<hkbAssetLoader>::hkRefPtr(hkbAssetLoader *);
 #endif

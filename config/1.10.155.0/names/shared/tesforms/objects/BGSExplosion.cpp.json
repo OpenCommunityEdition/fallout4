@@ -131,16 +131,5 @@
 "BGSExplosion_TestHavokLayer": "?TestHavokLayer@BGSExplosion@@QEAAXXZ",
 "BSFixedString_QLength": "?QLength@BSFixedString@@QEBAIXZ",
 "ConcreteObjectFormFactory_GetObjectType": "?GetObjectType@?$ConcreteObjectFormFactory@VBGSExplosion@@$0FK@$0CC@$05@@UEBA?AW4OBJECT_TYPE@@XZ"
-},
-"4": {
-"?BGSExplosionData_LoadFrom@f4m_1402edfc0@@YAXPEAURecordDestination@1@PEAUScratchBuffer@1@@Z": "?LoadFrom@BGSExplosionData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
-"?BSStreamer_ScrapAllocator_Allocate@f4m_1402edfc0@@YAXPEAUScratchBuffer@1@@Z": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?BSStreamer_ScrapAllocator_Free@f4m_1402edfc0@@YAXPEAUScratchBuffer@1@@Z": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
-"?TESFile_GetChunkData@f4m_1402edfc0@@YA_NPEAUPluginFile@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?TESFile_GetChunkDataStructStream@PluginFile@f4m_1402edfc0@@QEAA_NPEAURecordDestination@2@@Z": "??$GetChunkDataStructStream@UBGSExplosionData@@@TESFile@@QEAA_NAEAUBGSExplosionData@@@Z",
-"BGSDebris_TestHavokLayer": "?TestHavokLayer@BGSDebris@@SAXPEBD@Z",
-"BGSExplosion_TestHavokLayer": "?TestHavokLayer@BGSExplosion@@QEAAXXZ",
-"BSFixedString_QLength": "?QLength@BSFixedString@@QEBAIXZ",
-"ConcreteObjectFormFactory_GetObjectType": "?GetObjectType@?$ConcreteObjectFormFactory@VBGSExplosion@@$0FK@$0CC@$05@@UEBA?AW4OBJECT_TYPE@@XZ"
 }
 }

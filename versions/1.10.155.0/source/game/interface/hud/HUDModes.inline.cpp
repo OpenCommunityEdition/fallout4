@@ -7,7 +7,7 @@ class __declspec(dllexport) HUDModeType;
 #include "game/interface/hud/hudmodes.h"
 
 template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray<HUDModeType, BSTArrayHeapAllocator>();
+template BSTArray<HUDModeType, BSTArrayHeapAllocator>::BSTArray();
 template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType &&);
 template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::AddUninitialized();
 template HUDModeType const & BSTArray<HUDModeType, BSTArrayHeapAllocator>::GetLast() const;

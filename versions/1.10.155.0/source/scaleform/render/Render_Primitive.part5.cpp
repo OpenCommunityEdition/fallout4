@@ -79,6 +79,52 @@ void HashSetBase_142329ad0::add(void* pmemAddr, const uint64_t& key, size_t hash
 } // namespace Scaleform
 }   // namespace f4m_142329ad0
 
+// @f4 0x14232ad50
+// Scaleform::ArrayLH<Scaleform::Ptr<Scaleform::Render::Image>,2,Scaleform::ArrayDefaultPolicy>::~ArrayLH<Scaleform::Ptr<Scaleform::Render::Image>,2,Scaleform::ArrayDefaultPolicy>
+namespace f4m_14232ad60 {
+struct GMemoryHeap {
+    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
+    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
+    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
+    virtual void Free(void* p);
+};
+extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
+
+struct GArray {
+    struct Item { virtual void fn00(); virtual void fn08(); virtual void Release(); };
+    Item** m_data;
+    uint64_t m_size;
+};
+
+void Scaleform_ArrayLH_dtor(GArray* self) {
+    uint64_t n = self->m_size;
+    GArray::Item** p = &self->m_data[n - 1];
+    while (n) {
+        if (*p) {
+            (*p)->Release();
+        }
+        --p;
+        --n;
+    }
+    Scaleform_Memory_pGlobalHeap->Free(self->m_data);
+}
+}   // namespace f4m_14232ad60
+
+// @f4 0x14232b790
+// Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator Scaleform::Render::MeshProvider *   sf_refcount.h:534
+namespace f4m_14232b7a0 {
+struct Object_14232b7a0
+{
+    uint64_t value; // 0x00
+};
+
+// Returns the 64-bit field at offset 0x0.
+uint64_t operator_Scaleform_Render_MeshProvider(const Object_14232b7a0* object)
+{
+    return object->value;
+}
+}   // namespace f4m_14232b7a0
+
 // @f4 0x14232f100
 // Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *,Scaleform::Render::PrimitiveFill::PtrHashFunctor,Scaleform::Render::PrimitiveFill::PtrHashFunctor,Scaleform::AllocatorLH<Scaleform::Render::Pr   sf_hash.h:829
 namespace f4m_14232f110 {

@@ -17,9 +17,9 @@ class __declspec(dllexport) NiParticleSystem;
 
 template NiPointer<NiPSysModifier>::NiPointer(NiPSysModifier *);
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
-template NiPointer<NiPSysModifier>::~NiPointer<NiPSysModifier>();
+template NiPointer<NiPSysModifier>::~NiPointer();
 template NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
-template NiTPointerList<NiPointer<NiPSysModifier>>::~NiTPointerList<NiPointer<NiPSysModifier>>();
+template NiTPointerList<NiPointer<NiPSysModifier>>::~NiTPointerList();
 template NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::~NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>();
 template NiPointer<NiPSysModifier> & NiPointer<NiPSysModifier>::operator=(NiPointer<NiPSysModifier> const &);
 template NiPointer<NiPSysModifier> & NiPointer<NiPSysModifier>::operator=(NiPSysModifier *);

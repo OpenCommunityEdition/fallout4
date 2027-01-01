@@ -734,7 +734,6 @@
 "?BSTArray_CopyTo_3@f4m_1425d7c80@@YAXPEAX0@Z": "??$CopyTo@IVBSTArrayHeapAllocator@@@?$BSTArray@IVBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
 "?BSTArray_SetAllocSize@f4m_1425c93c0@@YAIPEAV?$BSTArray@V?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_1425c93c0@@@f4m_1425c93c0@@VBSTArrayHeapAllocator@@@1@I@Z": "?SetAllocSize@?$BSTArray@V?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?BSTArray_dtor@f4m_1425c3fb0@@YAPEAXPEAX@Z": "??1?$BSTArray@V?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
-"?Catalog_Item_GetFulfillments@f4m_1425d6200@@YAPEAUCursor@1@PEAVCursorOwner@1@PEAU21@@Z": "?GetFulfillments@Item@Catalog@VCCS@bnet@@QEBA?AV?$ArrayView@VItem@Fulfillment@VCCS@bnet@@@4@XZ",
 "?Construct@f4m_1425cb270@@YAPEAUFunc@1@PEAU21@PEBX@Z": "??$?0V<lambda_19d063effc045d3b08475b14b55c3c64>@@@?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSCreation@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@QEAA@$$QEAV<lambda_19d063effc045d3b08475b14b55c3c64>@@@Z",
 "?CopyStaticToDynamic@?$FixedVector@W4Platform@bnet@f4m_1425d31e0@@$09$00V?$StdAllocator@W4Platform@bnet@f4m_1425d31e0@@@_impl@23@@_impl@bnet@f4m_1425d31e0@@AEAAX_K@Z": "?CopyStaticToDynamic@?$FixedVector@W4Platform@bnet@@$09$00V?$StdAllocator@W4Platform@bnet@@@_impl@2@@_impl@bnet@@AEAAX_K@Z",
 "?DAT_142c176f8@f4m_1425d31e0@@3P6AXPEAX@ZEA": "__imp_?_Orphan_all@_Container_base0@std@@QEAAXXZ",

@@ -6,5 +6,5 @@ class __declspec(dllexport) hkCriticalSection;
 #include "havok/source/common/base/system/stacktracer/hkstacktracer.h"
 #include "havok/source/common/base/thread/criticalsection/hkcriticalsection.h"
 
-template hkArrayBase<hkStackTracer::CallTree::Node>::hkArrayBase<hkStackTracer::CallTree::Node>();
-template hkArrayBase<hkStackTracer::CallTree::Node>::~hkArrayBase<hkStackTracer::CallTree::Node>();
+template hkArrayBase<hkStackTracer::CallTree::Node>::hkArrayBase();
+template hkArrayBase<hkStackTracer::CallTree::Node>::~hkArrayBase();

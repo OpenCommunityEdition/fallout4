@@ -15,10 +15,10 @@ template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllo
 template unsigned __int64 hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::StoreCast<hkClass const *>(hkClass const *);
 template void hkArrayUtil::constructWithArray<hkClass *>(hkClass **, int, hkClass *const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkClass *>(hkClass **, int, hkTrait::TraitBool<1>);
-template hkArray<hkClass *, hkContainerTempAllocator>::hkArray<hkClass *, hkContainerTempAllocator>();
-template hkArrayBase<hkClass *>::hkArrayBase<hkClass *>();
-template hkArray<hkClass *, hkContainerTempAllocator>::~hkArray<hkClass *, hkContainerTempAllocator>();
-template hkArrayBase<hkClass *>::~hkArrayBase<hkClass *>();
+template hkArray<hkClass *, hkContainerTempAllocator>::hkArray();
+template hkArrayBase<hkClass *>::hkArrayBase();
+template hkArray<hkClass *, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<hkClass *>::~hkArrayBase();
 template hkClass *& hkArrayBase<hkClass *>::operator[](int);
 template void hkArrayBase<hkClass *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkClass *>::_insertAt(hkMemoryAllocator &, int, hkClass *const &);

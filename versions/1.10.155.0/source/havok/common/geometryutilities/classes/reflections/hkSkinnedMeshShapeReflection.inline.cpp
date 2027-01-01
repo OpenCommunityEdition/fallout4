@@ -3,4 +3,4 @@
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkMeshShape>::~hkRefPtr<hkMeshShape>();
+template hkRefPtr<hkMeshShape>::~hkRefPtr();

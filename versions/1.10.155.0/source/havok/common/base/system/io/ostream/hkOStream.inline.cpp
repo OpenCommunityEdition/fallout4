@@ -16,12 +16,11 @@ class __declspec(dllexport) hkSimdDouble64;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkStreamWriter>::hkRefPtr(hkStreamWriter *);
-template hkRefPtr<hkStreamWriter>::hkRefPtr<hkStreamWriter>();
-template hkRefPtr<hkStreamWriter>::~hkRefPtr<hkStreamWriter>();
+template hkRefPtr<hkStreamWriter>::hkRefPtr();
+template hkRefPtr<hkStreamWriter>::~hkRefPtr();
 template void hkArrayBase<char>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkStreamWriter>::operator=(hkStreamWriter *);
 template void hkRefPtr<hkStreamWriter>::operator=(hkRefNew<hkStreamWriter>);
-template hkStreamWriter * hkRefPtr<hkStreamWriter>::operator->() const;
 template hkFileSystem & hkSingleton<hkFileSystem>::getInstance();
 template int hkArrayBase<unsigned char *>::getSize() const;
 template hkStreamWriter * hkRefNew<hkStreamWriter>::stealOwnership();

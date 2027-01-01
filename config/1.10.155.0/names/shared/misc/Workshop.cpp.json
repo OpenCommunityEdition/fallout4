@@ -8981,5 +8981,23 @@
 "hknpClosestPointFuncs_externMeshVsShape": "?externMeshVsShape@hknpClosestPointFuncs@?A0xff2077ed@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield": "?getClosestPointsToHeightfield@hknpCompressedMeshShapeUtil@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpCompressedMeshShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "hknpStaticCompoundShape_getClosestPointsImpl": "?getClosestPointsImpl@hknpStaticCompoundShape@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBV1@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z"
+},
+"209": {
+"?BSTBTreePolicy_InsertEntryAtRoot@f4m_14022ac20@@YAXPEAUArg@1@000_N@Z": "??$InsertEntryAtRoot@UNoOpFunctor@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@AEAA_NAEBI0AEAUNoOpFunctor@0@_N@Z",
+"?BSTBTreePolicy_Search@BTreeNode@f4m_14022a780@@QEAA_NPEBI@Z": "??$Search@UNoOpFunctor@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@CA_NPEBUNode@0@AEBIAEAUNoOpFunctor@0@@Z",
+"?BSTBTreePolicy_SetAtImpl@f4m_14022ac20@@YAXPEAUArg@1@000@Z": "??$SetAtImpl@UNoOpFunctor@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@IIUEntry@?$BSTScrapSet@I@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@QEAA_NAEBI0AEAUNoOpFunctor@0@@Z",
+"BSCRC32_GenerateCRC_2": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSTScatterTableKernel_GetNewEntry_2": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVTESObjectREFR@@PEAV?$BSTArray@U?$BSTTuple3@PEAVTESObjectREFR@@MI@@VBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVTESObjectREFR@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVTESObjectREFR@@PEAV?$BSTArray@U?$BSTTuple3@PEAVTESObjectREFR@@MI@@VBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@PEAVTESObjectREFR@@PEAV?$BSTArray@U?$BSTTuple3@PEAVTESObjectREFR@@MI@@VBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z"
+},
+"210": {
+"?IsInArray_15@f4m_140228fe0@@YA_NAEAUBSTEventSinkPickRefUpdateEventPtrArray@1@AEAPEAUBSTEventSinkPickRefUpdateEvent@1@AEAUBSTEventSinkPickRefUpdateEventEqualFunctor@1@@Z": "??$IsInArray@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@U?$ArrayEqualFunctor@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@PEAV1@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEBV?$BSTArray@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UPickRefUpdateEvent@@@@AEBU?$ArrayEqualFunctor@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@PEAV1@@@@Z",
+"Workshop_ForEachStackedItem": "??$ForEachStackedItem@V<lambda_77b646b0011711871e9e8e29a5b5a301>@@@Workshop@@YAXPEAVTESObjectREFR@@AEBV<lambda_77b646b0011711871e9e8e29a5b5a301>@@I@Z",
+"Workshop_ForEachStackedItem_2": "??$ForEachStackedItem@V<lambda_81d1e7e17f27d0fda4c836506bbc9a14>@@@Workshop@@YAXPEAVTESObjectREFR@@AEBV<lambda_81d1e7e17f27d0fda4c836506bbc9a14>@@I@Z"
+},
+"211": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?IsInArray_f@f4m_140229040@@YA_NAEAUBSTEventSinkPickRefUpdateEventPtrArray@1@AEAPEAUBSTEventSinkPickRefUpdateEvent@1@@Z": "??$IsInArray@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEBV?$BSTArray@PEAV?$BSTEventSink@UPickRefUpdateEvent@@@@VBSTArrayHeapAllocator@@@@AEBQEAV?$BSTEventSink@UPickRefUpdateEvent@@@@@Z",
+"BSTBTreePolicy_IterateNode_6": "??$IterateNode@V?$SetForEachConstShimFunctor@V<lambda_da5f58231cd9f01c2b4d6c14af958bac>@@@?$BSTScrapSet@PEAVTESObjectREFR@@@@@?$BSTBTreePolicy@PEAVTESObjectREFR@@PEAV1@UEntry@?$BSTScrapSet@PEAVTESObjectREFR@@@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@CA?AW4ForEachResult@BSContainer@@PEBUNode@0@AEBV?$SetForEachConstShimFunctor@V<lambda_da5f58231cd9f01c2b4d6c14af958bac>@@@?$BSTScrapSet@PEAVTESObjectREFR@@@@@Z",
+"PowerUtils_UpdateReferencePower": "?UpdateReferencePower@PowerUtils@@YAXAEAVTESObjectREFR@@_N@Z"
 }
 }

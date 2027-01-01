@@ -3,11 +3,13 @@
 #ifdef BETAVERSION
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
@@ -18,12 +20,12 @@
 template void hkArrayUtil::constructWithCopy<hkReferencedObject *>(hkReferencedObject **, int, hkReferencedObject *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkReferencedObject *>(hkReferencedObject **, int, hkTrait::TraitBool<1>);
 template void hkReferencedObject::removeReferences<hkReferencedObject>(hkReferencedObject const *const *, int, int);
-template hkArray<hkReferencedObject *, hkContainerHeapAllocator>::hkArray<hkReferencedObject *, hkContainerHeapAllocator>();
-template hkArray<hknpMotionId, hkContainerHeapAllocator>::hkArray<hknpMotionId, hkContainerHeapAllocator>();
-template hkArrayBase<hkReferencedObject *>::hkArrayBase<hkReferencedObject *>();
-template hkArray<hkReferencedObject *, hkContainerHeapAllocator>::~hkArray<hkReferencedObject *, hkContainerHeapAllocator>();
-template hkArray<hknpMotionId, hkContainerHeapAllocator>::~hkArray<hknpMotionId, hkContainerHeapAllocator>();
-template hkArrayBase<hkReferencedObject *>::~hkArrayBase<hkReferencedObject *>();
+template hkArray<hkReferencedObject *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hknpMotionId, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkReferencedObject *>::hkArrayBase();
+template hkArray<hkReferencedObject *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hknpMotionId, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkReferencedObject *>::~hkArrayBase();
 template hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> & hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>::operator=(hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>);
 template void hkArrayBase<hkReferencedObject *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkReferencedObject *>::_pushBack(hkMemoryAllocator &, hkReferencedObject *const &);

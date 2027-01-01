@@ -1156,60 +1156,6 @@ uint32_t lambda_b032e544_op_call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140c03000
 
-// @f4 0x140c03380
-// UIMessageDataFactory::CreateT<nsWS_Caravan::MessageData>   iuimessagedata.h:32
-namespace f4m_140c03390 {
-struct Result1;
-struct Object;
-
-struct Result1
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x24];
-	unsigned __int64 u40;
-	char pad48[0x8];
-	unsigned __int64 u50;
-	unsigned int u58;
-};
-
-struct Object
-{
-	Result1* p0;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142d29e08[];
-void MemoryManager_UpdateInitState(void*, void*);
-void UIMessage_ctor(Result1*);
-void nsWS_Caravan_MessageData_Clear(Result1*);
-
-Object* UIMessageDataFactory_CreateT(Object* apThis)
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x68, 0, false));
-	if (r1)
-	{
-	UIMessage_ctor(r1);
-	r1->pVtable = DAT_142d29e08;
-	r1->u18 = 0;
-	r1->u40 = 0;
-	r1->u50 = 0;
-	r1->u58 = 0;
-	nsWS_Caravan_MessageData_Clear(r1);
-	apThis->p0 = r1;
-	return apThis;
-	}
-	apThis->p0 = r1;
-	return apThis;
-}
-}   // namespace f4m_140c03390
-
 // @f4 0x140c03420
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<<lambda_48aeedab92ba05d92af2b3787a010dd6> >   bstarray.h:688
 namespace f4m_140c03430 {
@@ -1630,27 +1576,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
     return registration;
 }
 }   // namespace f4m_140c039e0
-
-// @f4 0x140c03a90
-// nsWS_Caravan::MessageData::MessageData   workshop_caravanmenu.h:35
-namespace f4m_140c03aa0 {
-void nsWS_Caravan_MessageData_Clear(char*);
-void UIMessage_ctor(char*);
-extern char DAT_142d29e08[];
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* nsWS_Caravan_MessageData_ctor(char* arg0)
-{
-    UIMessage_ctor(arg0);
-    *reinterpret_cast<char**>(arg0) = DAT_142d29e08;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x40)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x50)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x58)) = 0;
-    nsWS_Caravan_MessageData_Clear(arg0);
-    return arg0;
-}
-}   // namespace f4m_140c03aa0
 
 // @f4 0x140c03b10
 // Workshop_CaravanMenu::FXWorkshopCaravanMenu::~FXWorkshopCaravanMenu

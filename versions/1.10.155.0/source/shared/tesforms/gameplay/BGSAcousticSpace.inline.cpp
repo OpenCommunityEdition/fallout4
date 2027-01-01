@@ -17,8 +17,8 @@ template bool TESForm::InitItemTT<BGSReverbParameters, TESForm::DefaultFormIDRes
 template bool TESForm::InitItemTT<TESRegion, TESForm::DefaultFormIDResolver<TESRegion>>(TESRegion *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<BGSAcousticSpace, 19>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSAcousticSpace, 19, 64, 8>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory<BGSAcousticSpace, 19>();
-template ConcreteObjectFormFactory<BGSAcousticSpace, 19, 64, 8>::~ConcreteObjectFormFactory<BGSAcousticSpace, 19, 64, 8>();
+template ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSAcousticSpace, 19, 64, 8>::~ConcreteObjectFormFactory();
 template BGSReverbParameters * TESForm::DefaultFormIDResolver<BGSReverbParameters>::operator()(unsigned int &);
 template TESRegion * TESForm::DefaultFormIDResolver<TESRegion>::operator()(unsigned int &);
 template ENUM_FORM_ID ConcreteFormFactory<BGSAcousticSpace, 19>::GetFormID() const;

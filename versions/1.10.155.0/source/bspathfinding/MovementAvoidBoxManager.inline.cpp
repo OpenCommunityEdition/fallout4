@@ -5,13 +5,13 @@
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxmanager.local.h"
 
-template BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>();
-template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::BSTArray();
+template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>();
-template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>();
-template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>();
-template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::~BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>();
+template BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>::~BSTSingletonSDMOpStaticBuffer();
 template MovementAvoidBoxOperation & BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template MovementAvoidBoxOperation const & BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::AddUninitialized();

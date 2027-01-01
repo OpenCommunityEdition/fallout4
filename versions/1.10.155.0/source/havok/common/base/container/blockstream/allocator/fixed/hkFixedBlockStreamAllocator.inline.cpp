@@ -12,8 +12,8 @@ class __declspec(dllexport) hkFixedBlockStreamAllocator;
 
 template hkBlockStreamBase::Block * hkAlignedAllocate<hkBlockStreamBase::Block>(int, int, int);
 template void hkAlignedDeallocate<hkBlockStreamBase::Block>(hkBlockStreamBase::Block *);
-template hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>();
-template hkArrayBase<hkBlockStreamBase::Block *>::hkArrayBase<hkBlockStreamBase::Block *>();
+template hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkBlockStreamBase::Block *>::hkArrayBase();
 template void hkArrayBase<hkBlockStreamBase::Block *>::_setSize(hkMemoryAllocator &, int);
 template hkBlockStreamBase::Block *& hkArrayBase<hkBlockStreamBase::Block *>::back();
 template void hkArrayBase<hkBlockStreamBase::Block *>::pushBackUnchecked(hkBlockStreamBase::Block *const &);

@@ -9,10 +9,10 @@
 
 template void hkArrayUtil::constructWithCopy<hkTrackerTypeTreeNode const **>(hkTrackerTypeTreeNode const ***, int, hkTrackerTypeTreeNode const **const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkTrackerTypeTreeNode const **>(hkTrackerTypeTreeNode const ***, int, hkTrait::TraitBool<1>);
-template hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>::hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>();
-template hkArrayBase<hkTrackerTypeTreeNode const **>::hkArrayBase<hkTrackerTypeTreeNode const **>();
-template hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>::~hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>();
-template hkArrayBase<hkTrackerTypeTreeNode const **>::~hkArrayBase<hkTrackerTypeTreeNode const **>();
+template hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>::hkArray();
+template hkArrayBase<hkTrackerTypeTreeNode const **>::hkArrayBase();
+template hkArray<hkTrackerTypeTreeNode const **, hkContainerTempAllocator>::~hkArray();
+template hkArrayBase<hkTrackerTypeTreeNode const **>::~hkArrayBase();
 template hkTrackerTypeTreeNode const **& hkArrayBase<hkTrackerTypeTreeNode const **>::operator[](int);
 template void hkArrayBase<hkTrackerTypeTreeNode const **>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkTrackerTypeTreeNode const **>::_pushBack(hkMemoryAllocator &, hkTrackerTypeTreeNode const **const &);

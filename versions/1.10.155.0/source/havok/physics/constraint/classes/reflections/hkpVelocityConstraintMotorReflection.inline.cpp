@@ -9,5 +9,5 @@ class __declspec(dllexport) hkpVelocityConstraintMotor;
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hkpConstraintMotor::MotorType, signed char>::hkEnum<hkpConstraintMotor::MotorType, signed char>();
+template hkEnum<hkpConstraintMotor::MotorType, signed char>::hkEnum();
 #endif

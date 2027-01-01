@@ -16,10 +16,10 @@ template unsigned __int64 hkPointerMap<void *, hkDefaultMemoryTracker::ClassAllo
 template unsigned __int64 hkPointerMap<void *, int, hkDefaultMemoryTrackerAllocator>::StoreCast<void *>(void *);
 template unsigned __int64 hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>::StoreCast<void *>(void *);
 template hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::Elem * hkMemoryAllocator::_blockAlloc<hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::Elem>(int);
-template hkPointerMap<void *, int, hkDefaultMemoryTrackerAllocator>::hkPointerMap<void *, int, hkDefaultMemoryTrackerAllocator>();
-template hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>::hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>();
-template hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>::hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>();
-template hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>::~hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>();
+template hkPointerMap<void *, int, hkDefaultMemoryTrackerAllocator>::hkPointerMap();
+template hkPointerMap<void *, hkDefaultMemoryTracker::ClassAlloc *, hkDefaultMemoryTrackerAllocator>::hkPointerMap();
+template hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>::hkStringMap();
+template hkStringMap<hkMemoryTracker::TypeDefinition const *, hkDefaultMemoryTrackerAllocator>::~hkStringMap();
 template void * hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::operator new(unsigned __int64);
 template void * hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::operator new(unsigned __int64, void *);
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::operator delete(void *, void *);

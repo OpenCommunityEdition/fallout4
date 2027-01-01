@@ -3,5 +3,5 @@
 #include "havok/source/cloth/cloth/constraint/hclconstraintsettype.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hclConstraintSetType, unsigned int>::hkEnum<hclConstraintSetType, unsigned int>();
+template hkEnum<hclConstraintSetType, unsigned int>::hkEnum();
 template void hkEnum<hclConstraintSetType, unsigned int>::operator=(hclConstraintSetType);

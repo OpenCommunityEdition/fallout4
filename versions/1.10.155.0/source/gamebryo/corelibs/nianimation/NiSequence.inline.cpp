@@ -9,15 +9,15 @@ class __declspec(dllexport) NiSequence;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
 template NiPointer<NiTransformController>::NiPointer(NiPointer<NiTransformController> const &);
-template NiPointer<NiTransformController>::NiPointer<NiTransformController>();
-template NiTArray<char *, NiTMallocInterface<char *>>::NiTArray(unsigned int, unsigned int);
-template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::NiTArray(unsigned int, unsigned int);
+template NiPointer<NiTransformController>::NiPointer();
+template NiTArray<char *, NiTMallocInterface<char *>>::NiTArray<char *, NiTMallocInterface<char *>>(unsigned int, unsigned int);
+template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>(unsigned int, unsigned int);
 template NiTObjectArray<NiPointer<NiTransformController>>::NiTObjectArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<char *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<char *, NiTMallocInterface<char *>>::~NiTArray<char *, NiTMallocInterface<char *>>();
 template NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>::~NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>();
-template NiTObjectArray<NiPointer<NiTransformController>>::~NiTObjectArray<NiPointer<NiTransformController>>();
-template NiTPrimitiveArray<char *>::~NiTPrimitiveArray<char *>();
+template NiTObjectArray<NiPointer<NiTransformController>>::~NiTObjectArray();
+template NiTPrimitiveArray<char *>::~NiTPrimitiveArray();
 template NiPointer<NiTransformController> & NiPointer<NiTransformController>::operator=(NiPointer<NiTransformController> const &);
 template bool NiPointer<NiTransformController>::operator==(NiPointer<NiTransformController> const &) const;
 template bool NiPointer<NiTransformController>::operator!=(NiPointer<NiTransformController> const &) const;

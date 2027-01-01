@@ -7,12 +7,12 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) LinearInter
 #include "scaleform/kernel/sf_arrayunsafe.h"
 #include "scaleform/render/render_resizeimage.h"
 
-template Scaleform::ArrayUnsafe<unsigned char, 2>::ArrayUnsafe<unsigned char, 2>();
-template Scaleform::ArrayUnsafe<int, 2>::ArrayUnsafe<int, 2>();
-template Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>();
-template Scaleform::ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>::ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>();
-template Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>::~ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>();
-template Scaleform::ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>::~ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>();
+template Scaleform::ArrayUnsafe<unsigned char, 2>::ArrayUnsafe();
+template Scaleform::ArrayUnsafe<int, 2>::ArrayUnsafe();
+template Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>::ArrayUnsafeBase();
+template Scaleform::ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>::ArrayUnsafeBase();
+template Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>::~ArrayUnsafeBase();
+template Scaleform::ArrayUnsafeBase<int, Scaleform::AllocatorGH<int, 2>>::~ArrayUnsafeBase();
 template unsigned char & Scaleform::ArrayUnsafeBase<unsigned char, Scaleform::AllocatorGH<unsigned char, 2>>::operator[](unsigned __int64);
 template short & Scaleform::ArrayUnsafeBase<short, Scaleform::AllocatorGH<short, 2>>::operator[](unsigned __int64);
 template short const & Scaleform::ArrayUnsafeBase<short, Scaleform::AllocatorGH<short, 2>>::operator[](unsigned __int64) const;

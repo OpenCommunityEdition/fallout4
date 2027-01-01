@@ -13,6 +13,7 @@ class __declspec(dllexport) IMovementSelectIdle;
 struct __declspec(dllexport) IMovementSetPlayerControls;
 
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementmessageinterface.h"
 #include "bspathfinding/imovementquerydesireddeltas.h"
 #include "bspathfinding/imovementregisteragent.h"
@@ -27,6 +28,13 @@ struct __declspec(dllexport) IMovementSetPlayerControls;
 #include "shared/pathfinding/movement/imovementplayercontrols.h"
 #include "shared/pathfinding/movement/movementhandleragentplayercontrols.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template IMovementPlayerControls * IMovementControllerRegisterInterface::GetInterface<IMovementPlayerControls>();
 template IMovementPlayerControlsFilter * IMovementControllerRegisterInterface::GetInterface<IMovementPlayerControlsFilter>();
 template IMovementMessageInterface * IMovementControllerRegisterInterface::GetInterface<IMovementMessageInterface>();
@@ -34,13 +42,14 @@ template IMovementSelectIdle * IMovementControllerRegisterInterface::GetInterfac
 template bool BSPathingStreamRead::Read<bool>(bool &);
 template bool BSPathingStreamRead::ReadEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT &);
 template bool BSPathingStreamWrite::WriteEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT);
-template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>();
+template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::BSTDerivedCreator();
 template AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::~AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>();
-template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::~BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>();
+template AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>::Destroy(MovementAgent const *) const;
+template struct Emit<bool (*)(BSPathingStreamRead &, bool &), &BSPathingStream::Trait<bool>::Read>;

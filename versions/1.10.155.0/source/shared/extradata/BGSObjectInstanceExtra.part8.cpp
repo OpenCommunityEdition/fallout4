@@ -1357,29 +1357,6 @@ bool BGSObjectInstanceExtra::BGSObjectInstanceExtra_CompareImpl(const ExtraData*
 }
 }   // namespace f4m_14003dc10
 
-// @f4 0x14003dc50
-// <lambda_98c87c67052ab434d2f06295aacdc061>::operator()   tesleveledlist.h:263
-namespace f4m_14003dc50 {
-struct Entry {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t value;
-};
-
-// lambda_98c87c67_op_call: true when the entry's value differs from the value behind the pointer.  src: reasoned name (placeholder kept)
-int lambda_98c87c67_op_call(uint32_t** reference, Entry* entry)
-{
-    return entry->value != **reference;
-}
-}   // namespace f4m_14003dc50
-
-// @f4 0x14003dc70
-// <lambda_245b20c073d8ea994e450daa40ae88b3>::<lambda_245b20c073d8ea994e450daa40ae88b3>   aiprocess.h:1380
-namespace f4m_14003dc70 {
-void* lambda_245b20c0_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_14003dc70
-
 // @f4 0x14003dc80
 // <lambda_245b20c073d8ea994e450daa40ae88b3>::operator()   aiprocess.h:1380
 namespace f4m_14003dc80 {
@@ -6451,54 +6428,6 @@ Cls140042050* Cls140042050::BSTArray_ctor_6()
 }
 }   // namespace f4m_140042050
 
-// @f4 0x1400420d0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::BSTDataBuffer<1,BSDataBufferHeapAllocator>   bsdatabuffer.h:101
-namespace f4m_1400420d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-}
-
-BSTArrayHeapAllocator* BSTDataBuffer_ctor(
-    BSTArrayHeapAllocator* self, const BSTArrayHeapAllocator* source)
-{
-    self->capacity = source->capacity;
-    if (source->data) {
-        const uint32_t bytes = self->capacity + 4;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-        self->data = MemoryManager_Allocate(&DAT_1438cc980, bytes, 0, false);
-        memcpy_s(self->data, bytes, source->data, bytes);
-        return self;
-    }
-
-    self->data = 0;
-    return self;
-}
-}   // namespace f4m_1400420d0
-
-// @f4 0x140042170
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::BSTDataBuffer<1,BSDataBufferHeapAllocator>   bsdatabuffer.h:97
-namespace f4m_140042170 {
-void BSTDataBuffer_AllocateBuffer();
-
-struct Obj {
-    uint64_t f0;
-    uint32_t f8;
-};
-
-Obj* BSTDataBuffer_ctor_2(Obj* self)
-{
-    self->f0 = 0;
-    self->f8 = 0;
-    BSTDataBuffer_AllocateBuffer();
-    return self;
-}
-}   // namespace f4m_140042170
-
 // @f4 0x1400423d0
 // BGSMod::Attachment::LoadDataT<100>::LoadDataT<100>   bgsmod_object.h:106
 namespace f4m_1400423d0 {
@@ -6558,61 +6487,6 @@ public:
 BGSObjectInstanceExtra::BGSObjectInstanceExtra() : BSExtraData(0x35), instance(0)
 {}
 }   // namespace f4m_140042480
-
-// @f4 0x1400424c0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::Block::Block   bsdatabuffer.h:296
-namespace f4m_1400424c0 {
-// A packed flag word split into a 24-bit value and its top byte.
-struct FlagWord {
-    uint32_t low24 : 24;
-    uint32_t high8 : 8;
-};
-
-// src: reasoned name - sets the flag word's value and its top byte.
-FlagWord* SetPackedFlagWord(FlagWord* flags, uint8_t high, uint32_t low)
-{
-    flags->low24 = low;
-    flags->high8 = high;
-    return flags;
-}
-}   // namespace f4m_1400424c0
-
-// @f4 0x1400424e0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::Block::Block   bsdatabuffer.h:295
-namespace f4m_1400424e0 {
-// Sets the object's flag word to its default value and hands it back.
-uint32_t* BSTDataBuffer_Block_ctor(uint32_t* self)
-{
-    *self = 0xFF000000;
-    return self;
-}
-}   // namespace f4m_1400424e0
-
-// @f4 0x1400424f0
-// INSTANCE_FILTER::INSTANCE_FILTER   tesleveledlist.h:56
-namespace f4m_1400424f0 {
-struct ScrapArrayStorage {
-    void* heap;
-    void* data;
-    uint32_t capacity;
-    ScrapArrayStorage() : heap(0), data(0), capacity(0) {}
-};
-struct TaggedScrapArray {
-    uint32_t flags;
-    uint16_t tag;
-    uint8_t status;
-    ScrapArrayStorage allocator;
-    BSTArrayBase elements;
-    TaggedScrapArray();
-};
-extern void BSTArrayBase_ctor(BSTArrayBase* elements);
-
-// src: reasoned name; initializes an empty tagged array and its scrap allocator.
-TaggedScrapArray::TaggedScrapArray() : flags(0), tag(0), status(0)
-{
-    BSTArrayBase_ctor(&elements);
-}
-}   // namespace f4m_1400424f0
 
 // @f4 0x140042530
 // BGSMod::Attachment::LoadData::LoadData   bgsmod_object.h:200
@@ -6843,25 +6717,6 @@ void PointerTable42900::Attachment_LoadDataT_dtor()
 }
 }   // namespace f4m_140042900
 
-// @f4 0x140042970
-// INSTANCE_FILTER::~INSTANCE_FILTER
-namespace f4m_140042970 {
-extern "C" {
-    void BSScrapArrayAllocator_Deallocate(void* a);
-    void* BSTArrayBase_dtor(void* a);
-}
-
-void* INSTANCE_FILTER_dtor(char* self)
-{
-    char* a = self + 8;
-    if (*(void**)(a + 8)) {
-        BSScrapArrayAllocator_Deallocate(a);
-        *(uint32_t*)(a + 0x18) = 0;
-    }
-    return BSTArrayBase_dtor(a + 0x18);
-}
-}   // namespace f4m_140042970
-
 // @f4 0x1400429a0
 // BGSMod::Attachment::LoadData::~LoadData
 namespace f4m_1400429a0 {
@@ -6999,21 +6854,6 @@ void* NiPointer_op_convert(FirstPointer* self)
     return self->unk00;
 }
 }   // namespace f4m_140042be0
-
-// @f4 0x140042bf0
-// NiPointer<NiAVObject>::operator NiAVObject *   nismartpointer.h:125
-namespace f4m_140042bf0 {
-// A pointer at offset 0 (distinct from the FirstPointer type already in this unit).
-struct FirstPointerB
-{
-    void* unk00;   // 00
-};
-
-void* NiPointer_op_convert_2(FirstPointerB* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140042bf0
 
 // @f4 0x140042c00
 // BSTArrayConstIterator<BGSMod::Attachment::Mod const *>::operator*   bstarray.inl:1602
@@ -7330,26 +7170,6 @@ uint32_t Anonymous_namespace_ModDamageDataArrayScrap::AddUninitialized()
 }
 }   // namespace f4m_1400430b0
 
-// @f4 0x140043180
-// BSDataBufferHeapAllocator::Allocate   bsdatabuffer.h:38
-namespace f4m_140043180 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSDataBufferHeapAllocator_Allocate(uint32_t bytes)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    return MemoryManager_Allocate(&DAT_1438cc980, bytes, 0, false);
-}
-}   // namespace f4m_140043180
-
 // @f4 0x1400431d0
 // BSsprintf   bsstring_win32.h:86
 namespace f4m_1400431d0 {
@@ -7405,59 +7225,6 @@ void BSTArray_Clear_5(void* self, bool flag)
     }
 }
 }   // namespace f4m_1400432d0
-
-// @f4 0x140043460
-// BSDataBufferHeapAllocator::Free   bsdatabuffer.h:43
-namespace f4m_140043460 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-// src: null check and the unaligned MemoryManager deallocation path.
-void FreeOptionalHeapAllocation(void* allocation)
-{
-    if (allocation) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, allocation, false);
-    }
-}
-}   // namespace f4m_140043460
-
-// @f4 0x1400434b0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::FreeBuffer   bsdatabuffer.h:267
-namespace f4m_1400434b0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline void FreeMemory(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-struct ExtraDataBuffer
-{
-    void* data;
-    uint32_t size;
-
-    void BSTDataBuffer_FreeBuffer();
-};
-
-void ExtraDataBuffer::BSTDataBuffer_FreeBuffer()
-{
-    if (data)
-        FreeMemory(data);
-    data = 0;
-    size = 0;
-}
-}   // namespace f4m_1400434b0
 
 // @f4 0x140043850
 // Actor::GetRace   actor.h:1240
@@ -7642,50 +7409,6 @@ struct Obj { char m_pad[1]; };
 Obj* Attachment_Mod_QAttachPoint(Obj* self) { return (Obj*)((char*)self + 0xc0); }
 }   // namespace f4m_140043b10
 
-// @f4 0x140043b20
-// BGSMod::Template::Items::QCount   bgsmod_template.h:401
-namespace f4m_140043b20 {
-// src: reasoned; reads the 32-bit field at 0x18.
-uint32_t Template_Items_QCount(uint32_t const* self)
-{
-    return self[6];
-}
-}   // namespace f4m_140043b20
-
-// @f4 0x140043b30
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::QEnd   bsdatabuffer.h:120
-namespace f4m_140043b30 {
-struct S {
-    void* ptr;
-    uint32_t off;
-};
-
-void* BSTDataBuffer_QEnd(S* self)
-{
-    if (self->ptr) {
-        return (char*)self->ptr + self->off;
-    }
-    return nullptr;
-}
-}   // namespace f4m_140043b30
-
-// @f4 0x140043b50
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::QEnd   bsdatabuffer.h:120
-namespace f4m_140043b50 {
-struct S {
-    void* ptr;
-    uint32_t off;
-};
-
-void* BSTDataBuffer_QEnd_2(S* self)
-{
-    if (self->ptr) {
-        return (char*)self->ptr + self->off;
-    }
-    return nullptr;
-}
-}   // namespace f4m_140043b50
-
 // @f4 0x140043b80
 // BGSMod::Template::Item::QFullNameEditorOnly   bgsmod_template.h:224
 namespace f4m_140043b80 {
@@ -7736,41 +7459,6 @@ void* BSFadeNode_FlattenedGeometryData_QGeometry(UnkObject* self) {
 }
 }   // namespace f4m_140043b90
 
-// @f4 0x140043bb0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::Block::QID   bsdatabuffer.h:290
-namespace f4m_140043bb0 {
-struct ByteFlags
-{
-    char unk00;
-    char unk01;
-    char unk02;
-    unsigned char flags;
-};
-
-unsigned char BSTDataBuffer_Block_QID(ByteFlags* self)
-{
-    return self->flags;
-}
-}   // namespace f4m_140043bb0
-
-// @f4 0x140043bc0
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::Block::QID   bsdatabuffer.h:290
-namespace f4m_140043bc0 {
-// Reader of the unsigned byte at offset 3 of the object in rcx.
-struct FlagByteHolder
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t flags;
-};
-
-uint8_t BSTDataBuffer_Block_QID_2(FlagByteHolder *self)
-{
-    return self->flags;
-}
-}   // namespace f4m_140043bc0
-
 // @f4 0x140043c30
 // BGSInstanceNamingRulesForm::QInstanceNamingRules   bgsinstancenamingrulesform.h:54
 namespace f4m_140043c30 {
@@ -7807,74 +7495,6 @@ bool FlagWord::Attachment_Mod_QModCollection() {
     return (uint8_t)((flags10 & 0x80u) != 0);
 }
 }   // namespace f4m_140043cb0
-
-// @f4 0x140043cf0
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::Block::QSize   bsdatabuffer.h:289
-namespace f4m_140043cf0 {
-unsigned int BSTDataBuffer_Block_QSize(const unsigned int* value)
-{
-    return static_cast<unsigned int>(*value) & 0xffffffu;
-}
-}   // namespace f4m_140043cf0
-
-// @f4 0x140043d00
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::Block::QSize   bsdatabuffer.h:289
-namespace f4m_140043d00 {
-unsigned int BSTDataBuffer_Block_QSize_2(const unsigned int* value)
-{
-    return static_cast<unsigned int>(*value) & 0xffffffu;
-}
-}   // namespace f4m_140043d00
-
-// @f4 0x140043d10
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::QStart   bsdatabuffer.h:119
-namespace f4m_140043d10 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140043d10 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTDataBuffer_QStart(Owner_140043d10* p) { return p->value; }
-}   // namespace f4m_140043d10
-
-// @f4 0x140043d20
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::QStart   bsdatabuffer.h:119
-namespace f4m_140043d20 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140043d20 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTDataBuffer_QStart_2(Owner_140043d20* p) { return p->value; }
-}   // namespace f4m_140043d20
-
-// @f4 0x140043d60
-// BSTDataBuffer<1,BSDataBufferHeapAllocator>::QTotalSize   bsdatabuffer.h:118
-namespace f4m_140043d60 {
-// Returns the 32-bit value stored after the first pointer in the object.
-int BSTDataBuffer_QTotalSize(int* object)
-{
-    return object[2];
-}
-}   // namespace f4m_140043d60
-
-// @f4 0x140043d70
-// BSTDataBuffer<2,BSDataBufferHeapAllocator>::QTotalSize   bsdatabuffer.h:118
-namespace f4m_140043d70 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140043d70 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the object's value field.
-int BSTDataBuffer_QTotalSize_2(Owner_140043d70* p)
-{
-    return p->value;
-}
-}   // namespace f4m_140043d70
 
 // @f4 0x140043db0
 // RandomFloat0To1   bsrandom.h:91

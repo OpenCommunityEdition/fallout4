@@ -79,7 +79,6 @@
 "?imp_TlsGetValue@f4m_141f60060@@3PEAXEA": "__imp_TlsGetValue",
 "?lock@hkMultipleVertexBuffer@f4m_141f5fac0@@UEAA?AW4LockResult@hkMeshVertexBuffer@2@AEBULockInput@42@AEAULockedVertices@42@@Z": "?lock@hkMultipleVertexBuffer@@UEAA?AW4LockResult@hkMeshVertexBuffer@@AEBULockInput@3@AEAULockedVertices@3@@Z",
 "?partialLock@hkMultipleVertexBuffer@f4m_141f5fb90@@UEAA?AW4LockResult@hkMeshVertexBuffer@2@AEBULockInput@42@AEBUPartialLockInput@42@AEAULockedVertices@42@@Z": "?partialLock@hkMultipleVertexBuffer@@UEAA?AW4LockResult@hkMeshVertexBuffer@@AEBULockInput@3@AEBUPartialLockInput@3@AEAULockedVertices@3@@Z",
-"?quickSortRecursive_141f607d0@f4m_141f607d0@@YAXPEAULockedElem_141f607d0@1@HHP6A_NAEBU21@1@Z@Z": "??$quickSortRecursive@ULockedElement@hkMultipleVertexBuffer@@P6A_NAEBU12@0@Z@hkAlgorithm@@YAXPEAULockedElement@hkMultipleVertexBuffer@@HHP6A_NAEBU12@1@Z@Z",
 "?setElementIntArray@hkMeshVertexBufferUtil@f4m_141f5fce0@@SA?AUhkResult@2@AEBULockedVertices@hkMeshVertexBuffer@2@HPEBH@Z": "?setElementIntArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HPEBH@Z",
 "?setElementIntArray@hkMultipleVertexBuffer@f4m_141f5fce0@@UEAAXAEBULockedVertices@hkMeshVertexBuffer@2@HPEBH@Z": "?setElementIntArray@hkMultipleVertexBuffer@@UEAAXAEBULockedVertices@hkMeshVertexBuffer@@HPEBH@Z",
 "?setElementVectorArray@hkMeshVertexBufferUtil@f4m_141f5fca0@@SA?AUhkResult@2@AEBULockedVertices@hkMeshVertexBuffer@2@HPEBM@Z": "?setElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HPEBM@Z",

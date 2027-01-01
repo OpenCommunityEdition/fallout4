@@ -9,22 +9,29 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __de
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH_POD<int, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD<int, 338, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH_POD<unsigned int, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD<unsigned int, 338, Scaleform::ArrayDefaultPolicy>();
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template Scaleform::ArrayBase<Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayData<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<int, Scaleform::AllocatorLH_POD<int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<unsigned int, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayLH_POD<int, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD();
+template Scaleform::ArrayLH_POD<unsigned int, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD();
 template Scaleform::GFx::AS3::Abc::MetadataInfo::Item & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::AS3::Abc::ClassInfo *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::ClassInfo *, Scaleform::AllocatorLH_POD<Scaleform::GFx::AS3::Abc::ClassInfo *, 338>, Scaleform::ArrayDefaultPolicy>>::At(unsigned __int64);
 template Scaleform::GFx::AS3::Abc::MetadataInfo *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo *, Scaleform::AllocatorLH_POD<Scaleform::GFx::AS3::Abc::MetadataInfo *, 338>, Scaleform::ArrayDefaultPolicy>>::At(unsigned __int64);
@@ -55,6 +62,7 @@ template unsigned __int64 Scaleform::ArrayDataBase<unsigned int, Scaleform::Allo
 template unsigned __int64 Scaleform::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template struct Emit<Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> & (Scaleform::GFx::AS3::Abc::HasTraits::*)(), &Scaleform::GFx::AS3::Abc::HasTraits::GetObjectTraits>;
 template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::MetadataInfo::Item>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::ValueDetail>::IsMovable();
 template bool Scaleform::ConstructorPOD<int>::IsMovable();

@@ -121,5 +121,30 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "destroy_pTypedKeywordsA": "`dynamic atexit destructor for 'BGSKeyword::pTypedKeywordsA''"
+},
+"5": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BSCRC32_GenerateCRC@f4m_14056a030@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSCRC32_GenerateCRC@f4m_14056a5a0@@YAXPEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSTHashMapBase_GetAt@f4m_140569fc0@@YAXPEAUObject@1@@Z": "?GetAt@?$BSTHashMapBase@U?$BSTHashMapTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@U?$BSTDefaultScatterTable@PEBVBGSKeyword@@PEAVBGSAttractionRule@@@@@@@@QEBA_NAEBQEBVBGSKeyword@@AEAPEAVBGSAttractionRule@@@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_140569fc0@@YAXPEAX@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBQEBVBGSKeyword@@AEAPEAVBGSAttractionRule@@@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_14056a030@@YA_NPEAUHashMap_14056a030@1@PEB_KPEA_K@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBQEBVBGSKeyword@@AEAPEAVBGSAttractionRule@@@Z",
+"?BSTScatterTableBase_Rehash@f4m_14056a5a0@@YAXPEAUHashMap_14056a5a0@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"?BSTScatterTableBase_SetAtImpl_2@f4m_14056a5a0@@YAXPEAUHashMap_14056a5a0@1@PEAPEAX1@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBQEBVBGSKeyword@@AEBQEAVBGSAttractionRule@@@Z",
+"?BSTScatterTableKernel_SetAt@f4m_14056a5a0@@YA_NPEAUHashMap_14056a5a0@1@PEAXIPEAPEAX2PEA_N@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@IAEBQEBVBGSKeyword@@AEBQEAVBGSAttractionRule@@AEAUNoOpPreviousValueFunctor@0@@Z",
+"BGSLocAlias_Type": "?Type@BGSLocAlias@@1VBSFixedString@@A",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
+"BSTArrayHeapAllocator_Deallocate": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+"BSTArrayHeapAllocator_dtor": "??1BSTArrayHeapAllocator@@IEAA@XZ",
+"BSTArray_DestructItems": "?DestructItems@?$BSTArray@PEAVBGSKeyword@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
+"BSTScatterTableKernel_GetNewEntry": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z",
+"BSTScatterTableKernel_SetAt_2": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVBGSKeyword@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVBGSKeyword@@PEAVBGSAttractionRule@@UBSTScatterTableDefaultKVStorage@@@@I0@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"destroy_pTypedKeywordsA": "`dynamic atexit destructor for 'BGSKeyword::pTypedKeywordsA''"
 }
 }

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSceneActionPackage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSSceneActionPackage;
 class __declspec(dllexport) ActorValue;
 
 #include "bscore/bscoretypes.h"
@@ -11,11 +12,9 @@ class __declspec(dllexport) ActorValue;
 template void BSTArray<TESPackage *, BSTArrayHeapAllocator>::ConstructItems<TESPackage *const &>(unsigned int, unsigned int, TESPackage *const &);
 template BSContainer::ForEachResult BSTArray<TESPackage *, BSTArrayHeapAllocator>::ForEach<BGSSceneActionPackage::CalculateCurrentScenePackageFunctor>(BGSSceneActionPackage::CalculateCurrentScenePackageFunctor &);
 template BSTArrayIterator<TESPackage *>::BSTArrayIterator(TESPackage **);
-template BSTArrayIterator<TESPackage *>::~BSTArrayIterator<TESPackage *>();
+template BSTArrayIterator<TESPackage *>::~BSTArrayIterator();
 template TESPackage *& BSTArray<TESPackage *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESPackage *const & BSTArray<TESPackage *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template TESPackage *& BSTArrayIterator<TESPackage *>::operator*() const;
-template BSTArrayIterator<TESPackage *> & BSTArrayIterator<TESPackage *>::operator++();
 template unsigned int BSTArray<TESPackage *, BSTArrayHeapAllocator>::Add(TESPackage *const &);
 template unsigned int BSTArray<TESPackage *, BSTArrayHeapAllocator>::QAllocSize() const;
 template bool BSTArray<TESPackage *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

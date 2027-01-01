@@ -398,52 +398,6 @@ template SPInt PrimitiveFillSet::findIndexCore<Render::PrimitiveFillData>(const 
 } // namespace Scaleform
 }   // namespace f4m_142329da0
 
-// @f4 0x14232a1b0
-// Scaleform::Ptr<Scaleform::Render::Mesh>::Ptr<Scaleform::Render::Mesh>   sf_refcount.h:397
-namespace f4m_14232a1c0 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_ctor_2(Object* other);
-};
-
-// Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ctor_2(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    object = other;
-    return this;
-}
-}   // namespace f4m_14232a1c0
-
-// @f4 0x14232a200
-// Scaleform::Ptr<Scaleform::Render::MeshProvider>::Ptr<Scaleform::Render::MeshProvider>   sf_refcount.h:397
-namespace f4m_14232a210 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-};
-
-struct ObjectSlot
-{
-    Object* object;
-};
-
-ObjectSlot* Scaleform_Ptr_ctor_3(ObjectSlot* slot, Object* object)
-{
-    if (object)
-        object->unknown008();
-    slot->object = object;
-    return slot;
-}
-}   // namespace f4m_14232a210
-
 // @f4 0x14232a320
 // Scaleform::Render::CacheablePrimitive::CacheablePrimitive   render_primitive.cpp:952
 namespace f4m_14232a330 {
@@ -1157,90 +1111,6 @@ Record_FUN_14232a910::Record_FUN_14232a910(int32_t id, uint64_t extra, RefObj_14
 }
 }   // namespace f4m_14232a910
 
-// @f4 0x14232aa00
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy> >::~ArrayBase<Scale
-namespace f4m_14232aa10 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
-extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-struct GArray {
-    struct Item { virtual void fn00(); virtual void fn08(); virtual void Release(); };
-    Item** m_data;
-    uint64_t m_size;
-};
-
-void Scaleform_ArrayBase_dtor(GArray* self) {
-    uint64_t n = self->m_size;
-    GArray::Item** p = &self->m_data[n - 1];
-    while (n) {
-        if (*p) {
-            (*p)->Release();
-        }
-        --p;
-        --n;
-    }
-    Scaleform_Memory_pGlobalHeap->Free(self->m_data);
-}
-}   // namespace f4m_14232aa10
-
-// @f4 0x14232aab0
-// Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Ptr<Scaleform::Re
-namespace f4m_14232aac0 {
-// Element: third slot (+0x10) invoked per element.
-class Elem114 {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-};
-
-// Global dispatch object: 13 slots so Slot12 sits at +0x60.
-class Glob114 {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12(Elem114**);
-};
-extern Glob114* Scaleform_Memory_pGlobalHeap;
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls14232aac0 {
-public:
-    Elem114** f00;          // +0x00 element array
-    uint64_t f08;           // +0x08 count
-
-    void Scaleform_ArrayData_dtor();
-};
-
-void Cls14232aac0::Scaleform_ArrayData_dtor()
-{
-    uint64_t n = f08;
-    Elem114** p = f00 + n - 1;
-    for (uint64_t i = n; i != 0; --p, --i) {
-        Elem114* e = *p;
-        if (e) {
-            e->Slot2();
-        }
-    }
-    Scaleform_Memory_pGlobalHeap->Slot12(f00);
-}
-}   // namespace f4m_14232aac0
-
 // @f4 0x14232ab90
 // Scaleform::ArrayDataBase<Scaleform::Render::Primitive::MeshEntry,Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry,2>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::Pri   sf_array.h:94
 namespace f4m_14232aba0 {
@@ -1299,37 +1169,6 @@ void Scaleform_ArrayDataBase_dtor(Holder_14232aba0* holder)
     (*reinterpret_cast<Manager_14232aba0**>(&Scaleform_Memory_pGlobalHeap))->unk60(holder->data);
 }
 }   // namespace f4m_14232aba0
-
-// @f4 0x14232ac40
-// Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Ptr<Scale   sf_array.h:94
-namespace f4m_14232ac50 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
-extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-struct GArray {
-    struct Item { virtual void fn00(); virtual void fn08(); virtual void Release(); };
-    Item** m_data;
-    uint64_t m_size;
-};
-
-void Scaleform_ArrayDataBase_dtor_2(GArray* self) {
-    uint64_t n = self->m_size;
-    GArray::Item** p = &self->m_data[n - 1];
-    while (n) {
-        if (*p) {
-            (*p)->Release();
-        }
-        --p;
-        --n;
-    }
-    Scaleform_Memory_pGlobalHeap->Free(self->m_data);
-}
-}   // namespace f4m_14232ac50
 
 // @f4 0x14232aca0
 // Scaleform::ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatrix,Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix,2>,Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Rende   sf_array.h:94
@@ -1392,37 +1231,6 @@ void Scaleform_ArrayDataBase_dtor_3(PointerArray* array)
     Scaleform_Memory_pGlobalHeap->deallocate(array->data);
 }
 }   // namespace f4m_14232acb0
-
-// @f4 0x14232ad50
-// Scaleform::ArrayLH<Scaleform::Ptr<Scaleform::Render::Image>,2,Scaleform::ArrayDefaultPolicy>::~ArrayLH<Scaleform::Ptr<Scaleform::Render::Image>,2,Scaleform::ArrayDefaultPolicy>
-namespace f4m_14232ad60 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
-extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-struct GArray {
-    struct Item { virtual void fn00(); virtual void fn08(); virtual void Release(); };
-    Item** m_data;
-    uint64_t m_size;
-};
-
-void Scaleform_ArrayLH_dtor(GArray* self) {
-    uint64_t n = self->m_size;
-    GArray::Item** p = &self->m_data[n - 1];
-    while (n) {
-        if (*p) {
-            (*p)->Release();
-        }
-        --p;
-        --n;
-    }
-    Scaleform_Memory_pGlobalHeap->Free(self->m_data);
-}
-}   // namespace f4m_14232ad60
 
 // @f4 0x14232ae80
 // Scaleform::Render::CacheablePrimitive::~CacheablePrimitive   render_primitive.cpp:957
@@ -1998,80 +1806,6 @@ void Render_PrimitiveFillData_dtor(Self* self)
 }
 }   // namespace f4m_14232b3d0
 
-// @f4 0x14232b460
-// Scaleform::Ptr<Scaleform::Render::Mesh>::operator=   sf_refcount.h:455
-namespace f4m_14232b470 {
-struct Object;
-void Scaleform_RefCountImpl_AddRef(Object* object);
-void Scaleform_RefCountImpl_Release(Object* object);
-// A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign(Object* other);
-};
-
-// Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign(Object* other)
-{
-    if (other)
-        Scaleform_RefCountImpl_AddRef(other);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_14232b470
-
-// @f4 0x14232b4a0
-// Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::operator=   sf_refcount.h:462
-namespace f4m_14232b4b0 {
-struct Object;
-void Scaleform_RefCountNTSImpl_Release(Object* object);
-
-// An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
-
-    ObjectPtr* Scaleform_Ptr_op_assign_2(Object* other);
-};
-
-// Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_op_assign_2(Object* other)
-{
-    if (object)
-        Scaleform_RefCountNTSImpl_Release(object);
-    object = other;
-    return this;
-}
-}   // namespace f4m_14232b4b0
-
-// @f4 0x14232b4e0
-// Scaleform::Ptr<Scaleform::Render::PrimitiveFill>::operator=   sf_refcount.h:447
-namespace f4m_14232b4f0 {
-extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
-
-struct RefCounted_142050850 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
-
-extern "C" RefCounted_142050850* Scaleform_Ptr_op_assign_3(RefCounted_142050850** self, RefCounted_142050850** other)
-{
-    RefCounted_142050850* incoming = *other;
-    if (incoming != nullptr) {
-        ++incoming->refCount;
-    }
-    RefCounted_142050850* current = *self;
-    if (current != nullptr) {
-        Scaleform_RefCountNTSImpl_Release(current);
-    }
-    *self = *other;
-    return reinterpret_cast<RefCounted_142050850*>(self);
-}
-}   // namespace f4m_14232b4f0
-
 // @f4 0x14232b550
 // Scaleform::Render::PrimitiveFillData::operator==   render_primitive.h:533
 namespace f4m_14232b560 {
@@ -2182,98 +1916,6 @@ bool Scaleform_Render_op_equals_2(Target* object, Source* source)
 }
 }   // namespace f4m_14232b620
 
-// @f4 0x14232b690
-// Scaleform::Render::VertexFormat::operator==   render_vertex.h:176
-namespace f4m_14232b6a0 {
-// One (key, value) record.
-struct KeyedPair
-{
-    uint32_t key;   // +0x00
-    uint32_t value; // +0x04
-};
-
-// One side of the comparison: a run of keyed pairs reached through the pointer at +0x08.
-// Nothing here reads +0x00, and the run has no end in view - it stops at the first pair
-// whose value is zero.
-struct KeyedPairList
-{
-    uint64_t field00;       // +0x00
-    const KeyedPair* pairs; // +0x08
-};
-
-// Walks two keyed-pair runs in step and reports whether every pair matches. Bits 4-7 of a
-// value hold a kind: 0x70 and 0x80 mark a pair that is stepped over on its own side without
-// being compared. A value of zero on either side ends the walk, and the last pair still has
-// to match.
-bool Render_VertexFormat_op_equals(const KeyedPairList* lhs, const KeyedPairList* rhs)
-{
-    const KeyedPair* left = lhs->pairs;
-    const KeyedPair* right = rhs->pairs;
-
-    while (true) {
-        // Zero or 0x10 for kinds 0x70 and 0x80.
-        uint32_t leftKind = (left->value & 0xf0) - 0x70;
-        if (leftKind == 0 || leftKind == 0x10) {
-            ++left;
-        }
-
-        uint32_t rightKind = (right->value & 0xf0) - 0x70;
-        if (rightKind == 0 || rightKind == 0x10) {
-            ++right;
-        }
-
-        if (left->value == 0 || right->value == 0) {
-            break;
-        }
-
-        if (left->key != right->key || left->value != right->value) {
-            return false;
-        }
-
-        ++left;
-        ++right;
-    }
-
-    return left->key == right->key && left->value == right->value;
-}
-}   // namespace f4m_14232b6a0
-
-// @f4 0x14232b710
-// Scaleform::Ptr<Scaleform::Render::Mesh>::operator!=   sf_refcount.h:431
-namespace f4m_14232b720 {
-struct Object_14232b720
-{
-    bool Scaleform_Ptr_op_differs(const void* other) const;
-
-    void* value; // 0x00
-};
-
-// Compares the stored pointer.
-bool Object_14232b720::Scaleform_Ptr_op_differs(const void* other) const
-{
-    return value != other;
-}
-}   // namespace f4m_14232b720
-
-// @f4 0x14232b720
-// Scaleform::Render::VertexElement::operator!=   render_vertex.h:151
-namespace f4m_14232b730 {
-// Reasoned: whether two (a, b) pairs differ.
-struct FUN_14232b730_Pair
-{
-    bool Render_VertexElement_op_differs(const FUN_14232b730_Pair& other) const;
-    bool operator==(const FUN_14232b730_Pair& other) const { return a == other.a && b == other.b; }
-
-    uint32_t a;
-    uint32_t b;
-};
-
-bool FUN_14232b730_Pair::Render_VertexElement_op_differs(const FUN_14232b730_Pair& other) const
-{
-    return !(*this == other);
-}
-}   // namespace f4m_14232b730
-
 // @f4 0x14232b770
 // Scaleform::Ptr<Scaleform::Render::UserDataState::Data>::operator Scaleform::Render::UserDataState::Data *   sf_refcount.h:534
 namespace f4m_14232b780 {
@@ -2298,21 +1940,6 @@ __int64 operator_Scaleform_Render_Mesh(const __int64* value)
     return *value;
 }
 }   // namespace f4m_14232b790
-
-// @f4 0x14232b790
-// Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator Scaleform::Render::MeshProvider *   sf_refcount.h:534
-namespace f4m_14232b7a0 {
-struct Object_14232b7a0
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t operator_Scaleform_Render_MeshProvider(const Object_14232b7a0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14232b7a0
 
 // @f4 0x14232b7a0
 // Scaleform::Ptr<Scaleform::Render::MeshProvider>::operator->   sf_refcount.h:532
@@ -2406,194 +2033,6 @@ void Render_FillData_default_constructor_closure(Object* apThis)
 	apThis->pVtable18 = Render_VertexXY16iCF32_Format;
 }
 }   // namespace f4m_14232b8a0
-
-// @f4 0x14232b8c0
-// Scaleform::Ptr<Scaleform::Render::Image>::`scalar deleting destructor'
-namespace f4m_14232b8d0 {
-extern "C" void op_delete(void* ptr);
-
-struct Cls_14232b8d0 {
-    void* ptr;
-};
-
-extern "C" Cls_14232b8d0* Scaleform_Ptr_scalar_deleting_destructor(Cls_14232b8d0* self, uint32_t flags)
-{
-    void* p = self->ptr;
-    if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
-    }
-    if (flags & 1) {
-        op_delete(self);
-    }
-    return self;
-}
-}   // namespace f4m_14232b8d0
-
-// @f4 0x14232b900
-// Scaleform::RefCountBase<Scaleform::Render::CacheablePrimitive,67>::`scalar deleting destructor'
-namespace f4m_14232b910 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14232b910
-
-// @f4 0x14232b940
-// Scaleform::RefCountBase<Scaleform::Render::MeshBase,68>::`scalar deleting destructor'
-namespace f4m_14232b950 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14232b950
-
-// @f4 0x14232b980
-// Scaleform::RefCountBase<Scaleform::Render::Primitive,67>::`scalar deleting destructor'
-namespace f4m_14232b990 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor_3(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14232b990
-
-// @f4 0x14232b9c0
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,67>::`scalar deleting destructor'
-namespace f4m_14232b9d0 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14232b9d0
-
-// @f4 0x14232ba00
-// Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,68>::`scalar deleting destructor'
-namespace f4m_14232ba10 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_destructor_2(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14232ba10
 
 // @f4 0x14232ba40
 // Scaleform::Render::CacheablePrimitive::`scalar deleting destructor'
@@ -3126,23 +2565,6 @@ void Scaleform_ConstructorMov_Construct_3(uint64_t* p)
 }
 }   // namespace f4m_14232c170
 
-// @f4 0x14232c240
-// Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image> >::Construct   sf_allocator.h:326
-namespace f4m_14232c250 {
-extern "C" void Scaleform_ConstructorMov_Construct_4(void* self, void** src)
-{
-    if (self == nullptr) {
-        return;
-    }
-    void* value = *src;
-    if (value != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(value);
-        reinterpret_cast<void(*)(void*)>(vtable[1])(value);
-    }
-    *reinterpret_cast<void**>(self) = *src;
-}
-}   // namespace f4m_14232c250
-
 // @f4 0x14232c3c0
 // Scaleform::Render::PrimitiveBatch::Create   render_primitive.cpp:729
 namespace f4m_14232c3d0 {
@@ -3637,29 +3059,6 @@ void Scaleform_ConstructorMov_DestructArray(Entry_14232cc80* a_entries, unsigned
 }
 }   // namespace f4m_14232cc80
 
-// @f4 0x14232ccf0
-// Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image> >::DestructArray   sf_allocator.h:365
-namespace f4m_14232cd00 {
-class Releasable {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void Release();
-};
-
-// Releases count objects, last to first.
-void Scaleform_ConstructorMov_DestructArray_2(Releasable** objects, size_t count) {
-    Releasable** current = objects + count - 1;
-    while (count) {
-        if (*current) {
-            (*current)->Release();
-        }
-        --current;
-        --count;
-    }
-}
-}   // namespace f4m_14232cd00
-
 // @f4 0x14232cd40
 // Scaleform::ConstructorMov<Scaleform::Render::MatrixPoolImpl::HMatrix>::DestructArray   sf_allocator.h:365
 namespace f4m_14232cd50 {
@@ -4125,23 +3524,6 @@ void Render_CacheablePrimitive_GetCacheResults(const Source* source, uint64_t* d
 }
 }   // namespace f4m_14232cf10
 
-// @f4 0x14232cf80
-// Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::GetCapacity   sf_array.h:100
-namespace f4m_14232cf90 {
-// A node of a linked structure; only the leading links are modelled here.
-struct LinkedNode
-{
-    void* unk00;  // 0x00
-    void* unk08;  // 0x08
-    void* unk10;  // 0x10
-};
-
-void* Scaleform_ArrayDataBase_GetCapacity_4(LinkedNode* node)
-{
-    return node->unk10;
-}
-}   // namespace f4m_14232cf90
-
 // @f4 0x14232cfa0
 // Scaleform::Render::PrimitiveFill::GetData   render_primitive.h:690
 namespace f4m_14232cfb0 {
@@ -4189,14 +3571,6 @@ Node* Render_VertexFormat_GetElement(Object* object, uint32_t value, uint32_t ma
     return nullptr;
 }
 }   // namespace f4m_14232cfc0
-
-// @f4 0x14232cfe0
-// Scaleform::Render::RenderQueueProcessor::GetEmitItemBuffer   render_queue.h:219
-namespace f4m_14232cff0 {
-void *Render_RenderQueueProcessor_GetEmitItemBuffer(void *object) {
-  return static_cast<char *>(object) + 0x108;
-}
-}   // namespace f4m_14232cff0
 
 // @f4 0x14232cff0
 // Scaleform::Render::ComplexMesh::GetFillCount   render_primitive.h:1191
@@ -4258,15 +3632,6 @@ void* Render_GradientImage_GetGradientData(Getter14232d010* self) {
     return self->value30;
 }
 }   // namespace f4m_14232d010
-
-// @f4 0x14232d010
-// Scaleform::Render::RenderQueueProcessor::GetHAL   render_queue.h:200
-namespace f4m_14232d020 {
-__int64 Render_RenderQueueProcessor_GetHAL(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_14232d020
 
 // @f4 0x14232d020
 // Scaleform::Render::PrimitiveFill::GetHashValue   render_primitive.h:684
@@ -4372,17 +3737,6 @@ struct Obj {
 
 int Render_MeshBase_GetMeshGenFlags(Obj* self) { return self->m_value; }
 }   // namespace f4m_14232d110
-
-// @f4 0x14232d110
-// Scaleform::Render::GradientImage::GetMorphRatio   render_gradients.h:172
-namespace f4m_14232d120 {
-struct Obj {
-    char m_pad[0x40];
-    float m_value;
-};
-
-float Render_GradientImage_GetMorphRatio(Obj* self) { return self->m_value; }
-}   // namespace f4m_14232d120
 
 // @f4 0x14232d120
 // Scaleform::Render::GradientData::GetMorphTo   render_gradients.h:81
@@ -5056,16 +4410,6 @@ bool Render_PrimitiveBatch_IsInstanced(const void* self)
 }
 }   // namespace f4m_14232dbb0
 
-// @f4 0x14232dbe0
-// Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Image> >::IsMovable   sf_allocator.h:381
-namespace f4m_14232dbf0 {
-// Always true (a trivial override).
-bool Scaleform_ConstructorMov_IsMovable_4()
-{
-    return true;
-}
-}   // namespace f4m_14232dbf0
-
 // @f4 0x14232dc10
 // Scaleform::Render::MatrixPoolImpl::HMatrix::IsNull   render_matrixpool.h:331
 namespace f4m_14232dc20 {
@@ -5317,58 +4661,6 @@ namespace f4m_14232dd60 {
 // Returns zero.
 int RenderQueueItem_Interface_Prepare() { return 0; }
 }   // namespace f4m_14232dd60
-
-// @f4 0x14232dd60
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy> >::PushBack   sf_array.h:503
-namespace f4m_14232dd70 {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_2(void* self, void* a, uint64_t count);
-
-struct Cls_14232dd70 {
-    void** data;
-    uint64_t size;
-};
-
-extern "C" void Scaleform_ArrayBase_PushBack(Cls_14232dd70* self, void** item)
-{
-    uint64_t count = self->size + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(self, self, count);
-    void** slot = self->data + (self->size - 1);
-    if (slot != nullptr) {
-        void* p = *item;
-        if (p != nullptr) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vt[1])(p);
-        }
-        *slot = *item;
-    }
-}
-}   // namespace f4m_14232dd70
-
-// @f4 0x14232ddc0
-// Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::PushBack   sf_array.h:242
-namespace f4m_14232ddd0 {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_2(void* self, void* a, uint64_t count);
-
-struct Cls_14232dd70 {
-    void** data;
-    uint64_t size;
-};
-
-extern "C" void Scaleform_ArrayData_PushBack(Cls_14232dd70* self, void** item)
-{
-    uint64_t count = self->size + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_2(self, self, count);
-    void** slot = self->data + (self->size - 1);
-    if (slot != nullptr) {
-        void* p = *item;
-        if (p != nullptr) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vt[1])(p);
-        }
-        *slot = *item;
-    }
-}
-}   // namespace f4m_14232ddd0
 
 // @f4 0x14232de30
 // Scaleform::Render::CacheablePrimitive::Remove   render_primitive.cpp:996
@@ -5782,120 +5074,6 @@ void ArrayBase<ArrayData<Render::MatrixPoolImpl::HMatrix, AllocatorLH<Render::Ma
 }
 }   // namespace f4m_14232e1f0
 
-// @f4 0x14232e540
-// Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::Reserve   sf_array.h:114
-namespace f4m_14232e550 {
-namespace Scaleform {
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo
-{
-    AllocInfo(unsigned statId) : StatId(statId) {}
-    unsigned StatId;
-};
-
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void Virtual10();
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
-
-}
-
-// Scaleform::Memory::pGlobalHeap (no symbol in the shared map)
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-namespace Scaleform {
-
-template <class T, int SID>
-struct AllocatorLH
-{
-    static void* Alloc(const void* pheapAddr, UPInt size)
-    {
-        AllocInfo info(SID);
-        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &info);
-    }
-    static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, UPInt newCapacity);
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-}
-
-namespace Scaleform {
-namespace Render {
-class Image;
-}
-}
-
-namespace Scaleform {
-template <class C>
-class Ptr
-{
-    C* pObject;
-};
-}
-
-namespace Scaleform {
-// src: PC_PDB_2019 0x14232e550
-template <>
-void ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>, AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity)
-{
-    typedef AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>, 2> Allocator;
-    if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-        return;
-    if (newCapacity == 0) {
-        if (Data) {
-            Allocator::Free(Data);
-            Data = 0;
-        }
-        Policy.SetCapacity(0);
-    } else {
-        UPInt gran = Policy.GetGranularity();
-        newCapacity = (newCapacity + gran - 1) / gran * gran;
-        if (Data) {
-            Data = (Scaleform::Ptr<Scaleform::Render::Image>*)Allocator::Realloc(Data, sizeof(Scaleform::Ptr<Scaleform::Render::Image>) * newCapacity);
-        } else {
-            Data = (Scaleform::Ptr<Scaleform::Render::Image>*)Allocator::Alloc(pheapAddr, sizeof(Scaleform::Ptr<Scaleform::Render::Image>) * newCapacity);
-        }
-        Policy.SetCapacity(newCapacity);
-    }
-}
-}
-}   // namespace f4m_14232e550
-
 // @f4 0x14232e770
 // Scaleform::ArrayData<Scaleform::Render::Primitive::MeshEntry,Scaleform::AllocatorLH<Scaleform::Render::Primitive::MeshEntry,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
 namespace f4m_14232e780 {
@@ -6000,220 +5178,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_3(uint64_t arg1, uint64_t arg2, u
     return;
 }
 }   // namespace f4m_14232e9c0
-
-// @f4 0x14232eab0
-// Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>,Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Image>,2>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176
-namespace f4m_14232eac0 {
-// Scaleform array storage (SF_Array.h): resizing an array without constructing new elements; shrinking destroys
-// the dropped elements (last first) and may release memory, growing reserves 25% extra.
-
-namespace Scaleform {
-
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo
-{
-    AllocInfo(unsigned statId = 0) : StatId(statId) {}
-    unsigned StatId;
-};
-
-class MemoryHeap
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void* AllocAligned(UPInt size, UPInt align, const AllocInfo* info = 0);
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
-
-class Memory
-{
-public:
-    static void* AllocAutoHeap(const void* p, UPInt size, const AllocInfo& info)
-    {
-        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info);
-    }
-    static void* Alloc(UPInt size, const AllocInfo& info) { return Scaleform_Memory_pGlobalHeap->Alloc(size, &info); }
-    static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
-    static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
-    static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
-template <class C>
-class Ptr
-{
-public:
-    ~Ptr()
-    {
-        if (pObject)
-            pObject->Release();
-    }
-
-    C* pObject;
-};
-
-template <class T, int SID = 2>
-struct AllocatorGH
-{
-    static void* Alloc(const void*, UPInt size) { return Memory::Alloc(size, AllocInfo(SID)); }
-    static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-    static void Free(void* p) { Memory::Free(p); }
-    static bool IsMovable() { return true; }
-    static void Destruct(T* p) { p->~T(); }
-    static void DestructArray(T* p, UPInt count)
-    {
-        p += count - 1;
-        for (UPInt i = 0; i < count; ++i, --p)
-            p->~T();
-    }
-};
-
-template <class T, int SID = 2>
-struct AllocatorDH
-{
-    static void* Alloc(const void* pheapAddr, UPInt size)
-    {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
-    }
-    static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-    static void Free(void* p) { Memory::Free(p); }
-    static bool IsMovable() { return true; }
-    static void Destruct(T* p) { p->~T(); }
-    static void DestructArray(T* p, UPInt count)
-    {
-        p += count - 1;
-        for (UPInt i = 0; i < count; ++i, --p)
-            p->~T();
-    }
-};
-
-template <class T, int SID = 2>
-struct AllocatorLH
-{
-    static void* Alloc(const void* pheapAddr, UPInt size) { return Memory::AllocAutoHeap(pheapAddr, size, AllocInfo(SID)); }
-    static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
-    static void Free(void* p) { Memory::Free(p); }
-    static bool IsMovable() { return true; }
-    static void Destruct(T* p) { p->~T(); }
-    static void DestructArray(T* p, UPInt count)
-    {
-        p += count - 1;
-        for (UPInt i = 0; i < count; ++i, --p)
-            p->~T();
-    }
-};
-
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
-};
-
-template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
-struct ArrayConstPolicy
-{
-    ArrayConstPolicy() : Capacity(0) {}
-    UPInt GetGranularity() const { return Granularity; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return NeverShrink != 0; }
-
-    UPInt Capacity;
-};
-
-template <class T, class Allocator, class SizePolicy>
-struct ArrayDataBase
-{
-    void Reserve(const void* pheapAddr, UPInt newCapacity)
-    {
-        if (Policy.NeverShrinking() && newCapacity < Policy.GetCapacity())
-            return;
-
-        if (newCapacity == 0)
-        {
-            if (Data)
-            {
-                Allocator::Free(Data);
-                Data = 0;
-            }
-            Policy.SetCapacity(0);
-        }
-        else
-        {
-            UPInt gran = Policy.GetGranularity();
-            newCapacity = (newCapacity + gran - 1) / gran * gran;
-            if (Data)
-            {
-                Data = (T*)Allocator::Realloc(Data, sizeof(T) * newCapacity);
-            }
-            else
-            {
-                Data = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity);
-            }
-            Policy.SetCapacity(newCapacity);
-        }
-    }
-
-    void ResizeNoConstruct(const void* pheapAddr, UPInt newSize)
-    {
-        UPInt oldSize = Size;
-        if (newSize < oldSize)
-        {
-            Allocator::DestructArray(Data + newSize, oldSize - newSize);
-            if (newSize < (Policy.GetCapacity() >> 1))
-                Reserve(pheapAddr, newSize);
-        }
-        else if (newSize > Policy.GetCapacity())
-        {
-            Reserve(pheapAddr, newSize + (newSize >> 2));
-        }
-        Size = newSize;
-    }
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-
-namespace Render {
-class Image
-{
-public:
-    virtual void vf00();
-    virtual void AddRef();
-    virtual void Release();
-};
-}
-
-// src: PC_PDB_2019 0x14232eac0
-template void ArrayDataBase<Ptr<Render::Image>, AllocatorLH<Ptr<Render::Image>, 2>, ArrayDefaultPolicy>::ResizeNoConstruct(const void* pheapAddr, UPInt newSize);
-
-}
-}   // namespace f4m_14232eac0
 
 // @f4 0x14232eb60
 // Scaleform::ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatrix,Scaleform::AllocatorLH<Scaleform::Render::MatrixPoolImpl::HMatrix,2>,Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct   sf_array.h:176

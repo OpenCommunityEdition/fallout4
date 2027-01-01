@@ -16,11 +16,11 @@ class __declspec(dllexport) hkTraceStream;
 
 #ifdef BETAVERSION
 template void hkArrayUtil::destruct<hkTraceStream::Title>(hkTraceStream::Title *, int, hkTrait::TraitBool<0>);
-template hkArray<hkTraceStream::Title, hkContainerHeapAllocator>::hkArray<hkTraceStream::Title, hkContainerHeapAllocator>();
-template hkArrayBase<hkTraceStream::Title>::hkArrayBase<hkTraceStream::Title>();
-template hkSingleton<hkTraceStream>::hkSingleton<hkTraceStream>();
-template hkArray<hkTraceStream::Title, hkContainerHeapAllocator>::~hkArray<hkTraceStream::Title, hkContainerHeapAllocator>();
-template hkArrayBase<hkTraceStream::Title>::~hkArrayBase<hkTraceStream::Title>();
+template hkArray<hkTraceStream::Title, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkTraceStream::Title>::hkArrayBase();
+template hkSingleton<hkTraceStream>::hkSingleton();
+template hkArray<hkTraceStream::Title, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkTraceStream::Title>::~hkArrayBase();
 template hkTraceStream::Title & hkArrayBase<hkTraceStream::Title>::operator[](int);
 template void hkArrayBase<hkTraceStream::Title>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkTraceStream::Title>::clear();

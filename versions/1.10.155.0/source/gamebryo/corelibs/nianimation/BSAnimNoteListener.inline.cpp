@@ -7,10 +7,10 @@ class __declspec(dllexport) BSAnimNote;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>(unsigned int, unsigned int);
 template NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::~NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>();
-template NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>::~NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>();
+template NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>::~NiTPrimitiveArray();
 template unsigned int NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::Add(BSAnimNoteListener::BSAnimReceiverType *const &);
 template BSAnimNoteListener::BSAnimReceiverType ** NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>::Allocate(unsigned int);
 template void NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::Compact();

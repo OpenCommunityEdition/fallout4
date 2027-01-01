@@ -3013,67 +3013,6 @@ RefPtr* BSTSmartPointer_ctor(RefPtr* self, const RefPtr* rhs)
 }
 }   // namespace f4m_14133a1b0
 
-// @f4 0x14133a5f0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatter   bstscattertable.h:606
-namespace f4m_14133a600 {
-// Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
-struct ScatterTableKey14133a600 {
-    bool operator==(const ScatterTableKey14133a600& other) const { return data == other.data; }
-    const void* data;
-};
-extern void BSTScatterTableDefaultKVStorage_dtor(ScatterTableKey14133a600* key);
-
-struct ScatterTableEntry14133a600
-{
-    ScatterTableKey14133a600 key;
-    uint64_t value;
-    ScatterTableEntry14133a600* next;
-};
-
-struct ScatterTable14133a600
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry14133a600* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove keyed by a pooled handle: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove_14133a600(ScatterTable14133a600* table, ScatterTableEntry14133a600* entries, uint32_t hash, const ScatterTableKey14133a600* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry14133a600* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry14133a600* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry14133a600* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor(&entry->key);
-                    } else {
-                        entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor(&entry->key);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_14133a600
-
 // @f4 0x14133aaa0
 // BSTSetBase<BSTSetTraits<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::ForEach<<lambda_5fa9d02a8c0d29e7c8536cc754a   bstset.h:102
 namespace f4m_14133aab0 {
@@ -4049,47 +3988,6 @@ void BSTScatterTableBase_ForEachImpl_7(SlotTable* table, void** context)
     }
 }
 }   // namespace f4m_14133b380
-
-// @f4 0x14133b410
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatter   bstscattertable.h:342
-namespace f4m_14133b420 {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
-void BSTSmartPointer_op_assign(void* context, void* value);
-
-// Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
-    ChainNode* found = 0;
-    if (buckets != 0) {
-        ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
-        if (node != 0 && node->next != 0) {
-            do {
-                if (node->key == *key) {
-                    found = node;
-                    break;
-                }
-                node = node->next;
-            } while (node != 0 && node != table->end_marker);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) {
-        BSTSmartPointer_op_assign(context, &found->value);
-    }
-    return ok;
-}
-}   // namespace f4m_14133b420
 
 // @f4 0x14133ba00
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTa   bstscattertable.h:962
@@ -5386,97 +5284,6 @@ void* Internal_CachedErrorMessageImpl_ctor_4(CachedErrorMessageImpl* object, voi
 }
 }   // namespace f4m_14133d170
 
-// @f4 0x14133d3a0
-// BSTScatterTableDefaultKVStorage<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount> >::~BSTScatterTableDefaultKVStorage<BSFixedString,BSTS
-namespace f4m_14133d3b0 {
-// Detached reference-counted payload released by its owning handle.
-struct RefPayload
-{
-    volatile long refCount; // +0x00
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10; // +0x10: argument passed to the destroy helper
-};
-
-struct OwnerHandle
-{
-    void* unk00;
-    RefPayload* payload; // +0x08
-};
-
-extern "C"
-{
-    void BSTScatterTableBase_KillTable_2(void* object, void (*destroy)(), bool flag);
-    void MemoryManager_Deallocate(void* pool, void* object, bool flag);
-    void MemoryManager_UpdateInitState(void* pool, void* target);
-    void BSFixedString_dtor(void* owner);
-    void BSTScatterTableKernel_NoOpFunctor_2();
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980;
-}
-
-// BSTScatterTableDefaultKVStorage_dtor: 110 bytes.
-void BSTScatterTableDefaultKVStorage_dtor(OwnerHandle* owner)
-{
-    RefPayload* payload = owner->payload;
-    if (payload)
-    {
-        if (_InterlockedDecrement(&payload->refCount) == 0)
-        {
-            BSTScatterTableBase_KillTable_2(&payload->unk10, &BSTScatterTableKernel_NoOpFunctor_2, true);
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, payload, false);
-        }
-    }
-    BSFixedString_dtor(owner);
-}
-}   // namespace f4m_14133d3b0
-
-// @f4 0x14133d470
-// BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount   bstsmartpointer.h:165
-namespace f4m_14133d480 {
-struct MemoryManager;
-
-struct RefCounted
-{
-    long refCount;
-    uint8_t unknown004[0xC];
-    uint8_t unknown010;
-};
-
-struct Reference
-{
-    RefCounted* object;
-};
-
-extern int DAT_1438cce00;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_3[];
-extern MemoryManager DAT_1438cc980;
-
-extern "C" long _InterlockedDecrement(long* addend);
-
-void BSTScatterTableBase_KillTable_2(uint8_t* object, unsigned char* info, bool flag);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
-
-void BSTSmartPointer_dtor(Reference* reference)
-{
-    RefCounted* object = reference->object;
-    if (object == NULL)
-        return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
-        return;
-    BSTScatterTableBase_KillTable_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_3, true);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-}
-}   // namespace f4m_14133d480
-
 // @f4 0x14133d500
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_4cddb4c3d1e852dee754f0f6a6c0e6fc> >::~CachedErrorMessageImpl<<lambda_4cddb4c3d1e852dee754f0f6a6c0e6fc> >
 namespace f4m_14133d510 {
@@ -5545,46 +5352,6 @@ char* BSTScatterTableEntry_op_assign(char* p0, char* p1)
     return p0;
 }
 }   // namespace f4m_14133d600
-
-// @f4 0x14133d630
-// BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_14133d640 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_2;
-
-struct SharedBlock {
-    int32_t refCount;
-    int32_t field_04;
-    int32_t field_08;
-    int32_t field_0c;
-    uint8_t payload[1];
-};
-
-void BSTScatterTableBase_KillTable_2(void* payload, void* info, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-// Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_op_assign(SharedBlock** self, SharedBlock** source)
-{
-    SharedBlock* block = *source;
-    SharedBlock* previous = *self;
-    if (block != previous) {
-        if (block)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
-        *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_2(previous->payload, &BSTScatterTableKernel_NoOpFunctor_2, true);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, previous, 0);
-        }
-    }
-    return self;
-}
-}   // namespace f4m_14133d640
 
 // @f4 0x14133d6b0
 // BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
@@ -5674,37 +5441,6 @@ void* BSTEventSink<LooksMenuEvent>::BSTEventSink_scalar_deleting_destructor(unsi
 	return this;
 }
 }   // namespace f4m_14133d870
-
-// @f4 0x14133d900
-// BSTScatterTableEntry<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_14133d910 {
-struct ScriptRegistryEntry {
-    void** dispatch;
-    void* owner;
-    void* registration;
-    ScriptRegistryEntry* BSTScatterTableEntry_scalar_deleting_destructor(unsigned int deleteFlags);
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-extern void BSTScatterTableDefaultKVStorage_dtor(ScriptRegistryEntry* entry);
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-ScriptRegistryEntry* ScriptRegistryEntry::BSTScatterTableEntry_scalar_deleting_destructor(unsigned int deleteFlags)
-{
-    registration = nullptr;
-    BSTScatterTableDefaultKVStorage_dtor(this);
-    if (deleteFlags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14133d910
 
 // @f4 0x14133d960
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_4cddb4c3d1e852dee754f0f6a6c0e6fc> >::`scalar deleting destructor'
@@ -5961,34 +5697,6 @@ EventSink14133dbd0* EventSink14133dbd0::std_Func_impl_scalar_deleting_destructor
 }
 }   // namespace f4m_14133dbd0
 
-// @f4 0x14133dc10
-// GameScript::Internal::EventRegistrationObjectList::`scalar deleting destructor'
-namespace f4m_14133dc20 {
-struct ManagedObject {
-    uint8_t header[0x10];
-    uint8_t members[0x10];
-};
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSTScatterTableKernel_NoOpFunctor_2(void* member);
-void BSTScatterTableBase_KillTable_2(void* members, void (*destroy)(void*), bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-void* Internal_EventRegistrationObjectList_scalar_deleting_destructor(ManagedObject* object, uint32_t flags)
-{
-    BSTScatterTableBase_KillTable_2(object->members, BSTScatterTableKernel_NoOpFunctor_2, true);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14133dc20
-
 // @f4 0x14133dc80
 // GameScript::MenuEventHandler::`scalar deleting destructor'
 namespace f4m_14133dc90 {
@@ -6072,74 +5780,6 @@ void* BSScript_TypeTraits_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_14133de50
-
-// @f4 0x14133de60
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage> >::   bstscattertable.h:1666
-namespace f4m_14133de70 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_14133de70
-
-// @f4 0x14133df20
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatter   bstscattertable.h:301
-namespace f4m_14133df30 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
-struct HashTable
-{
-    uint8_t unknown000[4];
-    uint32_t capacity;
-    uint8_t unknown008[8];
-    HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
-{
-    HashNode* found = NULL;
-    if (buckets != NULL)
-    {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
-        if (node != NULL && node->next != NULL)
-        {
-            void* target = key->pointer;
-            do
-            {
-                if (node->key == target)
-                {
-                    found = node;
-                    break;
-                }
-                node = node->next;
-            } while (node != NULL && node != table->sentinel);
-        }
-    }
-    return found;
-}
-}   // namespace f4m_14133df30
 
 // @f4 0x14133df80
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTa   bstscattertable.h:1133
@@ -6429,16 +6069,6 @@ BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSm
 }
 }   // namespace f4m_14133e2d0
 
-// @f4 0x14133e3b0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatter   bstscattertable.h:148
-namespace f4m_14133e3c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void BSTScatterTableKernel_NoOpFunctor_4()
-{
-}
-}   // namespace f4m_14133e3c0
-
 // @f4 0x14133e460
 // BSScript::TypeTraits<BGSMessage const *>::QTypeInfo   bsscripttypetraitsobject.inl:371
 namespace f4m_14133e470 {
@@ -6647,42 +6277,6 @@ void BSTScatterTableBase_Rehash_2(ScatterTable* table)
 	MemoryManager_Deallocate(&DAT_1438cc980, oldEntries, false);
 }
 }   // namespace f4m_14133e870
-
-// @f4 0x14133e970
-// BSTSmartPointerIntrusiveRefCount<GameScript::Internal::EventRegistrationObjectList>::Release   bstsmartpointer.h:428
-namespace f4m_14133e980 {
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
-// Clear the contents, calling `destroy` for each item.
-void BSTScatterTableBase_KillTable_2(void* contents, void (*destroy)(void* item), bool release);
-// The per-item destroy callback.
-void BSTScatterTableKernel_NoOpFunctor_3(void* item);
-
-// A BSIntrusiveRefCounted container.
-struct Shared14133e980 {
-    long refCount;      // 00
-    char pad04[0xc];
-    char contents[8];   // 10
-};
-
-// Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release(Shared14133e980* shared)
-{
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
-    {
-        BSTScatterTableBase_KillTable_2(shared->contents, BSTScatterTableKernel_NoOpFunctor_3, true);
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, shared, false);
-    }
-}
-}   // namespace f4m_14133e980
 
 // @f4 0x14133e9d0
 // BSTArray<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
@@ -8083,39 +7677,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142ad3d00
 
-// @f4 0x142ad3d10
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad3d20 {
-class BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad3d20
-
-// @f4 0x142ad3d40
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad3d50 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad3d50
-
 // @f4 0x142ad3d70
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sOnLooksMenuEventC''   bgsgamescriptmenueventhandler.cpp:24
 namespace f4m_142ad3d80 {
@@ -8166,56 +7727,6 @@ void GameScript_init_sOnTutorialEventC()
     atexit_f(GameScript_destroy_sOnTutorialEventC);
 }
 }   // namespace f4m_142ad3de0
-
-// @f4 0x142ad3e00
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad3e10 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad3e10
-
-// @f4 0x142ad3e30
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad3e40 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad3e40
-
-// @f4 0x142ad3e60
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad3e70 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad3e70
 
 // @f4 0x142ad3e90
 // ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
@@ -8293,32 +7804,6 @@ void destroy_MaxKeyValue_3()
 }
 }   // namespace f4m_142bf7790
 
-// @f4 0x142bf7790
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf77a0 {
-class BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "ScriptObject" is the initial value of the static released by BSScript_Constants_destroy_sBaseObjectNameC.
-void BSScript_Constants_destroy_sBaseObjectNameC()
-{
-    BSFixedString_dtor(&sBaseObjectNameC_f);
-}
-}   // namespace f4m_142bf77a0
-
-// @f4 0x142bf77a0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf77b0 {
-void BSFixedString_dtor(void* object);
-extern char sEmptyStateNameC_f;
-
-void BSScript_Constants_destroy_sEmptyStateNameC()
-{
-    BSFixedString_dtor(&sEmptyStateNameC_f);
-}
-}   // namespace f4m_142bf77b0
-
 // @f4 0x142bf77b0
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'sOnLooksMenuEventC''
 namespace f4m_142bf77c0 {
@@ -8360,46 +7845,6 @@ void DestroyOnTutorialEventString()
     BSFixedString_dtor(&sOnTutorialEventC_f);
 }
 }   // namespace f4m_142bf77e0
-
-// @f4 0x142bf77e0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf77f0 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "self" is the initial value of the static released by BSScript_Constants_destroy_sSelfVarNameC.
-void BSScript_Constants_destroy_sSelfVarNameC()
-{
-    BSFixedString_dtor(&sSelfVarNameC_f);
-}
-}   // namespace f4m_142bf77f0
-
-// @f4 0x142bf77f0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf7800 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "::State" is the initial value of the static released by BSScript_Constants_destroy_sStateVarNameC.
-void BSScript_Constants_destroy_sStateVarNameC()
-{
-    BSFixedString_dtor(&sStateVarNameC_f);
-}
-}   // namespace f4m_142bf7800
-
-// @f4 0x142bf7800
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf7810 {
-void BSFixedString_dtor(void* object);
-extern char sUngroupedPropertyGroupNameC_f;
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f);
-}
-}   // namespace f4m_142bf7810
 
 // @f4 0x142bf7810
 // ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''

@@ -9,4 +9,4 @@ class __declspec(dllexport) hkpLimitedForceConstraintMotor;
 #include "havok/source/physics/constraint/motor/limitedforce/hkplimitedforceconstraintmotor.h"
 #include "havok/source/physics/constraint/motor/position/hkppositionconstraintmotor.h"
 
-template hkEnum<hkpConstraintMotor::MotorType, signed char>::hkEnum<hkpConstraintMotor::MotorType, signed char>();
+template hkEnum<hkpConstraintMotor::MotorType, signed char>::hkEnum();

@@ -9,10 +9,10 @@
 
 #ifdef BETAVERSION
 template hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::hkEnum(hkSerializeUtil::ErrorDetails::ErrorID);
-template hkFixedArray<char>::hkFixedArray<char>();
+template hkFixedArray<char>::hkFixedArray();
 template hkLocalBuffer<char>::hkLocalBuffer(int, char const *);
-template hkPadSpu<char *>::hkPadSpu<char *>();
-template hkLocalBuffer<char>::~hkLocalBuffer<char>();
+template hkPadSpu<char *>::hkPadSpu();
+template hkLocalBuffer<char>::~hkLocalBuffer();
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator!=(hkSerializeUtil::ErrorDetails::ErrorID) const;
 template hkPadSpu<char *>::operator char *() const;
 template char * hkFixedArray<char>::begin();

@@ -384,26 +384,6 @@ ArrayBase::~ArrayBase()
 }
 }   // namespace f4m_1422f74e0
 
-// @f4 0x1422f7550
-// Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::~ResourcePtr<Scaleform::GFx::FontResource>
-namespace f4m_1422f7560 {
-struct Object_1422f7560 {
-    int unk00;
-    void* unk08;
-};
-
-void GFx_Resource_Release(void* object);
-
-void GFx_ResourcePtr_dtor(Object_1422f7560* object)
-{
-    if (object->unk00 != 0)
-        return;
-    void* target = object->unk08;
-    if (target != 0)
-        GFx_Resource_Release(target);
-}
-}   // namespace f4m_1422f7560
-
 // @f4 0x1422f7570
 // Scaleform::GFx::Clipboard::~Clipboard   gfx_textfielddef.cpp:338
 namespace f4m_1422f7580 {
@@ -782,42 +762,6 @@ void* GFx_Clipboard_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_1422f76c0
 
-// @f4 0x1422f7720
-// Scaleform::GFx::TextFieldDef::`scalar deleting destructor'
-namespace f4m_1422f7730 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void GFx_TextFieldDef_dtor(void*, int);
-
-void* GFx_TextFieldDef_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    GFx_TextFieldDef_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422f7730
-
 // @f4 0x1422f7760
 // Scaleform::GFx::TextKeyMap::`scalar deleting destructor'
 namespace f4m_1422f7770 {
@@ -955,22 +899,6 @@ void TextKeyMap::AddKeyEntry(const KeyMapEntry& keyMapEntry) {
 } // namespace Scaleform
 }   // namespace f4m_1422f77d0
 
-// @f4 0x1422f7840
-// Scaleform::GFx::Clipboard::Clear   gfx_loader.h:1014
-namespace f4m_1422f7850 {
-// Empty stub: returns immediately without touching any state.
-void GFx_Clipboard_Clear() {
-}
-}   // namespace f4m_1422f7850
-
-// @f4 0x1422f7850
-// Scaleform::GFx::Clipboard::ClearData   gfx_loader.h:1015
-namespace f4m_1422f7860 {
-// Empty stub: returns immediately without touching any state.
-void GFx_Clipboard_ClearData() {
-}
-}   // namespace f4m_1422f7860
-
 // @f4 0x1422f7860
 // Scaleform::GFx::`anonymous namespace'::KeyCodeComparator::Compare   gfx_textfielddef.cpp:202
 namespace f4m_1422f7870 {
@@ -1071,24 +999,6 @@ void Scaleform_ConstructorMov_ConstructArray(int64_t argument1,int64_t argument2
   return;
 }
 }   // namespace f4m_1422f78c0
-
-// @f4 0x1422f78d0
-// Scaleform::GFx::Clipboard::ContainsRichText   gfx_loader.h:1008
-namespace f4m_1422f78e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x38];
-    void* m38; // +0x38
-};
-
-
-bool GFx_Clipboard_ContainsRichText(Object* apArg1)
-{
-    return (apArg1->m38 != 0);
-}
-}   // namespace f4m_1422f78e0
 
 // @f4 0x1422f7910
 // Scaleform::GFx::TextKeyMap::Find   gfx_textfielddef.cpp:237
@@ -1202,30 +1112,6 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::FindFirstEntry(unsigned int keyCode) 
 } }
 }   // namespace f4m_1422f79a0
 
-// @f4 0x1422f7dd0
-// Scaleform::GFx::Clipboard::GetAvailableFormats   gfx_loader.h:984
-namespace f4m_1422f7de0 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int GFx_Clipboard_GetAvailableFormats();
-};
-
-int BGSActionData::GFx_Clipboard_GetAvailableFormats() {
-    return 0;
-}
-}   // namespace f4m_1422f7de0
-
-// @f4 0x1422f7df0
-// Scaleform::GFx::TextFieldDef::GetResourceTypeCode   gfx_textfielddef.h:147
-namespace f4m_1422f7e00 {
-// src: PC_PDB_2019 0x1422f7e00
-unsigned int GFx_TextFieldDef_GetResourceTypeCode()
-{
-    return 0x8300u;
-}
-}   // namespace f4m_1422f7e00
-
 // @f4 0x1422f7e10
 // Scaleform::GFx::Clipboard::GetStyledText   gfx_textfielddef.cpp:395
 namespace f4m_1422f7e20 {
@@ -1240,20 +1126,6 @@ __int64 GFx_Clipboard_GetStyledText(Obj_1422f7e20* p)
     return p->f;
 }
 }   // namespace f4m_1422f7e20
-
-// @f4 0x1422f7e20
-// Scaleform::GFx::Clipboard::GetSupportedFormats   gfx_loader.h:983
-namespace f4m_1422f7e30 {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
-public:
-    virtual int GFx_Clipboard_GetSupportedFormats();
-};
-
-int BGSActionData::GFx_Clipboard_GetSupportedFormats() {
-    return 0;
-}
-}   // namespace f4m_1422f7e30
 
 // @f4 0x1422f7e30
 // Scaleform::GFx::Clipboard::GetText   gfx_textfielddef.cpp:373
@@ -1270,26 +1142,6 @@ void* Obj_1422f7e40::GFx_Clipboard_GetText()
     return &f;
 }
 }   // namespace f4m_1422f7e40
-
-// @f4 0x1422f7e40
-// Scaleform::GFx::TextFieldDef::GetType   gfx_textfielddef.h:85
-namespace f4m_1422f7e50 {
-// Fixed result: always reports four.
-int GFx_TextFieldDef_GetType()
-{
-    return 4;
-}
-}   // namespace f4m_1422f7e50
-
-// @f4 0x1422f7e50
-// Scaleform::GFx::Clipboard::HasFormat   gfx_loader.h:985
-namespace f4m_1422f7e60 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool GFx_Clipboard_HasFormat()
-{
-    return false;
-}
-}   // namespace f4m_1422f7e60
 
 // @f4 0x1422f7e60
 // Scaleform::GFx::TextFieldDef::InitEmptyTextDef   gfx_textfielddef.cpp:148
@@ -1538,14 +1390,6 @@ TextKeyMap* TextKeyMap::InitWindowsKeyMap()
 
 }}
 }   // namespace f4m_1422f7ec0
-
-// @f4 0x1422f8eb0
-// Scaleform::GFx::Clipboard::OnTextStore   gfx_loader.h:1013
-namespace f4m_1422f8ec0 {
-// Empty stub: returns immediately without touching any state.
-void GFx_Clipboard_OnTextStore() {
-}
-}   // namespace f4m_1422f8ec0
 
 // @f4 0x1422f9630
 // Scaleform::GFx::Stream::ReadS16   gfx_stream.h:321

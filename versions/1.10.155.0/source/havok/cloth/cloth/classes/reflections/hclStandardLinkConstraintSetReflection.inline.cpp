@@ -6,6 +6,6 @@
 #endif
 
 #ifdef BETAVERSION
-template hkEnum<hclConstraintSetType, unsigned int>::hkEnum<hclConstraintSetType, unsigned int>();
+template hkEnum<hclConstraintSetType, unsigned int>::hkEnum();
 template void hkEnum<hclConstraintSetType, unsigned int>::operator=(hclConstraintSetType);
 #endif

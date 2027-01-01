@@ -15,10 +15,12 @@ class __declspec(dllexport) BSPrecisionTimer;
 #include "bspathfinding/astarqueue.h"
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingdoor.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 #include "shared/pathfinding/pathing/teleportpath.h"
 
+template BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingDoor> *);
 template AStarNode<ParentSpaceNode, TeleportLink> * BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::Allocate<ParentSpaceNode>(ParentSpaceNode const &);
 template void AllocateSufficient<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<ParentSpaceNode, BSTArrayHeapAllocator> &, unsigned int);
 template void AllocateSufficient<TeleportLink, BSTArrayHeapAllocator>(BSTArray<TeleportLink, BSTArrayHeapAllocator> &, unsigned int);
@@ -37,17 +39,17 @@ template bool AStarSearch<ParentSpaceNode, TeleportLink, 1>::Search<BSTArrayHeap
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SearchAtRoot<BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor>(unsigned __int64 const &, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ExtractValueFunctor &) const;
 template bool BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl<BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>(unsigned __int64 const &, AStarNode<ParentSpaceNode, TeleportLink> *const &, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor &);
 template AStarNode<ParentSpaceNode, TeleportLink>::AStarNode(ParentSpaceNode const &);
-template AStarNode<ParentSpaceNode, TeleportLink>::AStarNode<ParentSpaceNode, TeleportLink>();
-template AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>::AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>();
-template AStarQueue<ParentSpaceNode, TeleportLink>::AStarQueue<ParentSpaceNode, TeleportLink>();
-template AStarSearch<ParentSpaceNode, TeleportLink, 1>::AStarSearch<ParentSpaceNode, TeleportLink, 1>();
+template AStarNode<ParentSpaceNode, TeleportLink>::AStarNode();
+template AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>::AStarNodeHeap();
+template AStarQueue<ParentSpaceNode, TeleportLink>::AStarQueue();
+template AStarSearch<ParentSpaceNode, TeleportLink, 1>::AStarSearch();
 template BSTArray<AStarNode<ParentSpaceNode, TeleportLink> *, BSTSmallArrayHeapAllocator<8>>::BSTArray<AStarNode<ParentSpaceNode, TeleportLink> *, BSTSmallArrayHeapAllocator<8>>();
 template BSTBTree<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTree<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>();
-template BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>();
-template BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>::BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>();
-template BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *>::BSTTuple(BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *> const &);
+template BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::BSTObjectArena();
+template BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>::BSTSmallArray();
+template BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *>::BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *>(BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *> const &);
 template BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *>::BSTTuple<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *>();
 template CopyConstructNodeHelper<ParentSpaceNode, TeleportLink>::CopyConstructNodeHelper(AStarNodeHeap<ParentSpaceNode, TeleportLink, 512> &, ParentSpaceNode const &);
 template DefaultConstructNodeHelper<ParentSpaceNode, TeleportLink>::DefaultConstructNodeHelper(AStarNodeHeap<ParentSpaceNode, TeleportLink, 512> &);
@@ -57,16 +59,16 @@ template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLin
 template AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry::MapEntry(AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry const &);
 template AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry::MapEntry();
 template BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::Page::Page(BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::Page **&);
-template AStarNode<ParentSpaceNode, TeleportLink>::~AStarNode<ParentSpaceNode, TeleportLink>();
-template AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>::~AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>();
-template AStarQueue<ParentSpaceNode, TeleportLink>::~AStarQueue<ParentSpaceNode, TeleportLink>();
-template AStarSearch<ParentSpaceNode, TeleportLink, 1>::~AStarSearch<ParentSpaceNode, TeleportLink, 1>();
+template AStarNode<ParentSpaceNode, TeleportLink>::~AStarNode();
+template AStarNodeHeap<ParentSpaceNode, TeleportLink, 512>::~AStarNodeHeap();
+template AStarQueue<ParentSpaceNode, TeleportLink>::~AStarQueue();
+template AStarSearch<ParentSpaceNode, TeleportLink, 1>::~AStarSearch();
 template BSTArray<AStarNode<ParentSpaceNode, TeleportLink> *, BSTSmallArrayHeapAllocator<8>>::~BSTArray<AStarNode<ParentSpaceNode, TeleportLink> *, BSTSmallArrayHeapAllocator<8>>();
 template BSTBTree<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTree<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::~BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>();
 template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>();
-template BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>();
-template BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>::~BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>();
+template BSTObjectArena<AStarNode<ParentSpaceNode, TeleportLink>, BSTObjectArenaHeapAlloc, 512>::~BSTObjectArena();
+template BSTSmallArray<AStarNode<ParentSpaceNode, TeleportLink> *, 1>::~BSTSmallArray();
 template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::~EntryAccum();
 template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor> const & BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::NoOpFunctor>::operator=(AStarNode<ParentSpaceNode, TeleportLink> *const &);
 template BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const & BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::operator=(BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);

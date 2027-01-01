@@ -12,10 +12,10 @@ class __declspec(dllexport) hkServerDebugDisplayHandler;
 
 template void hkArrayUtil::construct<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>(hkServerDebugDisplayHandler::UnbuiltGeometryInfo *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>(hkServerDebugDisplayHandler::UnbuiltGeometryInfo *, int, hkTrait::TraitBool<0>);
-template hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>::hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>();
-template hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>::~hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>();
-template hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::~hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>();
+template hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::hkArrayBase();
+template hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::~hkArrayBase();
 template hkServerDebugDisplayHandler::UnbuiltGeometryInfo & hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::operator[](int);
 template hkServerDebugDisplayHandler::UnbuiltGeometryInfo const & hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::operator[](int) const;
 template void hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::_clearAndDeallocate(hkMemoryAllocator &);

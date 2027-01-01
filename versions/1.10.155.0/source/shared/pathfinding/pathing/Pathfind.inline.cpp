@@ -8,16 +8,24 @@
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
-#include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingcell.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/pathing/pathingcell.h"
 #include "shared/pathfinding/pathing/pathingcellinfo.h"
+#include "shared/pathfinding/pathing/pathingrequest.h"
 #include "shared/pathfinding/pathing/teleportpath.h"
+#include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 #include "shared/pathfinding/searches/pathingrequestcover.h"
+#include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 
+template BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequest> *);
+template BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequestClosePoint> *);
+template BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequestSafeStraightLine> *);
+template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> &&);
 template BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>::operator=<PathingCell>(BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>::operator==<BSNavmesh, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::Add<BSNavmeshInfo *>(BSNavmeshInfo *);
@@ -49,17 +57,6 @@ template unsigned int SortedFind<BSNavmeshInfo const *, BSScrapArrayAllocator>(B
 template unsigned int SortedInsert<BSNavmeshInfo const *, BSScrapArrayAllocator>(BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator> &, BSNavmeshInfo const *const &);
 template BSNavmeshInfo const *&& std::move<BSNavmeshInfo const *&>(BSNavmeshInfo const *&);
 template BSScrapArray<float>::BSScrapArray(unsigned int, unsigned int);
-template BSScrapArray<BSNavmeshInfo const *>::BSScrapArray<BSNavmeshInfo const *>();
+template BSScrapArray<BSNavmeshInfo const *>::BSScrapArray();
 template BSScrapArray<BSFastNavmeshEdgeHandle>::BSScrapArray(unsigned int, unsigned int);
-template BSScrapArray<BSFastNavmeshEdgeHandle>::BSScrapArray<BSFastNavmeshEdgeHandle>();
-template BSScrapArray<BSFastNavmeshTriLocation>::BSScrapArray(unsigned int, unsigned int);
-template BSTArray<float, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>();
-template BSTArray<BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>();
-template BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArrayConstIterator<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> const *);
-template BSTArrayIterator<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> *);
-template BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScatterTable(unsigned int);
-template BSTScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
+template BSScrapArray<BSFastNavmeshEdgeHandle>::BSScrapArray();

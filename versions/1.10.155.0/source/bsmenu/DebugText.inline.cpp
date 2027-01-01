@@ -19,19 +19,17 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 #endif
 
 template void BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::ConstructItems<DebugText::sPrintData *const &>(unsigned int, unsigned int, DebugText::sPrintData *const &);
-template BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>();
+template BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<DebugText::sPrintData *>::BSTArrayConstIterator(DebugText::sPrintData *const *);
 template BSTArrayIterator<DebugText::sPrintData *>::BSTArrayIterator(DebugText::sPrintData **);
-template NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>();
-template BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::~BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<DebugText::sPrintData *>::~BSTArrayConstIterator<DebugText::sPrintData *>();
-template BSTArrayIterator<DebugText::sPrintData *>::~BSTArrayIterator<DebugText::sPrintData *>();
-template NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>();
-template NiTPointerListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiTPointerListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>();
+template NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::NiTListBase();
+template BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<DebugText::sPrintData *>::~BSTArrayConstIterator();
+template BSTArrayIterator<DebugText::sPrintData *>::~BSTArrayIterator();
+template NiTListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiTListBase();
+template NiTPointerListBase<DFALL<NiTListItem<DebugTextData *>>, DebugTextData *>::~NiTPointerListBase();
 template bool BSTArrayConstIterator<DebugText::sPrintData *>::operator!=(BSTArrayConstIterator<DebugText::sPrintData *> const &) const;
 template DebugText::sPrintData *& BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template DebugText::sPrintData *& BSTArrayIterator<DebugText::sPrintData *>::operator*() const;
-template BSTArrayIterator<DebugText::sPrintData *> & BSTArrayIterator<DebugText::sPrintData *>::operator++();
 template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator+(Scaleform::Render::Size<float> const &) const;
 template unsigned int BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::Add(DebugText::sPrintData *const &);
 template unsigned int BSTArray<DebugText::sPrintData *, BSTArrayHeapAllocator>::AddUninitialized();
@@ -55,10 +53,9 @@ template BSTArrayIterator<DebugText::sPrintData *> BSTArray<DebugText::sPrintDat
 #ifdef BETAVERSION
 template Scaleform::Render::Point<float>::Point(float, float);
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::Ptr(Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData> const &);
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr<Scaleform::GFx::DrawTextManager>();
-template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::~Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>();
-template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr<Scaleform::GFx::DrawTextManager>();
-template Scaleform::GFx::DrawTextManager * Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::operator->() const;
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::Ptr();
+template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::~Ptr();
+template Scaleform::Ptr<Scaleform::GFx::DrawTextManager>::~Ptr();
 template void Scaleform::Render::Point<float>::SetPoint(float, float);
 template void Scaleform::Render::Rect<float>::SetRect(float, float, float, float);
 template Scaleform::Render::Point<float> Scaleform::Render::Rect<float>::TopLeft() const;

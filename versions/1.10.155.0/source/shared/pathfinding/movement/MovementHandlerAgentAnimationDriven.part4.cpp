@@ -595,27 +595,6 @@ bool lambda_81038996(void** handle)
 }
 }   // namespace f4m_140281590
 
-// @f4 0x140281670
-// BSPathingStreamRead::Read<NiPoint3>   bspathingstream.h:122
-namespace f4m_140281680 {
-struct VTable_140281680 {
-    void* unk00;
-    void (*func08)(void* self, void* out);
-};
-
-struct Object_140281680 {
-    VTable_140281680* vtable;
-};
-
-extern "C" bool BSPathingStreamRead_Read(Object_140281680* self, uint8_t* out)
-{
-    self->vtable->func08(self, out);
-    self->vtable->func08(self, out + 4);
-    self->vtable->func08(self, out + 8);
-    return true;
-}
-}   // namespace f4m_140281680
-
 // @f4 0x1402816d0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<MovementAgent> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixe   bstscattertable.h:438
 namespace f4m_1402816e0 {
@@ -748,28 +727,6 @@ unsigned char ResolveEntryAndInvoke_140281850(EntryOwner_140281850* self, void**
     return result;
 }
 }   // namespace f4m_140281850
-
-// @f4 0x1402818f0
-// BSPathingStreamWrite::Write<NiPoint3>   bspathingstream.h:215
-namespace f4m_140281900 {
-struct FUN_140281900_Struct
-{
-    void** vtable;
-};
-
-typedef void (*FUN_140281900_VFunc)(void*, float);
-
-extern "C" bool BSPathingStreamWrite_Write(FUN_140281900_Struct* self, float* values)
-{
-    FUN_140281900_VFunc fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
-    fn = reinterpret_cast<FUN_140281900_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
-    return true;
-}
-}   // namespace f4m_140281900
 
 // @f4 0x140281c00
 // MovementVector::MovementVector   movementtypes.h:70
@@ -963,27 +920,6 @@ void MovementVector_MakeVector(Scaler_1402823b0* scaler, Vector3_1402823b0* vect
 }
 }   // namespace f4m_1402823b0
 
-// @f4 0x1402825c0
-// BSPathingStream::Trait<NiPoint3>::Read   bspathingstreamhelper.h:321
-namespace f4m_1402825d0 {
-struct VTable_140281680 {
-    void* unk00;
-    void (*func08)(void* self, void* out);
-};
-
-struct Object_140281680 {
-    VTable_140281680* vtable;
-};
-
-extern "C" bool BSPathingStream_Trait_Read(Object_140281680* self, uint8_t* out)
-{
-    self->vtable->func08(self, out);
-    self->vtable->func08(self, out + 4);
-    self->vtable->func08(self, out + 8);
-    return true;
-}
-}   // namespace f4m_1402825d0
-
 // @f4 0x1402828c0
 // MovementVector::SetDirection   movementtypes.h:148
 namespace f4m_1402828d0 {
@@ -1052,32 +988,6 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirectionAndSpeed) {
     EulerAngles.z = atan2f(_mm_cvtss_f32(x), _mm_cvtss_f32(y));
 }
 }   // namespace f4m_140282940
-
-// @f4 0x140282a40
-// BSPathingStream::Trait<NiPoint3>::Write   bspathingstreamhelper.h:314
-namespace f4m_140282a50 {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
-class FloatWriter
-{
-public:
-    virtual ~FloatWriter();
-    virtual void WriteFloat(float value);
-};
-
-bool BSPathingStream_Trait_Write(FloatWriter* writer, const Vector3& vector)
-{
-    writer->WriteFloat(vector.x);
-    writer->WriteFloat(vector.y);
-    writer->WriteFloat(vector.z);
-    return true;
-}
-}   // namespace f4m_140282a50
 
 // @f4 0x1429be750
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

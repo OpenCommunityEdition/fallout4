@@ -6,8 +6,8 @@ class __declspec(dllexport) TESRegionData;
 #include "shared/regions/tesregion.h"
 #include "shared/regions/tesregiondata.h"
 
-template BSSimpleList<TESRegion *>::BSSimpleList<TESRegion *>();
-template BSSimpleList<TESRegion *>::~BSSimpleList<TESRegion *>();
+template BSSimpleList<TESRegion *>::BSSimpleList();
+template BSSimpleList<TESRegion *>::~BSSimpleList();
 template TESRegion *const & BSSimpleList<TESRegion *>::GetItem() const;
 template BSSimpleList<TESRegion *> * BSSimpleList<TESRegion *>::GetNext() const;
 template bool BSSimpleList<TESRegion *>::IsEmpty() const;

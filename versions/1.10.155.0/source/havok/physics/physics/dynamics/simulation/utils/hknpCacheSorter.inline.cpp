@@ -2,14 +2,16 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #endif
 
 #ifdef BETAVERSION
-template hkFixedArray<int>::hkFixedArray<int>();
+template hkFixedArray<int>::hkFixedArray();
 template hkLocalBuffer<int>::hkLocalBuffer(int, char const *);
-template hkPadSpu<int *>::hkPadSpu<int *>();
-template hkLocalBuffer<int>::~hkLocalBuffer<int>();
+template hkPadSpu<int *>::hkPadSpu();
+template hkLocalBuffer<int>::~hkLocalBuffer();
 template void hkPadSpu<int *>::operator=(int *);
 template int & hkFixedArray<int>::operator[](int);
 template int * hkPadSpu<int *>::val() const;

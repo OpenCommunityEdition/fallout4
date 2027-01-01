@@ -9,10 +9,10 @@
 
 template hkRefPtr<hknpBodyQualityLibrary>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hknpBroadPhaseConfig>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hknpBroadPhaseConfig>::hkRefPtr<hknpBroadPhaseConfig>();
+template hkRefPtr<hknpBroadPhaseConfig>::hkRefPtr();
 template hkRefPtr<hknpMaterialLibrary>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hknpMotionPropertiesLibrary>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hknpBroadPhaseConfig>::~hkRefPtr<hknpBroadPhaseConfig>();
+template hkRefPtr<hknpBroadPhaseConfig>::~hkRefPtr();
 template void hkRefPtr<hknpBodyQualityLibrary>::operator=(hknpBodyQualityLibrary *);
 template void hkRefPtr<hknpBroadPhaseConfig>::operator=(hkRefPtr<hknpBroadPhaseConfig> const &);
 template void hkRefPtr<hknpBroadPhaseConfig>::operator=(hknpBroadPhaseConfig *);

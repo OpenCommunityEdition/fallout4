@@ -178,5 +178,26 @@
 "MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"7": {
+"?BSCRC32_GenerateCRC@f4m_140836bd0@@YAXAEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSCRC32_GenerateCRC@f4m_140836c90@@YAXPEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSTHashMapBase_GetAt@f4m_140836bd0@@YA_NPEAUTableOwner@1@AEBQEAXAEAPEAX@Z": "?GetAt@?$BSTHashMapBase@U?$BSTHashMapTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@U?$BSTDefaultScatterTable@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@@@@@@QEBA_NAEB_KAEAV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@Z",
+"?BSTScatterTableBase_GetAtImpl@Table_140836c90@f4m_140836c90@@QEAAXAEBQEAXPEAX@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEB_KAEAV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@Z",
+"?BSTScatterTableKernel_GetAt@Table_140836c90@f4m_140836c90@@QEAAXPEAXIAEBQEAX0@Z": "??$GetAt@V?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEBA_NPEBU?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@IAEB_KAEAV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@Z",
+"?BSTScatterTableKernel_GetAt@f4m_140836bd0@@YA_NPEAUHashTable@1@PEAXIAEBQEAXAEAPEAX@Z": "??$GetAt@V?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEBA_NPEBU?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@IAEB_KAEAV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSTScatterTableKernel_GetNewEntry": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z",
+"BSTScatterTableKernel_NoOpFunctor": "?NoOpFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXAEB_KAEBV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@@Z",
+"BSTScatterTableKernel_SetAt_2": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@_K@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@_KV?$NiPointer@VCacheEntry@AttractionObjectLOSUtils@@@@UBSTScatterTableDefaultKVStorage@@@@I0@Z",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_145a590e0": "?AttractMapLock@?A0x27b2c0e6@@3VBSSpinLock@@A",
+"DAT_145a590e4": "?AttractMapLock@?A0x27b2c0e6@@3VBSSpinLock@@A+0x4",
+"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

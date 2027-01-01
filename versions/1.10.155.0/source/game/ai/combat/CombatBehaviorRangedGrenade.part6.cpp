@@ -3055,30 +3055,6 @@ ScrapArray18* BSTArray_ctor(ScrapArray18* array, uint32_t count)
 }
 }   // namespace f4m_14088ab00
 
-// @f4 0x14088adb0
-// CombatBehaviorContext<CombatBehaviorContextGrenade>::CombatBehaviorContext<CombatBehaviorContextGrenade>
-namespace f4m_14088adc0 {
-void CombatStaticBlackboard_ctor(void* apThis);
-
-void* CombatBehaviorContext_ctor(void* apThis)
-{
-	CombatStaticBlackboard_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_14088adc0
-
-// @f4 0x14088af20
-// CombatBehaviorStaticBlackboard<CombatBehaviorContextGrenade,CombatBehaviorContextBase>::CombatBehaviorStaticBlackboard<CombatBehaviorContextGrenade,CombatBehaviorContextBase>
-namespace f4m_14088af30 {
-void CombatStaticBlackboard_ctor(void* apThis);
-
-void* CombatBehaviorStaticBlackboard_ctor(void* apThis)
-{
-	CombatStaticBlackboard_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_14088af30
-
 // @f4 0x14088afa0
 // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor *),CombatBehaviorTree::CombatBehaviorAttacker> > >::CombatBehaviorTreeConditionalNode<CombatBehavio   combatbehaviortreenode.h:224
 namespace f4m_14088afb0 {
@@ -4336,22 +4312,6 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
 }
 }   // namespace f4m_14088d6e0
 
-// @f4 0x14088d830
-// CombatBehaviorContextGrenade::QAimController   combatbehaviorrangedgrenade.h:58
-namespace f4m_14088d840 {
-// src: reasoned name. An owner with an embedded member at +0x8.
-struct MemberOwner8 {
-    char unk00[0x8];
-    char member[1];  // 8
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatBehaviorContextGrenade_QAimController(MemberOwner8* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_14088d840
-
 // @f4 0x14088d840
 // CombatGroup::QCombatBlackboard   combatgroup.h:338
 namespace f4m_14088d850 {
@@ -4408,22 +4368,6 @@ Handle_14088d860 Object_14088d860::CombatController_QCombatStartTimeStamp()
 }
 }   // namespace f4m_14088d860
 
-// @f4 0x14088d860
-// CombatInventory::QEffectiveDistanceMin   combatinventory.h:140
-namespace f4m_14088d870 {
-// src: reasoned name. An object with a float field at +0x1c4.
-struct FieldHolder_f32_1c4 {
-    char unk00[0x1c4];
-    float field;  // 1c4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float CombatInventory_QEffectiveDistanceMin(const FieldHolder_f32_1c4* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_14088d870
-
 // @f4 0x14088d870
 // CombatAimController::QEnabled   combataimcontroller.h:82
 namespace f4m_14088d880 {
@@ -4467,53 +4411,6 @@ Handle_14088d890 Object_14088d890::CombatBehaviorContextGrenade_QEquipIndex()
 }
 }   // namespace f4m_14088d890
 
-// @f4 0x14088d890
-// CombatInventoryItemSlot::QEquipSlot   combatinventoryitem.h:48
-namespace f4m_14088d8a0 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatInventoryItemSlot_QEquipSlot(const FieldHolder_ptr_0* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_14088d8a0
-
-// @f4 0x14088d8a0
-// CombatBehaviorEquipContext::QEquippedItem   combatbehaviorequip.h:36
-namespace f4m_14088d8b0 {
-// src: reasoned name. An owner with an embedded member at +0x8.
-struct MemberOwner8 {
-    char unk00[0x8];
-    char member[1];  // 8
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatBehaviorEquipContext_QEquippedItem(MemberOwner8* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_14088d8b0
-
-// @f4 0x14088d8c0
-// CombatBehaviorContextGrenade::QExplosionRadius   combatbehaviorrangedgrenade.h:59
-namespace f4m_14088d8d0 {
-// src: reasoned name. An object with a float field at +0x24.
-struct FieldHolder_f32_24 {
-    char unk00[0x24];
-    float field;  // 24
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float CombatBehaviorContextGrenade_QExplosionRadius(const FieldHolder_f32_24* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_14088d8d0
-
 // @f4 0x14088d8d0
 // CombatAimController::QFlag   combataimcontroller.h:50
 namespace f4m_14088d8e0 {
@@ -4547,51 +4444,6 @@ bool CombatSuppressiveFireRequest_QFlag(const MaskedFlags_14088d8f0* self, uint3
     return (self->unk4c & mask) != 0;
 }
 }   // namespace f4m_14088d8f0
-
-// @f4 0x14088d8f0
-// CombatProjectileAimController::QImpactLocation   combataimcontroller.h:241
-namespace f4m_14088d900 {
-// src: reasoned name. An owner with an embedded member at +0x80.
-struct MemberOwner80 {
-    char unk00[0x80];
-    char member[1];  // 80
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatProjectileAimController_QImpactLocation(MemberOwner80* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_14088d900
-
-// @f4 0x14088d900
-// CombatProjectileAimController::QImpactTime   combataimcontroller.h:242
-namespace f4m_14088d910 {
-// src: reasoned name. An object with a float field at +0xa4.
-struct FieldHolder_f32_a4 {
-    char unk00[0xa4];
-    float field;  // a4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float CombatProjectileAimController_QImpactTime(const FieldHolder_f32_a4* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_14088d910
-
-// @f4 0x14088daf0
-// CombatInventoryItem::QItem   combatinventoryitem.h:98
-namespace f4m_14088db00 {
-extern "C" {
-    void BGSObjectInstance_ctor_2(void* param1, void* param2);
-}
-
-void* CombatInventoryItem_QItem(void* param1, void* param2) {
-    BGSObjectInstance_ctor_2(param2, (uint8_t*)param1 + 0x10);
-    return param2;
-}
-}   // namespace f4m_14088db00
 
 // @f4 0x14088e180
 // CombatAimController::Start   combataimcontroller.h:91

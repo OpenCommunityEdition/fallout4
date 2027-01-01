@@ -3749,56 +3749,6 @@ RefCountedRecord* EntryDBTraits_CArgs_ctor_3(RefCountedRecord* self)
 }
 }   // namespace f4m_1407aac20
 
-// @f4 0x1407ab2a0
-// BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextureDB::DBT   bsresourceentrydb.h:363
-namespace f4m_1407ab2b0 {
-extern unsigned __int64 DAT_1458d0800;
-
-extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);               // ReleaseEntryAction
-extern void BSResource_EntryQueue_Push_2(void* bucket, void* entry); // EntryQueue::Push
-
-// A handle holds one pointer to its resource entry.
-struct TextureHandle {
-    void* pEntry;
-};
-
-// A 24-byte release-queue bucket.
-struct ReleaseBucket {
-    char data[24];
-};
-
-// The texture entry database singleton.  // src: PDB 1.10.155
-struct EntryDbSingleton {
-    char pad[0x22700];
-    ReleaseBucket buckets[64];
-    volatile unsigned int uiStep;
-};
-
-// BSResource::RHandleType<...>::operator=  // src: PDB 1.10.155
-TextureHandle* BSResource_RHandleType_op_assign(TextureHandle* self, TextureHandle* rhs)
-{
-    void* pEntry = rhs->pEntry;
-    void* oldEntry = self->pEntry;
-    if (pEntry != oldEntry)
-    {
-        rhs->pEntry = nullptr;
-        self->pEntry = pEntry;
-        if (oldEntry != nullptr)
-        {
-            EntryDbSingleton* db = (EntryDbSingleton*)DAT_1458d0800;
-            if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(oldEntry))
-            {
-                unsigned int uiIndex = db->uiStep + 63;
-                uiIndex &= 0x3F;
-                ReleaseBucket* bucket = &db->buckets[uiIndex];
-                BSResource_EntryQueue_Push_2(bucket, oldEntry);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1407ab2b0
-
 // @f4 0x1407ab330
 // BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs::operator=   bsresourceentrydb.h:444
 namespace f4m_1407ab340 {
@@ -4456,87 +4406,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_1407ac180
 
-// @f4 0x1407ac600
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTraits> > >::DemandEntry   bsresourceentrydb.h:723
-namespace f4m_1407ac610 {
-// Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual bool Matches(BSFixedString* name);
-
-    uint32_t field_08;
-    uint32_t refCount;
-};
-
-struct Context {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
-
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
-int BSResource_RHandleType_op_assign_2(void* owner, Context* second);
-void BSFixedString_ctor_2(BSFixedString* text);
-void BSFixedString_dtor(BSFixedString* text);
-const char* BSFixedString_QString(BSFixedString* text);
-void BGSBtoDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
-void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
-
-int BSResource_EntryDBBase_DemandEntry(void* first, const char* name, Context* second, void* owner, void* extra, uint8_t flag)
-{
-    RefCountedObject* found = nullptr;
-    int state = 0;
-    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, name, second, &found, &state, flag);
-    BSResource_RHandleType_op_assign_2(owner, second);
-    if (state == 1) {
-        BSFixedString text;
-        BSFixedString_ctor_2(&text);
-        if (name == nullptr || *name == 0) {
-            if (found->Matches(&text)) {
-                name = BSFixedString_QString(&text);
-            }
-        }
-        BGSBtoDB_DBTraits_Create(&found, name, extra, &second->field_20);
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(second);
-        BSFixedString_dtor(&text);
-    }
-    RefCountedObject* owned = found;
-    if (owned) {
-        uint32_t current = owned->refCount;
-        uint32_t seen;
-        uint32_t desired;
-        do {
-            seen = current;
-            desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
-        } while (current != seen);
-        if ((desired & 0xfffff000) == 0) {
-            delete owned;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1407ac610
-
 // @f4 0x1407acbb0
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTraits> >::   bstintrusiverbtree.h:94
 namespace f4m_1407acbc0 {
@@ -4684,122 +4553,6 @@ void BSTIntrusiveRBTree<
     }
 }
 }   // namespace f4m_1407acbc0
-
-// @f4 0x1407ad460
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:653
-namespace f4m_1407ad470 {
-extern "C" {
-__declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-}
-
-namespace BSResource {
-
-struct Entry_1407ad470 {
-    uint32_t pad00[3];
-    uint32_t uiState;
-};
-
-struct StreamRequest_1407ad470 {
-    uint64_t uiKey;
-    uint8_t pad08[0x10];
-    StreamRequest_1407ad470* pNextDead;
-    uint8_t pad20[0x10];
-    StreamRequest_1407ad470** ppSlot;
-    Entry_1407ad470* pEntry;
-};
-
-struct LightLock_1407ad470 {
-    volatile long lock;
-    void Lock() {
-        struct { uint32_t n; } spins = { 0 };
-        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
-            if (spins.n < 10000) {
-                ++spins.n;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(&lock, 0);
-    }
-};
-
-struct AutoLightLock_1407ad470 {
-    LightLock_1407ad470* pLock;
-    explicit AutoLightLock_1407ad470(LightLock_1407ad470& rLock) : pLock(&rLock) {
-        pLock->Lock();
-    }
-    ~AutoLightLock_1407ad470() {
-        if (pLock) {
-            pLock->Unlock();
-        }
-    }
-};
-
-struct CArgs_1407ad470 {
-    uint64_t data[2];
-};
-
-} // namespace BSResource
-
-extern "C" {
-void __fastcall BSResource_Streamer_ConsumeToSchedule(void* streamer, BSResource::StreamRequest_1407ad470** appDeadHead);
-BSResource::StreamRequest_1407ad470* __fastcall BSResource_Streamer_TableFind(void* streamer, const BSResource::Entry_1407ad470* entry);
-BSResource::Entry_1407ad470* __fastcall BSResource_Streamer_AcquireEntry(void* streamer, BSResource::StreamRequest_1407ad470* req, BSResource::CArgs_1407ad470* dst);
-BSResource::StreamRequest_1407ad470* __fastcall BSTIntrusiveRBTree_Iterate(BSResource::StreamRequest_1407ad470* node);
-void __fastcall BSTIntrusiveRBTree_Remove(BSResource::StreamRequest_1407ad470* node);
-void __fastcall BSResource_Streamer_ReleaseRequestList(void* streamer, BSResource::StreamRequest_1407ad470*& arpDeadHead);
-}
-
-
-
-namespace BSResource {
-
-struct Streamer_1407ad470 {
-    uint8_t pad00[0x14400];
-    LightLock_1407ad470 kLock;
-    uint8_t padLock[0x8c];
-    StreamRequest_1407ad470* pBestNode;
-    StreamRequest_1407ad470* volatile pSentinel;
-    uint32_t uiActiveCount;
-
-    Entry_1407ad470* PopMatchingEntry(const Entry_1407ad470* apEntry, CArgs_1407ad470& arArgs);
-};
-
-// Pops a matching stream request for the given entry from the streamer queue.
-// src: PC_PDB_2019 0x1407ad470
-Entry_1407ad470* Streamer_1407ad470::PopMatchingEntry(const Entry_1407ad470* apEntry, CArgs_1407ad470& arArgs) {
-    Entry_1407ad470* pResult = 0;
-    StreamRequest_1407ad470* pDeadHead = 0;
-    BSResource_Streamer_ConsumeToSchedule(this, &pDeadHead);
-    {
-        AutoLightLock_1407ad470 guard(kLock);
-        StreamRequest_1407ad470* pReq = BSResource_Streamer_TableFind(this, apEntry);
-        if (pReq) {
-            pResult = BSResource_Streamer_AcquireEntry(this, pReq, &arArgs);
-            if (pReq == pBestNode) {
-                pBestNode = BSTIntrusiveRBTree_Iterate(pReq);
-            }
-            BSTIntrusiveRBTree_Remove(pReq);
-            StreamRequest_1407ad470** ppSlot = pReq->ppSlot;
-            *ppSlot = pSentinel;
-            StreamRequest_1407ad470* pOld = pDeadHead;
-            pReq->ppSlot = 0;
-            --uiActiveCount;
-            pDeadHead = pReq;
-            pReq->pNextDead = pOld;
-        }
-    }
-    BSResource_Streamer_ReleaseRequestList(this, pDeadHead);
-    return pResult;
-}
-
-} // namespace BSResource
-}   // namespace f4m_1407ad470
 
 // @f4 0x1407ad740
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:273
@@ -5555,19 +5308,6 @@ HashKey_1407af040** BSResource_REntryCache_Search(HashTable* table, const HashKe
 }
 }   // namespace f4m_1407af040
 
-// @f4 0x142a670b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >:   bsresourcestreamer.h:162
-namespace f4m_142a670c0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a670c0
-
 // @f4 0x142a670c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a670d0 {
@@ -5630,16 +5370,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_142a67120
-
-// @f4 0x142bbe840
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
-namespace f4m_142bbe850 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bbe850
 
 // @f4 0x142bbe850
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

@@ -4,7 +4,9 @@
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
 
 namespace {
+
 SettingT<INISettingCollection> bDisableLargeRefs("bDisableLargeRefs:General", true);
+
 }  // namespace
 
 SettingT<INISettingCollection> bExternalLODDataFiles("bExternalLODDataFiles:General", true);
@@ -12,6 +14,7 @@ SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZon
 SettingT<INISettingCollection> bCheckCellOffsetsOnInit("bCheckCellOffsetsOnInit:General", false);
 
 namespace {
+
 SettingT<GameSettingCollection> uDefaultLevelZone01min("uDefaultLevelZone01min", 1u);
 SettingT<GameSettingCollection> uDefaultLevelZone01max("uDefaultLevelZone01max", 9u);
 SettingT<GameSettingCollection> uDefaultLevelZone02min("uDefaultLevelZone02min", 10u);
@@ -30,4 +33,5 @@ SettingT<GameSettingCollection> uDefaultLevelZone08min("uDefaultLevelZone08min",
 SettingT<GameSettingCollection> uDefaultLevelZone08max("uDefaultLevelZone08max", 44u);
 SettingT<GameSettingCollection> uDefaultLevelZone09min("uDefaultLevelZone09min", 45u);
 SettingT<GameSettingCollection> uDefaultLevelZone09max("uDefaultLevelZone09max", 999u);
+
 }  // namespace

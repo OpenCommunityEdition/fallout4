@@ -12,8 +12,8 @@ class __declspec(dllexport) hkXmlLexAnalyzer;
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::construct<hkXmlStreamParser::SubString>(hkXmlStreamParser::SubString *, int, hkTrait::TraitBool<0>);
-template hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>::hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>();
-template hkArrayBase<hkXmlStreamParser::SubString>::hkArrayBase<hkXmlStreamParser::SubString>();
+template hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkXmlStreamParser::SubString>::hkArrayBase();
 template hkXmlStreamParser::SubString & hkArrayBase<hkXmlStreamParser::SubString>::operator[](int);
 template hkXmlStreamParser::SubString const & hkArrayBase<hkXmlStreamParser::SubString>::operator[](int) const;
 template hkXmlStreamParser::SubString & hkArrayBase<hkXmlStreamParser::SubString>::_expandOne(hkMemoryAllocator &);

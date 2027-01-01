@@ -10,8 +10,16 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<hkBool (hkbVariableValue::*)() const, &hkbVariableValue::get<class hkBool>>;
 template hkLocalArray<char const *>::hkLocalArray(int);
-template hkLocalArray<char const *>::~hkLocalArray<char const *>();
+template hkLocalArray<char const *>::~hkLocalArray();
 template void hkRefPtr<hkbDockingTarget>::operator=(hkbDockingTarget *);
 template hkbVariableBounds & hkArrayBase<hkbVariableBounds>::operator[](int);
 template hkBool hkLocalArray<char const *>::wasReallocated() const;

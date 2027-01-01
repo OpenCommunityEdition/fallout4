@@ -796,61 +796,6 @@ void UpdateSkinnedTreeAnimationsFunctor_op_call(uint8_t* self, uint8_t* a1)
 }
 }   // namespace f4m_140698010
 
-// @f4 0x140698140
-// NiPointer<BSTreeNode>::`scalar deleting destructor'
-namespace f4m_140698150 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140698150
-
-// @f4 0x1406981b0
-// BSFadeNodeCuller::`scalar deleting destructor'
-namespace f4m_1406981c0 {
-struct NiCullingProcess;
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void NiCullingProcess_dtor(NiCullingProcess* process);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-NiCullingProcess* BSFadeNodeCuller_scalar_deleting_destructor(NiCullingProcess* process, uint32_t deletionFlags)
-{
-    NiCullingProcess_dtor(process);
-    if (deletionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, process, false);
-    }
-    return process;
-}
-}   // namespace f4m_1406981c0
-
 // @f4 0x140698410
 // NiCullingProcess::AppendVirtual   nicullingprocess.h:226
 namespace f4m_140698420 {
@@ -862,17 +807,6 @@ void NiCullingProcess_AppendVirtual(void)
     return;
 }
 }   // namespace f4m_140698420
-
-// @f4 0x140698690
-// TESObjectTREE::GetTreeType   tesobjecttree.h:87
-namespace f4m_1406986a0 {
-struct Obj {
-    char m_pad[0x110];
-    int m_value;
-};
-
-int TESObjectTREE_GetTreeType(Obj* self) { return self->m_value; }
-}   // namespace f4m_1406986a0
 
 // @f4 0x1406986a0
 // UpdateTreeAnimationsFunctor::InitCamV   bstreemanager_win32.cxx:230

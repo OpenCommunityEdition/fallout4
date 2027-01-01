@@ -2865,26 +2865,6 @@ bool FUN_14061e570_Object::TESTopicInfo_QHasSaidOnceBeforeRepeat() const
 }
 }   // namespace f4m_14061e570
 
-// @f4 0x14061e570
-// TESTopicInfo::QHasTimeUntilReset   testopicinfo.h:407
-namespace f4m_14061e580 {
-// src: reasoned name
-struct Object {
-    char unknown000[0x28];
-    void* data;
-    char unknown030[0x16];
-    uint16_t count;
-
-    bool TESTopicInfo_QHasTimeUntilReset() const;
-};
-
-// True when the object has a count or data.
-bool Object::TESTopicInfo_QHasTimeUntilReset() const
-{
-    return count != 0 || data != 0;
-}
-}   // namespace f4m_14061e580
-
 // @f4 0x14061e5b0
 // TESTopic::InfoTree::Node::QLeft   testopic.cpp:123
 namespace f4m_14061e5c0 {

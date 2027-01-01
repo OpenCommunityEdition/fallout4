@@ -1378,25 +1378,6 @@ bool TESForm_GetUnlocked(const Record_1405597b0* record)
 }
 }   // namespace f4m_1405597b0
 
-// @f4 0x1405597b0
-// TESShout::Variation::IsValid   tesshout.h:172
-namespace f4m_1405597c0 {
-// True when both pointers of the pair are set.
-
-struct PointerPair
-{
-	bool TESShout_Variation_IsValid() const;
-
-	void* first;   // 00
-	void* second;  // 08
-};
-
-bool PointerPair::TESShout_Variation_IsValid() const
-{
-	return first && second;
-}
-}   // namespace f4m_1405597c0
-
 // @f4 0x1405597d0
 // TESShout::QSpell   tesshout.h:124
 namespace f4m_1405597e0 {

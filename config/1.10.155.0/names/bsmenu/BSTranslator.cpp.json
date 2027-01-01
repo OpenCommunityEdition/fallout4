@@ -21,5 +21,14 @@
 "BSFixedStringWCS_ctor": "??0BSFixedStringWCS@@QEAA@AEBV0@@Z",
 "BSFixedStringWCS_op_assign": "??4BSFixedStringWCS@@QEAAAEAV0@AEBV0@@Z",
 "BSTScatterTableKernel_ConstructEntry": "?ConstructEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringWCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXPEAU?$BSTScatterTableEntry@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@@@0AEBVBSFixedStringWCS@@1@Z"
+},
+"4": {
+"?BSCRC32_GenerateCRC@f4m_142419210@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSFixedStringWCS_op_assign@f4m_142419210@@YAXPEAX0@Z": "??4BSFixedStringWCS@@QEAAAEAV0@AEBV0@@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_142419210@@YA_NPEAUHashTable@1@PEA_KPEAX@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringWCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBVBSFixedStringWCS@@AEAV2@@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSFixedStringWCS_ctor": "??0BSFixedStringWCS@@QEAA@AEBV0@@Z",
+"BSFixedStringWCS_op_assign": "??4BSFixedStringWCS@@QEAAAEAV0@AEBV0@@Z",
+"BSTScatterTableKernel_ConstructEntry": "?ConstructEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringWCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXPEAU?$BSTScatterTableEntry@VBSFixedStringWCS@@V1@UBSTScatterTableDefaultKVStorage@@@@0AEBVBSFixedStringWCS@@1@Z"
 }
 }

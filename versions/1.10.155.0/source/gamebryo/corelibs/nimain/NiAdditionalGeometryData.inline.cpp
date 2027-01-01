@@ -7,12 +7,23 @@ class __declspec(dllexport) NiAdditionalGeometryData;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void NiBinaryStreamLoad<NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>>(NiBinaryStream &, NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> *, unsigned int);
 template void NiBinaryStreamSave<NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>>(NiBinaryStream &, NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>>(NiStream &, NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> &);
 template void NiStreamLoadBinary<void>(NiStream &, void *, unsigned int, unsigned int *, unsigned int);
 template void NiStreamSaveBinary<NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>>(NiStream &, NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> const &);
-template NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>();
+template NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::NiTFlags();
 template NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream> & NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::operator=(unsigned char const &);
 template bool NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::GetBit(unsigned char) const;
+template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)(unsigned char) const, &NiAdditionalGeometryData::NiAGDDataStream::GetBit>;
+template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)() const, &NiAdditionalGeometryData::NiAGDDataStream::GetKeep>;
 template void NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::SetBit(bool, unsigned char);
+template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool, unsigned char), &NiAdditionalGeometryData::NiAGDDataStream::SetBit>;
+template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool), &NiAdditionalGeometryData::NiAGDDataStream::SetKeep>;

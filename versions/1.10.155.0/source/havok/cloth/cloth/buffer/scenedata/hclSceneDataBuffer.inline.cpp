@@ -8,11 +8,9 @@ class __declspec(dllexport) hclBufferDefinition;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/scenedata/mesh/hkxindexbuffer.h"
 #endif
 
 #ifdef BETAVERSION
 template hkBool hkEnum<hkxIndexBuffer::IndexType, signed char>::operator==(hkxIndexBuffer::IndexType) const;
-template hkxIndexBuffer * hkRefPtr<hkxIndexBuffer>::operator->() const;
 #endif

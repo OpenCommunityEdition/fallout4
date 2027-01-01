@@ -4,12 +4,6 @@
 #include "shared/pathfinding/searches/pathingrequesthide.h"
 
 template BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestHide *);
-template BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>();
-template PathingRequestHide * BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::operator->() const;
-template PathingRequestHide & BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template PathingRequestHide * BSTSmartPointerIntrusiveRefCount<PathingRequestHide>::Acquire(PathingRequestHide *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestHide>::Release(PathingRequestHide *);
-
-#ifdef BETAVERSION
-template bool BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-#endif

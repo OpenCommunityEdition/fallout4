@@ -12,10 +12,19 @@
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatinventoryitem.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #ifdef BETAVERSION
 #include "game/ai/combat/combatinventory.local.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BGSObjectInstance::operator!=<TESForm>(TESForm *) const;
 template unsigned int BSCRC32::CRC<BGSObjectInstance>(BGSObjectInstance const &, unsigned int);
@@ -34,70 +43,63 @@ template bool IsInArray<TESForm *, ArrayEqualFunctor<TESForm *, BGSObjectInstanc
 template bool IsInArray<TESForm *, BSTArrayHeapAllocator, BGSObjectInstance>(BSTArray<TESForm *, BSTArrayHeapAllocator> const &, BGSObjectInstance const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::KillTable<void (BGSObjectInstance const &, BGSObjectInstance const &)>(void (&)(BGSObjectInstance const &, BGSObjectInstance const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSObjectInstance const &, unsigned int const &)>(void (&)(BGSObjectInstance const &, unsigned int const &), bool);
-template unsigned int SortedInsert<BSTTuple<float, CombatInventoryItem *>, int (*)(BSTTuple<float, CombatInventoryItem *> const &, BSTTuple<float, CombatInventoryItem *> const &), BSScrapArrayAllocator>(BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator> &, BSTTuple<float, CombatInventoryItem *> const &, int (*const &)(BSTTuple<float, CombatInventoryItem *> const &, BSTTuple<float, CombatInventoryItem *> const &));
 template unsigned int SortedInsert<BSTTuple<float, CombatInventoryItem *>, TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>(BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>> &, BSTTuple<float, CombatInventoryItem *> const &, TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *> const &);
 template BSScrapArray<CombatInventoryItem *>::BSScrapArray(unsigned int);
-template BSScrapArray<BSTTuple<float, CombatInventoryItem *>>::BSScrapArray<BSTTuple<float, CombatInventoryItem *>>();
-template BSScrapArray<CombatInventoryResourceManager::ActorValueEntry>::BSScrapArray<CombatInventoryResourceManager::ActorValueEntry>();
+template BSScrapArray<BSTTuple<float, CombatInventoryItem *>>::BSScrapArray();
+template BSScrapArray<CombatInventoryResourceManager::ActorValueEntry>::BSScrapArray();
 template BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>::BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>();
-template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>();
-template BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>();
-template BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<2048> *);
 template BSTArrayConstIterator<BGSObjectInstance>::BSTArrayConstIterator(BSTArrayConstIterator<BGSObjectInstance> const &);
 template BSTArrayIterator<BGSObjectInstance>::BSTArrayIterator(BSTArrayIterator<BGSObjectInstance> const &);
 template BSTDefaultScatterTable<BGSObjectInstance, unsigned int>::BSTDefaultScatterTable(unsigned int);
-template BSTDefaultScatterTable<BGSObjectInstance, unsigned int>::BSTDefaultScatterTable<BGSObjectInstance, unsigned int>();
-template BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>::BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>();
-template BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::BSTHashMapBase(BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>> const &);
+template BSTDefaultScatterTable<BGSObjectInstance, unsigned int>::BSTDefaultScatterTable();
+template BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>::BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>(BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>> const &);
 template BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>();
 template BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
-template BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase(unsigned int);
+template BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
+template BSTScatterTable<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
+template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>(unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::BSTScatterTableDefaultHashPolicy<BGSObjectInstance>();
-template BSTScatterTableDefaultKVStorage<BGSObjectInstance, unsigned int>::BSTScatterTableDefaultKVStorage(BGSObjectInstance const &, unsigned int const &);
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>();
-template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel(unsigned int);
+template BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator();
+template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>(unsigned int);
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>();
-template BSTSet<BGSObjectInstance, BSTScatterTableDefaultHashPolicy>::BSTSet<BGSObjectInstance, BSTScatterTableDefaultHashPolicy>();
-template BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>();
 template BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>::BSTSetKeyValuePolicy(BGSObjectInstance const &, BGSObjectInstance const &);
-template BSTSmallArray<BSTTuple<float, CombatInventoryItem *>, 128>::BSTSmallArray<BSTTuple<float, CombatInventoryItem *>, 128>();
-template BSTSmallArrayHeapAllocator<2048>::BSTSmallArrayHeapAllocator<2048>();
-template BSTTuple<float, CombatInventoryItem *>::BSTTuple(float const &, CombatInventoryItem *const &);
+template BSTSmallArray<BSTTuple<float, CombatInventoryItem *>, 128>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<2048>::BSTSmallArrayHeapAllocator();
 template BSTTuple<float, CombatInventoryItem *>::BSTTuple(BSTTuple<float, CombatInventoryItem *> const &);
 template BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::CopyKV<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>> *);
-template TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *>::FirstObjectSortingFunctor<float, CombatInventoryItem *>();
+template TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *>::FirstObjectSortingFunctor();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> const *);
-template BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::~BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>();
+template BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>::~BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>();
-template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>();
-template BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::~BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>();
-template BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::~BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>();
-template BSTDefaultScatterTable<BGSObjectInstance, unsigned int>::~BSTDefaultScatterTable<BGSObjectInstance, unsigned int>();
-template BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>::~BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>();
+template BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>::~BSTArrayAllocatorFunctor();
+template BSTDefaultScatterTable<BGSObjectInstance, unsigned int>::~BSTDefaultScatterTable();
+template BSTHashMap<BGSObjectInstance, unsigned int, BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::~BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>();
-template BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::~BSTScatterTableDefaultHashPolicy<BGSObjectInstance>();
-template BSTScatterTableDefaultKVStorage<BGSObjectInstance, unsigned int>::~BSTScatterTableDefaultKVStorage<BGSObjectInstance, unsigned int>();
-template BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>();
-template BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>::~BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>();
+template BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::~BSTScatterTableDefaultHashPolicy();
+template BSTScatterTableDefaultKVStorage<BGSObjectInstance, unsigned int>::~BSTScatterTableDefaultKVStorage();
+template BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>::~BSTScatterTableEntry();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>();
-template BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::~BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>();
-template BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>::~BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>();
+template BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>::~BSTSetKeyValuePolicy();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTArrayIterator<BGSObjectInstance> const & BSTArrayIterator<BGSObjectInstance>::operator=(BSTArrayIterator<BGSObjectInstance> const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
@@ -109,13 +111,10 @@ template CombatInventoryResourceManager::ActorValueEntry & BSTArray<CombatInvent
 template CombatInventoryResourceManager::ActorValueEntry const & BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template CombatEquippedItem & BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int);
 template CombatEquippedItem const & BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<TESForm *, BGSObjectInstance>::operator()(TESForm *const &, BGSObjectInstance const &) const;
-template BSContainer::ForEachResult BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::CopyKV<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::operator()(BGSObjectInstance const &, unsigned int const &) const;
 template int TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem *>::operator()(BSTTuple<float, CombatInventoryItem *> const &, BSTTuple<float, CombatInventoryItem *> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor::operator()(BGSObjectInstance const &, BGSObjectInstance const &) const;
 template unsigned int BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::Add(CombatInventoryItem *const &);
-template bool BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::AddElement(BGSObjectInstance const &);
 template unsigned int BSTArray<CombatInventoryItem *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::AddUninitialized();
@@ -131,8 +130,6 @@ template void BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapA
 template void BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *, BGSObjectInstance const &, unsigned int const &);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *, BGSObjectInstance const &, BGSObjectInstance const &);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>::Deallocate() const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *) const;
@@ -145,6 +142,7 @@ template void BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAlloc
 template void BSTArray<CombatInventoryResourceManager::ActorValueEntry, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
+template EquipSlotData const & BSTArray<EquipSlotData, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSObjectInstance>);
 template BSTTuple<float, CombatInventoryItem *> & BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::GetLast();
 template BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *);
@@ -164,13 +162,11 @@ template bool BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeap
 template bool BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::Insert(unsigned int, BSTTuple<float, CombatInventoryItem *> const &);
 template bool BSTArray<BSTTuple<float, CombatInventoryItem *>, BSTSmallArrayHeapAllocator<2048>>::InsertUninitialized(unsigned int);
 template bool BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
-template void BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSObjectInstance const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::NoOpFunctor(BGSObjectInstance const &, BGSObjectInstance const &);
 template unsigned int BSTSmallArrayHeapAllocator<2048>::QAllocSize() const;
 template void * BSTSmallArrayHeapAllocator<2048>::QBuffer();
 template void const * BSTSmallArrayHeapAllocator<2048>::QBuffer() const;
+template struct Emit<const BSTArray<EquipSlotData, BSTArrayHeapAllocator> & (TESRace::*)() const, &TESRace::QEquipSlotArray>;
 template BGSObjectInstance const & BSTScatterTableDefaultKVStorage<BGSObjectInstance, unsigned int>::QKey() const;
 template BGSObjectInstance const & BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 template BGSObjectInstance const & BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>::QKey() const;
@@ -185,23 +181,16 @@ template unsigned int const & BSTScatterTableDefaultKVStorage<BGSObjectInstance,
 template unsigned int const & BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 template BGSObjectInstance const & BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>::QValue() const;
 template BGSObjectInstance const & BSTSetKeyValuePolicy<BGSObjectInstance, BGSObjectInstance>::QValue() const;
-template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
-template bool BSTSmallArrayHeapAllocator<2048>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::Rehash();
 template void BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::Remove(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *, unsigned int, BGSObjectInstance const &);
 template BSTArrayIterator<BGSObjectInstance> BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BGSObjectInstance>);
 template bool BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::RemoveElement(BGSObjectInstance const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::RemoveImpl(BGSObjectInstance const &);
 template void BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::RemoveLast();
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
 template bool BSTArray<BSTTuple<float, CombatInventoryItem *>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
-template bool BSTHashMapBase<BSTHashMapTraits<BGSObjectInstance, unsigned int, BSTDefaultScatterTable<BGSObjectInstance, unsigned int>>>::SetAt(BGSObjectInstance const &, unsigned int const &);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage> *);
-template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> *);
-template bool BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSObjectInstance const &, unsigned int const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(BGSObjectInstance const &, BGSObjectInstance const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSObjectInstance>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>, 8>>::SetTableCounters(unsigned int);

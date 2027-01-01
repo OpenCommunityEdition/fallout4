@@ -11,8 +11,8 @@
 template unsigned int hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::LoadCast<unsigned int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::StoreCast<unsigned int>(unsigned int);
 template unsigned __int64 hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::StoreCast<hclClothInstance *>(hclClothInstance *);
-template hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>();
-template hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::~hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>();
+template hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::~hkPointerMap();
 template unsigned __int64 hkPointerMapCast<hclClothInstance *, unsigned __int64>::StoreCast(hclClothInstance *);
 template unsigned int hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::getWithDefault(hclClothInstance *, unsigned int) const;
 template unsigned int hkPointerMap<hclClothInstance *, unsigned int, hkContainerHeapAllocator>::insert(hclClothInstance *, unsigned int);

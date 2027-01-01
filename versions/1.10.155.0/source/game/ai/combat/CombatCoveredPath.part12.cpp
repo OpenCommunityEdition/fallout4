@@ -4449,44 +4449,6 @@ void CombatObjectT_Load_6(void* owner, CountedRefHolder* result)
 }
 }   // namespace f4m_1408b1c50
 
-// @f4 0x1408b1c80
-// CombatObjectT<CombatSharedObject,CombatObjectSharedSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Load<CombatSuppressiveFireBehavior>   combatobject.h:47
-namespace f4m_1408b1c90 {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
-CountedRefObject* CombatObjectT_Load_2(void* owner);  // the owner's object
-
-// src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
-// counted reference, taking a reference to it and dropping the old one.
-void CombatObjectT_Load_7(void* owner, CountedRefHolder* result)
-{
-    CountedRefObject* object = CombatObjectT_Load_2(owner);
-    CountedRefObject* old = result->object;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
-        }
-        result->object = object;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_1408b1c90
-
 // @f4 0x1408b1d80
 // BSTArray<CombatNavmeshSearchNode,BSScrapArrayAllocator>::PrependTo<CombatNavmeshSearchNode,BSTArrayHeapAllocator>   bstarray.inl:252
 namespace f4m_1408b1d90 {
@@ -6599,39 +6561,6 @@ CombatPathingSearchArea::CombatPathingSearchArea() {
 }
 }   // namespace f4m_1408b3020
 
-// @f4 0x1408b3270
-// CombatMathUtilities::ShapeCollection::ShapeCollection
-namespace f4m_1408b3280 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
-
-// src: reasoned name (BSTSmallArray<T>::BSTSmallArray, one instance of the template, written out as a free
-// function). Starts empty with the items stored inline.
-SmallArray140* CombatMathUtilities_ShapeCollection_ctor(SmallArray140* array)
-{
-    array->capacityAndFlag = 0x80000000;
-    BSTArrayBase_ctor(array);
-    return array;
-}
-}   // namespace f4m_1408b3280
-
 // @f4 0x1408b3360
 // BSScrapArray<BSTTuple<NiPoint3,float> >::~BSScrapArray<BSTTuple<NiPoint3,float> >
 namespace f4m_1408b3370 {
@@ -6801,43 +6730,6 @@ void AllocatorArray::BSTArray_dtor_3()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_1408b34c0
-
-// @f4 0x1408b3580
-// BSTSmallArray<CombatMathUtilities::GenericShape,2>::~BSTSmallArray<CombatMathUtilities::GenericShape,2>
-namespace f4m_1408b3590 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);      // frees the heap block of a small array
-void BSTArrayBase_dtor(BSTArrayBase* base);  // BSTArrayBase's destructor
-
-// src: reasoned name (BSTSmallArray<T>::~BSTSmallArray, one instance of the template, written out as a free
-// function; the items need no destructor). Frees the heap block when there is one, then runs the base destructor.
-void BSTSmallArray_dtor(SmallArray140* array)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->size = 0;
-    }
-    BSTArrayBase_dtor(array);
-}
-}   // namespace f4m_1408b3590
 
 // @f4 0x1408b3600
 // CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::~CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicy
@@ -7387,75 +7279,6 @@ void CombatPathingRequestCovered_1408b3ab0::CombatPathingRequestCovered_dtor()
 #pragma pop_macro("Container_1408b3ab0")
 #pragma pop_macro("MemoryManager_1408b3ab0")
 
-// @f4 0x1408b3b90
-// CombatSuppressiveFireRequest::~CombatSuppressiveFireRequest
-namespace f4m_1408b3ba0 {
-uint64_t BSTArrayBase_dtor(uint64_t);
-uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
-uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
-class DispatchInterface1408b3ba0_1b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t CombatSuppressiveFireRequest_dtor(uint64_t arg1)
-{
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value91 == 0)) {
-        const uint32_t atomicValue181 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue181 != 0)) {
-            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value91);
-            reinterpret_cast<DispatchInterface1408b3ba0_1b*>(value91)->Invoke();
-        }
-    }
-    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value301 == 0)) {
-        BSTArrayHeapAllocator_Deallocate(arg1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    }
-    BSTArrayBase_dtor(arg1 + 0x10);
-    return BSTArrayHeapAllocator_dtor(arg1);
-}
-}   // namespace f4m_1408b3ba0
-
-// @f4 0x1408b3be0
-// CombatMathUtilities::ShapeCollection::~ShapeCollection
-namespace f4m_1408b3bf0 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);      // frees the heap block of a small array
-void BSTArrayBase_dtor(BSTArrayBase* base);  // BSTArrayBase's destructor
-
-// src: reasoned name (BSTSmallArray<T>::~BSTSmallArray, one instance of the template, written out as a free
-// function; the items need no destructor). Frees the heap block when there is one, then runs the base destructor.
-void CombatMathUtilities_ShapeCollection_dtor(SmallArray140* array)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->size = 0;
-    }
-    BSTArrayBase_dtor(array);
-}
-}   // namespace f4m_1408b3bf0
-
 // @f4 0x1408b3c20
 // NiPointer<CombatCoverLocation>::operator=   nismartpointer.h:155
 namespace f4m_1408b3c30 {
@@ -7657,68 +7480,6 @@ NiPointer* NiPointer_op_assign_6(NiPointer* self, NiRefObject* other)
     return self;
 }
 }   // namespace f4m_1408b3d70
-
-// @f4 0x1408b3da0
-// NiPointer<CombatSuppressiveFireBehavior>::operator=   nismartpointer.h:143
-namespace f4m_1408b3db0 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign_7(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_1408b3db0
-
-// @f4 0x1408b3de0
-// NiPointer<CombatSuppressiveFireBehavior>::operator=   nismartpointer.h:155
-namespace f4m_1408b3df0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* object;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_op_assign_8(NiPointer* self, NiRefObject* other)
-{
-    NiRefObject* old = self->object;
-    if (old != other) {
-        if (other) {
-            _InterlockedIncrement(&other->refCount);
-        }
-        self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1408b3df0
 
 // @f4 0x1408b3fd0
 // AutoRegisterCombatObject<CombatPathT<CombatPath,CombatPathRequestCovered,CombatPathDestinationNone> >::`scalar deleting destructor'
@@ -10559,18 +10320,6 @@ void BSTArray_ConstructDefaultItems_2(uint8_t *self,uint32_t a1,uint32_t a2)
 }
 }   // namespace f4m_1408b7370
 
-// @f4 0x1408b73d0
-// CombatMathUtilities::ShapeCollection::CopyTo   combatmathutilities.h:348
-namespace f4m_1408b73e0 {
-void BSTArray_CopyTo();
-
-void CombatMathUtilities_ShapeCollection_CopyTo(void)
-{
-    BSTArray_CopyTo();
-    return;
-}
-}   // namespace f4m_1408b73e0
-
 // @f4 0x1408b73e0
 // BSTDerivedCreator<CombatPathT<CombatPath,CombatPathRequestCovered,CombatPathDestinationNone>,CombatObjectBase>::Create   bstcreatefactory.h:110
 namespace f4m_1408b73f0 {
@@ -13180,38 +12929,6 @@ void* CombatCoverSearchData_QThreatLocation(MemberOwner3c* owner)
     return owner->member;
 }
 }   // namespace f4m_1408bce50
-
-// @f4 0x1408bce50
-// CombatSuppressiveFireBehavior::QThreatLocation   combattacticalutilities.h:53
-namespace f4m_1408bce60 {
-// src: reasoned name. An owner with an embedded member at +0x10.
-struct MemberOwner10 {
-    char unk00[0x10];
-    char member[1];  // 10
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatSuppressiveFireBehavior_QThreatLocation(MemberOwner10* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_1408bce60
-
-// @f4 0x1408bce60
-// CombatSuppressiveFireRequest::QThreatLocation   combattacticalutilities.h:86
-namespace f4m_1408bce70 {
-// src: reasoned name. An owner with an embedded member at +0x2c.
-struct MemberOwner2c {
-    char unk00[0x2c];
-    char member[1];  // 2c
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatSuppressiveFireRequest_QThreatLocation(MemberOwner2c* owner)
-{
-    return owner->member;
-}
-}   // namespace f4m_1408bce70
 
 // @f4 0x1408bce70
 // CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::QTunneled   combattunnelpath.h:40
@@ -16145,20 +15862,6 @@ void init_MaxKeyValue_3()
     atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a72390
-
-// @f4 0x142a72390
-// `dynamic initializer for 'CombatEventT<CombatSuppressiveFireRequest>::uiEventID''   combatevent.inl:23
-namespace f4m_142a723a0 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID;
-
-void init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142a723a0
 
 // @f4 0x142a72410
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

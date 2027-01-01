@@ -42,21 +42,9 @@
 "?TESWeatherList_GetRandomWeather@f4m_14048f660@@YAPEAXPEAUNode_14048f660@1@@Z": "?GetRandomWeather@TESWeatherList@@QEAAPEAVTESWeather@@XZ",
 "?TESWeatherList_GetWeatherOfType@f4m_14048f730@@YAPEAUTESWeather@1@PEAUTESWeatherList@1@H@Z": "?GetWeatherOfType@TESWeatherList@@QEBAPEAVTESWeather@@I@Z",
 "?TESWeatherList_SortCompare@f4m_14048f7f0@@YAHPEAUWeatherEntry@1@0@Z": "?SortCompare@TESWeatherList@@SAHPEAUWeatherEntry@@0@Z",
-"?TESWeatherList_SortCompare@f4m_1404900d0@@YAHPEBURecord_1404900d0@1@0@Z": "?SortCompare@TESWeatherList@@SAHPEAUWeatherEntry@@0@Z",
 "?TESWeatherList_UsesWeather@f4m_14048f7a0@@YAIPEAUNode@1@PEAX@Z": "?UsesWeather@TESWeatherList@@QEBA_NPEAVTESWeather@@@Z",
 "?TESWeatherList_ctor@f4m_14048f3c0@@YAPEAUTargetObject@1@PEAU21@@Z": "??0TESWeatherList@@QEAA@XZ",
 "?TESWeatherList_dtor@f4m_14048f3f0@@YAXPEAX@Z": "??1TESWeatherList@@QEAA@XZ",
-"TESWeatherList_FlushList": "?FlushList@TESWeatherList@@QEAAXXZ"
-},
-"5": {
-"??_R0?AVTESWeather@f4m_14048faf0@@@8": "??_R0?AVTESWeather@@@8",
-"??_R0?AVTESWeather@f4m_14048fb90@@@8": "??_R0?AVTESWeather@@@8",
-"?TESForm_AddCompileIndex@f4m_14048faf0@@YAXAEAIPEAVTESFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
-"?TESForm_DefaultFormIDResolver_op_call@f4m_14048fb90@@YAPEAVTESWeather@1@PEAUContext@1@PEBI@Z": "??R?$DefaultFormIDResolver@VTESWeather@@@TESForm@@QEAAPEAVTESWeather@@AEAI@Z",
-"?TESForm_GetFile@f4m_14048faf0@@YAPEAVTESFile@1@PEAVTESForm@@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
-"?TESForm_GetFormByNumericID@f4m_14048faf0@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?TESForm_GetFormByNumericID@f4m_14048fb90@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?TESForm_InitItemTT@f4m_14048faf0@@YA_NAEAT?$FormReference@VTESWeather@f4m_14048faf0@@@1@AEAIPEAVTESForm@@@Z": "??$InitItemTT@VTESWeather@@U?$DefaultFormIDResolver@VTESWeather@@@TESForm@@@TESForm@@SA_NAEAPEAVTESWeather@@AEAIPEAV0@@Z",
 "TESWeatherList_FlushList": "?FlushList@TESWeatherList@@QEAAXXZ"
 }
 }

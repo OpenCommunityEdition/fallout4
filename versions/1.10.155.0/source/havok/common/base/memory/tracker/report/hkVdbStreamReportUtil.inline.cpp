@@ -14,10 +14,10 @@ template unsigned __int64 hkPointerMap<hkTrackerScanSnapshot::Block const *, int
 template unsigned __int64 hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::StoreCast<hkTrackerScanSnapshot::Block const *>(hkTrackerScanSnapshot::Block const *);
 template unsigned __int64 hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::StoreCast<hkTrackerTypeTreeNode const *>(hkTrackerTypeTreeNode const *);
-template hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>();
-template hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>();
-template hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::~hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>();
-template hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::~hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>();
+template hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hkTrackerScanSnapshot::Block const *, int, hkContainerHeapAllocator>::~hkPointerMap();
+template hkPointerMap<hkTrackerTypeTreeNode const *, int, hkContainerHeapAllocator>::~hkPointerMap();
 template hkTrackerScanSnapshot::Block *const & hkArrayBase<hkTrackerScanSnapshot::Block *>::operator[](int) const;
 template hkMemorySnapshot::Allocation const & hkArrayBase<hkMemorySnapshot::Allocation>::operator[](int) const;
 template unsigned __int64 hkPointerMapCast<hkTrackerScanSnapshot::Block const *, unsigned __int64>::StoreCast(hkTrackerScanSnapshot::Block const *);

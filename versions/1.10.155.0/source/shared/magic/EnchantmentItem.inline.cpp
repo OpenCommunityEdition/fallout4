@@ -11,6 +11,7 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "bscore/bstarrayalg.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/effectsetting.h"
@@ -33,6 +34,7 @@ template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><MagicSystem::Delivery>(MagicSystem::Delivery &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><MagicSystem::SpellType>(MagicSystem::SpellType &) const;
 template void BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::ConstructItems<EnchantmentItem *const &>(unsigned int, unsigned int, EnchantmentItem *const &);
+template bool TESFile::GetChunkDataStructStream<EnchantmentItem::Data>(EnchantmentItem::Data &);
 template bool TESForm::InitItemT<BGSListForm>(BGSListForm *&, unsigned int &);
 template bool TESForm::InitItemT<BGSListForm>(BGSListForm *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<EnchantmentItem>(EnchantmentItem *&, unsigned int &);
@@ -47,15 +49,13 @@ template BSTArrayIterator<EnchantmentItem *>::BSTArrayIterator(EnchantmentItem *
 template BSTArrayIterator<EnchantmentItem *>::BSTArrayIterator(BSTArrayIterator<EnchantmentItem *> const &);
 template ConcreteFormFactory<EnchantmentItem, 24>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::ConcreteObjectFormFactory(char const *);
-template BSTArrayConstIterator<EnchantmentItem *>::~BSTArrayConstIterator<EnchantmentItem *>();
-template BSTArrayIterator<EnchantmentItem *>::~BSTArrayIterator<EnchantmentItem *>();
-template ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory<EnchantmentItem, 24>();
-template ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::~ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>();
+template BSTArrayConstIterator<EnchantmentItem *>::~BSTArrayConstIterator();
+template BSTArrayIterator<EnchantmentItem *>::~BSTArrayIterator();
+template ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<EnchantmentItem, 24, 16, 2>::~ConcreteObjectFormFactory();
 template BSTArrayIterator<EnchantmentItem *> const & BSTArrayIterator<EnchantmentItem *>::operator=(BSTArrayIterator<EnchantmentItem *> const &);
 template struct Emit<EnchantmentItem::Data & (EnchantmentItem::Data::*)(const EnchantmentItem::Data &), &EnchantmentItem::Data::operator=>;
 template bool BSTArrayConstIterator<EnchantmentItem *>::operator!=(BSTArrayConstIterator<EnchantmentItem *> const &) const;
-template EnchantmentItem *& BSTArrayIterator<EnchantmentItem *>::operator*() const;
-template BSTArrayIterator<EnchantmentItem *> & BSTArrayIterator<EnchantmentItem *>::operator++();
 template bool ArrayEqualFunctor<EnchantmentItem *, EnchantmentItem *>::operator()(EnchantmentItem *const &, EnchantmentItem *const &) const;
 template BGSListForm * TESForm::DefaultFormIDResolver<BGSListForm>::operator()(unsigned int &);
 template EnchantmentItem * TESForm::DefaultFormIDResolver<EnchantmentItem>::operator()(unsigned int &);

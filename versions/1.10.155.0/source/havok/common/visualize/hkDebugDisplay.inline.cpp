@@ -9,10 +9,10 @@
 
 template void hkArrayUtil::constructWithCopy<hkDebugDisplayHandler *>(hkDebugDisplayHandler **, int, hkDebugDisplayHandler *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkDebugDisplayHandler *>(hkDebugDisplayHandler **, int, hkTrait::TraitBool<1>);
-template hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>();
-template hkArrayBase<hkDebugDisplayHandler *>::hkArrayBase<hkDebugDisplayHandler *>();
-template hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::~hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>();
-template hkArrayBase<hkDebugDisplayHandler *>::~hkArrayBase<hkDebugDisplayHandler *>();
+template hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkDebugDisplayHandler *>::hkArrayBase();
+template hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkDebugDisplayHandler *>::~hkArrayBase();
 template hkDebugDisplayHandler *& hkArrayBase<hkDebugDisplayHandler *>::operator[](int);
 template void hkArrayBase<hkDebugDisplayHandler *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkDebugDisplayHandler *>::_pushBack(hkMemoryAllocator &, hkDebugDisplayHandler *const &);

@@ -4,8 +4,8 @@
 #include "shared/regions/tesregiondata.h"
 
 template BSSimpleList<TESRegionData *>::BSSimpleList(TESRegionData *const &);
-template BSSimpleList<TESRegionData *>::BSSimpleList<TESRegionData *>();
-template BSSimpleList<TESRegionData *>::~BSSimpleList<TESRegionData *>();
+template BSSimpleList<TESRegionData *>::BSSimpleList();
+template BSSimpleList<TESRegionData *>::~BSSimpleList();
 template void BSSimpleList<TESRegionData *>::AddHead(TESRegionData *const &, BSSimpleList<TESRegionData *> * (*)(TESRegionData *, void *), void *);
 template bool BSSimpleList<TESRegionData *>::IsEmpty() const;
 template bool BSSimpleList<TESRegionData *>::IsInList(TESRegionData *const &) const;

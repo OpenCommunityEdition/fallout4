@@ -16,12 +16,10 @@ template BSTArrayConstIterator<CombatBehaviorThread *>::BSTArrayConstIterator(Co
 template BSTArrayConstIterator<CombatBehaviorThread *>::BSTArrayConstIterator(BSTArrayConstIterator<CombatBehaviorThread *> const &);
 template BSTArrayIterator<CombatBehaviorThread *>::BSTArrayIterator(CombatBehaviorThread **);
 template BSTArrayIterator<CombatBehaviorThread *>::BSTArrayIterator(BSTArrayIterator<CombatBehaviorThread *> const &);
-template BSTArrayConstIterator<CombatBehaviorThread *>::~BSTArrayConstIterator<CombatBehaviorThread *>();
-template BSTArrayIterator<CombatBehaviorThread *>::~BSTArrayIterator<CombatBehaviorThread *>();
+template BSTArrayConstIterator<CombatBehaviorThread *>::~BSTArrayConstIterator();
+template BSTArrayIterator<CombatBehaviorThread *>::~BSTArrayIterator();
 template BSTArrayIterator<CombatBehaviorThread *> const & BSTArrayIterator<CombatBehaviorThread *>::operator=(BSTArrayIterator<CombatBehaviorThread *> const &);
 template bool BSTArrayConstIterator<CombatBehaviorThread *>::operator!=(BSTArrayConstIterator<CombatBehaviorThread *> const &) const;
-template CombatBehaviorThread *& BSTArrayIterator<CombatBehaviorThread *>::operator*() const;
-template BSTArrayIterator<CombatBehaviorThread *> & BSTArrayIterator<CombatBehaviorThread *>::operator++();
 template unsigned int BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<CombatBehaviorThread *>);
 template bool BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template BSTArrayIterator<CombatBehaviorThread *> BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<CombatBehaviorThread *>);

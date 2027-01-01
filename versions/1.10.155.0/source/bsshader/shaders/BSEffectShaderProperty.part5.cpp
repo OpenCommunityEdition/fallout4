@@ -1333,35 +1333,6 @@ float BSEffectShaderMaterial_GetLightingInfluence(Object_1427cc000* object)
 }
 }   // namespace f4m_1427cc000
 
-// @f4 0x1427cc010
-// BSEffectShaderProperty::GetMaterialType   bseffectshaderproperty.h:342
-namespace f4m_1427cc020 {
-class BSEffectShaderProperty;
-
-unsigned int BSEffectShaderProperty_GetMaterialType(const BSEffectShaderProperty*)
-{
-    return 1u;
-}
-}   // namespace f4m_1427cc020
-
-// @f4 0x1427cc020
-// BSEffectShaderProperty::GetRTTI   bseffectshaderproperty.h:42
-namespace f4m_1427cc030 {
-struct NiRTTI;
-extern const NiRTTI BSEffectShaderProperty_ms_RTTI;
-
-class BSEffectShaderProperty {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSEffectShaderProperty::GetRTTI() const
-{
-    return &BSEffectShaderProperty_ms_RTTI;
-}
-}   // namespace f4m_1427cc030
-
 // @f4 0x1427cc030
 // BSShaderAccumulator::GetShadowSceneNode   bsshaderaccumulator.h:196
 namespace f4m_1427cc040 {
@@ -1391,16 +1362,6 @@ uint32_t NiParticles_GetSubTextureOffsetCount(Object_1427cc050* object)
     return object->inner->value;
 }
 }   // namespace f4m_1427cc050
-
-// @f4 0x1427cc050
-// BSShaderManager::IsDepthRenderMode   bsshadermanager.h:641
-namespace f4m_1427cc060 {
-// True for the values 13 to 17.
-bool BSShaderManager_IsDepthRenderMode(uint32_t value)
-{
-    return value - 13 <= 4;
-}
-}   // namespace f4m_1427cc060
 
 // @f4 0x1427cc060
 // NiStream::IsFlagSet   nistream.h:152

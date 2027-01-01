@@ -472,15 +472,3 @@ void BSSimpleList_Sort(WeatherList* apList, WeatherEntryCompare apCompareFn)
     MemoryManager_AutoScrapBuffer_dtor(&pBuffer);
 }
 }   // namespace f4m_14048ff30
-
-// @f4 0x1404900c0
-// TESWeatherList::SortCompare   tesweatherlist.h:109
-namespace f4m_1404900d0 {
-struct Record_1404900d0 { unsigned char unknown[8]; unsigned key; };
-
-int TESWeatherList_SortCompare(const Record_1404900d0* left, const Record_1404900d0* right)
-{
-    if (left->key > right->key) return -1;
-    return left->key < right->key;
-}
-}   // namespace f4m_1404900d0

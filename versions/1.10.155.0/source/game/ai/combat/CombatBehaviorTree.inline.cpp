@@ -3,10 +3,19 @@
 class __declspec(dllexport) CombatBehaviorTreeLinkNode;
 
 #include "bscore/bstarray.h"
+#include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::ConstructItems<CombatBehaviorTreeNode *const &>(unsigned int, unsigned int, CombatBehaviorTreeNode *const &);
-template BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>();
+template BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::BSTArray();
 template CombatBehaviorTreeNode *const & BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::Add(CombatBehaviorTreeNode *const &);
 template unsigned int BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<const BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAllocator> & (CombatBehaviorTree::TreeBuilder::*)() const, &CombatBehaviorTree::TreeBuilder::QNodeArray>;

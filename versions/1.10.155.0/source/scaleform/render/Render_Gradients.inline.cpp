@@ -9,9 +9,9 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) GradientIma
 
 template unsigned short const Scaleform::Alg::Min<unsigned short>(unsigned short, unsigned short);
 template Scaleform::Ptr<Scaleform::Render::GradientData>::Ptr(Scaleform::Render::GradientData *);
-template Scaleform::RefCountBase<Scaleform::Render::GradientData, 257>::RefCountBase<Scaleform::Render::GradientData, 257>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>();
-template Scaleform::RefCountBase<Scaleform::Render::GradientData, 257>::~RefCountBase<Scaleform::Render::GradientData, 257>();
-template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>::~RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>();
+template Scaleform::RefCountBase<Scaleform::Render::GradientData, 257>::RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>::RefCountBaseStatImpl();
+template Scaleform::RefCountBase<Scaleform::Render::GradientData, 257>::~RefCountBase();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>::~RefCountBaseStatImpl();
 template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 257>::operator delete(void *);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::SetParlToRect(float const *, float, float, float, float);

@@ -194,5 +194,25 @@
 "TESImageSpaceModifier_pGetHit": "?pGetHit@TESImageSpaceModifier@@1PEAV1@EA",
 "TESImageSpaceModifier_pPowerArmorHudRain": "?pPowerArmorHudRain@TESImageSpaceModifier@@1PEAV1@EA",
 "op_equals": "??8@YA_NPEBDAEBVBSFixedString@@@Z"
+},
+"6": {
+"?NiPointer_op_arrow@f4m_14039be70@@YA_KPEAUOwner_14039be70@1@@Z": "??C?$NiPointer@VNiColorInterpolator@@@@QEBAPEAVNiColorInterpolator@@XZ",
+"?NiPointer_op_arrow_2@f4m_14039be80@@YA_KPEAUOwner_14039be80@1@@Z": "??C?$NiPointer@VNiFloatInterpolator@@@@QEBAPEAVNiFloatInterpolator@@XZ",
+"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
+"DAT_1459d6770": "?PowerArmorHudRainEffect@?A0xef884b8f@@3VBGSDefaultObject@@A+0x20",
+"DAT_1459d67a8": "?InspectImageSpace_DO@@3VBGSDefaultObject@@A+0x20",
+"DAT_1459d6ad8": "?InspectImageSpacePowerArmor_DO@@3VBGSDefaultObject@@A+0x20",
+"ImageSpaceManager_SetBaseData": "?SetBaseData@ImageSpaceManager@@QEAAXPEBUImageSpaceBaseData@@@Z",
+"ImageSpaceManager_SetOverrideBaseData": "?SetOverrideBaseData@ImageSpaceManager@@QEAAXPEBUImageSpaceBaseData@@@Z",
+"ImageSpaceManager_kInitBaseData": "?kInitBaseData@ImageSpaceManager@@1UImageSpaceBaseData@@A",
+"ImageSpaceManager_pInstance": "?pInstance@ImageSpaceManager@@2PEAV1@EA",
+"InterfaceStrings_QPowerArmorModMenu": "?QPowerArmorModMenu@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
+"TESImageSpaceModifier_ClearCachedModifiers": "?ClearCachedModifiers@TESImageSpaceModifier@@SAXXZ",
+"TESImageSpaceModifier_GetInspectIMod": "?GetInspectIMod@TESImageSpaceModifier@@SAPEAV1@PEBD@Z",
+"TESImageSpaceModifier_pConcussion": "?pConcussion@TESImageSpaceModifier@@1PEAV1@EA",
+"TESImageSpaceModifier_pExplosionInFace": "?pExplosionInFace@TESImageSpaceModifier@@1PEAV1@EA",
+"TESImageSpaceModifier_pGetHit": "?pGetHit@TESImageSpaceModifier@@1PEAV1@EA",
+"TESImageSpaceModifier_pPowerArmorHudRain": "?pPowerArmorHudRain@TESImageSpaceModifier@@1PEAV1@EA",
+"op_equals": "??8@YA_NPEBDAEBVBSFixedString@@@Z"
 }
 }

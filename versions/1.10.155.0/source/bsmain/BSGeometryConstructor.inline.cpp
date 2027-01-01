@@ -3,10 +3,11 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 
-template BSScrapArray<NiColorA>::BSScrapArray<NiColorA>();
-template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray<NiColorA, BSScrapArrayAllocator>();
-template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray<NiColorA, BSScrapArrayAllocator>();
+template BSScrapArray<NiColorA>::BSScrapArray();
+template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
+template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();
 template NiColorA & BSTArray<NiColorA, BSScrapArrayAllocator>::operator[](unsigned int);
 template void BSTArray<NiColorA, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiColorA, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

@@ -1238,40 +1238,6 @@ void* BGSDebrisData_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1402ec2d0
 
-// @f4 0x1402ec320
-// BGSPreloadable::`scalar deleting destructor'
-namespace f4m_1402ec330 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c4bf38;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSPreloadable_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c4bf38;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1402ec330
-
 // @f4 0x1402ec750
 // BSSimpleList<BGSDebrisData *>::Remove   bssimplelist.inl:125
 namespace f4m_1402ec760 {

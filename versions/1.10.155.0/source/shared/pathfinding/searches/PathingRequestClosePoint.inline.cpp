@@ -11,8 +11,6 @@ template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>
 template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IValidateGoalFunctor *);
 template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(IValidateGoalFunctor *);
-template bool BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator!() const;
-template IValidateGoalFunctor * BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template IValidateGoalFunctor * BSTSmartPointerIntrusiveRefCount<IValidateGoalFunctor>::Acquire(IValidateGoalFunctor *);
 template BSPathingRequest * BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>::Create() const;
 template void BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>::Destroy(BSPathingRequest const *) const;

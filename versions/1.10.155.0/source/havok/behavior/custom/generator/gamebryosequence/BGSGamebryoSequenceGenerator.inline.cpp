@@ -14,13 +14,13 @@ class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>();
-template hkArrayBase<BGSGamebryoSequenceTrigger>::hkArrayBase<BGSGamebryoSequenceTrigger>();
+template hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<BGSGamebryoSequenceTrigger>::hkArrayBase();
 template hkEnum<BGSGamebryoSequenceGenerator::BlendModeFunction, signed char>::hkEnum(BGSGamebryoSequenceGenerator::BlendModeFunction);
-template hkEnum<BGSGamebryoSequenceGenerator::BlendModeFunction, signed char>::hkEnum<BGSGamebryoSequenceGenerator::BlendModeFunction, signed char>();
+template hkEnum<BGSGamebryoSequenceGenerator::BlendModeFunction, signed char>::hkEnum();
 template hkEnum<BGSGamebryoSequenceGenerator::UseTimeVariable, signed char>::hkEnum(BGSGamebryoSequenceGenerator::UseTimeVariable);
-template hkEnum<BGSGamebryoSequenceGenerator::UseTimeVariable, signed char>::hkEnum<BGSGamebryoSequenceGenerator::UseTimeVariable, signed char>();
-template hkArrayBase<BGSGamebryoSequenceTrigger>::~hkArrayBase<BGSGamebryoSequenceTrigger>();
+template hkEnum<BGSGamebryoSequenceGenerator::UseTimeVariable, signed char>::hkEnum();
+template hkArrayBase<BGSGamebryoSequenceTrigger>::~hkArrayBase();
 template hkBool hkEnum<BGSGamebryoSequenceGenerator::UseTimeVariable, signed char>::operator==(BGSGamebryoSequenceGenerator::UseTimeVariable) const;
 template BGSGamebryoSequenceTrigger & hkArrayBase<BGSGamebryoSequenceTrigger>::operator[](int);
 template int hkArrayBase<BGSGamebryoSequenceTrigger>::getSize() const;

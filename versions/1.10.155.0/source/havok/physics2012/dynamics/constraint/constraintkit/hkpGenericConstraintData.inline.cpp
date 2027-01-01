@@ -8,10 +8,10 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>();
-template hkArrayBase<hkpConstraintMotor *>::hkArrayBase<hkpConstraintMotor *>();
-template hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::~hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>();
-template hkArrayBase<hkpConstraintMotor *>::~hkArrayBase<hkpConstraintMotor *>();
+template hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkpConstraintMotor *>::hkArrayBase();
+template hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkpConstraintMotor *>::~hkArrayBase();
 template hkpConstraintMotor *& hkArrayBase<hkpConstraintMotor *>::operator[](int);
 template void hkArrayBase<hkpConstraintMotor *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkpConstraintMotor *>::clear();

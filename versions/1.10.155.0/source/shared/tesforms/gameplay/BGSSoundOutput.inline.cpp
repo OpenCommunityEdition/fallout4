@@ -4,28 +4,36 @@ class __declspec(dllexport) BGSSoundOutput;
 
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bstobjectarena.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsaudioeffectchain.h"
 #include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template bool TESFile::GetChunkDataStruct<BGSSoundOutput::DynamicAttenuationCharacteristics::DataType>(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType &);
+template bool TESFile::GetChunkFormID<BGSAudioEffectChain>(BGSAudioEffectChain *&);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSAudioEffectChain, TESForm::DefaultFormIDResolver<BGSAudioEffectChain>>(BGSAudioEffectChain *&, unsigned int &, TESForm *);
-template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template ConcreteFormFactory<BGSSoundOutput, 135>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::ConcreteObjectFormFactory(char const *);
 template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSISoundOutputModel::BSAttenuationCurvePoint *, BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Page **&);
-template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>();
-template ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory<BGSSoundOutput, 135>();
-template ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::~ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>();
+template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::~ConcreteObjectFormFactory();
 template bool BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
-template BSISoundOutputModel::BSAttenuationCurvePoint * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::operator->();
-template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BGSAudioEffectChain * TESForm::DefaultFormIDResolver<BGSAudioEffectChain>::operator()(unsigned int &);
 template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
@@ -37,8 +45,10 @@ template char const * ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::Get
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() const;
 template char const * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BSISoundOutputModel::BSAttenuationCurvePoint const * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template struct Emit<const BGSSoundOutput::SpeakerArrays::SOURCE (BGSSoundOutput::SpeakerArrays::*)(unsigned int, unsigned int) const, &BGSSoundOutput::SpeakerArrays::QArrayIndexForChannel>;
 template bool BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template struct Emit<bool (BGSSoundOutput::DynamicAttenuationCharacteristics::*)() const, &BGSSoundOutput::DynamicAttenuationCharacteristics::QUsesFadeInCurve>;
 template void BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Reserve();
 

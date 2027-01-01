@@ -124,32 +124,3 @@ int32_t lambda_f103ab6d_op_call(ValueOutput* output, const ValueRequest& request
     return output->value->w > 0.0f;
 }
 }   // namespace f4m_1401cfdf0
-
-// @f4 0x1401d1f00
-// NiBound::WhichSide   nibound.inl:73
-namespace f4m_1401d1f10 {
-class NiPlane {
-public:
-    NiPoint3 normal;
-    float constant;
-};
-
-enum PlaneSide { Intersecting, Positive, Negative };
-
-class NiBound {
-public:
-    PlaneSide WhichSide(const NiPlane& plane) const;
-    NiPoint3 center;
-    float radius;
-};
-
-// src: NiBound and NiPlane layouts, signed center distance and sphere radius.
-PlaneSide NiBound::WhichSide(const NiPlane& plane) const
-{
-    float distance = plane.normal.x * center.x + plane.normal.y * center.y
-                   + plane.normal.z * center.z - plane.constant;
-    if (distance <= -radius)
-        return Negative;
-    return distance >= radius ? Positive : Intersecting;
-}
-}   // namespace f4m_1401d1f10

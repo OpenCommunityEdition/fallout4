@@ -6,10 +6,10 @@
 template void BSTArray<float, BSTSmallArrayHeapAllocator<12>>::ConstructItems<float const &>(unsigned int, unsigned int, float const &);
 template BSTArray<float, BSTSmallArrayHeapAllocator<12>>::BSTArray<float, BSTSmallArrayHeapAllocator<12>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<12> *);
-template BSTSmallArray<float, 3>::BSTSmallArray<float, 3>();
-template BSTSmallArrayHeapAllocator<12>::BSTSmallArrayHeapAllocator<12>();
+template BSTSmallArray<float, 3>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<12>::BSTSmallArrayHeapAllocator();
 template BSTArray<float, BSTSmallArrayHeapAllocator<12>>::~BSTArray<float, BSTSmallArrayHeapAllocator<12>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12>>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12>>::~BSTArrayAllocatorFunctor();
 template float & BSTArray<float, BSTSmallArrayHeapAllocator<12>>::operator[](unsigned int);
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<12>>::Add(float &&);
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<12>>::AddN(float const &, unsigned int);

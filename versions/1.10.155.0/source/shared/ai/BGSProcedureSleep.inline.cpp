@@ -8,7 +8,6 @@ class __declspec(dllexport) PathingRequestFlyLand;
 
 template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=<PathingRequestFlyLand>(BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestFlyLand *);
-template BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>();
-template PathingRequestFlyLand * BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template PathingRequestFlyLand * BSTSmartPointerIntrusiveRefCount<PathingRequestFlyLand>::Acquire(PathingRequestFlyLand *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestFlyLand>::Release(PathingRequestFlyLand *);

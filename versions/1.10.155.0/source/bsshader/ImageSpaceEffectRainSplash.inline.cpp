@@ -3,10 +3,10 @@
 #include "bscore/bstarray.h"
 #include "bsshader/imagespaceeffectrainsplash.h"
 
-template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>();
-template BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>();
-template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::~BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>();
-template BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>();
+template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator> & BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template void BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::Clear(bool);

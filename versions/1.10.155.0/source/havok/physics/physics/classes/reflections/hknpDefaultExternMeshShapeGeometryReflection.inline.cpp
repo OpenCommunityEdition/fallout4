@@ -5,5 +5,4 @@
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkGeometry>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkGeometry>::~hkRefPtr<hkGeometry>();
-template hkGeometry * hkRefPtr<hkGeometry>::operator->() const;
+template hkRefPtr<hkGeometry>::~hkRefPtr();

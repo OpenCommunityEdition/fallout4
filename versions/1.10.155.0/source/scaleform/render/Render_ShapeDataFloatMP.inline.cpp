@@ -3,5 +3,5 @@
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatafloat.h"
 
-template Scaleform::Ptr<Scaleform::Render::ShapeDataFloat>::Ptr<Scaleform::Render::ShapeDataFloat>();
+template Scaleform::Ptr<Scaleform::Render::ShapeDataFloat>::Ptr();
 template Scaleform::Ptr<Scaleform::Render::ShapeDataFloat> const & Scaleform::Ptr<Scaleform::Render::ShapeDataFloat>::operator=(Scaleform::Render::ShapeDataFloat &);

@@ -12,11 +12,11 @@ class __declspec(dllexport) hkHalf;
 
 template hknpMaterial * hkAddByteOffset<hknpMaterial>(hknpMaterial *, __int64);
 template void hkHalf::setReal<0>(float const &);
-template hkEnum<hknpMaterial::CombinePolicy, unsigned char>::hkEnum<hknpMaterial::CombinePolicy, unsigned char>();
-template hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::hkEnum<hknpMaterial::MassChangerCategory, unsigned char>();
-template hkEnum<hknpMaterial::TriggerType, unsigned char>::hkEnum<hknpMaterial::TriggerType, unsigned char>();
+template hkEnum<hknpMaterial::CombinePolicy, unsigned char>::hkEnum();
+template hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::hkEnum();
+template hkEnum<hknpMaterial::TriggerType, unsigned char>::hkEnum();
 template hkRefPtr<hknpRefMaterial>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hknpRefMaterial>::~hkRefPtr<hknpRefMaterial>();
+template hkRefPtr<hknpRefMaterial>::~hkRefPtr();
 template void hkEnum<hknpMaterial::CombinePolicy, unsigned char>::operator=(hknpMaterial::CombinePolicy);
 template void hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::operator=(hknpMaterial::MassChangerCategory);
 template hkBool hkEnum<hknpMaterial::MassChangerCategory, unsigned char>::operator==(hknpMaterial::MassChangerCategory) const;

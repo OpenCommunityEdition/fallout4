@@ -383,7 +383,6 @@
 "?RemoveAll@PointerMap@f4m_140139540@@QEAAXXZ": "?RemoveAll@?$NiTMapBase@V?$DFALL@V?$NiTMapItem@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@@@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@@QEAAXXZ",
 "?RemoveAll@PointerMap@f4m_14013ee70@@QEAAXXZ": "?RemoveAll@?$NiTMapBase@V?$DFALL@V?$NiTMapItem@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@@@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@@QEAAXXZ",
 "?RemoveStage@BGSDestructibleObjectForm@f4m_14013a1a0@@QEAAXI@Z": "?RemoveStage@BGSDestructibleObjectForm@@QEAAXI@Z",
-"?ScatterTableFindValue_14013ec10@f4m_14013ec10@@YAPEAXPEAUOwner_14013ec10@1@AEB_K@Z": "?GetSequenceByName@NiControllerManager@@QEAAPEAVNiControllerSequence@@AEBVBSFixedString@@@Z",
 "?SortStages@BGSDestructibleObjectForm@f4m_140139f90@@QEAAXXZ": "?SortStages@BGSDestructibleObjectForm@@QEAAXXZ",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429aaa30@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429aaa30@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",

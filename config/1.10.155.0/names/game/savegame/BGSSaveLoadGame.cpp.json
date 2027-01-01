@@ -240,7 +240,6 @@
 "?BGSConstructedForms_ForEach@CombatGroupLists@f4m_140ce1020@@QEAAXPEAUNotifyContext@2@@Z": "??$ForEach@ULoadReconstructedFormFunctor@?A0xc9231702@@@BGSConstructedForms@@QEBAXAEBULoadReconstructedFormFunctor@?A0xc9231702@@@Z",
 "?BGSConstructedForms_ForEach@f4m_140cdcd40@@YAXPEAUDeferredForms@1@AEBULoadContinuation@1@@Z": "??$ForEach@ULoadReconstructedFormFunctor@?A0xc9231702@@@BGSConstructedForms@@QEBAXAEBULoadReconstructedFormFunctor@?A0xc9231702@@@Z",
 "?BGSLoadFormData_CreateDataCopy@f4m_140cdc6f0@@YAPEAVBGSLoadFormData@1@PEBV21@@Z": "?CreateDataCopy@BGSLoadFormData@@QEBAPEAV1@XZ",
-"?BGSLoadFormData_GetSkipForm@f4m_140ce3650@@YA_NPEBURecord_140ce3650@1@@Z": "?GetSkipForm@BGSLoadFormData@@QEAA_NXZ",
 "?BGSReconstructFormsInAllFilesMap_ReconstructForms@f4m_140cdcd40@@YAXPEAUFormLoadQueue@1@_N@Z": "?ReconstructForms@BGSReconstructFormsInAllFilesMap@@QEAAX_N@Z",
 "?BGSReconstructFormsInAllFilesMap_ctor@f4m_140cdcd40@@YAXPEAUFormLoadQueue@1@@Z": "??0BGSReconstructFormsInAllFilesMap@@QEAA@XZ",
 "?BGSReconstructFormsInAllFilesMap_dtor@MemberE@f4m_140cdbb20@@QEAAXXZ": "??1BGSReconstructFormsInAllFilesMap@@QEAA@XZ",

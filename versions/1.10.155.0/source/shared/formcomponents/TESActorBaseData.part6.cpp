@@ -1,116 +1,40 @@
 #include "f4_common.h"
+#include <stdint.h>
+#include <string.h>
+#include <stddef.h>
 #include "BSTArray.h"
-#include <new>
-#include "TESForm.h"
+#include <stdlib.h>
 #include "BaseFormComponent.h"
-#include "ENUM_FORM_ID.h"
-#include <type_traits>
-#include "Setting.h"
+#include "TESForm.h"
+#include <cstdint>
+#include "BSScrapArray.h"
+#include <new>
+#include "BSSpinLock.h"
+#include <intrin.h>
 
-// @f4 0x14014b890
-// CALCED_OBJECT::`scalar deleting destructor'
-namespace f4m_14014b8a0 {
-// src: PC_PDB_2019 0x14014b8a0
-// Shared/FormComponents/TESActorBaseData.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
+// @f4 0x14014bd80
+// NiTMapBase<DFALL<NiTMapItem<TESForm *,bool> >,TESForm *,bool>::GetAt   nitmapbase.inl:148
+namespace f4m_14014bd90 {
+struct Cls_14014bd90 {
+    void** vtable;
+    uint8_t unk08[8];
+    void** buckets;
 };
 
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-
-inline MemoryManager& MemoryManager::GetSingleton()
+extern "C" bool NiTMapBase_GetAt(Cls_14014bd90* self, void* key, uint8_t* out)
 {
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-// BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
-void BSTArrayBase_dtor(BSTArrayBase* pBase);
-
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    void* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiCapacity;
-};
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    ~BSScrapArray()
-    {
-        if (pBuffer)
-        {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
+    uint32_t hash = reinterpret_cast<uint32_t(*)(Cls_14014bd90*)>(self->vtable[1])(self);
+    void* node = self->buckets[hash];
+    if (node != nullptr) {
+        do {
+            void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8);
+            if (reinterpret_cast<bool(*)(Cls_14014bd90*, void*, void*)>(self->vtable[2])(self, key, value)) {
+                *out = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(node) + 0x10);
+                return true;
+            }
+            node = *reinterpret_cast<void**>(node);
+        } while (node != nullptr);
     }
-};
-
-template <class T1, class T2>
-struct BSTTuple
-{
-    T1 first;
-    T2 second;
-};
-
-class TESBoundObject;
-class TESForm;
-class TESGlobal;
-class BGSKeyword;
-
-struct ContainerItemExtra
-{
-    ~ContainerItemExtra();
-
-    // Reasoned from its constructor, Compare and Copy (0x14007e920, 0x14007ea90, 0x14007eac0); names after the Skyrim struct.
-    TESForm* pOwner;
-    union
-    {
-        TESGlobal* pGlobal;
-        int iRank;
-    } Conditional;
-    float fHealthPercent;
-};
-
-struct INSTANCE_FILTER
-{
-    unsigned int uiLevelOverride;
-    unsigned char cTierStartLevel;
-    unsigned char cAltLevelsPerTier;
-    bool bEpic;
-    BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordChanceA;
-};
-
-struct CALCED_OBJECT
-{
-    TESBoundObject* pObject;
-    const char* pOverrideName;
-    int iCount;
-    ContainerItemExtra ItemExtra;
-    INSTANCE_FILTER InstanceFilter;
-};
-
-// CALCED_OBJECT::`scalar deleting destructor'
-void* CALCED_OBJECT_scalar_deleting_destructor(CALCED_OBJECT* p, unsigned int uiFlags)
-{
-    p->CALCED_OBJECT::~CALCED_OBJECT();
-    if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
-    return p;
+    return false;
 }
-}   // namespace f4m_14014b8a0
+}   // namespace f4m_14014bd90

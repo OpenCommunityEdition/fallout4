@@ -3932,45 +3932,6 @@ void* NiMultiTargetTransformController_scalar_deleting_destructor(void* apArg1, 
 }
 }   // namespace f4m_141c19b20
 
-// @f4 0x141c19ea0
-// NiControllerSequence::IDTag::ClearValues   nicontrollersequence.inl:144
-namespace f4m_141c19eb0 {
-struct BSFixedString_141c19eb0 {
-    const char* data;
-};
-
-struct Target_141c19eb0 {
-    BSFixedString_141c19eb0 field0;
-    BSFixedString_141c19eb0 field8;
-    BSFixedString_141c19eb0 field10;
-    BSFixedString_141c19eb0 field18;
-    BSFixedString_141c19eb0 field20;
-};
-
-BSFixedString_141c19eb0* BSFixedString_ctor_2(BSFixedString_141c19eb0* self, const char* text);
-void BSFixedString_dtor(BSFixedString_141c19eb0* self);
-void BSFixedString_op_assign_2(void* target, const BSFixedString_141c19eb0* value);
-
-void NiControllerSequence_IDTag_ClearValues(Target_141c19eb0* target)
-{
-    BSFixedString_141c19eb0 temp;
-    BSFixedString_op_assign_2(target, BSFixedString_ctor_2(&temp, 0));
-    BSFixedString_dtor(&temp);
-
-    BSFixedString_op_assign_2(&target->field8, BSFixedString_ctor_2(&temp, 0));
-    BSFixedString_dtor(&temp);
-
-    BSFixedString_op_assign_2(&target->field10, BSFixedString_ctor_2(&temp, 0));
-    BSFixedString_dtor(&temp);
-
-    BSFixedString_op_assign_2(&target->field18, BSFixedString_ctor_2(&temp, 0));
-    BSFixedString_dtor(&temp);
-
-    BSFixedString_op_assign_2(&target->field20, BSFixedString_ctor_2(&temp, 0));
-    BSFixedString_dtor(&temp);
-}
-}   // namespace f4m_141c19eb0
-
 // @f4 0x141c1a190
 // NiTextKeyMatch::IsKeyMatch   nitextkeymatch.inl:28
 namespace f4m_141c1a1a0 {
@@ -4068,47 +4029,6 @@ bool NiControllerSequence_IDTag_IsTreadController(BSTreadTransfController* self)
     return DAT_145c0a800.data == self->controllerName.data;
 }
 }   // namespace f4m_141c1a200
-
-// @f4 0x141c1a240
-// NiControllerManager::NotifySequenceActivate   nicontrollermanager.inl:179
-namespace f4m_141c1a250 {
-struct PointerList {
-    void** data;
-    uint32_t capacity;
-    uint32_t size;
-
-    uint32_t Find(void* item) const
-    {
-        for (uint32_t i = 0; i < size; ++i) {
-            if (data[i] == item) {
-                return i;
-            }
-        }
-        return 0xFFFFFFFF;
-    }
-};
-
-struct Container {
-    char pad[0x60];
-    PointerList items;
-};
-
-void NiTSet_Realloc_2(PointerList* list, uint32_t newCapacity);
-
-void NiControllerManager_NotifySequenceActivate(Container* self, void* item)
-{
-    PointerList* list = &self->items;
-    if (list->Find(item) != 0xFFFFFFFF) {
-        return;
-    }
-    uint32_t capacity = list->capacity;
-    if (list->size == capacity) {
-        NiTSet_Realloc_2(list, capacity != 0 ? capacity * 2 : 1);
-    }
-    list->data[list->size] = item;
-    ++list->size;
-}
-}   // namespace f4m_141c1a250
 
 // @f4 0x141c1a680
 // NiControllerSequence::SetState   nicontrollersequence.cpp:110

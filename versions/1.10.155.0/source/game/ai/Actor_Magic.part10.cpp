@@ -6286,51 +6286,6 @@ int lambda_443a6c42_op_call(Target** slot)
 }
 }   // namespace f4m_140e15f10
 
-// @f4 0x140e15f50
-// <lambda_b6bbf88cff04508b5b2125b0c788111b>::operator()   bgsbasealias.h:166
-namespace f4m_140e15f60 {
-struct Owner6 {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Notify() = 0;
-};
-
-// lambda_b6bbf88c_op_call: notify the optional object, then report success.
-int lambda_b6bbf88c_op_call(void* self, Owner6* obj)
-{
-    if (obj) obj->Notify();
-    return 1;
-}
-}   // namespace f4m_140e15f60
-
-// @f4 0x140e15f80
-// <lambda_b6bbf88cff04508b5b2125b0c788111b>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_140e15f90 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_b6bbf88c(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_140e15f90
-
 // @f4 0x140e15fb0
 // SoulsTrapped::`anonymous namespace'::QEventSource   actor_magic.cpp:98
 namespace f4m_140e15fc0 {
@@ -13086,25 +13041,6 @@ int32_t FUN_140e1a390_Node::CastPowerItem_GetCount() const
 }
 }   // namespace f4m_140e1a390
 
-// @f4 0x140e1a3a0
-// TESSpellList::GetSpellItem   tesspelllist.h:106
-namespace f4m_140e1a3b0 {
-uint64_t TESSpellList_GetSpellItem(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        if (!(static_cast<uint32_t>(arg2) >= value2)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
-            return value4;
-        }
-        return static_cast<uint64_t>(0);
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_140e1a3b0
-
 // @f4 0x140e1a400
 // BSTArray<BSTEventSink<SoulsTrapped::Event> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_140e1a410 {
@@ -13619,71 +13555,6 @@ void Unknown140e1aab0::BSTEventSource_Notify(const UnknownEvent140e1aab0* event)
 }
 }   // namespace f4m_140e1aab0
 
-// @f4 0x140e1adc0
-// BGSRefAlias::QAliasSpellArray   bgsrefalias.h:262
-namespace f4m_140e1add0 {
-// Anonymous-namespace hash map lookup: opens with a bucket scan.
-// src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
-
-struct HashEntry_140e1add0
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry_140e1add0* next;
-};
-
-struct HashMap_140e1add0
-{
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeOffset;
-    HashEntry_140e1add0* eolPtr;
-    unsigned long long unk20;
-    HashEntry_140e1add0* entries;
-
-    HashEntry_140e1add0* Find(unsigned long long key)
-    {
-        if (!entries)
-            return 0;
-        HashEntry_140e1add0* entry = &entries[(unsigned int)(key >> 3) & (capacity - 1)];
-        if (!entry || !entry->next)
-            return 0;
-        HashEntry_140e1add0* result = 0;
-        do
-        {
-            if (entry->key == key)
-            {
-                result = entry;
-                break;
-            }
-            entry = entry->next;
-        } while (entry && entry != eolPtr);
-        return result;
-    }
-
-    bool GetAt(unsigned long long key, unsigned long long& value)
-    {
-        HashEntry_140e1add0* entry = Find(key);
-        if (!entry)
-            return false;
-        value = entry->value;
-        return true;
-    }
-};
-
-extern HashMap_140e1add0 BGSRefAlias_AllSpellArraysMap;
-
-unsigned long long BGSRefAlias_QAliasSpellArray(unsigned long long key)
-{
-    unsigned long long value = 0;
-    BGSRefAlias_AllSpellArraysMap.GetAt(key, value);
-    return value;
-}
-}   // namespace f4m_140e1add0
-
 // @f4 0x140e1ae20
 // CheckCastMagicCasterVisitor::QCastOK   actor_magic.cpp:347
 namespace f4m_140e1ae30 {
@@ -13777,17 +13648,6 @@ void* FindEquippedWeaponMagicItemFunctor_QMagicFound(UnkObject* self) {
     return self->unk18;
 }
 }   // namespace f4m_140e1aed0
-
-// @f4 0x140e1aed0
-// TESSpellList::QSpellCount   tesspelllist.h:72
-namespace f4m_140e1aee0 {
-struct Obj {
-    char m_pad_0x0[0x8];
-    char* m_value;
-};
-
-int TESSpellList_QSpellCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x18) : 0; }
-}   // namespace f4m_140e1aee0
 
 // @f4 0x140e1aee0
 // BSTEventSource<SoulsTrapped::Event>::RegisterSink   bstevent.h:131

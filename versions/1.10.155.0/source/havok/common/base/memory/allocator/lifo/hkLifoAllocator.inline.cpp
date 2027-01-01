@@ -17,10 +17,10 @@ template void hkArrayUtil::construct<hkLifoAllocator::Implementation::NonLifoFre
 template void hkArrayUtil::constructWithCopy<void *>(void **, int, void *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<void *>(void **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkLifoAllocator::Implementation::NonLifoFree>(hkLifoAllocator::Implementation::NonLifoFree *, int, hkTrait::TraitBool<0>);
-template hkArrayBase<void *>::hkArrayBase<void *>();
-template hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>();
-template hkArrayBase<void *>::~hkArrayBase<void *>();
-template hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::~hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>();
+template hkArrayBase<void *>::hkArrayBase();
+template hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::hkArrayBase();
+template hkArrayBase<void *>::~hkArrayBase();
+template hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::~hkArrayBase();
 template void *& hkArrayBase<void *>::operator[](int);
 template hkLifoAllocator::Implementation::NonLifoFree & hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::operator[](int);
 template void hkArrayBase<void *>::_clearAndDeallocate(hkMemoryAllocator &);

@@ -17,10 +17,10 @@ template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAl
 template hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbAssetBundleStringData>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::~hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>();
-template hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::~hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>();
-template hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::~hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>();
-template hkArrayBase<hkbAssetBundleStringData>::~hkArrayBase<hkbAssetBundleStringData>();
+template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::~hkArrayBase();
+template hkArrayBase<hkbAssetBundleStringData>::~hkArrayBase();
 template void hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbAssetBundleStringData>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::clear();

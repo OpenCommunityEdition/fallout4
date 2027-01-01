@@ -10,7 +10,6 @@ class __declspec(dllexport) NiMatrix3;
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 
 template NiPointer<ImageSpaceModifierInstanceDOF> & NiPointer<ImageSpaceModifierInstanceDOF>::operator=(ImageSpaceModifierInstanceDOF *);
-template ImageSpaceModifierInstanceDOF * NiPointer<ImageSpaceModifierInstanceDOF>::operator->() const;
 template ImageSpaceModifierInstanceDOF * NiPointer<ImageSpaceModifierInstanceDOF>::Acquire(ImageSpaceModifierInstanceDOF *);
 template unsigned int BSTArray<EquippedItem, BSTArrayHeapAllocator>::Add(EquippedItem const &);
 template unsigned int BSTArray<EquippedItem, BSTArrayHeapAllocator>::AddUninitialized();

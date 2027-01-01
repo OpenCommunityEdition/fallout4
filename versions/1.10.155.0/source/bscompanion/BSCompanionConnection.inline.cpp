@@ -7,24 +7,22 @@
 #include "bscore/bstlist.h"
 #include "sdk/jsoncpp/include/json/json.h"
 
-template BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>::BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>();
-template BSTList<Json::Value, BSTListHeapAllocator>::BSTList<Json::Value, BSTListHeapAllocator>();
+template BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>::BSTList();
+template BSTList<Json::Value, BSTListHeapAllocator>::BSTList();
 template BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::BSTListConstIterator(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
-template BSTListHeapAllocator<BSCompanionConnection::BSCompanionMessage>::BSTListHeapAllocator<BSCompanionConnection::BSCompanionMessage>();
-template BSTListHeapAllocator<Json::Value>::BSTListHeapAllocator<Json::Value>();
+template BSTListHeapAllocator<BSCompanionConnection::BSCompanionMessage>::BSTListHeapAllocator();
+template BSTListHeapAllocator<Json::Value>::BSTListHeapAllocator();
 template BSTListIterator<BSCompanionConnection::BSCompanionMessage>::BSTListIterator(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
 template std::allocator<std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
-template std::allocator<std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator<std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>();
-template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>(std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)> &);
-template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>();
-template BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>::~BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>();
-template BSTList<Json::Value, BSTListHeapAllocator>::~BSTList<Json::Value, BSTListHeapAllocator>();
-template BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::~BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>();
-template BSTListIterator<BSCompanionConnection::BSCompanionMessage>::~BSTListIterator<BSCompanionConnection::BSCompanionMessage>();
-template std::_Func_base<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
+template std::allocator<std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator();
+template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::function(std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)> &);
+template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::function();
+template BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>::~BSTList();
+template BSTList<Json::Value, BSTListHeapAllocator>::~BSTList();
+template BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::~BSTListConstIterator();
+template BSTListIterator<BSCompanionConnection::BSCompanionMessage>::~BSTListIterator();
+template std::_Func_base<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base();
 template bool BSTListConstIterator<BSCompanionConnection::BSCompanionMessage>::operator!=(BSTListConstIterator<BSCompanionConnection::BSCompanionMessage> const &) const;
-template BSCompanionConnection::BSCompanionMessage * BSTListIterator<BSCompanionConnection::BSCompanionMessage>::operator->() const;
-template BSTListIterator<BSCompanionConnection::BSCompanionMessage> & BSTListIterator<BSCompanionConnection::BSCompanionMessage>::operator++();
 template void BSTList<BSCompanionConnection::BSCompanionMessage, BSTListHeapAllocator>::AddBack(BSTListNode<BSCompanionConnection::BSCompanionMessage> *);
 template void BSTList<Json::Value, BSTListHeapAllocator>::AddBack(BSTListNode<Json::Value> *);
 template BSTListNode<BSCompanionConnection::BSCompanionMessage> * BSTListHeapAllocator<BSCompanionConnection::BSCompanionMessage>::Allocate();

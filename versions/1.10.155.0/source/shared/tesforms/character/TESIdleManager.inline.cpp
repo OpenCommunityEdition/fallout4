@@ -11,6 +11,7 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bstcaseinsensitivestringmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
@@ -36,36 +37,38 @@ template unsigned int Find<TESIdleForm *, ArrayEqualFunctor<TESIdleForm *, TESId
 template BSContainer::ForEachResult BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<TESIdleForm>>(BSContainer::ArrayElementDeleter<TESIdleForm> &);
 template bool RemoveFirstEqual<TESIdleForm *, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *>, BSTArrayHeapAllocator, TESIdleForm *>(BSTArray<TESIdleForm *, BSTArrayHeapAllocator> &, TESIdleForm *const &, ArrayEqualFunctor<TESIdleForm *, TESIdleForm *> const &);
 template bool RemoveFirstEqual<TESIdleForm *, BSTArrayHeapAllocator, TESIdleForm *>(BSTArray<TESIdleForm *, BSTArrayHeapAllocator> &, TESIdleForm *const &);
-template BSContainer::ArrayElementDeleter<TESIdleForm>::ArrayElementDeleter<TESIdleForm>();
+template BSContainer::ArrayElementDeleter<TESIdleForm>::ArrayElementDeleter();
 template BSScrapArray<IDLE_ANIM_ROOT *>::BSScrapArray(unsigned int);
 template BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::BSTArray<TESIdleForm *, BSTArrayHeapAllocator>();
+template BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<IDLE_ANIM_ROOT *>::BSTArrayConstIterator(IDLE_ANIM_ROOT *const *);
 template BSTArrayConstIterator<TESIdleForm *>::BSTArrayConstIterator(TESIdleForm *const *);
 template BSTArrayConstIterator<TESIdleForm *>::BSTArrayConstIterator(BSTArrayConstIterator<TESIdleForm *> const &);
 template BSTArrayIterator<IDLE_ANIM_ROOT *>::BSTArrayIterator(IDLE_ANIM_ROOT **);
 template BSTArrayIterator<TESIdleForm *>::BSTArrayIterator(TESIdleForm **);
 template BSTArrayIterator<TESIdleForm *>::BSTArrayIterator(BSTArrayIterator<TESIdleForm *> const &);
-template BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::BSTCaseInsensitiveStringMap(unsigned int, bool);
+template BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>();
-template BSTSingletonSDMOpStaticBuffer<TESIdleManager>::BSTSingletonSDMOpStaticBuffer<TESIdleManager>();
+template BSTSingletonSDMOpStaticBuffer<TESIdleManager>::BSTSingletonSDMOpStaticBuffer();
 template NiTMap<char const *, IDLE_ANIM_ROOT *>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::NiTMapBase(unsigned int);
 template NiTStringMap<IDLE_ANIM_ROOT *>::NiTStringMap(unsigned int, bool);
 template NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>::NiTStringTemplateMap(unsigned int, bool);
-template BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::~BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>();
-template BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::~BSTArray<TESIdleForm *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<IDLE_ANIM_ROOT *>::~BSTArrayConstIterator<IDLE_ANIM_ROOT *>();
-template BSTArrayConstIterator<TESIdleForm *>::~BSTArrayConstIterator<TESIdleForm *>();
-template BSTArrayIterator<IDLE_ANIM_ROOT *>::~BSTArrayIterator<IDLE_ANIM_ROOT *>();
-template BSTArrayIterator<TESIdleForm *>::~BSTArrayIterator<TESIdleForm *>();
-template BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>();
+template BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::~BSTArray();
+template BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<IDLE_ANIM_ROOT *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<TESIdleForm *>::~BSTArrayConstIterator();
+template BSTArrayIterator<IDLE_ANIM_ROOT *>::~BSTArrayIterator();
+template BSTArrayIterator<TESIdleForm *>::~BSTArrayIterator();
+template BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::~BSTCaseInsensitiveStringMap();
+template BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>();
-template BSTSingletonSDMOpStaticBuffer<TESIdleManager>::~BSTSingletonSDMOpStaticBuffer<TESIdleManager>();
-template NiTMap<char const *, IDLE_ANIM_ROOT *>::~NiTMap<char const *, IDLE_ANIM_ROOT *>();
-template NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::~NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>();
-template NiTStringMap<IDLE_ANIM_ROOT *>::~NiTStringMap<IDLE_ANIM_ROOT *>();
-template NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>::~NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>();
+template BSTSingletonSDMOpStaticBuffer<TESIdleManager>::~BSTSingletonSDMOpStaticBuffer();
+template NiTMap<char const *, IDLE_ANIM_ROOT *>::~NiTMap();
+template NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::~NiTMapBase();
+template NiTStringMap<IDLE_ANIM_ROOT *>::~NiTStringMap();
+template NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>::~NiTStringTemplateMap();
 template BSTArrayIterator<TESIdleForm *> const & BSTArrayIterator<TESIdleForm *>::operator=(BSTArrayIterator<TESIdleForm *> const &);
 template bool BSTArrayConstIterator<IDLE_ANIM_ROOT *>::operator!=(BSTArrayConstIterator<IDLE_ANIM_ROOT *> const &) const;
 template bool BSTArrayConstIterator<TESIdleForm *>::operator!=(BSTArrayConstIterator<TESIdleForm *> const &) const;
@@ -73,10 +76,6 @@ template IDLE_ANIM_ROOT *& BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::op
 template IDLE_ANIM_ROOT *const & BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESIdleForm *const & BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESIdleForm const *const & BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template IDLE_ANIM_ROOT *& BSTArrayIterator<IDLE_ANIM_ROOT *>::operator*() const;
-template TESIdleForm *& BSTArrayIterator<TESIdleForm *>::operator*() const;
-template BSTArrayIterator<IDLE_ANIM_ROOT *> & BSTArrayIterator<IDLE_ANIM_ROOT *>::operator++();
-template BSTArrayIterator<TESIdleForm *> & BSTArrayIterator<TESIdleForm *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESIdleForm>::operator()(TESIdleForm *);
 template bool ArrayEqualFunctor<IDLE_ANIM_ROOT *, IDLE_ANIM_ROOT *>::operator()(IDLE_ANIM_ROOT *const &, IDLE_ANIM_ROOT *const &) const;
 template bool ArrayEqualFunctor<TESIdleForm *, TESIdleForm *>::operator()(TESIdleForm *const &, TESIdleForm *const &) const;
@@ -99,6 +98,7 @@ template unsigned int BSTArray<TESIdleForm *, BSTArrayHeapAllocator>::GetIndex(B
 template void NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::GetNext(void *&, char const *&, IDLE_ANIM_ROOT *&) const;
 template unsigned int NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>::HashChar(char, unsigned int) const;
 template bool BSTArray<IDLE_ANIM_ROOT *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::IsKeysEqual(char const *, char const *) const;
 template bool NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::IsKeysEqual(char const *, char const *) const;
 template bool NiTStringTemplateMap<NiTMap<char const *, IDLE_ANIM_ROOT *>, IDLE_ANIM_ROOT *>::IsKeysEqual(char const *, char const *) const;
 template unsigned int NiTMapBase<DFALL<NiTMapItem<char const *, IDLE_ANIM_ROOT *>>, char const *, IDLE_ANIM_ROOT *>::KeyToHashIndex(char const *) const;

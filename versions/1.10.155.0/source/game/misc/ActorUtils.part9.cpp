@@ -3996,44 +3996,6 @@ bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
 }
 }   // namespace f4m_140ca9f90
 
-// @f4 0x140caa030
-// BSTArray<EquippedItem,BSScrapArrayAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140caa040 {
-void BGSObjectInstance_ctor(void* member, uint32_t zero, uint32_t unused);
-
-struct Slot_140caa040
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    uint32_t unk18;
-    uint32_t pad1c;
-    void* unk20;
-};
-
-struct SlotTable_140caa040
-{
-    void* unk00;
-    Slot_140caa040* slots;
-};
-
-void BSTArray_ConstructDefaultItems(SlotTable_140caa040* table, uint32_t index, uint32_t count)
-{
-    Slot_140caa040* slot = table->slots + index;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        if (slot != 0)
-        {
-            BGSObjectInstance_ctor(slot, 0, 0);
-            slot->unk10 = 0;
-            slot->unk18 = 0xffffffff;
-            slot->unk20 = 0;
-        }
-        ++slot;
-    }
-}
-}   // namespace f4m_140caa040
-
 // @f4 0x140caa3a0
 // bhkCharacterController::GetPosition   bhkcharactercontroller.inl:143
 namespace f4m_140caa3b0 {

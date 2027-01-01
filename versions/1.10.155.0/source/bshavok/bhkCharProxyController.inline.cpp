@@ -9,8 +9,8 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<160> *);
-template BSTSmallArrayHeapAllocator<160>::BSTSmallArrayHeapAllocator<160>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>();
+template BSTSmallArrayHeapAllocator<160>::BSTSmallArrayHeapAllocator();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>::~BSTArrayAllocatorFunctor();
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>::Allocate(unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<160>::Allocate(unsigned int, unsigned int);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160>>::Deallocate() const;

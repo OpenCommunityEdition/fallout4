@@ -17,10 +17,10 @@ class __declspec(dllexport) hknpViewerColorScheme;
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hknpProcessContextListener *>(hknpProcessContextListener **, int, hknpProcessContextListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpProcessContextListener *>(hknpProcessContextListener **, int, hkTrait::TraitBool<1>);
-template hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>::hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hknpProcessContextListener *>::hkArrayBase<hknpProcessContextListener *>();
-template hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>::~hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hknpProcessContextListener *>::~hkArrayBase<hknpProcessContextListener *>();
+template hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpProcessContextListener *>::hkArrayBase();
+template hkArray<hknpProcessContextListener *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hknpProcessContextListener *>::~hkArrayBase();
 template hknpProcessContextListener *& hkArrayBase<hknpProcessContextListener *>::operator[](int);
 template void hkArrayBase<hknpProcessContextListener *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpProcessContextListener *>::_pushBack(hkMemoryAllocator &, hknpProcessContextListener *const &);

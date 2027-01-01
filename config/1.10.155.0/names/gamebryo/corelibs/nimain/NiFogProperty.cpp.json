@@ -44,8 +44,6 @@
 "?NiFogProperty_SDMInit@f4m_141bd2030@@YAXXZ": "?_SDMInit@NiFogProperty@@SAXXZ",
 "?NiFogProperty_SDMShutdown@f4m_141bd20b0@@YAXXZ": "?_SDMShutdown@NiFogProperty@@SAXXZ",
 "?NiFogProperty_SaveBinary@f4m_141bd1e80@@YA_K_K0@Z": "?SaveBinary@NiFogProperty@@UEAAXAEAVNiStream@@@Z",
-"?NiFogProperty_SetField@f4m_141bd23d0@@YAPEAUObject_141bd23d0@1@PEAU21@GGE@Z": "?SetField@NiFogProperty@@IEAAXGGG@Z",
-"?NiFogProperty_SetFogFunction@f4m_141bd23f0@@YAXPEAUObject_141bd23f0@1@G@Z": "?SetFogFunction@NiFogProperty@@QEAAXW4FogFunction@1@@Z",
 "?NiFogProperty_ctor@f4m_141bd1ca0@@YAPEAUFogProperty@1@PEAX@Z": "??0NiFogProperty@@QEAA@XZ",
 "?NiFogProperty_ctor@f4m_141bd2030@@YAPEAVNiRefObject@1@PEAX@Z": "??0NiFogProperty@@QEAA@XZ",
 "?NiFogProperty_ms_RTTI@f4m_142aeff40@@3UTypeRegistration@1@A": "?ms_RTTI@NiFogProperty@@2VNiRTTI@@B",

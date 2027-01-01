@@ -7,7 +7,6 @@ class __declspec(dllexport) hkbAnimatedSkeletonGenerator;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr(hkRefPtr<hkaAnimatedSkeleton> const &);
-template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr<hkaAnimatedSkeleton>();
-template hkRefPtr<hkaAnimatedSkeleton>::~hkRefPtr<hkaAnimatedSkeleton>();
+template hkRefPtr<hkaAnimatedSkeleton>::hkRefPtr();
+template hkRefPtr<hkaAnimatedSkeleton>::~hkRefPtr();
 template void hkRefPtr<hkaAnimatedSkeleton>::operator=(hkaAnimatedSkeleton *);
-template hkaAnimatedSkeleton * hkRefPtr<hkaAnimatedSkeleton>::operator->() const;

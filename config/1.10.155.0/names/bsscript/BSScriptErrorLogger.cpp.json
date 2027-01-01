@@ -299,5 +299,24 @@
 "sInfoSeverityC_f": "sInfoSeverityC",
 "sInvalidSeverityC_f": "sInvalidSeverityC",
 "sWarningSeverityC_f": "sWarningSeverityC"
+},
+"4": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BSCRC32_GenerateCRC@f4m_14270c910@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_14270c910@@YA_NPEAUTable_14270c910@1@PEBIPEAUValue_14270c910@1@@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IUPerThreadErrorCounts@ErrorLogger@BSScript@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUPerThreadErrorCounts@ErrorLogger@BSScript@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBIAEAUPerThreadErrorCounts@ErrorLogger@BSScript@@@Z",
+"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
+"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"BSsprintf": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"DAT_14307b6f0": "??_7ICachedErrorMessage@BSScript@@6B@",
+"DAT_14307b7b0": "??_7?$CachedErrorMessageImpl@V<lambda_c7936a9edc0a96155ddae87bfa8968cb>@@@Internal@BSScript@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"sErrorSeverityC_f": "sErrorSeverityC",
+"sFatalSeverityC_f": "sFatalSeverityC",
+"sInfoSeverityC_f": "sInfoSeverityC",
+"sInvalidSeverityC_f": "sInvalidSeverityC",
+"sWarningSeverityC_f": "sWarningSeverityC"
 }
 }

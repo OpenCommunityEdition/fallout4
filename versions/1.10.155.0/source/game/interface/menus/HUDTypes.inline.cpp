@@ -6,4 +6,4 @@ class __declspec(dllexport) CountdownTimer;
 #include "game/interface/countdowntimer.h"
 #include "game/interface/menus/hudtypes.h"
 
-template BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>::BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>();
+template BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>::BSTArray();

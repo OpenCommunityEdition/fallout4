@@ -10,8 +10,8 @@
 
 #ifdef BETAVERSION
 template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> && std::move<BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> &>(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> &);
-template BSStaticStringT<128>::BSStaticStringT<128>();
-template BSStringT<char, 128, FixedLengthMemoryManagementPol>::BSStringT<char, 128, FixedLengthMemoryManagementPol>();
+template BSStaticStringT<128>::BSStaticStringT();
+template BSStringT<char, 128, FixedLengthMemoryManagementPol>::BSStringT();
 template int BSStringT<char, 128, FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
 template bool BSTArray<unsigned int, BSScrapArrayAllocator>::SetSize(unsigned int);
 #endif

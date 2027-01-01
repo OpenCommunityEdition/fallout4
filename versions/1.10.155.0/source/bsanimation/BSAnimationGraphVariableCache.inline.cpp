@@ -4,10 +4,10 @@
 #include "bscore/bstarray.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 
-template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>();
+template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::~BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>();
-template BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::~BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>();
+template BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::~BSTArray();
 template hkbVariableValue *& BSTArray<hkbVariableValue *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template AnimVariableCacheInfo & BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::operator[](unsigned int);
 template AnimVariableCacheInfo const & BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>::operator[](unsigned int) const;

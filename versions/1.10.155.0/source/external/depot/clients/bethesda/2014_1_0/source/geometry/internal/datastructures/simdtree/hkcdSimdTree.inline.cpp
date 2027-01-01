@@ -12,12 +12,12 @@
 template unsigned int hkVector4fComparison::allAreSet<15>() const;
 template void hkArrayUtil::constructWithCopy<bool>(bool *, int, bool const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<bool>(bool *, int, hkTrait::TraitBool<1>);
-template hkArray<bool, hkContainerHeapAllocator>::hkArray<bool, hkContainerHeapAllocator>();
-template hkArrayBase<bool>::hkArrayBase<bool>();
+template hkArray<bool, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<bool>::hkArrayBase();
 template hkInplaceArray<int, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkArray<bool, hkContainerHeapAllocator>::~hkArray<bool, hkContainerHeapAllocator>();
-template hkArrayBase<bool>::~hkArrayBase<bool>();
-template hkInplaceArray<int, 64, hkContainerHeapAllocator>::~hkInplaceArray<int, 64, hkContainerHeapAllocator>();
+template hkArray<bool, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<bool>::~hkArrayBase();
+template hkInplaceArray<int, 64, hkContainerHeapAllocator>::~hkInplaceArray();
 template bool & hkArrayBase<bool>::operator[](int);
 template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<bool>::_reserve(hkMemoryAllocator &, int);

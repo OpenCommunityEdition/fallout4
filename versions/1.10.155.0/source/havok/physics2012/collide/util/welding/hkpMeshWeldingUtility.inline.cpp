@@ -7,5 +7,5 @@
 
 #ifdef BETAVERSION
 template hkInplaceArray<unsigned int, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<unsigned int, 128, hkContainerHeapAllocator>::~hkInplaceArray<unsigned int, 128, hkContainerHeapAllocator>();
+template hkInplaceArray<unsigned int, 128, hkContainerHeapAllocator>::~hkInplaceArray();
 #endif

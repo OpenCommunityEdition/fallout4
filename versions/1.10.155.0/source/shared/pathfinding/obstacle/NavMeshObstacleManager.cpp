@@ -6,6 +6,8 @@ SettingT<INISettingCollection> fObstacleUpdateDeltaWhenUnknown("fObstacleUpdateD
 SettingT<INISettingCollection> bCutDoors("bCutDoors:Pathfinding", true);
 
 namespace {
+
 SettingT<INISettingCollection> fObstacleManagerMinHeightS("fObstacleManagerMinHeight:Pathfinding", 48.0f);
 SettingT<INISettingCollection> fObstacleManagerMinWidthS("fObstacleManagerMinWidth:Pathfinding", 16.0f);
+
 }  // namespace

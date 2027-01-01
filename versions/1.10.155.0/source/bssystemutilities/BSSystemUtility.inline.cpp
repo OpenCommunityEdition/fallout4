@@ -5,4 +5,4 @@ class __declspec(dllexport) BSSystemUtility;
 #include <functional>
 #include "bssystemutilities/bssystemutility.h"
 
-template std::function<void ()>::function<void ()>();
+template std::function<void ()>::function();

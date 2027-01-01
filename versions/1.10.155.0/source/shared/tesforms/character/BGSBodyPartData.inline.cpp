@@ -10,8 +10,8 @@ class __declspec(dllexport) BGSBodyPart;
 
 template ConcreteFormFactory<BGSBodyPartData, 96>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSBodyPartData, 96, 40, 0>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSBodyPartData, 96>::~ConcreteFormFactory<BGSBodyPartData, 96>();
-template ConcreteObjectFormFactory<BGSBodyPartData, 96, 40, 0>::~ConcreteObjectFormFactory<BGSBodyPartData, 96, 40, 0>();
+template ConcreteFormFactory<BGSBodyPartData, 96>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSBodyPartData, 96, 40, 0>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSBodyPartData, 96>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSBodyPartData, 96>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSBodyPartData, 96>::GetFormName() const;

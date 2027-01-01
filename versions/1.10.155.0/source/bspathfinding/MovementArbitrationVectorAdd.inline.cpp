@@ -3,5 +3,5 @@
 #include "bspathfinding/movementarbitrationscheme.h"
 #include "bspathfinding/movementtypes.h"
 
-template MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme<MovementVector>();
-template MovementArbitrationScheme<MovementVector>::~MovementArbitrationScheme<MovementVector>();
+template MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme();
+template MovementArbitrationScheme<MovementVector>::~MovementArbitrationScheme();

@@ -55,12 +55,19 @@ class __declspec(dllexport) NiTransform;
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/decaldata.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template __m128 DirectX::XMVectorSwizzle<1, 0, 0, 0>(__m128 const &);
 template __m128 DirectX::XMVectorSwizzle<2, 2, 1, 1>(__m128 const &);
 template __m128 DirectX::XMVectorSwizzle<3, 3, 3, 2>(__m128 const &);
 template NiPointer<BGSDecalNode> && std::move<NiPointer<BGSDecalNode> &>(NiPointer<BGSDecalNode> &);
-template BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>();
+template BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<NiPointer<BGSDecalNode>>::BSTArrayConstIterator(NiPointer<BGSDecalNode> const *);
 template BSTArrayConstIterator<NiPointer<BGSDecalNode>>::BSTArrayConstIterator(BSTArrayConstIterator<NiPointer<BGSDecalNode>> const &);
 template BSTArrayConstIterator<NiPointer<BSTempEffect>>::BSTArrayConstIterator(NiPointer<BSTempEffect> const *);
@@ -73,23 +80,23 @@ template NiPointer<BGSDecalNode>::NiPointer(NiPointer<BGSDecalNode> const &);
 template NiPointer<BGSDecalNode>::NiPointer(BGSDecalNode *);
 template NiPointer<BSTempEffect>::NiPointer(NiPointer<BSTempEffect> const &);
 template NiPointer<BSTempEffect>::NiPointer(BSTempEffect *);
-template NiPointer<BSTempEffect>::NiPointer<BSTempEffect>();
-template NiPointer<BSTempEffectParticle>::NiPointer<BSTempEffectParticle>();
+template NiPointer<BSTempEffect>::NiPointer();
+template NiPointer<BSTempEffectParticle>::NiPointer();
 template NiPointer<BSTriShape>::NiPointer(NiPointer<BSTriShape> const &);
-template NiPointer<BSTriShape>::NiPointer<BSTriShape>();
-template BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>();
+template NiPointer<BSTriShape>::NiPointer();
+template BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::RHandleType();
 template SettingT<INIPrefSettingCollection>::SettingT(char const *, int);
 template SettingT<INIPrefSettingCollection>::SettingT(char const *, unsigned int);
-template BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<NiPointer<BGSDecalNode>>::~BSTArrayConstIterator<NiPointer<BGSDecalNode>>();
-template BSTArrayConstIterator<NiPointer<BSTempEffect>>::~BSTArrayConstIterator<NiPointer<BSTempEffect>>();
-template BSTArrayIterator<NiPointer<BGSDecalNode>>::~BSTArrayIterator<NiPointer<BGSDecalNode>>();
-template BSTArrayIterator<NiPointer<BSTempEffect>>::~BSTArrayIterator<NiPointer<BSTempEffect>>();
-template NiPointer<BGSDecalNode>::~NiPointer<BGSDecalNode>();
-template NiPointer<BSTempEffect>::~NiPointer<BSTempEffect>();
-template NiPointer<BSTempEffectParticle>::~NiPointer<BSTempEffectParticle>();
-template NiPointer<BSTriShape>::~NiPointer<BSTriShape>();
+template BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<NiPointer<BGSDecalNode>>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<NiPointer<BSTempEffect>>::~BSTArrayConstIterator();
+template BSTArrayIterator<NiPointer<BGSDecalNode>>::~BSTArrayIterator();
+template BSTArrayIterator<NiPointer<BSTempEffect>>::~BSTArrayIterator();
+template NiPointer<BGSDecalNode>::~NiPointer();
+template NiPointer<BSTempEffect>::~NiPointer();
+template NiPointer<BSTempEffectParticle>::~NiPointer();
+template NiPointer<BSTriShape>::~NiPointer();
 template BSTArrayIterator<NiPointer<BGSDecalNode>> const & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator=(BSTArrayIterator<NiPointer<BGSDecalNode>> const &);
 template BSTArrayIterator<NiPointer<BSTempEffect>> const & BSTArrayIterator<NiPointer<BSTempEffect>>::operator=(BSTArrayIterator<NiPointer<BSTempEffect>> const &);
 template NiPointer<BSTempEffect> & NiPointer<BSTempEffect>::operator=(NiPointer<BSTempEffect> const &);
@@ -104,16 +111,6 @@ template bool NiPointer<NiTexture>::operator!=(NiTexture *) const;
 template bool BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::operator!=(BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> const *);
 template NiPointer<BGSDecalNode> & BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiPointer<BSSkin::Instance>::operator BSSkin::Instance *() const;
-template BGSDecalNode * NiPointer<BGSDecalNode>::operator->() const;
-template BSTempEffect * NiPointer<BSTempEffect>::operator->() const;
-template BSTempEffectParticle * NiPointer<BSTempEffectParticle>::operator->() const;
-template BSTriShape * NiPointer<BSTriShape>::operator->() const;
-template NiPointer<BSTempEffect> const & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator*() const;
-template NiPointer<BGSDecalNode> & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator*() const;
-template NiPointer<BSTempEffect> & BSTArrayIterator<NiPointer<BSTempEffect>>::operator*() const;
-template BSTArrayConstIterator<NiPointer<BSTempEffect>> & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator++();
-template BSTArrayIterator<NiPointer<BGSDecalNode>> & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator++();
-template BSTArrayIterator<NiPointer<BSTempEffect>> & BSTArrayIterator<NiPointer<BSTempEffect>>::operator++();
 template BGSDecalNode * NiPointer<BGSDecalNode>::Acquire(BGSDecalNode *);
 template BSTempEffect * NiPointer<BSTempEffect>::Acquire(BSTempEffect *);
 template BSTempEffectParticle * NiPointer<BSTempEffectParticle>::Acquire(BSTempEffectParticle *);
@@ -134,6 +131,7 @@ template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::MoveItem
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::QAllocSize() const;
 template NiPointer<NiTexture> const & BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>::QData() const;
+template struct Emit<const BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> & (BGSDecalNode::*)() const, &BGSDecalNode::QDecalA>;
 template void NiPointer<BGSDecalNode>::Release(BGSDecalNode *);
 template void NiPointer<BSTempEffect>::Release(BSTempEffect *);
 template void NiPointer<BSTempEffectParticle>::Release(BSTempEffectParticle *);

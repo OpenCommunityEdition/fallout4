@@ -4,15 +4,17 @@
 #include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_file.h"
 
-template Scaleform::Array<char, 2, Scaleform::ArrayDefaultPolicy>::Array<char, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::~LogBase<Scaleform::GFx::Stream>();
+template Scaleform::Array<char, 2, Scaleform::ArrayDefaultPolicy>::Array();
+template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::LogBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::~LogBase();
 template char & Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template void Scaleform::ConstructorMov<char>::Construct(void *, char const &);
 template void Scaleform::ConstructorMov<char>::Destruct(char *);

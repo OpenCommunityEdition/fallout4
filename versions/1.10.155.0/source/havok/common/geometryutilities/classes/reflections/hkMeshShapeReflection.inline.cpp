@@ -5,5 +5,5 @@ struct __declspec(dllexport) hkMeshSectionCinfo;
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>();
-template hkEnum<hkMeshSection::PrimitiveType, unsigned char>::hkEnum<hkMeshSection::PrimitiveType, unsigned char>();
+template hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char>::hkEnum();
+template hkEnum<hkMeshSection::PrimitiveType, unsigned char>::hkEnum();

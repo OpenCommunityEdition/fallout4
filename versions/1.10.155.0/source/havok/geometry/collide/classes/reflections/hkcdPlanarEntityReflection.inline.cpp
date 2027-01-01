@@ -5,5 +5,5 @@ class __declspec(dllexport) hkcdPlanarEntity;
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
-template hkRefPtr<hkcdPlanarEntityDebugger>::hkRefPtr<hkcdPlanarEntityDebugger>();
-template hkRefPtr<hkcdPlanarEntityDebugger>::~hkRefPtr<hkcdPlanarEntityDebugger>();
+template hkRefPtr<hkcdPlanarEntityDebugger>::hkRefPtr();
+template hkRefPtr<hkcdPlanarEntityDebugger>::~hkRefPtr();

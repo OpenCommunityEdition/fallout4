@@ -32,7 +32,6 @@
 "?hkStackTracer_CallTree_swap@f4m_141a7c7d0@@YAXPEAX0@Z": "?swap@CallTree@hkStackTracer@@QEAAXAEAV12@@Z",
 "?hkString_memCpy@f4m_141a7c7d0@@YAXPEAX0I@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?insertCallStack@CallTree@hkStackTracer@f4m_141a7cbb0@@QEAAHPEB_KH@Z": "?insertCallStack@CallTree@hkStackTracer@@QEAAHPEB_KH@Z",
-"?quickSortRecursive_141a7d150@f4m_141a7d150@@YAXPEAUAlloc_141a7d150@1@HHP6AIAEBU21@1@Z@Z": "??$quickSortRecursive@UAllocation@hkMemorySnapshot@@P6AIAEBU12@0@Z@hkAlgorithm@@YAXPEAUAllocation@hkMemorySnapshot@@HHP6AIAEBU12@1@Z@Z",
 "?setCallStack@hkMemorySnapshot@f4m_141a7cbb0@@QEAAXHPEB_KH@Z": "?setCallStack@hkMemorySnapshot@@QEAAXHPEB_KH@Z",
 "?strNcpy@hkString@f4m_141a7c670@@YAXPEADPEBDH@Z": "?strNcpy@hkString@@YAXPEADPEBDH@Z"
 }

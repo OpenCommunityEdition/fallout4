@@ -86,7 +86,6 @@
 "?hkOstream_op_shift_left@f4m_141dcf0e0@@YAXPEAUMessageObject_141dcf0e0@1@PEAI@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
 "?popClothJob@f4m_141dcf0e0@@YAXXZ": "?_popClothJob@@YA?AW4JobPopFuncResult@hkJobQueue@@AEAV2@PEAUDynamicData@2@AEAUJobQueueEntry@2@2@Z",
 "?popClothJob@f4m_141dd0b40@@YAHPEAX0PEBX0@Z": "?_popClothJob@@YA?AW4JobPopFuncResult@hkJobQueue@@AEAV2@PEAUDynamicData@2@AEAUJobQueueEntry@2@2@Z",
-"?quickSortRecursive_141dd0d70@f4m_141dd0d70@@YAXPEAPEAXHHP6A_NPEAX1@Z@Z": "??$quickSortRecursive@PEAVhclClothInstance@@P6A_NPEAV1@0@Z@hkAlgorithm@@YAXPEAPEAVhclClothInstance@@HHP6A_NPEAV1@1@Z@Z",
 "?removeClothInstance@hclWorld@f4m_141dcf340@@QEAAXPEAVhclClothInstance@2@@Z": "?removeClothInstance@hclWorld@@QEAAXPEAVhclClothInstance@@@Z",
 "?s_clothProcessFuncs@f4m_141dcf0e0@@3PEAXEA": "s_clothProcessFuncs",
 "?triggerPostStepNotifications@hclWorld@f4m_141dd0120@@QEBAXXZ": "?triggerPostStepNotifications@hclWorld@@QEBAXXZ",

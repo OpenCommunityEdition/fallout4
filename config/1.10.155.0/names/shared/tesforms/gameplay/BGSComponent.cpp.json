@@ -124,28 +124,5 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
-},
-"4": {
-"BGSCraftingUseSound_dtor": "??1BGSCraftingUseSound@@UEAA@XZ",
-"BSFixedStringCS_dtor": "??1BSFixedStringCS@@QEAA@XZ",
-"ConcreteObjectFormFactory_GetObjectType": "?GetObjectType@?$ConcreteObjectFormFactory@VBGSComponent@@$07$0GN@$03@@UEBA?AW4OBJECT_TYPE@@XZ",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"DAT_1458e2e14": "vHk2BSScaleSC+0x4",
-"DAT_1458e2e18": "vHk2BSScaleSC+0x8",
-"DAT_1458e2e24": "vBS2HkScaleSC+0x4",
-"DAT_1458e2e28": "vBS2HkScaleSC+0x8",
-"GetComponentsCMPO_f": "?GetComponentsCMPO@@YAPEAVBaseFormComponent@@PEAVTESForm@@I@Z",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"TESBoundObject_dtor": "??1TESBoundObject@@UEAA@XZ",
-"TESFile_GetChunkData": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"TESFile_GetChunkFormID": "??$GetChunkFormID@VTESGlobal@@@TESFile@@QEAA_NAEAPEAVTESGlobal@@@Z",
-"TESFile_GetChunkFormID_2": "??$GetChunkFormID@VTESObjectMISC@@@TESFile@@QEAA_NAEAPEAVTESObjectMISC@@@Z",
-"TESValueForm_dtor": "??1TESValueForm@@UEAA@XZ",
-"fBS2HkScaleSC_f": "fBS2HkScaleSC",
-"vBS2HkScaleSC_f": "vBS2HkScaleSC",
-"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

@@ -4,8 +4,8 @@
 #include "shared/regions/tesregiongrassobject.h"
 
 template BSSimpleList<TESRegionGrassObject *>::BSSimpleList(TESRegionGrassObject *const &);
-template BSSimpleList<TESRegionGrassObject *>::BSSimpleList<TESRegionGrassObject *>();
-template BSSimpleList<TESRegionGrassObject *>::~BSSimpleList<TESRegionGrassObject *>();
+template BSSimpleList<TESRegionGrassObject *>::BSSimpleList();
+template BSSimpleList<TESRegionGrassObject *>::~BSSimpleList();
 template void BSSimpleList<TESRegionGrassObject *>::AddTail(TESRegionGrassObject *const &, BSSimpleList<TESRegionGrassObject *> * (*)(TESRegionGrassObject *, void *), void *);
 template TESRegionGrassObject *const & BSSimpleList<TESRegionGrassObject *>::GetItem() const;
 template BSSimpleList<TESRegionGrassObject *> * BSSimpleList<TESRegionGrassObject *>::GetNext() const;

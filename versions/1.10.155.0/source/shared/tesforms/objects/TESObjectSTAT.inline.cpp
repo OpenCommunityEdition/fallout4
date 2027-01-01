@@ -11,8 +11,8 @@ class __declspec(dllexport) BSLeafAnimNode;
 
 template ConcreteFormFactory<TESObjectSTAT, 36>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory<TESObjectSTAT, 36>();
-template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::~ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>();
+template ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<TESObjectSTAT, 36>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectSTAT, 36>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectSTAT, 36>::GetFormName() const;

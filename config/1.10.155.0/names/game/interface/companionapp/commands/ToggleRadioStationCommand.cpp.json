@@ -83,8 +83,6 @@
 "?PipboyCommand_dtor@f4m_1409fc3d0@@YAXPEAXH@Z": "??1PipboyCommand@@UEAA@XZ",
 "?PipboyRadioData_GetRadioStation@f4m_1409fbab0@@YAPEAXPEAXH@Z": "?GetRadioStation@PipboyRadioData@@QEBAPEBVPipboyObject@@I@Z",
 "?Render_Matrix3x4_Identity@f4m_142a76e90@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?ScatterTableFindValue_1409fc280@f4m_1409fc280@@YAPEAXPEAUOwner_1409fc280@1@AEB_K@Z": "??$GetPrimitiveMember@M@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@M@@AEBVBSFixedString@@@Z",
-"?ScatterTableFindValue_1409fc310@f4m_1409fc310@@YAPEAXPEAUOwner_1409fc310@1@AEB_K@Z": "??$GetPrimitiveMember@_N@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@_N@@AEBVBSFixedString@@@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a76f70@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142a76f70@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?ToggleRadioStationCommand_DoValidate@f4m_1409fbab0@@YAPEAXPEAUObject@1@@Z": "?DoValidate@ToggleRadioStationCommand@@UEBAPEBVPipboyCommandResult@@XZ",

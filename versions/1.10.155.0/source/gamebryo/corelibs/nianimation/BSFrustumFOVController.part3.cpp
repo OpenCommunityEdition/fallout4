@@ -339,27 +339,6 @@ void CreateNS_BSFrustumFOVController_Create(void)
 }
 }   // namespace f4m_141c4ab00
 
-// @f4 0x141c4ab00
-// BSFrustumFOVController::~BSFrustumFOVController
-namespace f4m_141c4ab10 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void NiTimeController_dtor(void* apThis);
-
-void BSFrustumFOVController_dtor(char* apThis)
-{
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x48);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
-		pObject->DeleteThis();
-	NiTimeController_dtor(apThis);
-}
-}   // namespace f4m_141c4ab10
-
 // @f4 0x141c4ab30
 // BSFrustumFOVController::`scalar deleting destructor'
 namespace f4m_141c4ab40 {
@@ -413,24 +392,6 @@ void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned 
     return object;
 }
 }   // namespace f4m_141c4ab40
-
-// @f4 0x141c4aba0
-// BSFrustumFOVController::GetRTTI   bsfrustumfovcontroller.h:22
-namespace f4m_141c4abb0 {
-struct NiRTTI;
-extern const NiRTTI BSFrustumFOVController_ms_RTTI;
-
-class BSFrustumFOVController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSFrustumFOVController::GetRTTI() const
-{
-    return &BSFrustumFOVController_ms_RTTI;
-}
-}   // namespace f4m_141c4abb0
 
 // @f4 0x142af1ea0
 // `dynamic initializer for 'BSFrustumFOVController::ms_RTTI''   bsfrustumfovcontroller.cpp:16

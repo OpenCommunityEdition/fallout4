@@ -351,28 +351,6 @@ void* BSShadowDirectionalLight_scalar_deleting_destructor(void* apArg1, int apAr
 }
 }   // namespace f4m_1428cd1d0
 
-// @f4 0x1428cd220
-// BSShadowDirectionalLight::GetIsDirectionalLight   bsshadowdirectionallight.h:49
-namespace f4m_1428cd230 {
-class BSShadowDirectionalLight;
-
-bool BSShadowDirectionalLight_GetIsDirectionalLight(const BSShadowDirectionalLight*)
-{
-    return true;
-}
-}   // namespace f4m_1428cd230
-
-// @f4 0x1428cd230
-// BSShadowDirectionalLight::GetNeedsClipPlanes   bsshadowdirectionallight.h:53
-namespace f4m_1428cd240 {
-class BSShadowDirectionalLight;
-
-bool BSShadowDirectionalLight_GetNeedsClipPlanes(const BSShadowDirectionalLight*)
-{
-    return true;
-}
-}   // namespace f4m_1428cd240
-
 // @f4 0x1428cd240
 // BSShaderAccumulator::SetDepthPassIndex   bsshaderaccumulator.h:244
 namespace f4m_1428cd250 {

@@ -13,18 +13,18 @@
 
 template void hkArrayUtil::destruct<hkXmlStreamParser::SubString>(hkXmlStreamParser::SubString *, int, hkTrait::TraitBool<0>);
 template hkDataObject const * hkAddByteOffsetConst<hkDataObject>(hkDataObject const *, __int64);
-template hkArray<char const *, hkContainerHeapAllocator>::hkArray<char const *, hkContainerHeapAllocator>();
-template hkArray<hkDataObject, hkContainerHeapAllocator>::hkArray<hkDataObject, hkContainerHeapAllocator>();
-template hkArrayBase<hkDataObject>::hkArrayBase<hkDataObject>();
+template hkArray<char const *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkDataObject, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkDataObject>::hkArrayBase();
 template hkInplaceArray<char, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<float, 16, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkArray<char const *, hkContainerHeapAllocator>::~hkArray<char const *, hkContainerHeapAllocator>();
-template hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>::~hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>();
-template hkArrayBase<hkXmlStreamParser::SubString>::~hkArrayBase<hkXmlStreamParser::SubString>();
-template hkArrayBase<hkDataObject>::~hkArrayBase<hkDataObject>();
-template hkInplaceArray<char, 128, hkContainerHeapAllocator>::~hkInplaceArray<char, 128, hkContainerHeapAllocator>();
-template hkInplaceArray<float, 16, hkContainerHeapAllocator>::~hkInplaceArray<float, 16, hkContainerHeapAllocator>();
-template hkStorageStringMap<int, hkContainerHeapAllocator>::~hkStorageStringMap<int, hkContainerHeapAllocator>();
+template hkArray<char const *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkXmlStreamParser::SubString>::~hkArrayBase();
+template hkArrayBase<hkDataObject>::~hkArrayBase();
+template hkInplaceArray<char, 128, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkInplaceArray<float, 16, hkContainerHeapAllocator>::~hkInplaceArray();
+template hkStorageStringMap<int, hkContainerHeapAllocator>::~hkStorageStringMap();
 template void hkArrayBase<hkXmlStreamParser::SubString>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkDataClass::Cinfo::Member & hkArrayBase<hkDataClass::Cinfo::Member>::_expandOne(hkMemoryAllocator &);
 template char const *& hkArrayBase<char const *>::back();

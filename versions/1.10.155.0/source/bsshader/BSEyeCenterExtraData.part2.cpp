@@ -238,24 +238,6 @@ Object* BSEyeCenterExtraData_ctor(Object* apThis)
 }
 }   // namespace f4m_1428a2ad0
 
-// @f4 0x1428a2af0
-// BSEyeCenterExtraData::~BSEyeCenterExtraData
-namespace f4m_1428a2b00 {
-uint64_t NiFree(uint64_t);
-uint64_t NiExtraData_dtor(uint64_t);
-
-extern unsigned char DAT_142e1a008[];
-
-uint64_t BSEyeCenterExtraData_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e1a008);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    NiFree(value2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
-    return NiExtraData_dtor(arg1);
-}
-}   // namespace f4m_1428a2b00
-
 // @f4 0x1428a2b30
 // BSEyeCenterExtraData::`scalar deleting destructor'
 namespace f4m_1428a2b40 {

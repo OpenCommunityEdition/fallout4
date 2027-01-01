@@ -19,8 +19,8 @@ class __declspec(dllexport) MenuTopicManager;
 
 template ConcreteFormFactory<BGSTalkingActivator, 28>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSTalkingActivator, 28, 33, 0>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory<BGSTalkingActivator, 28>();
-template ConcreteObjectFormFactory<BGSTalkingActivator, 28, 33, 0>::~ConcreteObjectFormFactory<BGSTalkingActivator, 28, 33, 0>();
+template ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSTalkingActivator, 28, 33, 0>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<BGSTalkingActivator, 28>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<BGSTalkingActivator, 28>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSTalkingActivator, 28>::GetFormName() const;

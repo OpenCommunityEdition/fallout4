@@ -7,4 +7,4 @@ namespace MainStatus { struct __declspec(dllexport) StageEvent; }
 #include "game/misc/mainstatus.h"
 #include "shared/ai/actorvalue.h"
 
-template BSTEventSink<MainStatus::StageEvent>::~BSTEventSink<MainStatus::StageEvent>();
+template BSTEventSink<MainStatus::StageEvent>::~BSTEventSink();

@@ -9965,23 +9965,6 @@ FaceRelatedData* __fastcall TESRace_QAvailableHeadPresets(TESRace* thisPtr, int 
 }
 }   // namespace f4m_140cb9e90
 
-// @f4 0x140cb9f00
-// BGSCharacterTint::Template::Group::QEntryCount   bgscharactertint.h:446
-namespace f4m_140cb9f10 {
-struct ObjectWithValue20 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  uint32_t value20;
-};
-
-// src: reasoned name: reads the 32-bit value at offset 0x20.
-uint32_t ReadValue20(const ObjectWithValue20 *object) {
-  return object->value20;
-}
-}   // namespace f4m_140cb9f10
-
 // @f4 0x140cb9f10
 // TESRace::QFaceDetailsTextureSets   tesrace.h:970
 namespace f4m_140cb9f20 {

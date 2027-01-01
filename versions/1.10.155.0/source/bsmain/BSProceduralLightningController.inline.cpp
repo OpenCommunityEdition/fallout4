@@ -11,28 +11,24 @@ class __declspec(dllexport) BSProceduralLightningController;
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>();
+template BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::BSTArrayConstIterator(BSTEventSink<BSProceduralGeomEvent> *const *);
 template BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::BSTArrayIterator(BSTEventSink<BSProceduralGeomEvent> **);
-template BSTEventSource<BSProceduralGeomEvent>::BSTEventSource<BSProceduralGeomEvent>();
-template NiPointer<BSDynamicTriShape>::NiPointer<BSDynamicTriShape>();
+template BSTEventSource<BSProceduralGeomEvent>::BSTEventSource();
+template NiPointer<BSDynamicTriShape>::NiPointer();
 template NiPointer<NiShadeProperty>::NiPointer(NiShadeProperty *);
-template BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::~BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::~BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>();
-template BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::~BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>();
-template BSTEventSource<BSProceduralGeomEvent>::~BSTEventSource<BSProceduralGeomEvent>();
-template NiPointer<BSDynamicTriShape>::~NiPointer<BSDynamicTriShape>();
+template BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::~BSTArrayIterator();
+template BSTEventSource<BSProceduralGeomEvent>::~BSTEventSource();
+template NiPointer<BSDynamicTriShape>::~NiPointer();
 template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(NiPointer<BSDynamicTriShape> const &);
 template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(BSDynamicTriShape *);
 template NiPointer<NiShadeProperty> & NiPointer<NiShadeProperty>::operator=(NiPointer<NiShadeProperty> const &);
 template bool NiPointer<NiInterpolator>::operator==(NiPointer<NiInterpolator> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSProceduralGeomEvent> *> const &) const;
-template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::operator->() const;
-template NiShadeProperty * NiPointer<NiShadeProperty>::operator->() const;
-template BSTEventSink<BSProceduralGeomEvent> *& BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator*() const;
-template BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *> & BSTArrayIterator<BSTEventSink<BSProceduralGeomEvent> *>::operator++();
 template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::Acquire(BSDynamicTriShape *);
 template void BSTArray<BSTEventSink<BSProceduralGeomEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTEventSource<BSProceduralGeomEvent>::Notify(BSProceduralGeomEvent const &);

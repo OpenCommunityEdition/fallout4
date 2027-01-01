@@ -6,10 +6,10 @@
 #endif
 
 #ifdef BETAVERSION
-template hkFixedArray<unsigned __int64>::hkFixedArray<unsigned __int64>();
+template hkFixedArray<unsigned __int64>::hkFixedArray();
 template hkLocalBuffer<unsigned __int64>::hkLocalBuffer(int, char const *);
-template hkPadSpu<unsigned __int64 *>::hkPadSpu<unsigned __int64 *>();
-template hkLocalBuffer<unsigned __int64>::~hkLocalBuffer<unsigned __int64>();
+template hkPadSpu<unsigned __int64 *>::hkPadSpu();
+template hkLocalBuffer<unsigned __int64>::~hkLocalBuffer();
 template void hkPadSpu<unsigned __int64 *>::operator=(unsigned __int64 *);
 template unsigned __int64 & hkFixedArray<unsigned __int64>::operator[](int);
 template hkPadSpu<unsigned __int64 *>::operator unsigned __int64 *() const;

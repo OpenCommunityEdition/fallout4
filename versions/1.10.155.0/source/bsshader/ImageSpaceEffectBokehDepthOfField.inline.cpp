@@ -9,10 +9,10 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template NiTArray<bool, NiTMallocInterface<bool>>::NiTArray(unsigned int, unsigned int);
+template NiTArray<bool, NiTMallocInterface<bool>>::NiTArray<bool, NiTMallocInterface<bool>>(unsigned int, unsigned int);
 template NiTPrimitiveArray<bool>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<bool, NiTMallocInterface<bool>>::~NiTArray<bool, NiTMallocInterface<bool>>();
-template NiTPrimitiveArray<bool>::~NiTPrimitiveArray<bool>();
+template NiTPrimitiveArray<bool>::~NiTPrimitiveArray();
 template bool * NiTMallocInterface<bool>::Allocate(unsigned int);
 template void NiTMallocInterface<bool>::Deallocate(bool *);
 template void NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *>>::SetAt(unsigned int, ImageSpaceTexture *const &);

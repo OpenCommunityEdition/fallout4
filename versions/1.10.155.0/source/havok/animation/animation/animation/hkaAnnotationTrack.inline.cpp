@@ -4,5 +4,5 @@
 #include "havok/source/animation/animation/animation/hkaannotationtrack.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>();
-template hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase<hkaAnnotationTrack::Annotation>();
+template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase();

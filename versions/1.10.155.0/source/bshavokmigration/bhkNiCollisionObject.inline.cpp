@@ -22,7 +22,7 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, bhkNiCollisionObject>>
 template void NiBinaryStreamSave<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const &);
-template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags<unsigned short, bhkNiCollisionObject>();
+template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
 template bool NiTFlags<unsigned short, bhkNiCollisionObject>::GetBit(unsigned short) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiObject *>::Hash(NiObject *const &) const;

@@ -8,7 +8,7 @@
 
 #ifdef BETAVERSION
 template void BSSwap<BSStringPool::Entry *>(BSStringPool::Entry *&, BSStringPool::Entry *&);
-template BSTArray<BSFixedStringW, BSTArrayHeapAllocator>::BSTArray<BSFixedStringW, BSTArrayHeapAllocator>();
+template BSTArray<BSFixedStringW, BSTArrayHeapAllocator>::BSTArray();
 template BSFixedStringCS & BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSFixedStringW & BSTArray<BSFixedStringW, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSFixedStringW, BSTArrayHeapAllocator>::AddUninitialized();

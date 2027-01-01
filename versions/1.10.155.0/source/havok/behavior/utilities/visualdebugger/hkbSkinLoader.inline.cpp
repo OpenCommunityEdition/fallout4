@@ -12,8 +12,8 @@
 
 #ifdef BETAVERSION
 template void hkArrayUtil::constructWithArray<hkbCharacterStringData::FileNameMeshNamePair>(hkbCharacterStringData::FileNameMeshNamePair *, int, hkbCharacterStringData::FileNameMeshNamePair const *, hkTrait::TraitBool<0>);
-template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>();
-template hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>();
+template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::hkArrayBase();
 template hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator> & hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::operator=(hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator> const &);
 template hkResult hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::copy(hkbCharacterStringData::FileNameMeshNamePair *, hkbCharacterStringData::FileNameMeshNamePair const *, int);

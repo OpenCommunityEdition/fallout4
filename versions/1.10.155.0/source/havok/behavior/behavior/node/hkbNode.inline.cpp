@@ -9,9 +9,9 @@ class __declspec(dllexport) hkbVariableBindingSet;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkEnum<hkbNode::CloneState, signed char>::hkEnum(hkbNode::CloneState);
-template hkEnum<hkbNode::CloneState, signed char>::hkEnum<hkbNode::CloneState, signed char>();
+template hkEnum<hkbNode::CloneState, signed char>::hkEnum();
 template hkEnum<hkbNodeType, unsigned char>::hkEnum(hkbNodeType);
-template hkEnum<hkbNodeType, unsigned char>::hkEnum<hkbNodeType, unsigned char>();
+template hkEnum<hkbNodeType, unsigned char>::hkEnum();
 template hkRefPtr<hkbVariableBindingSet>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkBool hkEnum<hkbVariableBindingSet::Binding::BindingType, signed char>::operator==(hkbVariableBindingSet::Binding::BindingType) const;
 template hkBool hkEnum<hkbNodeType, unsigned char>::operator!=(hkbNodeType) const;

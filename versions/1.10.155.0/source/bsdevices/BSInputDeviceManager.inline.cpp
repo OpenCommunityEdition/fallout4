@@ -7,18 +7,18 @@ class __declspec(dllexport) Setting;
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/setting.h"
 
-template BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>();
-template BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>::BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>();
-template BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>();
-template BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>();
+template BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDM<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSInputDeviceManager, BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>();
-template BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>::~BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>();
-template BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::~BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>();
+template BSTSingletonSDMOpStaticBuffer<BSInputDeviceManager>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::~BSTSingletonSDMOpStaticBuffer();
 template BSInputEventQueue * BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>::Destroy(BSInputEventQueue *);
 template void BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::InitSDM();

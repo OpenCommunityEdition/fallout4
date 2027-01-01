@@ -16,12 +16,12 @@ template void hkArrayUtil::construct<hkRadixSort::SortData16>(hkRadixSort::SortD
 template void hkArrayUtil::construct<hkAabb24_16_24_WithKey>(hkAabb24_16_24_WithKey *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkRadixSort::SortData16>(hkRadixSort::SortData16 *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkAabb24_16_24_WithKey>(hkAabb24_16_24_WithKey *, int, hkTrait::TraitBool<0>);
-template hkArrayBase<hkRadixSort::SortData16>::hkArrayBase<hkRadixSort::SortData16>();
-template hkArrayBase<hkAabb24_16_24_WithKey>::hkArrayBase<hkAabb24_16_24_WithKey>();
-template hkArray<hkRadixSort::SortData16, hkContainerHeapAllocator>::~hkArray<hkRadixSort::SortData16, hkContainerHeapAllocator>();
-template hkArray<hkAabb24_16_24_WithKey, hkContainerHeapAllocator>::~hkArray<hkAabb24_16_24_WithKey, hkContainerHeapAllocator>();
-template hkArrayBase<hkRadixSort::SortData16>::~hkArrayBase<hkRadixSort::SortData16>();
-template hkArrayBase<hkAabb24_16_24_WithKey>::~hkArrayBase<hkAabb24_16_24_WithKey>();
+template hkArrayBase<hkRadixSort::SortData16>::hkArrayBase();
+template hkArrayBase<hkAabb24_16_24_WithKey>::hkArrayBase();
+template hkArray<hkRadixSort::SortData16, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkAabb24_16_24_WithKey, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRadixSort::SortData16>::~hkArrayBase();
+template hkArrayBase<hkAabb24_16_24_WithKey>::~hkArrayBase();
 template hkRadixSort::SortData16 & hkArrayBase<hkRadixSort::SortData16>::operator[](int);
 template hkAabb24_16_24_WithKey & hkArrayBase<hkAabb24_16_24_WithKey>::operator[](int);
 template void hkArrayBase<hkRadixSort::SortData16>::_clearAndDeallocate(hkMemoryAllocator &);

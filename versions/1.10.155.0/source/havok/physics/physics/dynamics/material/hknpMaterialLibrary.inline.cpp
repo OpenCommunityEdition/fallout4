@@ -21,13 +21,12 @@ struct __declspec(dllexport) hkSlot;
 
 template void hkArrayUtil::construct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hknpMaterial>>(hkFreeListArrayElement<hknpMaterial> *, int, hkTrait::TraitBool<1>);
-template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>();
-template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::hkArrayBase<hkFreeListArrayElement<hknpMaterial>>();
-template hkPtrAndInt<hkSlot, unsigned int, 3>::hkPtrAndInt<hkSlot, unsigned int, 3>();
-template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::~hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>();
-template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::~hkArrayBase<hkFreeListArrayElement<hknpMaterial>>();
+template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::hkArrayBase();
+template hkPtrAndInt<hkSlot, unsigned int, 3>::hkPtrAndInt();
+template hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::~hkArrayBase();
 template hkFreeListArrayElement<hknpMaterial> & hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::operator[](int);
-template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::operator->() const;
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkResult hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::clear();

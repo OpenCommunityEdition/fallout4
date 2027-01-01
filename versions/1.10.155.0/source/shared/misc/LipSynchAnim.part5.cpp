@@ -2472,59 +2472,6 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace f4m_1401da510
 
-// @f4 0x1401dac40
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBTraits> > >::PopIfSameOrBetter   bsresourceentrydb.h:947
-namespace f4m_1401dac50 {
-struct FixedString
-{
-    const char* text;
-};
-
-struct Job;
-struct JobQueue;
-struct JobRunner
-{
-    JobQueue& Queue()
-    {
-        return *reinterpret_cast<JobQueue*>(reinterpret_cast<uint8_t*>(this) + 0x100);
-    }
-};
-
-struct JobInfo
-{
-    uintptr_t token;
-    FixedString name;
-};
-
-void BSFixedString_ctor_3(FixedString* name);
-void BSFixedString_dtor(FixedString* name);
-Job* BSResource_Streamer_PopRequestIfSameOrBetter(JobQueue* queue, uint32_t priorityLimit, JobInfo* info);
-bool BSResource_EntryDBBase_LoadEntryFromQueue(JobRunner* runner, Job* job, JobInfo* info, bool waitForCompletion);
-
-bool BSResource_EntryDBBase_PopIfSameOrBetter(JobRunner* runner, uint32_t priorityLimit, bool waitForCompletion)
-{
-    JobInfo info;
-    BSFixedString_ctor_3(&info.name);
-    Job* job = BSResource_Streamer_PopRequestIfSameOrBetter(&runner->Queue(), priorityLimit, &info);
-    const bool found = job != 0;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue(runner, job, &info, waitForCompletion))
-    {
-        job = BSResource_Streamer_PopRequestIfSameOrBetter(&runner->Queue(), priorityLimit, &info);
-        if (job)
-        {
-            do
-            {
-                if (BSResource_EntryDBBase_LoadEntryFromQueue(runner, job, &info, waitForCompletion))
-                    break;
-                job = BSResource_Streamer_PopRequestIfSameOrBetter(&runner->Queue(), priorityLimit, &info);
-            } while (job);
-        }
-    }
-    BSFixedString_dtor(&info.name);
-    return found;
-}
-}   // namespace f4m_1401dac50
-
 // @f4 0x1401daf00
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>,BSResource::Ent   bsresourcestreamer.h:273
 namespace f4m_1401daf10 {

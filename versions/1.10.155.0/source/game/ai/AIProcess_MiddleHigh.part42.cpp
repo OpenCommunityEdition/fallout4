@@ -19211,50 +19211,6 @@ int Entries_140e89690::BSTArray_ForEach_6(Context_140e89690* ctx)
 }
 }   // namespace f4m_140e89690
 
-// @f4 0x140e89360
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_75c03154f5317af743439297161334fd> >   bstarray.h:712
-namespace f4m_140e892d0 {
-struct Record
-{
-    uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
-};
-
-struct Element
-{
-    Record* record;
-    uint8_t unknown008[0x20];
-};
-
-struct ElementArray
-{
-    Element* begin() const { return count == 0 ? 0 : data; }
-    Element* end() const { return count == 0 ? 0 : data + count; }
-
-    Element* data;
-    uint8_t unknown008[8];
-    uint32_t count;
-};
-
-struct Context
-{
-    const uint8_t* key;
-    void** receiver;
-};
-
-void BSTArray_Add_2(void* receiver, Element& element);
-
-int BSTArray_ForEach_7(ElementArray* array, Context* context)
-{
-    for (Element& element : *array)
-    {
-        if (element.record->unknown01a == *context->key)
-            BSTArray_Add_2(*context->receiver, element);
-    }
-    return 1;
-}
-}   // namespace f4m_140e892d0
-
 // @f4 0x140e893e0
 // BSTArray<SubgraphIdentifier,BSTSmallArrayHeapAllocator<16> >::ForEach<<lambda_78bb82ffefafb1a28a9ebec808b74b2a> >   bstarray.h:700
 namespace f4m_140e89350 {
@@ -20833,20 +20789,6 @@ int AIProcess_ForEachEquippedWeapon(Self_140e8aad0* self, void* arg)
 }
 }   // namespace f4m_140e8aad0
 
-// @f4 0x140e8ab80
-// AIProcess::ForEachEquippedWeapon<<lambda_72b2000f6e0d7112f16d1136000f6c40> >   aiprocess.h:1452
-namespace f4m_140e8ab90 {
-// Walks the equipped weapons of the process, calling back for the given list.
-int AIProcess_ForEachEquippedItem(void* process, uint8_t listId, const void** callbackSlot);
-
-// Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_2(void* process, const void* callback)
-{
-    const void* slot = callback;
-    return AIProcess_ForEachEquippedItem(process, 0x2b, &slot);
-}
-}   // namespace f4m_140e8ab90
-
 // @f4 0x140e8aba0
 // AIProcess::ForEachEquippedWeapon<<lambda_98c64b435ef062dc6877ba5f1b28b06c> >   aiprocess.h:1452
 namespace f4m_140e8abb0 {
@@ -21997,82 +21939,6 @@ void SitSleepUtilData_dtor(TargetObject* self) {
 }
 }   // namespace f4m_140e8c170
 
-// @f4 0x140e8c290
-// NiPointer<BSCloneReserver>::operator=   nismartpointer.h:155
-namespace f4m_140e8c2a0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140e8c2a0
-
-// @f4 0x140e8c2d0
-// NiPointer<EquippedWeaponData>::operator=   nismartpointer.h:155
-namespace f4m_140e8c2e0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140e8c2e0
-
 // @f4 0x140e8c310
 // NiPointer<bhkCharacterController>::operator=   nismartpointer.h:143
 namespace f4m_140e8c320 {
@@ -22472,65 +22338,6 @@ Object* EditorDeadClothCacheExtraData_scalar_deleting_destructor(Object* apArg1,
     return apArg1;
 }
 }   // namespace f4m_140e8cb40
-
-// @f4 0x140e8cbc0
-// EquippedItemData::`scalar deleting destructor'
-namespace f4m_140e8cbd0 {
-extern char DAT_142c4cc38;
-extern long NiRefObject_ms_uiObjects;
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140e8cbd0 {
-public:
-    void* vtbl;         // +0x00
-
-    Cls140e8cbd0* EquippedItemData_scalar_deleting_destructor(int flags);
-};
-
-Cls140e8cbd0* Cls140e8cbd0::EquippedItemData_scalar_deleting_destructor(int flags)
-{
-    vtbl = &DAT_142c4cc38;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140e8cbd0
-
-// @f4 0x140e8cc20
-// EquippedWeaponData::`scalar deleting destructor'
-namespace f4m_140e8cc30 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class EquippedWeaponData;
-
-void EquippedWeaponData_dtor(EquippedWeaponData* object);  // EquippedWeaponData's destructor
-
-// src: RTTI (slot 0 of EquippedWeaponData's vtable, .?AVEquippedWeaponData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(EquippedWeaponData* object, unsigned int flags)
-{
-    EquippedWeaponData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140e8cc30
 
 // @f4 0x140e8cc80
 // QueuedItem::`scalar deleting destructor'
@@ -23221,27 +23028,6 @@ void BSTArray_DestructItems_2(Array_140e8d760* array, uint32_t first, uint32_t c
 }
 }   // namespace f4m_140e8d760
 
-// @f4 0x140e8d820
-// EquippedWeaponData::GetClassType   aiprocess.h:344
-namespace f4m_140e8d830 {
-extern "C" uint32_t DAT_145ac7a04;
-extern "C" uint32_t DAT_145ac7a00;
-extern "C" void BSCRC32_GenerateCRC(void* out, const char* name, uint32_t r8, uint32_t r9);
-
-extern "C" uint32_t EquippedWeaponData_GetClassType()
-{
-    uint32_t flags = DAT_145ac7a04;
-    if ((flags & 1) == 0) {
-        DAT_145ac7a04 = flags | 1;
-        uint32_t result;
-        BSCRC32_GenerateCRC(&result, "EquippedWeaponData", 0, 0);
-        DAT_145ac7a00 = result;
-        return result;
-    }
-    return DAT_145ac7a00;
-}
-}   // namespace f4m_140e8d830
-
 // @f4 0x140e8db10
 // BSTArray<BSTEventSink<ActorInventoryEvent> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_140e8db20 {
@@ -23798,18 +23584,6 @@ void** BSTObjectArena_Reserve_2(BlockPool_140e8e6e0* pool)
 }
 }   // namespace f4m_140e8e6e0
 
-// @f4 0x140e8e890
-// BGSSaveGameBuffer::SaveData   bgssavegamebuffer.h:95
-namespace f4m_140e8e8a0 {
-int32_t BGSSaveGameBuffer_SaveDataEndian(void* a, void* b, void* c, uint32_t size, uint32_t d);   // the general form
-
-// src: the function's name is not known. BGSSaveGameBuffer_SaveDataEndian with a size of 4.
-int32_t BGSSaveGameBuffer_SaveData(void* a, void* b, void* c, uint32_t d)
-{
-    return BGSSaveGameBuffer_SaveDataEndian(a, b, c, 4, d);
-}
-}   // namespace f4m_140e8e8a0
-
 // @f4 0x140e8e900
 // BSTArray<BSClothExtraData *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
 namespace f4m_140e8e910 {
@@ -24299,18 +24073,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142aa8e50
 
-// @f4 0x142aa9020
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142aa9030 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa9030
-
 // @f4 0x142aa9040
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142aa9050 {
@@ -24322,30 +24084,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142aa9050
-
-// @f4 0x142aa9140
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142aa9150 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa9150
-
-// @f4 0x142aa9160
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142aa9170 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142aa9170
 
 // @f4 0x142aa9180
 // `anonymous namespace'::`dynamic initializer for 'spPoseBoundUnitBoxShape''   aiprocess_middlehigh.cpp:1009

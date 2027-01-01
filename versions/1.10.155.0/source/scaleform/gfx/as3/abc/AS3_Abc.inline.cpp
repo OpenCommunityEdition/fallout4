@@ -5,10 +5,10 @@
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy>::ArrayLH_POD();
 template Scaleform::GFx::AS3::Abc::MethodBodyInfo *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::MethodBodyInfo *, Scaleform::AllocatorLH_POD<Scaleform::GFx::AS3::Abc::MethodBodyInfo *, 338>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template void * Scaleform::AllocatorBaseLH<339>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<long, Scaleform::AllocatorLH_POD<long, 339>, Scaleform::ArrayDefaultPolicy>>::Clear();

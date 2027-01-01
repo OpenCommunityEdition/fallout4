@@ -1888,21 +1888,6 @@ void INSTANCE_FILTER_ForEachKeywordChance(KeywordList* list, MatchResult* result
 }
 }   // namespace f4m_140052170
 
-// @f4 0x1400522d0
-// RandomElement<unsigned int,BSScrapArrayAllocator>   bstarrayalg.inl:487
-namespace f4m_1400522d0 {
-struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
-struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
-extern uint32_t BSRandom_UnsignedInt(uint32_t count);
-
-// src: reasoned name; returns a randomly selected value slot from the array.
-uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
-{
-    uint32_t index = BSRandom_UnsignedInt(array->elements.size);
-    return static_cast<uint32_t*>(array->allocator.data) + index;
-}
-}   // namespace f4m_1400522d0
-
 // @f4 0x140052320
 // BSStreamer::BaseT<BSStreamer::ScrapAllocator>::BaseT<BSStreamer::ScrapAllocator>   bsbasicstreamer.h:124
 namespace f4m_140052320 {
@@ -2138,33 +2123,6 @@ void TemplateItem::Template_Item_dtor()
 }
 }   // namespace f4m_140052570
 
-// @f4 0x140052610
-// TESFullName::~TESFullName
-namespace f4m_140052610 {
-struct BSFixedStringCS;
-extern void BSFixedStringCS_dtor(BSFixedStringCS* string);
-struct BSFixedStringCS {
-    const char* data;
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
-};
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BSFixedStringCS fullName;
-};
-
-// src: reasoned name; destroys the full-name storage and its base component.
-void DestroyFullNameStorage(TESFullName* object)
-{
-    object->fullName.BSFixedStringCS::~BSFixedStringCS();
-    object->BaseFormComponent::~BaseFormComponent();
-}
-}   // namespace f4m_140052610
-
 // @f4 0x140052690
 // BGSMod::Template::Item::`scalar deleting destructor'
 namespace f4m_140052690 {
@@ -2247,33 +2205,6 @@ TemplateItems* Template_Items_scalar_deleting_destructor(TemplateItems* self, in
     return self;
 }
 }   // namespace f4m_1400526f0
-
-// @f4 0x140052790
-// TESFullName::`scalar deleting destructor'
-namespace f4m_140052790 {
-extern "C" {
-    void BSFixedStringCS_dtor(void* p);
-    extern void* DAT_142c4bf38;
-    extern int DAT_1438cce00;
-    extern char DAT_1438cc980;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
-}
-
-struct Obj { void* vtbl; };
-
-Obj* TESFullName_scalar_deleting_destructor(Obj* self, uint32_t b)
-{
-    BSFixedStringCS_dtor((char*)self + 8);
-    self->vtbl = &DAT_142c4bf38;
-    if (b & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_140052790
 
 // @f4 0x1400528f0
 // BGSMod::Template::Item::GetData   bgsmod_template.h:155

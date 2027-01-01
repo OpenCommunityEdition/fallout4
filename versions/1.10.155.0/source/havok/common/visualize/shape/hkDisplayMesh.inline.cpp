@@ -4,5 +4,5 @@
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkMeshBody>::hkRefPtr(hkMeshBody *);
-template hkRefPtr<hkMeshBody>::~hkRefPtr<hkMeshBody>();
+template hkRefPtr<hkMeshBody>::~hkRefPtr();
 template hkMeshBody * hkRefPtr<hkMeshBody>::val() const;

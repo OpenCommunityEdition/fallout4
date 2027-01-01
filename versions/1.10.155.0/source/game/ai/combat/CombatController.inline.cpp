@@ -1,5 +1,21 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatDelegateBase;
+class __declspec(dllexport) CombatEventSource;
+class __declspec(dllexport) CombatPtr;
+class __declspec(dllexport) CombatArea;
+class __declspec(dllexport) AITimer;
+class __declspec(dllexport) CombatAimController;
+class __declspec(dllexport) CombatState;
+class __declspec(dllexport) CombatController;
+class __declspec(dllexport) TESRace;
+class __declspec(dllexport) CombatPathStateChangeEvent;
+namespace CombatMathUtilities { class __declspec(dllexport) Box; }
+class __declspec(dllexport) CombatInventory;
+class __declspec(dllexport) CombatBehaviorTree;
+class __declspec(dllexport) CombatTargetSelector;
+class __declspec(dllexport) CombatViewController;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -13,24 +29,30 @@
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/istaticavoidnodemanager.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatarea.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatbehaviortreemanager.h"
+#include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatinventory.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpositionmap.h"
 #include "game/ai/combat/combatptr.h"
+#include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattargetselector.h"
+#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combatviewcontroller.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/character/tesrace.h"
 #ifdef BETAVERSION
 #include "game/ai/combat/combatblackboard.h"
-#include "game/ai/combat/combatstate.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -77,13 +99,13 @@ template void CombatEventSource::Register<CombatPathStartedEvent const>(CombatDe
 template void CombatEventSource::Register<CombatPathStateChangeEvent const>(CombatDelegate<void (CombatPathStateChangeEvent const &)> const &);
 template void CombatEventSource::Unregister<CombatPathStartedEvent const>(CombatPtr const &);
 template void CombatEventSource::Unregister<CombatPathStateChangeEvent const>(CombatPtr const &);
-template BSScrapArray<BSPathingStart>::BSScrapArray<BSPathingStart>();
-template BSTArray<CombatAimController *, BSTArrayHeapAllocator>::BSTArray<CombatAimController *, BSTArrayHeapAllocator>();
-template BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>();
-template BSTArray<CombatViewController *, BSTArrayHeapAllocator>::BSTArray<CombatViewController *, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>();
-template BSTArray<BSPathingStart, BSScrapArrayAllocator>::BSTArray<BSPathingStart, BSScrapArrayAllocator>();
+template BSScrapArray<BSPathingStart>::BSScrapArray();
+template BSTArray<CombatAimController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<CombatViewController *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSPathingStart, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>::BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<384> *);
 template BSTArrayConstIterator<CombatAimController *>::BSTArrayConstIterator(CombatAimController *const *);
@@ -96,85 +118,85 @@ template BSTArrayIterator<CombatViewController *>::BSTArrayIterator(CombatViewCo
 template BSTArrayIterator<StaticAvoidNode>::BSTArrayIterator(StaticAvoidNode *);
 template BSTArrayIterator<BSPathingStart>::BSTArrayIterator(BSPathingStart *);
 template BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>::BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>();
-template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>::BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>();
-template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>::BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>();
+template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>::BSTDefaultScatterTable();
+template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>::BSTDefaultScatterTable();
 template BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable>::BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable>();
-template BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>::BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>();
-template BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>::BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>();
+template BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>::BSTHashMap();
+template BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>::BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>::BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>::BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>();
 template BSTScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
+template BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree const *>::BSTScatterTableDefaultKVStorage(BSFixedString const &, CombatBehaviorTree const *const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTSingletonImplicit<CombatBehaviorTreeManager>::BSTSingletonImplicit<CombatBehaviorTreeManager>();
-template BSTSmallArray<CombatDelegateBase, 16>::BSTSmallArray<CombatDelegateBase, 16>();
-template BSTSmallArrayHeapAllocator<384>::BSTSmallArrayHeapAllocator<384>();
+template BSTSingletonImplicit<CombatBehaviorTreeManager>::BSTSingletonImplicit();
+template BSTSmallArray<CombatDelegateBase, 16>::BSTSmallArray();
+template BSTSmallArrayHeapAllocator<384>::BSTSmallArrayHeapAllocator();
 template NiPointer<CombatArea>::NiPointer(NiPointer<CombatArea> const &);
 template NiPointer<CombatArea>::NiPointer(CombatArea *);
-template NiPointer<CombatArea>::NiPointer<CombatArea>();
+template NiPointer<CombatArea>::NiPointer();
 template NiPointer<CombatObject>::NiPointer(CombatObject *);
-template NiPointer<CombatObject>::NiPointer<CombatObject>();
-template NiPointer<CombatTargetSelector>::NiPointer<CombatTargetSelector>();
+template NiPointer<CombatObject>::NiPointer();
+template NiPointer<CombatTargetSelector>::NiPointer();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(CombatBehaviorTree const **);
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage> const *);
-template BSTArray<CombatAimController *, BSTArrayHeapAllocator>::~BSTArray<CombatAimController *, BSTArrayHeapAllocator>();
-template BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::~BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>();
-template BSTArray<CombatViewController *, BSTArrayHeapAllocator>::~BSTArray<CombatViewController *, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>();
-template BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>();
+template BSTArray<CombatAimController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<CombatViewController *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>::~BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>();
-template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384>>();
-template BSTArrayConstIterator<CombatAimController *>::~BSTArrayConstIterator<CombatAimController *>();
-template BSTArrayConstIterator<CombatViewController *>::~BSTArrayConstIterator<CombatViewController *>();
-template BSTArrayConstIterator<StaticAvoidNode>::~BSTArrayConstIterator<StaticAvoidNode>();
-template BSTArrayConstIterator<BSPathingNode>::~BSTArrayConstIterator<BSPathingNode>();
-template BSTArrayConstIterator<BSPathingStart>::~BSTArrayConstIterator<BSPathingStart>();
-template BSTArrayIterator<CombatAimController *>::~BSTArrayIterator<CombatAimController *>();
-template BSTArrayIterator<CombatViewController *>::~BSTArrayIterator<CombatViewController *>();
-template BSTArrayIterator<StaticAvoidNode>::~BSTArrayIterator<StaticAvoidNode>();
-template BSTArrayIterator<BSPathingStart>::~BSTArrayIterator<BSPathingStart>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384>>::~BSTArrayAllocatorFunctor();
+template BSTArrayConstIterator<CombatAimController *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<CombatViewController *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<StaticAvoidNode>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSPathingNode>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<BSPathingStart>::~BSTArrayConstIterator();
+template BSTArrayIterator<CombatAimController *>::~BSTArrayIterator();
+template BSTArrayIterator<CombatViewController *>::~BSTArrayIterator();
+template BSTArrayIterator<StaticAvoidNode>::~BSTArrayIterator();
+template BSTArrayIterator<BSPathingStart>::~BSTArrayIterator();
 template BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>::~BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>();
-template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>::~BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>();
-template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>::~BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>();
+template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>::~BSTDefaultScatterTable();
+template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>::~BSTDefaultScatterTable();
 template BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable>::~BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable>();
-template BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>::~BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>();
-template BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>::~BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>();
+template BSTHashMap<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable>::~BSTHashMap();
+template BSTHashMap<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *>>>();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>::~BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree *>>>();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>::~BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>();
 template BSTScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
-template BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
+template BSTScatterTable<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
+template BSTScatterTable<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree *>::~BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree *>();
-template BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree const *>::~BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree const *>();
-template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>();
-template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>();
+template BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree *>::~BSTScatterTableDefaultKVStorage();
+template BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorTree const *>::~BSTScatterTableDefaultKVStorage();
+template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
+template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>();
-template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
+template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTSingletonImplicit<CombatBehaviorTreeManager>::~BSTSingletonImplicit<CombatBehaviorTreeManager>();
-template BSTSmallArray<CombatDelegateBase, 16>::~BSTSmallArray<CombatDelegateBase, 16>();
-template NiPointer<CombatArea>::~NiPointer<CombatArea>();
-template NiPointer<CombatObject>::~NiPointer<CombatObject>();
-template NiPointer<CombatTargetSelector>::~NiPointer<CombatTargetSelector>();
+template BSTSingletonImplicit<CombatBehaviorTreeManager>::~BSTSingletonImplicit();
+template BSTSmallArray<CombatDelegateBase, 16>::~BSTSmallArray();
+template NiPointer<CombatArea>::~NiPointer();
+template NiPointer<CombatObject>::~NiPointer();
+template NiPointer<CombatTargetSelector>::~NiPointer();
 template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template NiPointer<CombatArea> & NiPointer<CombatArea>::operator=(CombatArea *);
@@ -201,21 +223,6 @@ template NiPointer<CombatObject> & BSTArray<NiPointer<CombatObject>, BSTArrayHea
 template NiPointer<CombatObject> const & BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatDelegateBase & BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>::operator[](unsigned int);
 template CombatDelegateBase const & BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::operator[](unsigned int) const;
-template CombatArea * NiPointer<CombatArea>::operator->() const;
-template BSPathingNode const & BSTArrayConstIterator<BSPathingNode>::operator*() const;
-template CombatDelegateBase const & BSTArrayConstIterator<CombatDelegateBase>::operator*() const;
-template CombatAimController *& BSTArrayIterator<CombatAimController *>::operator*() const;
-template CombatViewController *& BSTArrayIterator<CombatViewController *>::operator*() const;
-template StaticAvoidNode & BSTArrayIterator<StaticAvoidNode>::operator*() const;
-template BSPathingStart & BSTArrayIterator<BSPathingStart>::operator*() const;
-template BSTArrayConstIterator<BSPathingNode> & BSTArrayConstIterator<BSPathingNode>::operator++();
-template BSTArrayConstIterator<CombatDelegateBase> & BSTArrayConstIterator<CombatDelegateBase>::operator++();
-template BSTArrayIterator<CombatAimController *> & BSTArrayIterator<CombatAimController *>::operator++();
-template BSTArrayIterator<CombatViewController *> & BSTArrayIterator<CombatViewController *>::operator++();
-template BSTArrayIterator<StaticAvoidNode> & BSTArrayIterator<StaticAvoidNode>::operator++();
-template BSTArrayIterator<BSPathingStart> & BSTArrayIterator<BSPathingStart>::operator++();
-template BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
-template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template bool ArrayEqualFunctor<CombatDelegateBase, CombatDelegateBase>::operator()(CombatDelegateBase const &, CombatDelegateBase const &) const;
 template void CombatDelegate<void (CombatActorHitEvent const &)>::operator()(CombatActorHitEvent const &) const;
 template void CombatDelegate<void (CombatAreaChangedEvent const &)>::operator()(CombatAreaChangedEvent const &) const;
@@ -356,17 +363,13 @@ template BSTArrayConstIterator<CombatTargetSelector *>::BSTArrayConstIterator(Co
 template BSTArrayConstIterator<NiPointer<CombatArea>>::BSTArrayConstIterator(NiPointer<CombatArea> const *);
 template BSTArrayIterator<CombatTargetSelector *>::BSTArrayIterator(CombatTargetSelector **);
 template BSTArrayIterator<NiPointer<CombatArea>>::BSTArrayIterator(NiPointer<CombatArea> *);
-template BSTArrayConstIterator<CombatTargetSelector *>::~BSTArrayConstIterator<CombatTargetSelector *>();
-template BSTArrayConstIterator<NiPointer<CombatArea>>::~BSTArrayConstIterator<NiPointer<CombatArea>>();
-template BSTArrayIterator<CombatTargetSelector *>::~BSTArrayIterator<CombatTargetSelector *>();
-template BSTArrayIterator<NiPointer<CombatArea>>::~BSTArrayIterator<NiPointer<CombatArea>>();
+template BSTArrayConstIterator<CombatTargetSelector *>::~BSTArrayConstIterator();
+template BSTArrayConstIterator<NiPointer<CombatArea>>::~BSTArrayConstIterator();
+template BSTArrayIterator<CombatTargetSelector *>::~BSTArrayIterator();
+template BSTArrayIterator<NiPointer<CombatArea>>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<CombatTargetSelector *>::operator!=(BSTArrayConstIterator<CombatTargetSelector *> const &) const;
 template bool BSTArrayConstIterator<NiPointer<CombatArea>>::operator!=(BSTArrayConstIterator<NiPointer<CombatArea>> const &) const;
 template UnreachableLocation const & BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template CombatTargetSelector *& BSTArrayIterator<CombatTargetSelector *>::operator*() const;
-template NiPointer<CombatArea> & BSTArrayIterator<NiPointer<CombatArea>>::operator*() const;
-template BSTArrayIterator<CombatTargetSelector *> & BSTArrayIterator<CombatTargetSelector *>::operator++();
-template BSTArrayIterator<NiPointer<CombatArea>> & BSTArrayIterator<NiPointer<CombatArea>>::operator++();
 template CombatUnreachableTarget const & BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<CombatBlackboardMemberBase const *, unsigned int, BSTDefaultScatterTable<CombatBlackboardMemberBase const *, unsigned int>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<CombatBlackboardMemberBase const *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatBlackboardMemberBase const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatBlackboardMemberBase const *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;

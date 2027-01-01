@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> fPathToAnimLengthMaxMultiplierSC("fPathToAnimLengthMaxMultiplier:Pathfinding", 2.0f);
 SettingT<INISettingCollection> fMaxOffsetFromPathToIgnoreSqrSC("fMaxOffsetFromPathToIgnoreSqr:Pathfinding", 400.0f);
 SettingT<INISettingCollection> fMaxPercentDesiredOrientationAngleToTweenS("fMaxPercentDesiredOrientationAngleToTween:Pathfinding", 1.0f);
@@ -10,4 +11,5 @@ SettingT<INISettingCollection> fWeightOfOrientationPercentageToTiesS("fWeightOfO
 SettingT<INISettingCollection> fWeightOfMovementAnglePercentageToTiesS("fWeightOfMovementAnglePercentageToTies:Pathfinding", 0.3f);
 SettingT<INISettingCollection> fWeightOfSpeedPercentageToTiesS("fWeightOfSpeedPercentageToTies:Pathfinding", 0.2f);
 SettingT<INISettingCollection> fWrongRotationalDirectionAdditiveToTiesS("fWrongRotationalDirectionAdditiveToTies:Pathfinding", 0.2f);
+
 }  // namespace

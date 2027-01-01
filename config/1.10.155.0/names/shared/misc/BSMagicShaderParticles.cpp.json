@@ -35,7 +35,6 @@
 "?NiObject_Clone@f4m_1401cc790@@YAPEAEPEAE@Z": "?Clone@NiObject@@QEAAPEAV1@XZ"
 },
 "4": {
-"??0BSSpinLock_BSReadWriteLock_ctor@f4m_1401cdab0@@QEAA@XZ": "??0BSReadWriteLock@@QEAA@XZ",
 "?AddExtraData@NiObjectNET@f4m_1401ccbb0@@QEAA_NPEAVNiExtraData@2@@Z": "?AddExtraData@NiObjectNET@@QEAA_NPEAVNiExtraData@@@Z",
 "?AddGeometryEmitter@NiPSysMeshEmitter@f4m_1401ccbb0@@QEAAXPEAVBSTriShape@2@@Z": "?AddGeometryEmitter@NiPSysMeshEmitter@@QEAAXPEAVBSTriShape@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
@@ -64,12 +63,9 @@
 "?BSResource_EntryDB_Force@f4m_1401cd350@@YAXPEAXAEBQEAX@Z": "?Force@?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_1401cd150@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@PEAVBSAnimationDBData@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?BSResource_Streamer_RescheduleEntry_2@f4m_1401cd1d0@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@2@@BSResource@@$0EAAA@@BSResource@@QEAAXPEAV?$Entry@PEAUCpuBuffer@BSStaticTriShapeDB@@UCArgs@?$EntryDBTraits@UDBTraits@BSStaticTriShapeDB@@V?$EntryDB@UDBTraits@BSStaticTriShapeDB@@@BSResource@@@BSResource@@@2@I@Z",
-"?BSTArrayBase_InitialReserve@f4m_1401cdab0@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
 "?BSTArrayBase_ctor@f4m_1401cc8c0@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_1401cdab0@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayBase_dtor@f4m_1401cc8c0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@f4m_1401cc8c0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1401cdab0@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_1401cc8c0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSVisit_TraverseScenegraphAVObjects@f4m_1401cc8c0@@YAXPEAXPEAUContext@1@@Z": "??$TraverseScenegraphAVObjects@V<lambda_dd55891446b6cd5809f1a342b9f18f6b>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_dd55891446b6cd5809f1a342b9f18f6b>@@@Z",
 "?BSVisit_TraverseScenegraphAVObjects@f4m_1401cd900@@YAHPEAUTraversalNode@1@PEAUTraversalVisitor@1@@Z": "??$TraverseScenegraphAVObjects@V<lambda_dd55891446b6cd5809f1a342b9f18f6b>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_dd55891446b6cd5809f1a342b9f18f6b>@@@Z",
@@ -104,7 +100,6 @@
 "?MemoryManager_Allocate@f4m_1401cd3e0@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1401cd380@@YAXPEAVMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1401cd3e0@@YAXPEAVMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExtraDataContainer_ctor@ArrayOwner_1401cdab0@f4m_1401cdab0@@QEAAPEAV12@I@Z": "??0NiExtraDataContainer@@IEAA@I@Z",
 "?NiObjectNET_GetExtraData@f4m_1401ccf30@@YAPEAUMeshAttachment@1@PEAUNiObjectNET@1@AEBUBSFixedString@1@@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
 "?NiObjectNET_RemoveExtraData@f4m_1401ccf30@@YAXPEAUNiAVObject@1@AEBUBSFixedString@1@@Z": "?RemoveExtraData@NiObjectNET@@QEAA_NAEBVBSFixedString@@@Z",
 "?NiPSysMeshEmitter_ms_RTTI@f4m_1401ccd50@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysMeshEmitter@@2VNiRTTI@@B",

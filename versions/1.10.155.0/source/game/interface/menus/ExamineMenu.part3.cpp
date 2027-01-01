@@ -295,46 +295,6 @@ uint32_t BSTArray_Add_5(Obj_140b29a20* self, void* a2, void* a3, uint8_t a4) {
 }
 }   // namespace f4m_140b29a20
 
-// @f4 0x140b29ab0
-// BSTArray<BSTTuple<BGSInventoryItem const *,unsigned int>,BSScrapArrayAllocator>::Add<BGSInventoryItem *,int>   bstarray.inl:641
-namespace f4m_140b29ac0 {
-// The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-
-    uint32_t GetCapacity() const { return capacity; }
-};
-
-// A 16-byte item: a pointer and a 32-bit value.
-struct ScrapPairItem {
-    void* first;      // 00
-    uint32_t second;  // 08
-
-    ScrapPairItem(void* a_first, uint32_t a_second) : first(a_first), second(a_second) {}
-};
-
-// A scrap array of such items.
-struct ScrapPairArray_140b29ac0 : BSScrapArrayAllocator {
-    BSTArrayBase base;
-
-    uint32_t BSTArray_Add_6(void* a_first, uint32_t a_second);
-};
-
-// Appends an item built from the two values; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t ScrapPairArray_140b29ac0::BSTArray_Add_6(void* a_first, uint32_t a_second)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[index]) ScrapPairItem(a_first, a_second);
-    return index;
-}
-}   // namespace f4m_140b29ac0
-
 // @f4 0x140b29fe0
 // BSTArray<WorkbenchMenuBase::ModChoiceData,BSTArrayHeapAllocator>::ConstructItems<std::nullptr_t,BGSMod::Attachment::Mod *,unsigned char>   bstarray.inl:1380
 namespace f4m_140b29ff0 {

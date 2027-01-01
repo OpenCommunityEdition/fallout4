@@ -18,8 +18,8 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template ConcreteFormFactory<ScrollItem, 26>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory<ScrollItem, 26>();
-template ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>::~ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>();
+template ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>::~ConcreteObjectFormFactory();
 template TESForm * ConcreteFormFactory<ScrollItem, 26>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<ScrollItem, 26>::GetFormID() const;
 template char const * ConcreteFormFactory<ScrollItem, 26>::GetFormName() const;

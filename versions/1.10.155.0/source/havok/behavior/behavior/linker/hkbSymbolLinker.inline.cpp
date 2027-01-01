@@ -9,10 +9,10 @@
 
 template char const ** hkAllocateStack<char const *>(int, char const *);
 template void hkDeallocateStack<char const *>(char const **, int);
-template hkFixedArray<char const *>::hkFixedArray<char const *>();
+template hkFixedArray<char const *>::hkFixedArray();
 template hkLocalBuffer<char const *>::hkLocalBuffer(int, char const *);
-template hkPadSpu<char const **>::hkPadSpu<char const **>();
-template hkLocalBuffer<char const *>::~hkLocalBuffer<char const *>();
+template hkPadSpu<char const **>::hkPadSpu();
+template hkLocalBuffer<char const *>::~hkLocalBuffer();
 template void hkPadSpu<char const **>::operator=(char const **);
 template char const *& hkFixedArray<char const *>::operator[](int);
 template hkPadSpu<char const **>::operator char const **() const;

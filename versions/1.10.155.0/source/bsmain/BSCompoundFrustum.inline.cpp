@@ -8,10 +8,10 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "bsmain/bsocclusionbox.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 
-template BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>();
-template BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>();
-template BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::~BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>();
-template BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::~BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>();
+template BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::~BSTArray();
 template BSCompoundFrustum::FunctionOp & BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::operator[](unsigned int);
 template NiFrustumPlanes & BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::operator[](unsigned int);
 template void BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>::Clear(bool);

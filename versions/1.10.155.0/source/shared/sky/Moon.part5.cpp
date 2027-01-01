@@ -635,82 +635,6 @@ Object* NiBillboardNode_ctor(Object* apThis)
 }
 }   // namespace f4m_1406487b0
 
-// @f4 0x140648800
-// NiPointer<NiAlphaProperty>::operator=   nismartpointer.h:155
-namespace f4m_140648810 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140648810
-
-// @f4 0x140648840
-// NiPointer<NiBillboardNode>::operator=   nismartpointer.h:155
-namespace f4m_140648850 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140648850
-
 // @f4 0x140648910
 // Moon::`scalar deleting destructor'
 namespace f4m_140648920 {
@@ -759,24 +683,6 @@ void* NiBillboardNode_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140648980
-
-// @f4 0x140648a20
-// NiBillboardNode::GetRTTI   nibillboardnode.h:33
-namespace f4m_140648a30 {
-struct NiRTTI;
-extern const NiRTTI NiBillboardNode_ms_RTTI;
-
-class NiBillboardNode {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiBillboardNode::GetRTTI() const
-{
-    return &NiBillboardNode_ms_RTTI;
-}
-}   // namespace f4m_140648a30
 
 // @f4 0x140648a30
 // Sky::GetStars   sky.h:449
@@ -947,130 +853,6 @@ uint8_t FUN_140648b90_Object::TESClimate_GetTransTime(int32_t index) const
 }
 }   // namespace f4m_140648b90
 
-// @f4 0x140648ba0
-// Stars::GetVisibility   stars.h:53
-namespace f4m_140648bb0 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_140648bb0
-{
-    void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    float unk18;       // 18
-};
-
-float Stars_GetVisibility(UnkFloatSource_140648bb0* self)
-{
-    return self->unk18;
-}
-}   // namespace f4m_140648bb0
-
-// @f4 0x140648bb0
-// Sun::QSunAlphaTransTime   sun.h:113
-namespace f4m_140648bc0 {
-extern float DAT_1437191f8;
-
-float Sun_QSunAlphaTransTime()
-{
-    return DAT_1437191f8;
-}
-}   // namespace f4m_140648bc0
-
-// @f4 0x140648bc0
-// Sun::QSunXExtreme   sun.h:114
-namespace f4m_140648bd0 {
-extern float DAT_143719210;
-
-float Sun_QSunXExtreme()
-{
-    return DAT_143719210;
-}
-}   // namespace f4m_140648bd0
-
-// @f4 0x140648bd0
-// Sun::QSunYExtreme   sun.h:115
-namespace f4m_140648be0 {
-extern float DAT_143719228;
-
-float Sun_QSunYExtreme()
-{
-    return DAT_143719228;
-}
-}   // namespace f4m_140648be0
-
-// @f4 0x140648be0
-// NiPointer<NiBillboardNode>::Release   nismartpointer.h:82
-namespace f4m_140648bf0 {
-// NiPointer_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
-// src: reasoned (name unknown)
-
-class Inner_140648bf0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-
-        volatile long refCount;  // 08
-};
-
-struct Object_140648bf0 {
-    uint64_t unk00;  // 00
-
-    void NiPointer_Release(Inner_140648bf0* a_object);
-};
-
-void Object_140648bf0::NiPointer_Release(Inner_140648bf0* a_object)
-{
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
-    }
-}
-}   // namespace f4m_140648bf0
-
-// @f4 0x140648c00
-// NiAVObject::SetDisplayObject   niavobject.inl:428
-namespace f4m_140648c10 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
-    if (enabled) {
-        fields[33] |= 0x20;
-    } else {
-        fields[33] &= ~0x20;
-    }
-}
-}   // namespace f4m_140648c10
-
-// @f4 0x140648c40
-// NiBillboardNode::SetField   nibillboardnode.h:37
-namespace f4m_140648c50 {
-uint64_t NiBillboardNode_SetField(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x140);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x140) = ((static_cast<uint16_t>(arg2) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg4)))) | ((~static_cast<uint16_t>(arg3)) & value1));
-    return arg1;
-}
-}   // namespace f4m_140648c50
-
-// @f4 0x140648c70
-// NiBillboardNode::SetMode   nibillboardnode.inl:25
-namespace f4m_140648c80 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x140];
-	unsigned short u140;
-};
-
-
-
-void NiBillboardNode_SetMode(Object* apThis, unsigned short auiArg1)
-{
-	apThis->u140 = apThis->u140 & 0xfff8;
-	apThis->u140 = apThis->u140 | (unsigned short)auiArg1;
-}
-}   // namespace f4m_140648c80
-
 // @f4 0x140648c90
 // NiAlphaProperty::SetNoSorter   nialphaproperty.inl:103
 namespace f4m_140648ca0 {
@@ -1096,17 +878,6 @@ void Object_140648ca0::NiAlphaProperty_SetNoSorter(bool a_set)
     }
 }
 }   // namespace f4m_140648ca0
-
-// @f4 0x140648cb0
-// BSSkyShaderProperty::SetSkyObjectType   bsskyshaderproperty.h:79
-namespace f4m_140648cc0 {
-struct Obj {
-    char m_pad[0xa8];
-    int m_value;
-};
-
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140648cc0
 
 // @f4 0x1429da360
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

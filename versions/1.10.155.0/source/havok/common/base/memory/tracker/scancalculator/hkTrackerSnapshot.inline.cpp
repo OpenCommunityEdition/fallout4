@@ -13,9 +13,10 @@ template void hkArrayUtil::construct<hkDefaultMemoryTracker::ClassAlloc>(hkDefau
 template void hkArrayUtil::constructWithArray<hkDefaultMemoryTracker::ClassAlloc>(hkDefaultMemoryTracker::ClassAlloc *, int, hkDefaultMemoryTracker::ClassAlloc const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkDefaultMemoryTracker::ClassAlloc>(hkDefaultMemoryTracker::ClassAlloc *, int, hkTrait::TraitBool<0>);
 template void hkAlgorithm::quickSort<hkDefaultMemoryTracker::ClassAlloc, unsigned int (*)(hkDefaultMemoryTracker::ClassAlloc const &, hkDefaultMemoryTracker::ClassAlloc const &)>(hkDefaultMemoryTracker::ClassAlloc *, int, unsigned int (*)(hkDefaultMemoryTracker::ClassAlloc const &, hkDefaultMemoryTracker::ClassAlloc const &));
+template void hkAlgorithm::quickSortRecursive<hkDefaultMemoryTracker::ClassAlloc, unsigned int (*)(hkDefaultMemoryTracker::ClassAlloc const &, hkDefaultMemoryTracker::ClassAlloc const &)>(hkDefaultMemoryTracker::ClassAlloc *, int, int, unsigned int (*)(hkDefaultMemoryTracker::ClassAlloc const &, hkDefaultMemoryTracker::ClassAlloc const &));
 template void hkAlgorithm::swap<hkMemoryAllocator *>(hkMemoryAllocator *&, hkMemoryAllocator *&);
-template hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>();
-template hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::~hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>();
+template hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::hkArrayBase();
+template hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::~hkArrayBase();
 template hkDefaultMemoryTracker::ClassAlloc const & hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::operator[](int) const;
 template hkDefaultMemoryTracker::ClassAlloc * hkPointerMapCast<hkDefaultMemoryTracker::ClassAlloc *, unsigned __int64>::LoadCast(unsigned __int64);
 template void hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::_append(hkMemoryAllocator &, hkDefaultMemoryTracker::ClassAlloc const *, int);

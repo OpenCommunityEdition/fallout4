@@ -1,29 +1,81 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_PrimitiveBundle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) SortKeyInterface; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) SortKeyInterface_RefCountImpl; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
+
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_buffer.h"
 #include "scaleform/render/render_bundle.h"
 #include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_matrixpool.h"
+#include "scaleform/render/render_primitive.h"
 #include "scaleform/render/render_primitivebundle.h"
+#include "scaleform/render/render_queue.h"
 
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayDataBase<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::Ptr<Scaleform::Render::BlendModeBundle>::Ptr(Scaleform::Render::BlendModeBundle &);
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::Ptr(Scaleform::Ptr<Scaleform::Render::ComplexMesh> const &);
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::Ptr(Scaleform::Render::ComplexMesh *);
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::Ptr();
+template Scaleform::Ptr<Scaleform::Render::ComplexPrimitiveBundle>::Ptr(Scaleform::Render::ComplexPrimitiveBundle &);
+template Scaleform::Ptr<Scaleform::Render::DrawableBundle>::Ptr(Scaleform::Render::DrawableBundle &);
+template Scaleform::Ptr<Scaleform::Render::FilterBundle>::Ptr(Scaleform::Render::FilterBundle &);
+template Scaleform::Ptr<Scaleform::Render::FilterSet>::Ptr(Scaleform::Render::FilterSet *);
+template Scaleform::Ptr<Scaleform::Render::MaskBundle>::Ptr(Scaleform::Render::MaskBundle &);
+template Scaleform::Ptr<Scaleform::Render::ProjectionMatrix3DBundle>::Ptr(Scaleform::Render::ProjectionMatrix3DBundle &);
+template Scaleform::Ptr<Scaleform::Render::UserDataBundle>::Ptr(Scaleform::Render::UserDataBundle &);
+template Scaleform::Ptr<Scaleform::Render::ViewMatrix3DBundle>::Ptr(Scaleform::Render::ViewMatrix3DBundle &);
+template Scaleform::RefCountBase<Scaleform::Render::MaskPrimitive, 67>::RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::ProjectionMatrix3DPrimitive, 67>::RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::UserDataPrimitive, 67>::RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::ViewMatrix3DPrimitive, 67>::RefCountBase();
+template Scaleform::RefCountBaseNTS<Scaleform::Render::Bundle, 67>::RefCountBaseNTS();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 67>::RefCountBaseStatImpl();
 template Scaleform::Render::StrideArray<Scaleform::Render::MatrixPoolImpl::HMatrix>::StrideArray(Scaleform::Render::MatrixPoolImpl::HMatrix *, unsigned __int64, unsigned __int64);
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>();
-template Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>();
-template Scaleform::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
+template Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
+template Scaleform::ArrayDataBase<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();
+template Scaleform::ArrayLH<Scaleform::Render::BundleEntry *, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::ArrayLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::Ptr<Scaleform::Render::BlendModeBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::ComplexPrimitiveBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::DrawableBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::FilterBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::MaskBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::ProjectionMatrix3DBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::UserDataBundle>::~Ptr();
+template Scaleform::Ptr<Scaleform::Render::ViewMatrix3DBundle>::~Ptr();
+template Scaleform::RefCountBase<Scaleform::Render::MaskPrimitive, 67>::~RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::ProjectionMatrix3DPrimitive, 67>::~RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::UserDataPrimitive, 67>::~RefCountBase();
+template Scaleform::RefCountBase<Scaleform::Render::ViewMatrix3DPrimitive, 67>::~RefCountBase();
+template Scaleform::RefCountBaseNTS<Scaleform::Render::Bundle, 67>::~RefCountBaseNTS();
+template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 67>::~RefCountBaseStatImpl();
+template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 67>::operator new(unsigned __int64, Scaleform::MemAddressStub *);
+template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 67>::operator delete(void *);
+template Scaleform::Ptr<Scaleform::Render::Bundle> const & Scaleform::Ptr<Scaleform::Render::Bundle>::operator=(Scaleform::Render::Bundle *);
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh> const & Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator=(Scaleform::Render::ComplexMesh *);
+template bool Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator==(Scaleform::Render::ComplexMesh *) const;
+template bool Scaleform::Ptr<Scaleform::Render::Bundle>::operator!=(Scaleform::Render::Bundle *) const;
 template Scaleform::Render::BundleEntry *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
+template Scaleform::Ptr<Scaleform::Render::ComplexMesh>::operator Scaleform::Render::ComplexMesh *() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, Scaleform::AllocatorLH<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::CopyArrayBackward(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *, Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry>::CopyArrayForward(Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry *, Scaleform::Render::ComplexPrimitiveBundle::InstanceEntry const *, unsigned __int64);

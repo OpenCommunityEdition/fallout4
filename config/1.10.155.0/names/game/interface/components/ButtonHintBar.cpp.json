@@ -1,23 +1,16 @@
 {
 "2": {
 "??$AddFunction@VButtonHintBar@f4m_140a01430@@@UsesBSGFXFunctionHandler@f4m_140a01430@@QEAAXAEAVButtonHintBar@1@P821@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@1@@ZAEBVBSFixedStringCS@1@@Z": "??$AddFunction@VButtonHintBar@@@UsesBSGFXFunctionHandler@@QEAAXAEAVButtonHintBar@@P81@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@ZAEBVBSFixedStringCS@@@Z",
-"??$UsesBSGFXFunctionHandler_AddFunction@VButtonHintBar@f4m_140a01820@@@UsesBSGFXFunctionHandler@f4m_140a01820@@QEAAXAEAVButtonHintBar@1@P821@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@1@@ZAEBVBSFixedStringCS@1@@Z": "??$AddFunction@VButtonHintBar@@@UsesBSGFXFunctionHandler@@QEAAXAEAVButtonHintBar@@P81@EAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@ZAEBVBSFixedStringCS@@@Z",
 "??0BSFixedStringCS@f4m_140a01430@@QEAA@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
-"??0BSGFxFunctionBase@f4m_140a01820@@QEAA@AEAVUsesBSGFXFunctionHandler@1@AEBVBSFixedStringCS@1@AEBVValue@GFx@Scaleform@1@@Z": "??0BSGFxFunctionBase@@QEAA@AEAVUsesBSGFXFunctionHandler@@AEBVBSFixedStringCS@@AEBVValue@GFx@Scaleform@@@Z",
 "??0BSGFxShaderFXTarget@f4m_140a01430@@QEAA@AEBVValue@GFx@Scaleform@1@PEBD@Z": "??0BSGFxShaderFXTarget@@QEAA@AEBVValue@GFx@Scaleform@@PEBD@Z",
 "??0ButtonHintBar@f4m_140a01430@@QEAA@AEBVValue@GFx@Scaleform@1@PEBD@Z": "??0ButtonHintBar@@QEAA@AEBVValue@GFx@Scaleform@@PEBD@Z",
 "??1BSFixedStringCS@f4m_140a01430@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
-"??_7?$BSTFunction@VButtonHintBar@f4m_140a01820@@@f4m_140a01820@@6B@": "??_7?$BSTFunction@VButtonHintBar@@@@6B@",
 "??_7ButtonHintBar@f4m_140a01430@@6B?$BSTEventSink@UApplyColorUpdateEvent@f4m_140a01430@@@1@@": "??_7ButtonHintBar@@6B?$BSTEventSink@UApplyColorUpdateEvent@@@@@",
 "??_7ButtonHintBar@f4m_140a01430@@6BBSGFxDisplayObject@1@@": "??_7ButtonHintBar@@6BBSGFxDisplayObject@@@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@f4m_140a01820@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_140a01820@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140a01820@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetMemberBool@BSGFxObject@f4m_140a01430@@QEBA_NPEBD@Z": "?GetMemberBool@BSGFxObject@@QEBA_NPEBD@Z",
 "?Invoke@BSGFxObject@f4m_140a01430@@QEAA_NPEBDPEAVValue@GFx@Scaleform@2@@Z": "?Invoke@BSGFxObject@@QEAA_NPEBDPEAVValue@GFx@Scaleform@@@Z",
-"?Redirect_SetButtonHintData@ButtonHintBar@f4m_140a01430@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@2@@Z": "?Redirect_SetButtonHintData@ButtonHintBar@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@Z",
-"?UpdateInitState@MemoryManager@f4m_140a01820@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+"?Redirect_SetButtonHintData@ButtonHintBar@f4m_140a01430@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@2@@Z": "?Redirect_SetButtonHintData@ButtonHintBar@@AEAAXAEBUParams@FunctionHandler@GFx@Scaleform@@@Z"
 },
 "3": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",

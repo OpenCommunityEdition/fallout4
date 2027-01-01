@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformTranslator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsstring.h"
+#include "bssystem/bsstreamparser.h"
 #include "scaleform/gfx/gfx_loader.h"
 #ifdef BETAVERSION
 #include "bscore/bstscattertable.h"
@@ -14,10 +15,12 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::BSStringT<wchar_t, -1, DynamicMemoryManagementPol>();
-template DynamicMemoryManagementPol<wchar_t, -1>::DynamicMemoryManagementPol<wchar_t, -1>();
-template BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::~BSStringT<wchar_t, -1, DynamicMemoryManagementPol>();
-template DynamicMemoryManagementPol<wchar_t, -1>::~DynamicMemoryManagementPol<wchar_t, -1>();
+template BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::BSStringT();
+template DynamicMemoryManagementPol<wchar_t, -1>::DynamicMemoryManagementPol();
+template BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::~BSStringT();
+template DynamicMemoryManagementPol<wchar_t, -1>::~DynamicMemoryManagementPol();
+template bool BSStreamParser<wchar_t>::BeginParse();
+template void BSStreamParser<wchar_t>::EndParse();
 template struct Emit<const wchar_t * (Scaleform::GFx::Translator::TranslateInfo::*)() const, &Scaleform::GFx::Translator::TranslateInfo::GetKey>;
 template void BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::Init();
 
@@ -25,6 +28,5 @@ template void BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::Init();
 template BSStringT<wchar_t, -1, DynamicMemoryManagementPol>::BSStringT(wchar_t const *);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
-template BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage> const *);
 #endif

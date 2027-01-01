@@ -11,10 +11,10 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkArrayUtil::constructWithCopy<hkVector2f>(hkVector2f *, int, hkVector2f const &, hkTrait::TraitBool<1>);
-template hkFixedArray<hkVector2f>::hkFixedArray<hkVector2f>();
+template hkFixedArray<hkVector2f>::hkFixedArray();
 template hkLocalBuffer<hkVector2f>::hkLocalBuffer(int, char const *);
-template hkPadSpu<hkVector2f *>::hkPadSpu<hkVector2f *>();
-template hkLocalBuffer<hkVector2f>::~hkLocalBuffer<hkVector2f>();
+template hkPadSpu<hkVector2f *>::hkPadSpu();
+template hkLocalBuffer<hkVector2f>::~hkLocalBuffer();
 template void hkPadSpu<hkVector2f *>::operator=(hkVector2f *);
 template hkVector2f const & hkArrayBase<hkVector2f>::operator[](int) const;
 template hkVector2f & hkFixedArray<hkVector2f>::operator[](int);

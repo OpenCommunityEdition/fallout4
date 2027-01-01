@@ -10,5 +10,5 @@ class __declspec(dllexport) hkbCompiledExpressionSet;
 
 template hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbCompiledExpressionSet::Token>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>::hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>();
-template hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>::hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>();
+template hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char>::hkEnum();
+template hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char>::hkEnum();

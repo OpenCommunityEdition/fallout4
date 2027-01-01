@@ -157,5 +157,22 @@
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"3": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSFixedString_ctor_2": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"BSPathingStream_Trait_Read": "?Read@?$Trait@V?$BSTArray@VBSFixedString@@VBSScrapArrayAllocator@@@@@BSPathingStream@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTArray@VBSFixedString@@VBSScrapArrayAllocator@@@@@Z",
+"BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
+"BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"BSTArray_SetSize": "?SetSize@?$BSTArray@VBSFixedString@@VBSScrapArrayAllocator@@@@QEAA_NI@Z",
+"BSTScatterTableBase_Rehash": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@AEAAXXZ",
+"BSTScatterTableKernel_SetAt": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@$0CA@UBSTScatterTableDefaultHashPolicy@@@@$0CA@@@@@QEAA_NPEAU?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VMovementArbiter@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VMovementArbiter@@@@AEAUNoOpPreviousValueFunctor@0@@Z",
+"DAT_14302ee28": "??_7?$IMovementAgentDataTracker@UIMovementHandlerAgent@@UMovementHandlerUpdateDataSmallDelta@@@@6B@",
+"DAT_14302ee58": "??_7?$IMovementAgentDataTracker@UIMovementHandlerAgent@@UMovementHandlerOutputDataSmallDelta@@@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

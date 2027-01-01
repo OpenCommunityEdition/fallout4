@@ -25,12 +25,12 @@ template void hkArrayUtil::destruct<hkbAnimationBindingWithTriggers const *>(hkb
 template void hkArrayUtil::destruct<hkbAssetBundle const *>(hkbAssetBundle const **, int, hkTrait::TraitBool<1>);
 template hkLocalPointerMap<int, bool, hkContainerHeapAllocator>::hkLocalPointerMap(int);
 template hkPointerMap<int, bool, hkContainerHeapAllocator>::hkPointerMap(hkPointerMap<int, bool, hkContainerHeapAllocator>::InternalInitializer);
-template hkPointerMap<int, bool, hkContainerHeapAllocator>::hkPointerMap<int, bool, hkContainerHeapAllocator>();
-template hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>::hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>();
-template hkStringMap<bool, hkContainerHeapAllocator>::hkStringMap<bool, hkContainerHeapAllocator>();
-template hkLocalPointerMap<int, bool, hkContainerHeapAllocator>::~hkLocalPointerMap<int, bool, hkContainerHeapAllocator>();
-template hkPointerMap<int, bool, hkContainerHeapAllocator>::~hkPointerMap<int, bool, hkContainerHeapAllocator>();
-template hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>::~hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>();
+template hkPointerMap<int, bool, hkContainerHeapAllocator>::hkPointerMap();
+template hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>::hkPointerMap();
+template hkStringMap<bool, hkContainerHeapAllocator>::hkStringMap();
+template hkLocalPointerMap<int, bool, hkContainerHeapAllocator>::~hkLocalPointerMap();
+template hkPointerMap<int, bool, hkContainerHeapAllocator>::~hkPointerMap();
+template hkPointerMap<hkbNode *, bool, hkContainerHeapAllocator>::~hkPointerMap();
 template hkbAssetBundleStringData & hkArrayBase<hkbAssetBundleStringData>::operator[](int);
 template hkRefPtr<hkbAssetBundle> const & hkArrayBase<hkRefPtr<hkbAssetBundle>>::operator[](int) const;
 template hkbUtils::NodeBehaviorPair & hkArrayBase<hkbUtils::NodeBehaviorPair>::_expandOne(hkMemoryAllocator &);

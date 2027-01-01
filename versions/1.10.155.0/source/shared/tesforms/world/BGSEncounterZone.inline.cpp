@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSEncounterZone.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) ENCOUNTER_ZONE_DATA;
 class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) BGSLocation;
 
@@ -16,8 +17,8 @@ template bool TESForm::InitItemT<BGSLocation>(BGSLocation *&, unsigned int &, TE
 template bool TESForm::InitItemTT<BGSLocation, TESForm::DefaultFormIDResolver<BGSLocation>>(BGSLocation *&, unsigned int &, TESForm *);
 template ConcreteFormFactory<BGSEncounterZone, 106>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::ConcreteObjectFormFactory(char const *);
-template ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory<BGSEncounterZone, 106>();
-template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::~ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>();
+template ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::~ConcreteObjectFormFactory();
 template BGSLocation * TESForm::DefaultFormIDResolver<BGSLocation>::operator()(unsigned int &);
 template ENUM_FORM_ID ConcreteFormFactory<BGSEncounterZone, 106>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSEncounterZone, 106>::GetFormName() const;

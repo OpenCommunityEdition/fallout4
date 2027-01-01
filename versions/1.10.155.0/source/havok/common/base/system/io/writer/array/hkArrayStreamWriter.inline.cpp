@@ -14,10 +14,10 @@ template void hkArrayUtil::constructWithCopy<unsigned char *>(unsigned char **, 
 template void hkArrayUtil::destruct<unsigned char *>(unsigned char **, int, hkTrait::TraitBool<1>);
 template unsigned char * hkAllocateChunk<unsigned char>(int, int);
 template void hkDeallocateChunk<unsigned char>(unsigned char *, int, int);
-template hkArray<unsigned char *, hkContainerHeapAllocator>::hkArray<unsigned char *, hkContainerHeapAllocator>();
-template hkArrayBase<unsigned char *>::hkArrayBase<unsigned char *>();
-template hkArray<unsigned char *, hkContainerHeapAllocator>::~hkArray<unsigned char *, hkContainerHeapAllocator>();
-template hkArrayBase<unsigned char *>::~hkArrayBase<unsigned char *>();
+template hkArray<unsigned char *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<unsigned char *>::hkArrayBase();
+template hkArray<unsigned char *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<unsigned char *>::~hkArrayBase();
 template unsigned char *& hkArrayBase<unsigned char *>::operator[](int);
 template void hkArrayBase<unsigned char *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<unsigned char *>::_pushBack(hkMemoryAllocator &, unsigned char *const &);

@@ -960,63 +960,6 @@ void hkMultipleVertexBuffer::_unlockVertexBuffers()
 }
 }   // namespace f4m_141f60060
 
-// @f4 0x141f607c0
-// hkAlgorithm::quickSortRecursive<hkMultipleVertexBuffer::LockedElement,bool (__cdecl*)(hkMultipleVertexBuffer::LockedElement const &,hkMultipleVertexBuffer::LockedElement const &)>   hksort.inl:92
-namespace f4m_141f607d0 {
-// src: PDB 1.10.155
-
-#pragma pack(push, 1)
-struct LockedElem_141f607d0 { uint8_t b[7]; };
-#pragma pack(pop)
-
-template <class T>
-static __forceinline void hkSwapB(T& a, T& b) {
-    __declspec(align(16)) T t = b;
-    b = a;
-    a = t;
-}
-
-void quickSortRecursive_141f607d0(
-    LockedElem_141f607d0* pArr,
-    int d,
-    int h,
-    bool (*cmpLess)(const LockedElem_141f607d0&, const LockedElem_141f607d0&))
-{
-    int i, j;
-    __declspec(align(16)) LockedElem_141f607d0 str;
-
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
-
-        if (i >= j) {
-            if (i != j) {
-                LockedElem_141f607d0& a = pArr[i];
-                LockedElem_141f607d0& b = pArr[j];
-                __declspec(align(16)) LockedElem_141f607d0 t = a;
-                a = b;
-                b = t;
-            }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-
-    if (d < i) {
-        quickSortRecursive_141f607d0(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
-        d = j;
-        goto begin;
-    }
-}
-}   // namespace f4m_141f607d0
-
 // @f4 0x141f60f60
 // hkMeshVertexBuffer::LockedVertices::operator new   hkmeshvertexbuffer.h:226
 namespace f4m_141f60f70 {

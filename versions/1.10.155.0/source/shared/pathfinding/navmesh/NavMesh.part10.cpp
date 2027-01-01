@@ -2355,183 +2355,6 @@ bool ScatterTable_140742660::ConditionalRemoveAt(ScatterEntry_140742660* entries
 }
 }   // namespace f4m_140742660
 
-// @f4 0x1407428c0
-// BSTArray<BSNavmeshVertex,BSTArrayHeapAllocator>::ConstructItems<BSNavmeshVertex const &>   bstarray.inl:1352
-namespace f4m_1407428d0 {
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
-
-// One navmesh vertex: its location, 12 bytes.  src: PC_PDB_2019 0x1407428d0
-struct BSNavmeshVertex {
-	NiPoint3 Location;
-};
-
-// A growable array: the heap allocator at offset 0, the shared element count after it.
-// src: PC_PDB_2019 0x1407428d0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	template <class P0>
-	void ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0);
-};
-
-// Copy-constructs aiCount elements from aP0, starting at aiStartIndex.
-// src: PC_PDB_2019 0x1407428d0
-template <class T, class Allocator>
-template <class P0>
-void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0)
-{
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++item) {
-		new (item) T(aP0);
-	}
-}
-
-template void BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::
-	ConstructItems<const BSNavmeshVertex&>(uint32_t, uint32_t, const BSNavmeshVertex&);
-}   // namespace f4m_1407428d0
-
-// @f4 0x1407429b0
-// BSTArray<BSNavmeshWaypoint,BSTArrayHeapAllocator>::ConstructItems<BSNavmeshWaypoint const &>   bstarray.inl:1352
-namespace f4m_1407429c0 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
-
-struct BSNavmeshWaypoint {
-    NiPoint3 position;
-    unsigned short triangleIndex;
-    unsigned flags;
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x1407429c0
-void BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::ConstructItems<const BSNavmeshWaypoint&>(
-    unsigned aiStartIndex, unsigned aiCount, const BSNavmeshWaypoint& aP0)
-{
-    BSNavmeshWaypoint* next = static_cast<BSNavmeshWaypoint*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSNavmeshWaypoint(aP0);
-}
-}   // namespace f4m_1407429c0
-
-// @f4 0x140742be0
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::CopyTo<unsigned short,BSTArrayHeapAllocator>   bstarray.inl:166
-namespace f4m_140742bf0 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown140742bf0Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown140742bf0Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// A position in the array.
-class Unknown140742bf0Iterator {
-public:
-    explicit Unknown140742bf0Iterator(uint16_t* item) : item(item) {}
-    uint16_t& operator*() const { return *item; }
-    Unknown140742bf0Iterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-    bool operator!=(const Unknown140742bf0Iterator& other) const { return item != other.item; }
-
-    uint16_t* item;
-};
-
-class Unknown140742bf0Array;
-
-bool BSTArray_SetSize(Unknown140742bf0Array* array, uint32_t size);
-
-// A BSTArray of 16-bit values on the heap allocator.  src: PC_PDB_2019 0x140742bf0
-class Unknown140742bf0Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    Unknown140742bf0Iterator begin()
-    {
-        uint16_t* first = nullptr;
-        if (size) {
-            first = static_cast<uint16_t*>(data);
-        }
-        return Unknown140742bf0Iterator(first);
-    }
-    Unknown140742bf0Iterator end()
-    {
-        uint16_t* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<uint16_t*>(data) + size;
-        }
-        return Unknown140742bf0Iterator(last);
-    }
-
-    uint16_t& operator[](uint32_t index) { return static_cast<uint16_t*>(data)[index]; }
-
-    // Copies every value of this array into arDestArray; false when arDestArray cannot grow.
-    bool BSTArray_CopyTo_10(Unknown140742bf0Array& arDestArray);
-};
-
-// src: PC_PDB_2019 0x140742bf0
-bool Unknown140742bf0Array::BSTArray_CopyTo_10(Unknown140742bf0Array& arDestArray)
-{
-    if (arDestArray.size >= size) {
-        uint32_t index = 0;
-        for (auto& item : *this) {
-            arDestArray[index++] = item;
-        }
-        BSTArray_SetSize(&arDestArray, size);
-        return true;
-    } else {
-        if (arDestArray.capacity < size) {
-            Unknown140742bf0Functor functor;
-            functor.vtable = DAT_142c4a948;
-            functor.allocator = &arDestArray;
-            if (!BSTArrayBase_SetAllocSize(&arDestArray, functor, arDestArray.capacity, size, sizeof(uint16_t))) {
-                return false;
-            }
-        }
-        uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
-        for (auto& item : *this) {
-            if (index < oldSize) {
-                arDestArray[index++] = item;
-            } else {
-                Unknown140742bf0Functor functor;
-                functor.vtable = DAT_142c4a948;
-                functor.allocator = &arDestArray;
-                uint32_t added = arDestArray.AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), arDestArray.capacity, sizeof(uint16_t));
-                functor.vtable = DAT_142c496c8;
-                if (added != 0xffffffff) {
-                    new (&arDestArray[added]) uint16_t(item);
-                }
-            }
-        }
-    }
-    return true;
-}
-}   // namespace f4m_140742bf0
-
 // @f4 0x140742d70
 // BSTHashMapBase<BSTHashMapTraits<unsigned short,unsigned short,BSTDefaultScatterTable<unsigned short,unsigned short> > >::CopyTo<BSTHashMapTraits<unsigned short,unsigned short,BSTDefaultScatterTable<un   bsthashmap.inl:35
 namespace f4m_140742d80 {
@@ -3461,196 +3284,6 @@ bool Unknown140743a00Array::BSTArray_CopyTo_5(Unknown140743a00Array& other)
     return true;
 }
 }   // namespace f4m_140743a00
-
-// @f4 0x140743bd0
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::CopyTo<BSNavmeshCoverEdge,BSTArrayHeapAllocator>   bstarray.inl:166
-namespace f4m_140743be0 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown140743be0Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown140743be0Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// A position in a BSTArray.
-template <class T>
-class Unknown140743be0Iterator {
-public:
-    explicit Unknown140743be0Iterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    Unknown140743be0Iterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const Unknown140743be0Iterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
-class Unknown140743be0Item;
-
-// A BSTArray of pointers on the heap allocator.
-class Unknown140743be0Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    typedef Unknown140743be0Item* T;
-
-    Unknown140743be0Iterator<const T> begin() const
-    {
-        const T* first = nullptr;
-        if (size) {
-            first = static_cast<const T*>(data);
-        }
-        return Unknown140743be0Iterator<const T>(first);
-    }
-    Unknown140743be0Iterator<const T> end() const
-    {
-        const T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<const T*>(data) + size;
-        }
-        return Unknown140743be0Iterator<const T>(last);
-    }
-
-    T* Data() const { return static_cast<T*>(data); }
-
-    void Add(const T& item)
-    {
-        Unknown140743be0Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = DAT_142c496c8;
-        if (index != (uint32_t)-1) {
-            T* slot = Data() + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    bool Reserve(uint32_t count)
-    {
-        Unknown140743be0Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        return BSTArrayBase_SetAllocSize(this, functor, capacity, count, sizeof(T));
-    }
-
-    void BSTArray_SetSize_3(uint32_t count);
-};
-
-// Copies the items of source into target, reusing target's items first and adding the rest; false when target
-// cannot be grown.
-bool BSTArray_CopyTo_4(const Unknown140743be0Array* source, Unknown140743be0Array* target)
-{
-    bool result = true;
-    if (target->size >= source->size) {
-        uint32_t i = 0;
-        for (auto& item : *source) {
-            target->Data()[i++] = item;
-        }
-        target->BSTArray_SetSize_3(source->size);
-    } else if (target->capacity >= source->size || target->Reserve(source->size)) {
-        uint32_t i = 0;
-        uint32_t count = target->size;
-        for (auto& item : *source) {
-            if (i < count) {
-                target->Data()[i] = item;
-                ++i;
-            } else {
-                target->Add(item);
-            }
-        }
-    } else {
-        result = false;
-    }
-    return result;
-}
-}   // namespace f4m_140743be0
-
-// @f4 0x140743d60
-// Find<unsigned short,ArrayEqualFunctor<unsigned short,unsigned short>,BSTArrayHeapAllocator,unsigned short>   bstarrayalg.h:197
-namespace f4m_140743d70 {
-struct ShortIndexArray
-{
-    uint16_t* entries;
-    uint32_t capacity;
-    uint32_t allocatorFlags;
-    uint32_t count;
-
-    uint32_t Find_f(const uint16_t& value, uint32_t first) const;
-};
-
-uint32_t ShortIndexArray::Find_f(const uint16_t& value, uint32_t first) const
-{
-    uint32_t found = uint32_t(-1);
-    for (uint32_t index = first; index < count && found == uint32_t(-1); ++index)
-    {
-        if (entries[index] == value)
-            found = index;
-    }
-    return found;
-}
-}   // namespace f4m_140743d70
-
-// @f4 0x140743db0
-// Find<unsigned short,ArrayEqualFunctor<unsigned short,unsigned int>,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.h:197
-namespace f4m_140743dc0 {
-struct SearchKey
-{
-    uint32_t value;
-};
-
-struct SearchObject
-{
-    uint16_t* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-int Find_2(SearchObject* object, SearchKey* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    uint64_t index = startIndex;
-    while (startIndex < count)
-    {
-        if (result != -1)
-            break;
-        if (object->entries[index] == target->value)
-            result = startIndex;
-        ++startIndex;
-        ++index;
-    }
-    return result;
-}
-}   // namespace f4m_140743dc0
-
-// @f4 0x140743e00
-// Find<unsigned short,BSTArrayHeapAllocator,unsigned short>   bstarrayalg.h:220
-namespace f4m_140743e10 {
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140743e10
 
 // @f4 0x140743e50
 // Find<unsigned short,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.h:220
@@ -5383,26 +5016,6 @@ uint32_t HknpMotionPropertiesIdArrayScrap::BSTArray_Add(const HknpMotionProperti
 }
 }   // namespace f4m_140745ff0
 
-// @f4 0x140746040
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140746050 {
-// An array of 16-bit numbers, laid out as the engine's dynamic array.
-struct UInt16Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_2(const uint16_t& item);
-};
-
-// Appends the number and returns its index, or -1 when the array could not grow.
-uint32_t UInt16Array::BSTArray_Add_2(const uint16_t& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(uint16_t));
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<uint16_t*>(data)[index]) uint16_t(item);
-    }
-    return index;
-}
-}   // namespace f4m_140746050
-
 // @f4 0x1407460a0
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_1407460b0 {
@@ -5779,30 +5392,6 @@ uint32_t BSNavmeshObstacleUndoDataNiPtrArray::Add(const NiPointer<BSNavmeshObsta
 }
 }   // namespace f4m_1407464d0
 
-// @f4 0x140746530
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140746540 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_5(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140746540
-
 // @f4 0x140746590
 // BSTObjectArena<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:176
 namespace f4m_1407465a0 {
@@ -5852,25 +5441,6 @@ uint32_t UshortArrayScrap::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 2  /* sizeof(ushort) */);
 }
 }   // namespace f4m_1407465e0
-
-// @f4 0x140746610
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140746620 {
-struct Ushort;  // ushort
-
-// BSTArray<ushort, BSTArrayHeapAllocator>
-struct UshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UshortArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 2  /* sizeof(ushort) */);
-}
-}   // namespace f4m_140746620
 
 // @f4 0x140746650
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -6042,25 +5612,6 @@ uint32_t NiPointerBSNavmeshObstacleUndoDataArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSNavmeshObstacleUndoData>) */);
 }
 }   // namespace f4m_140746860
-
-// @f4 0x140746890
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1407468a0 {
-struct BSNavmeshCoverEdge;  // BSNavmeshCoverEdge
-
-// BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>
-struct BSNavmeshCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshCoverEdgeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSNavmeshCoverEdge) */);
-}
-}   // namespace f4m_1407468a0
 
 // @f4 0x1407468d0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short,unsigned short,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
@@ -6487,28 +6038,6 @@ void ScrapArr_140746d20::BSTArray_Clear(bool freeMem) {
     }
 }
 }   // namespace f4m_140746d20
-
-// @f4 0x140746d90
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140746da0 {
-struct BSNavmeshCoverEdge;  // BSNavmeshCoverEdge
-
-// BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>
-struct BSNavmeshCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshCoverEdgeArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140746da0
 
 // @f4 0x140746e60
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
@@ -7292,20 +6821,6 @@ unsigned int BSNavmeshInfo_QAdjacentMeshCount(Object* apThis)
 }
 }   // namespace f4m_1407479a0
 
-// @f4 0x1407479a0
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_1407479b0 {
-// Stand-in for the object whose 32-bit field at 0x08 is read.
-struct UnkHolder_1407479b0 {
-    uint64_t unk00;
-    int32_t unk08;
-};
-
-int32_t BSTArray_QAllocSize(UnkHolder_1407479b0* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1407479b0
-
 // @f4 0x1407479b0
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
 namespace f4m_1407479c0 {
@@ -7416,20 +6931,6 @@ int BSTArray_QAllocSize_9(int* object)
     return object[2];
 }
 }   // namespace f4m_140747a30
-
-// @f4 0x140747a30
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::QAllocSize   bstarray.inl:367
-namespace f4m_140747a40 {
-// Stand-in for the object whose 32-bit field at 0x08 is read.
-struct UnkHolder_140747a40 {
-    uint64_t unk00;
-    int32_t unk08;
-};
-
-int32_t BSTArray_QAllocSize_10(UnkHolder_140747a40* self) {
-    return self->unk08;
-}
-}   // namespace f4m_140747a40
 
 // @f4 0x140747a40
 // BSNavmeshInfo::QConnectedDoorCount   bsnavmeshinfo.h:138
@@ -8172,26 +7673,6 @@ void** SlotChain::BSTObjectArena_Reserve()
 }
 }   // namespace f4m_1407481c0
 
-// @f4 0x140748240
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140748250 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 2);
-}
-}   // namespace f4m_140748250
-
 // @f4 0x140748280
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
 namespace f4m_140748290 {
@@ -8352,26 +7833,6 @@ void Array::BSTArray_SetAllocSize_8(uint32_t count)
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
 }   // namespace f4m_140748450
-
-// @f4 0x140748480
-// BSTArray<BSNavmeshCoverEdge,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140748490 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_9(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_9(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_140748490
 
 // @f4 0x1407484f0
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned short,unsigned short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned short>,BSTScatterTableHeapAllocator<BSTScatterTableE   bstscattertable.h:370
@@ -8670,51 +8131,6 @@ void BSTScatterTableBase_SetAtImpl_8(HashMap_140748a60* map, const uint32_t* key
     }
 }
 }   // namespace f4m_140748a60
-
-// @f4 0x140748b10
-// BSTArray<unsigned short,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140748b20 {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount,
-                   uint32_t backCount, uint32_t itemSize);
-
-// The engine's dynamic array of 16-bit items, built on the shared allocator and base types.
-class WordArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    void clear()
-    {
-        if (data)
-            size = 0;
-    }
-
-    bool BSTArray_SetSize(uint32_t newSize);
-};
-
-// Sets the number of items, growing the block when needed; returns false when it cannot grow.
-bool WordArray::BSTArray_SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0)
-    {
-        clear();
-    }
-    else if (newSize == size)
-    {
-        result = true;
-    }
-    else if (newSize > capacity)
-    {
-        if (capacity == 0)
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(uint16_t));
-        else
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(uint16_t));
-    }
-    if (result)
-        size = newSize;
-    return result;
-}
-}   // namespace f4m_140748b20
 
 // @f4 0x140748ba0
 // BSTArray<BSNavmeshClosedDoorInfo,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380

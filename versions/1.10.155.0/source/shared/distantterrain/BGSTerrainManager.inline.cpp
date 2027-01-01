@@ -15,27 +15,28 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "shared/distantterrain/bgsterrainupdatemanager.h"
 #include "shared/distantterrain/bgsterrainutils.h"
 #include "shared/fileio/tes.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#endif
 
 template void BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::ConstructItems<BGSTerrainNode *const &>(unsigned int, unsigned int, BGSTerrainNode *const &);
 template unsigned int Find<BGSTerrainNode *, ArrayEqualFunctor<BGSTerrainNode *, BGSTerrainNode *>, BSTArrayHeapAllocator, BGSTerrainNode *>(BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator> const &, BGSTerrainNode *const &, unsigned int, ArrayEqualFunctor<BGSTerrainNode *, BGSTerrainNode *> const &);
 template unsigned int Find<BGSTerrainNode *, BSTArrayHeapAllocator, BGSTerrainNode *>(BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator> const &, BGSTerrainNode *const &);
-template BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>::BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>();
+template BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-template BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>();
+template BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BGSTerrainNode *>::BSTArrayConstIterator(BGSTerrainNode *const *);
 template BSTArrayConstIterator<BGSTerrainNode *>::BSTArrayConstIterator(BSTArrayConstIterator<BGSTerrainNode *> const &);
 template BSTArrayIterator<BGSTerrainNode *>::BSTArrayIterator(BGSTerrainNode **);
 template BSTArrayIterator<BGSTerrainNode *>::BSTArrayIterator(BSTArrayIterator<BGSTerrainNode *> const &);
-template BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>::~BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>();
-template BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::~BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BGSTerrainNode *>::~BSTArrayConstIterator<BGSTerrainNode *>();
-template BSTArrayIterator<BGSTerrainNode *>::~BSTArrayIterator<BGSTerrainNode *>();
+template BSTArray<BGSQueuedTerrainUpdate *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BGSTerrainNode *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BGSTerrainNode *>::~BSTArrayIterator();
 template BSTArrayIterator<BGSTerrainNode *> const & BSTArrayIterator<BGSTerrainNode *>::operator=(BSTArrayIterator<BGSTerrainNode *> const &);
 template bool BSTArrayConstIterator<BGSTerrainNode *>::operator!=(BSTArrayConstIterator<BGSTerrainNode *> const &) const;
 template BGSTerrainNode *& BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSTerrainNode *const & BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BGSTerrainNode *& BSTArrayIterator<BGSTerrainNode *>::operator*() const;
-template BSTArrayIterator<BGSTerrainNode *> & BSTArrayIterator<BGSTerrainNode *>::operator++();
 template bool ArrayEqualFunctor<BGSTerrainNode *, BGSTerrainNode *>::operator()(BGSTerrainNode *const &, BGSTerrainNode *const &) const;
 template unsigned int BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::Add(BGSTerrainNode *const &);
 template unsigned int BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator>::AddUninitialized();

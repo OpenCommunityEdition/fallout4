@@ -9,7 +9,7 @@
 
 #ifdef BETAVERSION
 template hkRefPtr<hkMeshBody>::hkRefPtr(hkRefPtr<hkMeshBody> const &);
-template hkRefPtr<hkMeshBody>::hkRefPtr<hkMeshBody>();
+template hkRefPtr<hkMeshBody>::hkRefPtr();
 template void hkRefPtr<hkMeshBody>::operator=(hkMeshBody *);
 template hkbCharacterStringData::FileNameMeshNamePair const & hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::operator[](int) const;
 #endif

@@ -15,6 +15,6 @@ template void NiStreamLoadBinary<NiTFlags<unsigned short, NiPathController>>(NiS
 template void NiStreamLoadEnum<NiPathController::BankDir>(NiStream &, NiPathController::BankDir &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiPathController>>(NiStream &, NiTFlags<unsigned short, NiPathController> const &);
 template void NiStreamSaveEnum<NiPathController::BankDir>(NiStream &, NiPathController::BankDir const &);
-template NiTFlags<unsigned short, NiPathController>::NiTFlags<unsigned short, NiPathController>();
+template NiTFlags<unsigned short, NiPathController>::NiTFlags();
 template NiTFlags<unsigned short, NiPathController> & NiTFlags<unsigned short, NiPathController>::operator=(unsigned short const &);
 template void NiTFlags<unsigned short, NiPathController>::SetBit(bool, unsigned short);

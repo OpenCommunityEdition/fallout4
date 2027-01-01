@@ -7,5 +7,5 @@
 
 #ifdef BETAVERSION
 template NiPointer<NiTimeController>::NiPointer(NiTimeController *);
-template NiPointer<NiTimeController>::~NiPointer<NiTimeController>();
+template NiPointer<NiTimeController>::~NiPointer();
 #endif

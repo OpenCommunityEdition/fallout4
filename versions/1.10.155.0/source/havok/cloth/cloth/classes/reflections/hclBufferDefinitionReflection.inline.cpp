@@ -8,6 +8,6 @@ struct __declspec(dllexport) hclBufferLayout;
 #include "havok/source/cloth/cloth/operator/convert/hclruntimeconversioninfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
-template hkEnum<hclBufferLayout::SlotFlags, unsigned char>::hkEnum<hclBufferLayout::SlotFlags, unsigned char>();
-template hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::hkEnum<hclBufferLayout::TriangleFormat, unsigned char>();
-template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>();
+template hkEnum<hclBufferLayout::SlotFlags, unsigned char>::hkEnum();
+template hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::hkEnum();
+template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum();

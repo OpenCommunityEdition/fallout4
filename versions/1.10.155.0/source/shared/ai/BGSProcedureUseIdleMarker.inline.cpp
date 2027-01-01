@@ -13,7 +13,7 @@ class __declspec(dllexport) AITimeStamp;
 template bool BGSLoadGameBuffer::LoadFormID<TESIdleForm>(TESIdleForm *&);
 template BSScrapArray<TESIdleForm *>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<TESIdleForm *, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTArray<TESIdleForm *, BSScrapArrayAllocator>::~BSTArray<TESIdleForm *, BSScrapArrayAllocator>();
+template BSTArray<TESIdleForm *, BSScrapArrayAllocator>::~BSTArray();
 template TESIdleForm *& BSTArray<TESIdleForm *, BSScrapArrayAllocator>::operator[](unsigned int);
 template void BSTArray<TESIdleForm *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<TESIdleForm *, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

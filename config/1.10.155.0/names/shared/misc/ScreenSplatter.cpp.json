@@ -183,5 +183,24 @@
 "QInstance_10_destroy_instance": "??__Finstance@?9??QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ@YAXXZ",
 "ScreenSplatterTextureManager_ctor": "??0ScreenSplatterTextureManager@@QEAA@XZ",
 "atexit_f": "atexit"
+},
+"6": {
+"?NiPointer_op_arrow@f4m_1401e6490@@YA_KPEAUOwner_1401e6490@1@@Z": "??C?$NiPointer@VNiCamera@@@@QEBAPEAVNiCamera@@XZ",
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"BSResource_EntryDBBaseUtil_ReleaseEntryAction": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"BSResource_EntryQueue_Push": "?Push@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@@Z",
+"BSSplatterExtraData_ms_RTTI": "?ms_RTTI@BSSplatterExtraData@@2VNiRTTI@@B",
+"BSSplatterExtraData_sTag": "?sTag@BSSplatterExtraData@@1VBSFixedString@@A",
+"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ",
+"DAT_142c60f48": "??_C@_03PPKKCEBO@SPD?$AA@",
+"DAT_1458d0800": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"DAT_1458def98": "?initBarrier@?1??QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ@4IA",
+"DAT_1458defa0": "?instance@?9??QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ@4V3@A",
+"DAT_1458defc0": "??_B?9??QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ@59",
+"NiExtraData_ms_RTTI": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
+"NiRTTI_ctor": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
+"QInstance_10_destroy_instance": "??__Finstance@?9??QInstance@?$BSTSingletonImplicit@VScreenSplatterTextureManager@@@@SAAEAVScreenSplatterTextureManager@@XZ@YAXXZ",
+"ScreenSplatterTextureManager_ctor": "??0ScreenSplatterTextureManager@@QEAA@XZ",
+"atexit_f": "atexit"
 }
 }

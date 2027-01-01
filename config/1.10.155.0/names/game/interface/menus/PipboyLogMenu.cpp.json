@@ -73,8 +73,6 @@
 "?PipboySubMenu_ctor@f4m_140b84d30@@YAXPEAUVtableObject@1@@Z": "??0PipboySubMenu@@QEAA@AEAVValue@GFx@Scaleform@@0@Z",
 "?Render_Matrix3x4_Identity@f4m_142a86f40@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?ScalarDeletingDestructor@f4m_140b858b0@@YAPEAXPEAVPipboyLogMenu@1@I@Z": "??_EPipboyLogMenu@@UEAAPEAXI@Z",
-"?ScatterTableFindValue_140b856d0@f4m_140b856d0@@YAPEAXPEAUOwner_140b856d0@1@AEB_K@Z": "??$GetPrimitiveMember@H@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@H@@AEBVBSFixedString@@@Z",
-"?ScatterTableFindValue_140b85760@f4m_140b85760@@YAPEAXPEAUOwner_140b85760@1@AEB_K@Z": "??$GetPrimitiveMember@VBSFixedStringCS@@@PipboyObject@@QEBAPEBV?$PipboyPrimitiveValue@VBSFixedStringCS@@@@AEBVBSFixedString@@@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142a87000@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_142a87000@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_142a86f00@@YAHP6AXXZ@Z": "atexit",

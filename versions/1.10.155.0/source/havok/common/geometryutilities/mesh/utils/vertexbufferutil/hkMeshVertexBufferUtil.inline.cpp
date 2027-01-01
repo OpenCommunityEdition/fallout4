@@ -17,12 +17,13 @@ template void hkArrayUtil::destruct<hkMeshVertexBuffer::LockedVertices::Buffer>(
 template hkMeshVertexBuffer::LockedVertices::Buffer * hkAllocateStack<hkMeshVertexBuffer::LockedVertices::Buffer>(int, char const *);
 template void hkDeallocateStack<hkMeshVertexBuffer::LockedVertices::Buffer>(hkMeshVertexBuffer::LockedVertices::Buffer *, int);
 template void hkAlgorithm::quickSort<hkMeshVertexBuffer::LockedVertices::Buffer, bool (*)(hkMeshVertexBuffer::LockedVertices::Buffer const &, hkMeshVertexBuffer::LockedVertices::Buffer const &)>(hkMeshVertexBuffer::LockedVertices::Buffer *, int, bool (*)(hkMeshVertexBuffer::LockedVertices::Buffer const &, hkMeshVertexBuffer::LockedVertices::Buffer const &));
-template hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>();
+template void hkAlgorithm::quickSortRecursive<hkMeshVertexBuffer::LockedVertices::Buffer, bool (*)(hkMeshVertexBuffer::LockedVertices::Buffer const &, hkMeshVertexBuffer::LockedVertices::Buffer const &)>(hkMeshVertexBuffer::LockedVertices::Buffer *, int, int, bool (*)(hkMeshVertexBuffer::LockedVertices::Buffer const &, hkMeshVertexBuffer::LockedVertices::Buffer const &));
+template hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::hkArrayBase();
 template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::hkLocalArray(int);
-template hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::~hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>();
-template hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::~hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>();
-template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::~hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>();
+template hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::~hkArrayBase();
+template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::~hkLocalArray();
 template hkBool hkEnum<hkVertexFormat::ComponentUsage, unsigned char>::operator!=(hkVertexFormat::ComponentUsage) const;
 template hkMeshVertexBuffer::LockedVertices::Buffer & hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::operator[](int);
 template void hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::_clearAndDeallocate(hkMemoryAllocator &);

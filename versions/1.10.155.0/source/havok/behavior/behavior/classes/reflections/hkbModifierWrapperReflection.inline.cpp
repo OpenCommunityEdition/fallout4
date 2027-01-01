@@ -8,4 +8,4 @@ class __declspec(dllexport) hkbModifierWrapper;
 #include "havok/source/common/base/types/hkrefptr.h"
 
 template hkRefPtr<hkbModifier>::hkRefPtr(hkFinishLoadedObjectFlag);
-template hkRefPtr<hkbModifier>::~hkRefPtr<hkbModifier>();
+template hkRefPtr<hkbModifier>::~hkRefPtr();

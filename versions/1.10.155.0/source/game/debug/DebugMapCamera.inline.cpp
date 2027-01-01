@@ -14,5 +14,7 @@ class __declspec(dllexport) BSInputEventUser;
 
 #ifdef BETAVERSION
 template bool BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::QInitialized();
+template BSInputEventQueue & BSTSingletonSDM<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BSInputEventQueue & BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::QInstance();
 template BSInputEventQueue *& BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::QInstancePtr();
 #endif

@@ -8,6 +8,13 @@
 #include <xutility>
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
 template std::_Nonscalar_ptr_iterator_tag std::_Ptr_cat<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> *, std::basic_string<char, std::char_traits<char>, std::allocator<char>> *);
 template void std::_Wrap_alloc<std::allocator<char>>::construct<char *, char *&>(char **, char *&);
@@ -17,12 +24,12 @@ template char *& std::forward<char *&>(char *&);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::forward<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::move<std::basic_string<char, std::char_traits<char>, std::allocator<char>> &>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);
 template std::_String_alloc<0, std::_String_base_types<char, std::allocator<char>>>::_String_alloc(std::allocator<char> const &);
-template std::_String_val<std::_Simple_types<char>>::_String_val<std::_Simple_types<char>>();
-template std::_Wrap_alloc<std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::_Wrap_alloc<std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>();
-template std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>();
+template std::_String_val<std::_Simple_types<char>>::_String_val();
+template std::_Wrap_alloc<std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::_Wrap_alloc();
+template std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>::allocator();
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &&);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::basic_string(char const *);
-template std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::~vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>();
+template std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::~vector();
 template void std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Assign_rv(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &&);
 template std::_Wrap_alloc<std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>> std::_Vector_alloc<0, std::_Vec_base_types<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>::_Getal() const;
 template bool std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Inside(char const *);
@@ -42,9 +49,11 @@ template std::basic_string<char, std::char_traits<char>, std::allocator<char>> &
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::insert(unsigned __int64, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::insert(unsigned __int64, char const *, unsigned __int64);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::insert(unsigned __int64, char const *);
+template struct Emit<unsigned __int64 (*)(const char *), &std::char_traits<char>::length>;
 template unsigned __int64 std::_Wrap_alloc<std::allocator<char>>::max_size() const;
 template unsigned __int64 std::allocator<char>::max_size() const;
 template unsigned __int64 std::allocator_traits<std::allocator<char>>::max_size(std::allocator<char> const &);
 template unsigned __int64 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::max_size() const;
+template struct Emit<char * (*)(char *, const char *, unsigned __int64), &std::char_traits<char>::move>;
 template unsigned __int64 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::size() const;
 #endif

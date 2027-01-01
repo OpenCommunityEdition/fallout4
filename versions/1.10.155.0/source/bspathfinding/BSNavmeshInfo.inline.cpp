@@ -16,6 +16,13 @@
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingDoor> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingDoor> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSPathingDoor> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingDoor> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSPathingDoor> const *&) const;
 template bool BSPathingStreamRead::Read<BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>>(BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &);
 template bool BSPathingStreamRead::ReadNumericIDArray<BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> &);
@@ -23,7 +30,7 @@ template bool BSPathingStreamWrite::Write<BSTArray<BSTSmartPointer<BSPathingDoor
 template bool BSPathingStreamWrite::WriteNumericIDArray<BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> const &);
 template BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>();
 template BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
-template BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>::BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>();
+template BSTSmallArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, 32>::BSTSmallArray();
 template BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::operator[](unsigned int);
 template void BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSPathingDoor * BSTCreateFactoryManager<unsigned int, BSPathingDoor, 64>::Create(unsigned int const &);
@@ -36,6 +43,8 @@ template bool BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRe
 template bool BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTPathingFactoryManager<BSPathingDoor, BSTSmartPointerIntrusiveRefCount, 64>::Read(BSPathingStreamRead &, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &);
 template bool BSPathingStream::Trait<BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>>::Read(BSPathingStreamRead &, BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> &);
+template struct Emit<bool (*)(BSPathingStreamRead &, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &), &BSPathingStream::Trait<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> >::Read>;
 template bool BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256>>::SetSize(unsigned int);
 template bool BSTPathingFactoryManager<BSPathingDoor, BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSPathingStream::Trait<BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>>::Write(BSPathingStreamWrite &, BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> const &);
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &), &BSPathingStream::Trait<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> >::Write>;

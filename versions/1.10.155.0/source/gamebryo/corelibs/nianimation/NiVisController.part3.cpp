@@ -460,48 +460,6 @@ void CreateNS_NiVisController_Create(void)
 }
 }   // namespace f4m_141c26080
 
-// @f4 0x141c26080
-// NiBoolInterpController::~NiBoolInterpController
-namespace f4m_141c26090 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void NiTimeController_dtor(void* apThis);
-
-void NiBoolInterpController_dtor(char* apThis)
-{
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x48);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
-		pObject->DeleteThis();
-	NiTimeController_dtor(apThis);
-}
-}   // namespace f4m_141c26090
-
-// @f4 0x141c260b0
-// NiVisController::~NiVisController
-namespace f4m_141c260c0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void NiTimeController_dtor(void* apThis);
-
-void NiVisController_dtor(char* apThis)
-{
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x48);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
-		pObject->DeleteThis();
-	NiTimeController_dtor(apThis);
-}
-}   // namespace f4m_141c260c0
-
 // @f4 0x141c260e0
 // NiVisController::`scalar deleting destructor'
 namespace f4m_141c260f0 {
@@ -555,24 +513,6 @@ void* ScalarDeletingDestructor(NiVisControllerDtorView* object, unsigned int fla
     return object;
 }
 }   // namespace f4m_141c260f0
-
-// @f4 0x141c26150
-// NiVisController::GetRTTI   niviscontroller.h:22
-namespace f4m_141c26160 {
-struct NiRTTI;
-extern const NiRTTI NiVisController_ms_RTTI;
-
-class NiVisController {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* NiVisController::GetRTTI() const
-{
-    return &NiVisController_ms_RTTI;
-}
-}   // namespace f4m_141c26160
 
 // @f4 0x142af0c40
 // `dynamic initializer for 'NiVisController::ms_RTTI''   niviscontroller.cpp:23

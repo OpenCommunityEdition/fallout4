@@ -19,27 +19,26 @@
 #include <wchar.h>
 #include <memory>
 
-// @f4 0x140042640
-// BSScrapArray<BSTTuple<BGSKeyword *,unsigned int> >::~BSScrapArray<BSTTuple<BGSKeyword *,unsigned int> >
-namespace f4m_140042640 {
-struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_dtor_4();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
+// @f4 0x140042c10
+// BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator*   bstarray.inl:1602
+namespace f4m_140042c10 {
+// Object whose first member is a pointer, returned as-is.
+struct PointerHolderB
+{
+    void* first;
 };
 
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleBGSKeywordUintArrayScrap::BSScrapArray_dtor_4()
+void* BSTArrayConstIterator_op_times_2(PointerHolderB* self)
 {
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
+    return self->first;
 }
-}   // namespace f4m_140042640
+}   // namespace f4m_140042c10
+
+// @f4 0x140042c50
+// BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData>::operator++   bstarray.inl:1627
+namespace f4m_140042c50 {
+struct Obj {
+    unsigned __int64 m_value;
+};
+Obj* BSTArrayConstIterator_op_increment_2(Obj* self) { self->m_value += 0x20; return self; }
+}   // namespace f4m_140042c50

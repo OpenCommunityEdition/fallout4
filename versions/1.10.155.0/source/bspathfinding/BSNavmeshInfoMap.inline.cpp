@@ -5,16 +5,13 @@
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bsnavmeshinfomap.h"
-#include "bspathfinding/bspathingdoor.h"
-#include "bssystem/bstsmartpointer.h"
 
-template BSScrapList<BSNavmeshInfo const *>::BSScrapList<BSNavmeshInfo const *>();
-template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>();
-template BSTListScrapAllocator<BSNavmeshInfo const *>::BSTListScrapAllocator<BSNavmeshInfo const *>();
-template BSTSingletonExplicit<BSNavmeshInfoMap>::BSTSingletonExplicit<BSNavmeshInfoMap>();
-template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::~BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>();
-template BSTSingletonExplicit<BSNavmeshInfoMap>::~BSTSingletonExplicit<BSNavmeshInfoMap>();
-template BSPathingDoor & BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSScrapList<BSNavmeshInfo const *>::BSScrapList();
+template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::BSTList();
+template BSTListScrapAllocator<BSNavmeshInfo const *>::BSTListScrapAllocator();
+template BSTSingletonExplicit<BSNavmeshInfoMap>::BSTSingletonExplicit();
+template BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::~BSTList();
+template BSTSingletonExplicit<BSNavmeshInfoMap>::~BSTSingletonExplicit();
 template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::AddBack(BSTListNode<BSNavmeshInfo const *> *);
 template BSTListNode<BSNavmeshInfo const *> * BSTListScrapAllocator<BSNavmeshInfo const *>::Allocate();
 template void BSTList<BSNavmeshInfo const *, BSTListScrapAllocator>::Clear();

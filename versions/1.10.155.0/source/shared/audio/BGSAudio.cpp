@@ -2,6 +2,7 @@
 #include "shared/misc/xgamesetting.h"
 
 namespace {
+
 SettingT<INISettingCollection> fSidechainAttackSecs("fSidechainAttackSecs:Audio", 0.01f);
 SettingT<INISettingCollection> fSidechainReleaseSecs("fSidechainReleaseSecs:Audio", 3.0f);
 SettingT<INISettingCollection> fSidechainThresholdMinDB("fSidechainThresholdMinDB:Audio", -20.0f);
@@ -11,4 +12,5 @@ SettingT<GameSettingCollection> fRadioStationFuzzyRange("fRadioStationFuzzyRange
 SettingT<GameSettingCollection> uiRadioStaticAttackTimeMS("uiRadioStaticAttackTimeMS", 250u);
 SettingT<GameSettingCollection> fPipboyRadioMinFrequency("fPipboyRadioMinFrequency", 80.0f);
 SettingT<GameSettingCollection> fPipboyRadioMaxFrequency("fPipboyRadioMaxFrequency", 110.0f);
+
 }  // namespace

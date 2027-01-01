@@ -3,28 +3,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1423f46b0
-// Scaleform::Ptr<Scaleform::Render::DrawableImage>::Ptr<Scaleform::Render::DrawableImage><Scaleform::Render::DrawableImage>   sf_refcount.h:409
-namespace f4m_1423f46c0 {
-struct FUN_1423f46c0_Object {
-    void* vtable;
-};
-
-extern "C" void FUN_1423f46c0_Release(FUN_1423f46c0_Object* obj);
-
-extern "C" FUN_1423f46c0_Object** Scaleform_Ptr_ctor(FUN_1423f46c0_Object** out, FUN_1423f46c0_Object** src)
-{
-    FUN_1423f46c0_Object* obj = *src;
-    if (obj != nullptr) {
-        typedef void (*ReleaseFn)(FUN_1423f46c0_Object*);
-        ReleaseFn fn = *reinterpret_cast<ReleaseFn*>(reinterpret_cast<uint8_t*>(obj->vtable) + 8);
-        fn(obj);
-    }
-    *out = *src;
-    return out;
-}
-}   // namespace f4m_1423f46c0
-
 // @f4 0x1423f4780
 // Scaleform::Render::DICommandContext::DICommandContext   render_drawableimage_queue.h:88
 namespace f4m_1423f4790 {
@@ -360,39 +338,6 @@ void Object_1423f4ad0::DICommandQueue_ExecuteCommand_dtor()
     Scaleform_RefCountImplCore_dtor();
 }
 }   // namespace f4m_1423f4ad0
-
-// @f4 0x1423f4b20
-// Scaleform::RefCountBase<Scaleform::Render::DICommandQueue,2>::`scalar deleting destructor'
-namespace f4m_1423f4b30 {
-class MemoryHeap
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void* apThis);
-
-void* Scaleform_RefCountBase_scalar_deleting_destructor(void* apThis, unsigned int auiFlags)
-{
-	Scaleform_RefCountImplCore_dtor(apThis);
-	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
-	return apThis;
-}
-}   // namespace f4m_1423f4b30
 
 // @f4 0x1423f4b60
 // Scaleform::Render::DICommandQueue::`scalar deleting destructor'

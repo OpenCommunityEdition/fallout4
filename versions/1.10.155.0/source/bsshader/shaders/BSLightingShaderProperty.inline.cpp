@@ -14,12 +14,15 @@ class __declspec(dllexport) BSShadowLight;
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitexture.h"
+#endif
 
 template void BSTArray<NiColor, BSTArrayHeapAllocator>::ConstructItems<NiColor const &>(unsigned int, unsigned int, NiColor const &);
 template unsigned int Find<NiColor, ArrayEqualFunctor<NiColor, NiColor>, BSTArrayHeapAllocator, NiColor>(BSTArray<NiColor, BSTArrayHeapAllocator> const &, NiColor const &, unsigned int, ArrayEqualFunctor<NiColor, NiColor> const &);
 template unsigned int Find<NiColor, BSTArrayHeapAllocator, NiColor>(BSTArray<NiColor, BSTArrayHeapAllocator> const &, NiColor const &);
-template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray<NiColor, BSTArrayHeapAllocator>();
-template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray<NiColor, BSTArrayHeapAllocator>();
+template BSTArray<NiColor, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<NiColor, BSTArrayHeapAllocator>::~BSTArray();
 template NiColor const & BSTArray<NiColor, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<NiColor, NiColor>::operator()(NiColor const &, NiColor const &) const;
 template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(NiColor const &);

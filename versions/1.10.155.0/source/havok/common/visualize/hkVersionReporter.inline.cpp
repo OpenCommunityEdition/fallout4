@@ -4,4 +4,4 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 
 template hkInplaceArray<char, 4096, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkInplaceArray<char, 4096, hkContainerHeapAllocator>::~hkInplaceArray<char, 4096, hkContainerHeapAllocator>();
+template hkInplaceArray<char, 4096, hkContainerHeapAllocator>::~hkInplaceArray();

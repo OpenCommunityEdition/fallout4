@@ -153,5 +153,21 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "PathSmootherRayCastUsePreferredTris_dtor": "??1PathSmootherRayCastUsePreferredTris@@UEAA@XZ"
+},
+"12": {
+"?BSCRC32_GenerateCRC@f4m_14252e0a0@@YAXPEAIPEAXI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?BSTScatterTableBase_GetAtImpl@f4m_14252da60@@YA_NPEAEPEB_KPEAI@Z": "?GetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBUBSNavmeshTriangle@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBA_NAEBQEBUBSNavmeshTriangle@@AEAI@Z",
+"?BSTScatterTableBase_Rehash@f4m_14252e0a0@@YAXPEAUHashMap_14252e0a0@1@@Z": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBUBSNavmeshTriangle@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
+"?BSTScatterTableBase_SetAtImpl_2@f4m_14252e0a0@@YAXPEAUHashMap_14252e0a0@1@PEAPEAX1@Z": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBUBSNavmeshTriangle@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA_NAEBQEBUBSNavmeshTriangle@@AEBI@Z",
+"?BSTScatterTableKernel_SetAt@f4m_14252e0a0@@YA_NPEAUHashMap_14252e0a0@1@PEAXIPEAPEAX2PEA_N@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBUBSNavmeshTriangle@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBUBSNavmeshTriangle@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBUBSNavmeshTriangle@@IUBSTScatterTableDefaultKVStorage@@@@IAEBQEBUBSNavmeshTriangle@@AEBIAEAUNoOpPreviousValueFunctor@0@@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"CheckSegmentAgainstNavMesh_2": "??$CheckSegmentAgainstNavMesh@VPathTriangleArePreferredFunctor@?A0x81c1a649@@@?A0x81c1a649@@YA_NAEBUBSFastNavmeshEdgeLocation@@AEBVNiPoint3@@AEAU1@AEBUBSPathSmootherRayCastParams@@AEAVPathTriangleArePreferredFunctor@0@AEAM@Z",
+"DAT_14302df80": "??_7IPathSmootherRayCast@@6B@",
+"DAT_1430322b8": "??_7PathSmootherRayCastUsePreferredTris@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"PathSmootherRayCastUsePreferredTris_dtor": "??1PathSmootherRayCastUsePreferredTris@@UEAA@XZ"
 }
 }

@@ -9,9 +9,9 @@ class __declspec(dllexport) hkbScriptAssetLoader;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
-template hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
-template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
+template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::hkStringMap();
+template hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStorageStringMap();
+template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStringMap();
 template void hkArray<char, hkContainerHeapAllocator>::append(char const *, int);
 template void hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::clear();
 template void hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::clear();

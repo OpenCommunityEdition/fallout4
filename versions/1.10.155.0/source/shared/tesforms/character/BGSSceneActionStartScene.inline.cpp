@@ -9,10 +9,12 @@ class __declspec(dllexport) BGSSceneActionStartScene;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/bgssceneaction.h"
 #include "shared/tesforms/character/bgssceneactionstartscene.h"
 #include "shared/tesforms/character/bgsscenephase.h"
+#include "shared/tesforms/character/tesquest.h"
 
 template unsigned int BSCRC32::CRC<BGSScene *>(BGSScene *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BGSScene *>(BGSScene *const &, unsigned int, BSIntToType<8>);
@@ -20,19 +22,20 @@ template void ClearArray<STARTSCENEACTIONDATA, BSTArrayHeapAllocator>(BSTArray<S
 template void BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::ConstructItems<STARTSCENEACTIONDATA *const &>(unsigned int, unsigned int, STARTSCENEACTIONDATA *const &);
 template BSContainer::ForEachResult BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>>(BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSScene *, float, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene *, float, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<float>(BSTScatterTableEntry<BGSScene *, float, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSScene *const &, float &) const;
-template BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>::ArrayElementDeleter<STARTSCENEACTIONDATA>();
-template BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>();
+template bool TESForm::InitItemT<TESQuest>(TESQuest *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<TESQuest, TESForm::DefaultFormIDResolver<TESQuest>>(TESQuest *&, unsigned int &, TESForm *);
+template BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>::ArrayElementDeleter();
+template BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<STARTSCENEACTIONDATA *>::BSTArrayConstIterator(STARTSCENEACTIONDATA *const *);
 template BSTArrayIterator<STARTSCENEACTIONDATA *>::BSTArrayIterator(STARTSCENEACTIONDATA **);
-template BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::~BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<STARTSCENEACTIONDATA *>::~BSTArrayConstIterator<STARTSCENEACTIONDATA *>();
-template BSTArrayIterator<STARTSCENEACTIONDATA *>::~BSTArrayIterator<STARTSCENEACTIONDATA *>();
+template BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<STARTSCENEACTIONDATA *>::~BSTArrayConstIterator();
+template BSTArrayIterator<STARTSCENEACTIONDATA *>::~BSTArrayIterator();
 template bool BSTArrayConstIterator<STARTSCENEACTIONDATA *>::operator!=(BSTArrayConstIterator<STARTSCENEACTIONDATA *> const &) const;
 template STARTSCENEACTIONDATA *& BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BGSScenePhase *const & BSTArray<BGSScenePhase *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template STARTSCENEACTIONDATA *& BSTArrayIterator<STARTSCENEACTIONDATA *>::operator*() const;
-template BSTArrayIterator<STARTSCENEACTIONDATA *> & BSTArrayIterator<STARTSCENEACTIONDATA *>::operator++();
 template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>::operator()(STARTSCENEACTIONDATA *);
+template TESQuest * TESForm::DefaultFormIDResolver<TESQuest>::operator()(unsigned int &);
 template unsigned int BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::Add(STARTSCENEACTIONDATA *const &);
 template unsigned int BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator>::Clear(bool);

@@ -19,7 +19,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Bundle; } }
 #include "scaleform/render/render_treecachenode.h"
 #include "scaleform/render/renderer2dimpl.h"
 
-template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr<Scaleform::Render::Bundle>();
+template Scaleform::Ptr<Scaleform::Render::Bundle>::Ptr();
 template void Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::TreeCacheNode *>::Clear();
 template Scaleform::Render::TreeCacheNode * Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::TreeCacheNode *>::Get(unsigned int) const;
 template unsigned int Scaleform::Render::DepthUpdateArrayPOD<Scaleform::Render::TreeCacheNode *>::GetDepthUsed() const;

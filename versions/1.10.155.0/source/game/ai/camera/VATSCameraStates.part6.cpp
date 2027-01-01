@@ -1671,28 +1671,6 @@ int lambda_87a5a5aa_op_call(TypeMatcher* matcher, Form** slot)
 }
 }   // namespace f4m_140840040
 
-// @f4 0x140840180
-// BSTArray<VATSCamera::ModifierBase *,BSTArrayHeapAllocator>::Add<VATSCamera::Modifier<VATSCamera::ModFuncLookAtObject,NiPointer<NiAVObject> > *>   bstarray.inl:629
-namespace f4m_140840190 {
-// An array of pointers grown on demand: the element count lives in its base.
-class PointerArray_140840190 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_6(PointerArray_140840190* array, void* value)
-{
-    const uint32_t available = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
-    return index;
-}
-}   // namespace f4m_140840190
-
 // @f4 0x1408403c0
 // BSTArray<VATSCamera::ModifierBase *,BSTArrayHeapAllocator>::ForEach<<lambda_0a09fba7e12f66b7278c5361cb642f65> >   bstarray.h:700
 namespace f4m_1408403d0 {

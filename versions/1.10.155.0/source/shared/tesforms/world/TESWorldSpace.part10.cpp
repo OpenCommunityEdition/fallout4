@@ -8146,46 +8146,6 @@ bool BSTScatterTableBase_GetAtImpl_2(const HashMap_14049cd90* a_map, const uint3
 }
 }   // namespace f4m_14049cd90
 
-// @f4 0x14049cf10
-// TESWorldSpace::GetMaxHeightCellDims   tesworldspace.h:800
-namespace f4m_14049cf20 {
-struct Obj {
-    char m_pad_0x0[0x2c8];
-    void* m_value;
-};
-
-void* TESWorldSpace_GetMaxHeightCellDims(Obj* self) { return self->m_value; }
-}   // namespace f4m_14049cf20
-
-// @f4 0x14049cf20
-// TESWorldSpace::GetMaxHeightData   tesworldspace.h:801
-namespace f4m_14049cf30 {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// The part's member at +0x8.  src: reasoned name
-struct Part {
-    char unknown000[0x8];
-    Member member;
-};
-
-// An object with an optional part at +0x2c8.  src: reasoned name
-struct Owner {
-    char unknown000[0x2c8];
-    Part* part;
-
-    Member* TESWorldSpace_GetMaxHeightData() const;
-};
-
-// The part's member, or the default when there is no part.
-Member* Owner::TESWorldSpace_GetMaxHeightData() const
-{
-    return part ? &part->member : 0;
-}
-}   // namespace f4m_14049cf30
-
 // @f4 0x14049cfa0
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSSimpleList<TESObjectREFR *> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BST   bstscattertable.h:236
 namespace f4m_14049cfb0 {

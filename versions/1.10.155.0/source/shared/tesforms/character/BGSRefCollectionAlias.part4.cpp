@@ -51,54 +51,6 @@ bool HolderStub::lambda_3763db3e_op_call(void **item)
 }
 }   // namespace f4m_1402abbb0
 
-// @f4 0x1402abbe0
-// <lambda_9c86b252fe181ac4b120c72c8608f967>::operator()   bgsbasealias.h:166
-namespace f4m_1402abbf0 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_9c86b252_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402abbf0
-
-// @f4 0x1402abc10
-// <lambda_9c86b252fe181ac4b120c72c8608f967>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1402abc20 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_9c86b252(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1402abc20
-
 // @f4 0x1402abc40
 // BGSRefCollectionAlias::BGSRefCollectionAlias   bgsrefcollectionalias.cpp:26
 namespace f4m_1402abc50 {
@@ -947,30 +899,6 @@ struct Obj {
 
 void* BGSRefAlias_QExternalQuest(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
 }   // namespace f4m_1402aca30
-
-// @f4 0x1402aca40
-// BGSRefAlias::QFromExternalFillData   bgsrefalias.h:435
-namespace f4m_1402aca50 {
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
-    if (fields[16] == 0x5) {
-        return fields + 20;
-    }
-    return nullptr;
-}
-}   // namespace f4m_1402aca50
-
-// @f4 0x1402aca50
-// BGSRefAlias::QFromExternalFillData   bgsrefalias.h:439
-namespace f4m_1402aca60 {
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals5_1402aca60(uint16_t* fields) {
-    if (fields[16] == 0x5) {
-        return fields + 20;
-    }
-    return nullptr;
-}
-}   // namespace f4m_1402aca60
 
 // @f4 0x1402aca70
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSScrapArrayAllocator>::Remove   bstarray.inl:1040

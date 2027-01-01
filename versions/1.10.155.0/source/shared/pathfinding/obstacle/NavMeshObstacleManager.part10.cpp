@@ -9421,51 +9421,6 @@ unsigned int NavMeshObstacleManager::GetBackgroundTaskCount()
 }
 }   // namespace f4m_1407643f0
 
-// @f4 0x1407644d0
-// BSTSetBase<BSTSetTraits<bhkNPCollisionObject const *,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_1407644e0 {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_1407644e0 { uint64_t key; ScatterEntry_1407644e0* next; };
-
-struct ScatterTable_1407644e0 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_1407644e0* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_1407644e0* entries;
-
-    __forceinline ScatterEntry_1407644e0* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry_1407644e0* result = 0;
-        if (entries) {
-            ScatterEntry_1407644e0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_1407644e0 {
-    uint8_t pad0[0x8];
-    ScatterTable_1407644e0 table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains_1407644e0(Owner_1407644e0* owner, const uint64_t& key)
-{
-    return owner->table.find(key) ? true : false;
-}
-}   // namespace f4m_1407644e0
-
 // @f4 0x1407645c0
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAl   bstscattertable.h:236
 namespace f4m_1407645d0 {

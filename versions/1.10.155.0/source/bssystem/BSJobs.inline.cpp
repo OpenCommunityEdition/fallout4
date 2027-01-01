@@ -3,10 +3,12 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsjobs.h"
+#include "bssystem/bsjobs.local.h"
 
 template unsigned int BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator>::Add<int>(int);
-template unsigned int BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>::Add<unsigned int>(unsigned int);
 template void BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator>::ConstructItems<BSJobs::JobList *const &>(unsigned int, unsigned int, BSJobs::JobList *const &);
-template void BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>::ConstructItems<BSTAtomicValue<__int64> const &>(unsigned int, unsigned int, BSTAtomicValue<__int64> const &);
 template void BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator>::ConstructItems<int>(unsigned int, unsigned int, int);
-template void BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>::ConstructItems<unsigned int>(unsigned int, unsigned int, unsigned int);
+template BSJobs::JobThread::SubmitRingBuffer::Desc && std::move<BSJobs::JobThread::SubmitRingBuffer::Desc &>(BSJobs::JobThread::SubmitRingBuffer::Desc &);
+template BSTAtomicValue<int> && std::move<BSTAtomicValue<int> &>(BSTAtomicValue<int> &);
+template BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>::BSTArray(unsigned int);

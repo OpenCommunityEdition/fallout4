@@ -10,10 +10,10 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hkReferencedObject const *, hkContainerHeapAllocator>::hkArray<hkReferencedObject const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkReferencedObject const *>::hkArrayBase<hkReferencedObject const *>();
-template hkArray<hkReferencedObject const *, hkContainerHeapAllocator>::~hkArray<hkReferencedObject const *, hkContainerHeapAllocator>();
-template hkArrayBase<hkReferencedObject const *>::~hkArrayBase<hkReferencedObject const *>();
+template hkArray<hkReferencedObject const *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkReferencedObject const *>::hkArrayBase();
+template hkArray<hkReferencedObject const *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkReferencedObject const *>::~hkArrayBase();
 template hkReferencedObject const *& hkArrayBase<hkReferencedObject const *>::operator[](int);
 template hkReferencedObject const *const & hkArrayBase<hkReferencedObject const *>::operator[](int) const;
 template hclOperator const * hkPointerMapCast<hclOperator const *, unsigned __int64>::LoadCast(unsigned __int64);

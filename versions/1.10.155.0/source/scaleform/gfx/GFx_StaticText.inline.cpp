@@ -1,0 +1,51 @@
+// The inline functions and templates of headers that the original's compiler wrote out for GFx_StaticText.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextCharacter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
+
+#include "scaleform/gfx/gfx_statictext.h"
+#include "scaleform/gfx/gfx_textfielddef.h"
+#include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_arraystaticbuff.h"
+#include "scaleform/kernel/sf_file.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/render_font.h"
+#include "scaleform/render/render_image.h"
+#include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/render_types2d.h"
+#include "scaleform/render/text/text_highlight.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template Scaleform::ArrayLH<Scaleform::GFx::StaticTextRecord *, 258, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayLH<Scaleform::GFx::StaticTextSnapshotData::CharRef, 2, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::ArrayLH<Scaleform::GFx::StaticTextRecord::GlyphEntry, 258, Scaleform::ArrayDefaultPolicy>::ArrayLH();
+template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::Ptr(Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter> const &);
+template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::Ptr();
+template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::Ptr(Scaleform::GFx::StaticTextDef &);
+template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::Ptr(Scaleform::GFx::StaticTextDef *);
+template Scaleform::ArrayLH<Scaleform::GFx::StaticTextRecord *, 258, Scaleform::ArrayDefaultPolicy>::~ArrayLH();
+template Scaleform::ArrayStaticBuffPOD<unsigned char, 1024, 2>::~ArrayStaticBuffPOD();
+template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Font *, 32, 2>::~ArrayStaticBuffPOD();
+template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Image *, 32, 2>::~ArrayStaticBuffPOD();
+template Scaleform::ArrayStaticBuffPOD<Scaleform::RefCountImpl *, 32, 2>::~ArrayStaticBuffPOD();
+template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::~Ptr();
+template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::~Ptr();
+template Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter> const & Scaleform::Ptr<Scaleform::GFx::StaticTextCharacter>::operator=(Scaleform::GFx::StaticTextCharacter *);
+template Scaleform::Ptr<Scaleform::GFx::StaticTextDef>::operator Scaleform::GFx::StaticTextDef *() const;
+template Scaleform::Render::Point<float> const & Scaleform::Render::Point<float>::operator-=(Scaleform::Render::Point<float> const &);
+template void Scaleform::ArrayStaticBuffPOD<unsigned char, 1024, 2>::Clear();
+template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Font *, 32, 2>::Clear();
+template void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Image *, 32, 2>::Clear();
+template void Scaleform::ArrayStaticBuffPOD<Scaleform::RefCountImpl *, 32, 2>::Clear();
+template struct Emit<Scaleform::Render::Text::Highlighter & (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::GetManager>;
+template float Scaleform::Render::Matrix2x4<float>::GetRotation() const;
+template struct Emit<void (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(const Scaleform::Render::Color &), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::SetSelectColor>;
+template float Scaleform::Render::Matrix2x4<float>::_atan2(float, float);

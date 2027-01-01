@@ -3598,37 +3598,6 @@ void* MagicItem::MagicItem_scalar_deleting_destructor(unsigned int flags)
 }
 }   // namespace f4m_14007ab70
 
-// @f4 0x14007ac20
-// MagicItemFindKeywordFunctor::`scalar deleting destructor'
-#pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
-namespace f4m_14007ac20 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-#define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-#endif
-
-MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_destructor(MagicItemTraversalFunctor* object, unsigned int flags)
-{
-    object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14007ac20
-#pragma pop_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
-
 // @f4 0x14007ad20
 // `anonymous namespace'::QueuedMagicItem::`scalar deleting destructor'
 namespace f4m_14007ad20 {
@@ -3691,42 +3660,6 @@ extern "C" TESQueuedHandles_14007ad90* AnimationSystemUtils_TESModelAndAnimation
     return self;
 }
 }   // namespace f4m_14007ad90
-
-// @f4 0x14007ae00
-// TESModelDB::TESQueuedHandles::`scalar deleting destructor'
-namespace f4m_14007ae00 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// TESModelDB_TESQueuedHandles (src: RTTI)
-struct TESModelDB_TESQueuedHandles {
-    const void* const* vtable;
-    char unknown08[0x58];
-    const void* const* vtablePostFlushNotify;
-};
-
-// src: RTTI vtable ??_7TESQueuedHandles@TESModelDB@@6B@
-extern const void* const DAT_142c4fc68[];
-// src: RTTI vtable ??_7TESQueuedHandles@TESModelDB@@6BPostFlushNotify@IEntryDB@BSResource@@@
-extern const void* const DAT_142c4fd20[];
-void BSModelDB_QueuedHandles_dtor(void* object);
-
-// src: RTTI (scalar deleting destructor, slot 0 of the TESModelDB_TESQueuedHandles vtable)
-TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructor_14007ae00(TESModelDB_TESQueuedHandles* object, uint32_t flags)
-{
-    object->vtable = DAT_142c4fc68;
-    object->vtablePostFlushNotify = DAT_142c4fd20;
-    BSModelDB_QueuedHandles_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14007ae00
 
 // @f4 0x14007b1a0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::DoGetBusyHandleCount   bsqueuedresourcecollection.h:234

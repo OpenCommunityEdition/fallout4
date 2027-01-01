@@ -4,5 +4,7 @@ SettingT<INISettingCollection> iCollisionSoundTimeDelta("iCollisionSoundTimeDelt
 SettingT<INISettingCollection> fCollisionSoundHeavyThreshold("fCollisionSoundHeavyThreshold:Audio", 200.0f);
 
 namespace {
+
 SettingT<INISettingCollection> bFootstepSoundsEnabled("bFootstepSoundsEnabled:Audio", true);
+
 }  // namespace

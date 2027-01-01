@@ -342,55 +342,6 @@ bool lambda_73831e6f(EventSink* sink)
 }
 }   // namespace f4m_140b9bb30
 
-// @f4 0x140b9bf80
-// PipboyObject::GetPrimitiveMember<float>   pipboyobject.h:126
-namespace f4m_140b9bf90 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140b9bf90 { uint64_t key; void* value; ScatterEntry_140b9bf90* next; };
-
-struct ScatterTable_140b9bf90 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140b9bf90* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140b9bf90* entries;
-
-    __forceinline ScatterEntry_140b9bf90* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_140b9bf90* result = 0;
-        if (entries) {
-            ScatterEntry_140b9bf90* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140b9bf90 {
-    uint8_t pad0[0x20];
-    ScatterTable_140b9bf90 table;
-};
-
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue_140b9bf90(Owner_140b9bf90* self, const uint64_t& key)
-{
-    void* value = 0;
-    ScatterEntry_140b9bf90* e = self->table.find(key);
-    if (e)
-        value = e->value;
-    return value;
-}
-}   // namespace f4m_140b9bf90
-
 // @f4 0x140b9c010
 // PipboyRadioMenu::`scalar deleting destructor'
 namespace f4m_140b9c020 {
@@ -487,42 +438,6 @@ void InitIdentityMatrix_142a88bc0()
 }
 }   // namespace f4m_142a88bc0
 
-// @f4 0x142a88c00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a88c10 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a88c10
-
-// @f4 0x142a88c10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a88c20 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a88c20
-
-// @f4 0x142a88c20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142a88c30 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a88c30
-
 // @f4 0x142a88c30
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a88c40 {
@@ -546,31 +461,6 @@ void init_MaxKeyValue_5()
     atexit_f(destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_142a88c50
-
-// @f4 0x142a88c50
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a88c60 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142a88c60
-
-// @f4 0x142a88c70
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a88c80 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a88c80
 
 // @f4 0x142a88c90
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

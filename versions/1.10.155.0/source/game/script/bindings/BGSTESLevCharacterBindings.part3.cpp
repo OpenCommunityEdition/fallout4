@@ -7,26 +7,6 @@
 #include "BSFixedString.h"
 #include <new>
 
-// @f4 0x1413f21f0
-// <lambda_e192f1677767b5b6d3e5b525e224f765>::<lambda_e192f1677767b5b6d3e5b525e224f765>   tesleveledlist.h:263
-namespace f4m_1413f2200 {
-void* lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_1413f2200
-
-// @f4 0x1413f2200
-// <lambda_e192f1677767b5b6d3e5b525e224f765>::operator()   tesleveledlist.h:263
-namespace f4m_1413f2210 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_e192f167_op_call(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(value1);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x14));
-    bool value4 = value3 != value2;
-    return value4;
-}
-}   // namespace f4m_1413f2210
-
 // @f4 0x1413f2220
 // GameScript::`anonymous namespace'::mem_LeveledActor_AddForm   bgsteslevcharacterbindings.cpp:27
 namespace f4m_1413f2230 {

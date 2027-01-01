@@ -18,7 +18,6 @@
 },
 "3": {
 "??Y?$BSStringT@_W$0?0VDynamicMemoryManagementPol@f4m_1422e79d0@@@f4m_1422e79d0@@QEAAAEAV01@PEB_W@Z": "??Y?$BSStringT@_W$0?0VDynamicMemoryManagementPol@@@@QEAAAEAV0@PEB_W@Z",
-"?BSStreamParser_EndParse@f4m_1422e7940@@YAXPEAUObject@1@@Z": "?EndParse@?$BSStreamParser@_W@@QEAAXXZ",
 "?BufferStream@?$BSStreamParser@_W@f4m_1422e7870@@QEAA_NXZ": "?BufferStream@?$BSStreamParser@_W@@AEAA_NXZ",
 "?BufferStream@?$BSStreamParser@_W@f4m_1422e79d0@@AEAA_NXZ": "?BufferStream@?$BSStreamParser@_W@@AEAA_NXZ",
 "?GetToken@?$BSStreamParser@_W@f4m_1422e79d0@@QEAA_NAEAV?$BSStringT@_W$0?0VDynamicMemoryManagementPol@f4m_1422e79d0@@@2@PEB_W@Z": "?GetToken@?$BSStreamParser@_W@@QEAA_NAEAV?$BSStringT@_W$0?0VDynamicMemoryManagementPol@@@@PEB_W@Z",

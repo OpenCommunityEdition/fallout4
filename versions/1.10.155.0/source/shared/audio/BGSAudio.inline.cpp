@@ -16,6 +16,6 @@ class __declspec(dllexport) BGSSoundCategory;
 template BGSSoundDescriptorForm * BSBetaDyncast<BGSSoundDescriptorForm *, TESForm *>(TESForm *);
 template TESSound * BSBetaDyncast<TESSound *, TESForm *>(TESForm *);
 template bool BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::CopyTo<BGSKeyword const *, BSScrapArrayAllocator>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &) const;
-template BSTEventSink<BSResource::NameFoundEvent>::~BSTEventSink<BSResource::NameFoundEvent>();
+template BSTEventSink<BSResource::NameFoundEvent>::~BSTEventSink();
 template BSTTuple<unsigned int, BGSKeyword const *> const & BSTArray<BSTTuple<unsigned int, BGSKeyword const *>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::QAllocSize() const;

@@ -9,8 +9,8 @@
 template BGSKeywordForm const * TESForm::GetFormComponentT<BGSKeywordForm>() const;
 template bool BGSLoadGameBuffer::LoadFormID<BGSInstanceNamingRules const>(BGSInstanceNamingRules const *&);
 template BGSInstanceNamingRules const *&& std::move<BGSInstanceNamingRules const *&>(BGSInstanceNamingRules const *&);
-template BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>::BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>();
-template BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>();
+template BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BGSInstanceNamingRules const *>::BSTArrayConstIterator(BGSInstanceNamingRules const *const *);
 template BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>::BSTArrayConstIterator(BGSInstanceNamingRules::RuleData const *);
 template BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>::BSTArrayConstIterator(BSTArrayConstIterator<BGSInstanceNamingRules::RuleData> const &);
@@ -19,8 +19,5 @@ template BSTArrayIterator<BGSInstanceNamingRules::RuleData>::BSTArrayIterator(BG
 template BSTArrayIterator<BGSInstanceNamingRules::RuleData>::BSTArrayIterator(BSTArrayIterator<BGSInstanceNamingRules::RuleData> const &);
 template ConcreteFormFactory<BGSInstanceNamingRules, 147>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSInstanceNamingRules, 147, 114, 4>::ConcreteObjectFormFactory(char const *);
-template BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>::~BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>();
-template BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::~BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BGSInstanceNamingRules const *>::~BSTArrayConstIterator<BGSInstanceNamingRules const *>();
-template BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>::~BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>();
-template BSTArrayIterator<BGSInstanceNamingRules const *>::~BSTArrayIterator<BGSInstanceNamingRules const *>();
+template BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::~BSTArray();

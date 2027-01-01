@@ -13,11 +13,11 @@
 
 template void hkArrayUtil::constructWithCopy<hknpShapeManager::MutableShapeInfo *>(hknpShapeManager::MutableShapeInfo **, int, hknpShapeManager::MutableShapeInfo *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpShapeManager::MutableShapeInfo *>(hknpShapeManager::MutableShapeInfo **, int, hkTrait::TraitBool<1>);
-template hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>::hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>();
-template hkArrayBase<hknpShapeManager::MutableShapeInfo *>::hkArrayBase<hknpShapeManager::MutableShapeInfo *>();
-template hkFlags<hknpShapeSignals::MutationFlagsEnum, unsigned char>::hkFlags<hknpShapeSignals::MutationFlagsEnum, unsigned char>();
-template hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>::~hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>();
-template hkArrayBase<hknpShapeManager::MutableShapeInfo *>::~hkArrayBase<hknpShapeManager::MutableShapeInfo *>();
+template hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpShapeManager::MutableShapeInfo *>::hkArrayBase();
+template hkFlags<hknpShapeSignals::MutationFlagsEnum, unsigned char>::hkFlags();
+template hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hknpShapeManager::MutableShapeInfo *>::~hkArrayBase();
 template hknpShapeManager::MutableShapeInfo *& hkArrayBase<hknpShapeManager::MutableShapeInfo *>::operator[](int);
 template void hkArrayBase<hknpShapeManager::MutableShapeInfo *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hknpShapeManager::MutableShapeInfo *>::_pushBack(hkMemoryAllocator &, hknpShapeManager::MutableShapeInfo *const &);

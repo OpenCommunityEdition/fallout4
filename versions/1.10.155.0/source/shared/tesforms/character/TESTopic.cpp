@@ -5,8 +5,10 @@ SettingT<INISettingCollection> bUseSeparatePlayerAddressTitle("bUseSeparatePlaye
 SettingT<GameSettingCollection> sTestTopicSetting("sTestTopicSetting", "");
 
 namespace {
+
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMr("sDefaultPlayerAddressDisplayMr", "Mister");
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileMr("sDefaultPlayerAddressFileMr", "Mister");
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMiss("sDefaultPlayerAddressDisplayMiss", "Miss");
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileMiss("sDefaultPlayerAddressFileMiss", "Miss");
+
 }  // namespace

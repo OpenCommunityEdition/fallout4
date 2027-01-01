@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSaveLoadStorageWrappers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSStorageDefs { class __declspec(dllexport) StreamBuffer; }
 class __declspec(dllexport) BSStorage;
 
 #include <memory>

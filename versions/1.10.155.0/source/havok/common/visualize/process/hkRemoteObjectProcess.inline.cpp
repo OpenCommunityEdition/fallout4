@@ -14,10 +14,10 @@ class __declspec(dllexport) hkRemoteObjectProcess;
 
 template void hkArrayUtil::constructWithCopy<hkRemoteObjectServerSideListener *>(hkRemoteObjectServerSideListener **, int, hkRemoteObjectServerSideListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkRemoteObjectServerSideListener *>(hkRemoteObjectServerSideListener **, int, hkTrait::TraitBool<1>);
-template hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>::hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkRemoteObjectServerSideListener *>::hkArrayBase<hkRemoteObjectServerSideListener *>();
-template hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>::~hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>();
-template hkArrayBase<hkRemoteObjectServerSideListener *>::~hkArrayBase<hkRemoteObjectServerSideListener *>();
+template hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hkRemoteObjectServerSideListener *>::hkArrayBase();
+template hkArray<hkRemoteObjectServerSideListener *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hkRemoteObjectServerSideListener *>::~hkArrayBase();
 template hkBool hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::operator!=(hkSerializeUtil::ErrorDetails::ErrorID) const;
 template hkRemoteObjectServerSideListener *& hkArrayBase<hkRemoteObjectServerSideListener *>::operator[](int);
 template void hkArrayBase<hkRemoteObjectServerSideListener *>::_clearAndDeallocate(hkMemoryAllocator &);

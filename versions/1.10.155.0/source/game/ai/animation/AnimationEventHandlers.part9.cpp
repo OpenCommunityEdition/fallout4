@@ -70373,58 +70373,6 @@ void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedS
 }
 }   // namespace f4m_140f8bd90
 
-// @f4 0x140f8bda0
-// TESObjectWEAP::GetEquipSound   tesobjectweap.h:671
-namespace f4m_140f8bdb0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1d0];
-    void* unk1d0;
-};
-
-struct ParamStruct
-{
-    uint8_t unk00[0x38];
-    void* unk38;
-};
-
-extern "C" void* TESObjectWEAP_GetEquipSound(TargetStruct* self, ParamStruct* param)
-{
-    if (param != nullptr)
-    {
-        return param->unk38;
-    }
-
-    return self->unk1d0;
-}
-}   // namespace f4m_140f8bdb0
-
-// @f4 0x140f8bdc0
-// TESObjectWEAP::GetFastEquipSound   tesobjectweap.h:681
-namespace f4m_140f8bdd0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x1e0];
-    void* unk1e0;
-};
-
-struct ParamStruct
-{
-    uint8_t unk00[0x48];
-    void* unk48;
-};
-
-extern "C" void* TESObjectWEAP_GetFastEquipSound(TargetStruct* self, ParamStruct* param)
-{
-    if (param != nullptr)
-    {
-        return param->unk48;
-    }
-
-    return self->unk1e0;
-}
-}   // namespace f4m_140f8bdd0
-
 // @f4 0x140f8bdf0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> > const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BST   bstscattertable.h:236
 namespace f4m_140f8be00 {

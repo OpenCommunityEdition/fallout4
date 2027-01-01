@@ -3,10 +3,12 @@
 class __declspec(dllexport) NiPathInterpolator;
 class __declspec(dllexport) NiPosData;
 class __declspec(dllexport) NiAnimationKey;
+class __declspec(dllexport) NiQuatTransform;
 
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nipathinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niposdata.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -25,11 +27,10 @@ template void NiStreamSaveBinary<short>(NiStream &, short const &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, NiPathInterpolator>>(NiStream &, NiTFlags<unsigned short, NiPathInterpolator> const &);
 template void NiStreamSaveEnum<NiPathInterpolator::BankDir>(NiStream &, NiPathInterpolator::BankDir const &);
 template NiPointer<NiPosData>::NiPointer(NiPosData *);
-template NiTFlags<unsigned short, NiPathInterpolator>::NiTFlags<unsigned short, NiPathInterpolator>();
-template NiPointer<NiPosData>::~NiPointer<NiPosData>();
+template NiTFlags<unsigned short, NiPathInterpolator>::NiTFlags();
+template NiPointer<NiPosData>::~NiPointer();
 template NiPointer<NiPosData> & NiPointer<NiPosData>::operator=(NiPosData *);
 template NiTFlags<unsigned short, NiPathInterpolator> & NiTFlags<unsigned short, NiPathInterpolator>::operator=(unsigned short const &);
-template NiPosData * NiPointer<NiPosData>::operator->() const;
 template NiPosData * NiPointer<NiPosData>::Acquire(NiPosData *);
 template bool NiTFlags<unsigned short, NiPathInterpolator>::GetBit(unsigned short) const;
 template void NiPointer<NiPosData>::Release(NiPosData *);

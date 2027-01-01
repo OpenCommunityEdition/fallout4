@@ -1634,51 +1634,6 @@ void* IngredientItem::IngredientItem_scalar_deleting_destructor(unsigned int fla
 }
 }   // namespace f4m_140076bf0
 
-// @f4 0x140076fb0
-// BSTSetBase<BSTSetTraits<unsigned __int64,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_140076fb0 {
-extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct ScatterEntry_140076fb0 { uint64_t key; ScatterEntry_140076fb0* next; };
-
-struct ScatterTable_140076fb0 {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint8_t pad8[8];
-    ScatterEntry_140076fb0* sentinel;
-    uint8_t pad18[8];
-    ScatterEntry_140076fb0* entries;
-
-    __forceinline ScatterEntry_140076fb0* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC(&hash, key, 0);
-        ScatterEntry_140076fb0* result = 0;
-        if (entries) {
-            ScatterEntry_140076fb0* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner_140076fb0 {
-    uint8_t pad0[0x8];
-    ScatterTable_140076fb0 table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains_140076fb0(Owner_140076fb0* owner, const uint64_t& key)
-{
-    return owner->table.find(key) ? true : false;
-}
-}   // namespace f4m_140076fb0
-
 // @f4 0x1429a4300
 // `anonymous namespace'::`dynamic initializer for 'KnownFailures''   ingredientitem.cpp:44
 namespace f4m_1429a4310 {

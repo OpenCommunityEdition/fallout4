@@ -8,8 +8,8 @@ class __declspec(dllexport) BSByteBuffer;
 
 template unsigned __int64 & std::forward<unsigned __int64 &>(unsigned __int64 &);
 template unsigned char *&& std::forward<unsigned char *>(unsigned char *&);
-template std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
-template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::~function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>();
+template std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_class();
+template std::function<void (unsigned char *, unsigned __int64, unsigned __int64 &)>::~function();
 template void std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(unsigned char *, unsigned __int64, unsigned __int64 &) const;
 template bool std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<void, unsigned char *, unsigned __int64, unsigned __int64 &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();

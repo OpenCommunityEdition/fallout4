@@ -8,5 +8,5 @@ class __declspec(dllexport) PathingStreamMasterFileRead;
 #include "shared/pathfinding/obstacle/navmeshobstaclecovermanager.h"
 #include "shared/pathfinding/pathing/pathingstreammasterfile.h"
 
-template BSTSingletonImplicit<NavMeshObstacleCoverManager>::BSTSingletonImplicit<NavMeshObstacleCoverManager>();
-template BSTSingletonImplicit<NavMeshObstacleCoverManager>::~BSTSingletonImplicit<NavMeshObstacleCoverManager>();
+template BSTSingletonImplicit<NavMeshObstacleCoverManager>::BSTSingletonImplicit();
+template BSTSingletonImplicit<NavMeshObstacleCoverManager>::~BSTSingletonImplicit();

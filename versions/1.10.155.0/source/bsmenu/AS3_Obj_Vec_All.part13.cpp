@@ -13822,25 +13822,6 @@ void* fl_vec_Vector_uint_DeleteProperty(Object2* apArg1, Object3* __restrict apA
 }
 }   // namespace f4m_1422c10a0
 
-// @f4 0x1422c15d0
-// Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::CompareValuePtr::Equal   as3_obj_vec_vectorbase.h:1052
-namespace f4m_1422c15e0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-int AS3_Impl_CompareFunct(void*, void*, void*, void*);
-
-bool VectorBase_CompareValuePtr_Equal_2(Object* apArg1, void* apArg2, void* apArg3)
-{
-    return ((AS3_Impl_CompareFunct(apArg1->m0, apArg1->m8, apArg2, apArg3)) == 0);
-}
-}   // namespace f4m_1422c15e0
-
 // @f4 0x1422c1f80
 // Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_object::ForEachChild_GC   as3_obj_vec_vector_object.cpp:604
 namespace f4m_1422c1f90 {
@@ -14408,107 +14389,6 @@ void AS3_ThunkFunc2_Func_22(const int& __formal, VM& vm, const Value& obj, Value
     ReleaseValue(&def_ags[0]);
 }
 }   // namespace f4m_1422c79d0
-
-// @f4 0x1422c87e0
-// Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::GetDefaultValue   as3_obj_vec_vectorbase.h:1030
-namespace f4m_1422c87f0 {
-// src: PC_PDB_2019 0x1422c87f0
-//
-// VectorBase<Ptr<ASStringNode>>::GetDefaultValue: the default value of a string
-// vector is the string the traits' manager keeps, handed out with a reference
-// taken on it.
-
-namespace Scaleform
-{
-class ASStringNode
-{
-};
-
-template <class T>
-class Ptr
-{
-public:
-	Ptr(T* p) : pObject(p)
-	{
-		if (pObject)
-			++*(long*)((char*)pObject + 0x18);
-	}
-
-	T* pObject;
-};
-
-namespace GFx
-{
-namespace AS3
-{
-template <typename T>
-class VectorBase
-{
-public:
-	T GetDefaultValue() const;
-};
-
-template <typename T>
-T VectorBase<T>::GetDefaultValue() const
-{
-	void* pTraits = *(void* const*)((const char*)this + 0x10);
-	void* pGlobals = *(void* const*)((const char*)pTraits + 0x10);
-	unsigned char* pManager = *(unsigned char* const*)((const char*)pGlobals + 0x208);
-	return T((ASStringNode*)(pManager + 0x68));
-}
-
-template Ptr<ASStringNode> VectorBase<Ptr<ASStringNode> >::GetDefaultValue() const;
-}
-}
-}
-}   // namespace f4m_1422c87f0
-
-// @f4 0x1422c8800
-// Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::GetDefaultValue   as3_obj_vec_vectorbase.h:1037
-namespace f4m_1422c8810 {
-namespace Scaleform { namespace GFx { namespace AS3 {
-class Value {
-public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
-    Value(const Value& o) : Flags(o.Flags), Bonus(o.Bonus) {
-        value = o.value;
-        if (o.IsRefCounted())
-            o.AddRef();
-    }
-    static const Value& GetNull();
-    KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
-    bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
-    void AddRef() const {
-        if (IsWeakRef())
-            AddRefWeakRef();
-        else
-            AddRefInternal();
-    }
-private:
-    void AddRefWeakRef() const;
-    void AddRefInternal() const;
-public:
-    uint32_t Flags;
-    void* Bonus;
-    struct { void* p1; void* p2; } value;
-};
-class ArrayBase { public: uint64_t a, b, c; };
-template <class T>
-class VectorBase : public ArrayBase {
-public:
-    Value GetDefaultValue() const;
-};
-}}}
-
-using namespace Scaleform::GFx::AS3;
-
-// src: PC_PDB_2019 0x1422c8810
-template <>
-Value VectorBase<Value>::GetDefaultValue() const {
-    return Value::GetNull();
-}
-}   // namespace f4m_1422c8810
 
 // @f4 0x1422c8860
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::GetDynamicProperty   as3_obj_vec_vector_string.cpp:366
@@ -16711,35 +16591,6 @@ bool fl_vec_Vector_uint_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vect
     return object->Scaleform::GFx::AS3::Object::HasProperty(name, flag);
 }
 }   // namespace f4m_1422c9ba0
-
-// @f4 0x1422c9d10
-// Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::IndexOf   as3_obj_vec_vectorbase.h:984
-namespace f4m_1422c9d20 {
-extern uint64_t GFx_AS3_StrictEqual(uint64_t, uint64_t);
-
-void AS3_VectorBase_IndexOf(int64_t argument1,uint32_t *argument2,uint64_t argument3,int argument4)
-{
-  char value1;
-  uint64_t value2;
-  int64_t value3;
-
-  value2 = (uint64_t)argument4;
-  if (value2 < *(uint32_t *)(argument1 + 0x20)) {
-    value3 = value2 << 5;
-    do {
-      value1 = (char)GFx_AS3_StrictEqual((uint64_t)(*(int64_t *)(argument1 + 0x18) + value3), (uint64_t)(argument3));
-      if (value1 != '\0') {
-        *argument2 = (int)value2;
-        return;
-      }
-      value2 = value2 + 1;
-      value3 = value3 + 0x20;
-    } while (value2 < *(uint32_t *)(argument1 + 0x20));
-  }
-  *argument2 = 0xffffffff;
-  return;
-}
-}   // namespace f4m_1422c9d20
 
 // @f4 0x1422c9da0
 // Scaleform::GFx::AS3::VectorBase<long>::Insert   as3_obj_vec_vectorbase.h:947
@@ -19752,50 +19603,6 @@ CheckResult VectorObj_SP::fl_vec_Vector_uint_SetProperty(const Multiname& prop_n
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1422cec20
-
-// @f4 0x1422cedc0
-// Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode> >::SetUnsafe   as3_obj_vec_vectorbase.h:1016
-namespace f4m_1422cedd0 {
-struct RefCounted_1422cedd0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;              
-};
-
-struct SlotArray_1422cedd0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    RefCounted_1422cedd0** items;  
-};
-
-struct Source_1422cedd0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    RefCounted_1422cedd0* value;   
-};
-
-void GFx_ASStringNode_ReleaseNode(RefCounted_1422cedd0* object);
-
-void AS3_VectorBase_SetUnsafe(SlotArray_1422cedd0* array, uint32_t index, Source_1422cedd0* source)
-{
-    RefCounted_1422cedd0* incoming = source->value;
-    RefCounted_1422cedd0** slot = &array->items[index];
-
-    if (incoming != 0)
-        ++incoming->refCount;
-
-    RefCounted_1422cedd0* previous = *slot;
-    if (previous != 0 && --previous->refCount == 0)
-        GFx_ASStringNode_ReleaseNode(previous);
-
-    *slot = incoming;
-}
-}   // namespace f4m_1422cedd0
 
 // @f4 0x1422cfa90
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::fixedGet   as3_obj_vec_vector_string.cpp:169

@@ -1,14 +1,54 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESQuestTarget.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESQuestTarget;
 class __declspec(dllexport) BSPathingActorAttributes;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSPathingRequest;
+#endif
 
+#include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathmanager.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/pathing/questpathingrequest.h"
+#include "shared/pathfinding/pathing/teleportpath.h"
+#include "shared/tesforms/character/tesquesttarget.h"
 
-template BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>();
-template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount> const &);
+template void ClearArray<TESQuestTarget::REF_DATA, BSTArrayHeapAllocator>(BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator> &, bool);
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::ConstructItems<TESQuestTarget::REF_DATA *const &>(unsigned int, unsigned int, TESQuestTarget::REF_DATA *const &);
+template BSContainer::ForEachResult BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA>>(BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA> &);
+template BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA>::ArrayElementDeleter();
+template BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::BSTArray();
+template BSTArrayConstIterator<TESQuestTarget::REF_DATA *>::BSTArrayConstIterator(BSTArrayConstIterator<TESQuestTarget::REF_DATA *> const &);
+template BSTArrayIterator<TESQuestTarget::REF_DATA *>::BSTArrayIterator(TESQuestTarget::REF_DATA **);
+template BSTArrayIterator<TESQuestTarget::REF_DATA *>::BSTArrayIterator(BSTArrayIterator<TESQuestTarget::REF_DATA *> const &);
+template BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayIterator<TESQuestTarget::REF_DATA *>::~BSTArrayIterator();
+template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> const & BSTArrayIterator<TESQuestTarget::REF_DATA *>::operator=(BSTArrayIterator<TESQuestTarget::REF_DATA *> const &);
+template BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(QuestPathingRequest *);
 template bool BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>::operator==(BSActorPathingMessageQueue const *) const;
 template bool BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>::operator!=(BSActorPathingMessageQueue const *) const;
+template TESQuestTarget::REF_DATA *& BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template TeleportLink const & BSTArray<TeleportLink, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA>::operator()(TESQuestTarget::REF_DATA *);
+template unsigned int BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::Add(TESQuestTarget::REF_DATA *const &);
+template unsigned int BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template unsigned int BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<TESQuestTarget::REF_DATA *>);
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTSmartPointerIntrusiveRefCount<BSPathingLockData>::Release(BSPathingLockData *);
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<TESQuestTarget::REF_DATA *>);
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<TESQuestTarget::REF_DATA *>);
+template void BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator>::end();

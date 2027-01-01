@@ -3,4 +3,4 @@
 #include "scaleform/gfx/gfx_event.h"
 #include "scaleform/kernel/sf_refcount.h"
 
-template Scaleform::RefCountBase<Scaleform::GFx::KeyboardState, 2>::RefCountBase<Scaleform::GFx::KeyboardState, 2>();
+template Scaleform::RefCountBase<Scaleform::GFx::KeyboardState, 2>::RefCountBase();

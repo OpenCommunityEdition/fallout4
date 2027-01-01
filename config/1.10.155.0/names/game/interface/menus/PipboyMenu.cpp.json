@@ -364,7 +364,6 @@
 "?Inventory3DManager_ClearModel@f4m_140b933b0@@YAPEAXPEAX@Z": "?ClearModel@Inventory3DManager@@QEAAXXZ",
 "?Inventory3DManager_Display@f4m_140b93c10@@YAXPEAX@Z": "?Display@Inventory3DManager@@QEAAXXZ",
 "?Invoke@ObjectInterface@Value@GFx@Scaleform@f4m_140b95210@@QEAA_NPEAXPEAV2345@PEBDPEBV2345@_K_N@Z": "?Invoke@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEAV234@PEBDPEBV234@_K_N@Z",
-"?IsByteAt258Positive@f4m_140b97ce0@@YA_NPEBE@Z": "?QInputDisabled@PipboyMenu@@AEBA_NXZ",
 "?JobListManager_CheckState@f4m_140b93d00@@YAEI@Z": "?CheckState@JobListManager@@YA_NW4RUNNING_STATE@1@@Z",
 "?JobListManager_CheckState@f4m_140b94e50@@YA_NI@Z": "?CheckState@JobListManager@@YA_NW4RUNNING_STATE@1@@Z",
 "?MemoryManager_Deallocate@f4m_142bcf350@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

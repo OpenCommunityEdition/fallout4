@@ -47,8 +47,6 @@
 "?NiLookAtController_LinkObject@NiLookAtController@f4m_141c3d3b0@@QEAAXAEAVNiStream@2@@Z": "?LinkObject@NiLookAtController@@UEAAXAEAVNiStream@@@Z",
 "?NiLookAtController_ProcessClone@f4m_141c3dc20@@YAXPEAUNiLookAtController@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiLookAtController@@MEAAXAEAVNiCloningProcess@@@Z",
 "?NiLookAtController_RegisterStreamables@NiLookAtController@f4m_141c3d3f0@@QEAA_NAEAVNiStream@2@@Z": "?RegisterStreamables@NiLookAtController@@UEAA_NAEAVNiStream@@@Z",
-"?NiLookAtController_SetAxis@f4m_141c3ded0@@YAXPEAUNiLookAtController@1@G@Z": "?SetAxis@NiLookAtController@@QEAAXW4Axis@1@@Z",
-"?NiLookAtController_SetField@f4m_141c3df50@@YAPEAUObject_141c3df50@1@PEAU21@GGE@Z": "?SetField@NiLookAtController@@IEAAXGGG@Z",
 "?NiLookAtController_TargetIsRequiredType@f4m_141c3dfa0@@YA_NPEAUObject@1@@Z": "?TargetIsRequiredType@NiLookAtController@@MEBA_NXZ",
 "?NiLookAtController_ctor@f4m_141c3ddf0@@YAPEA_KPEA_K@Z": "??0NiLookAtController@@IEAA@XZ",
 "?NiLookAtController_ms_RTTI@f4m_142af19d0@@3UTypeRegistration@1@A": "?ms_RTTI@NiLookAtController@@2VNiRTTI@@B",

@@ -11,65 +11,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x140063470
-// BSCRC32::CRC<int>   bscrc32.h:107
-namespace f4m_140063470 {
-namespace BSCRC32
-{
-
-void GenerateCRC(unsigned int& result, unsigned int data, unsigned int initialValue);
-
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue);
-
-// src: PC_PDB_2019 0x140063470
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue)
-{
-    unsigned int result;
-    GenerateCRC(result, aData, aInitialValue);
-    return result;
-}
-
-template unsigned int CRC<int>(const int& aData, unsigned int aInitialValue);
-
-}
-}   // namespace f4m_140063470
-
-// @f4 0x140063490
-// BSCRC32::CRC<int>   bscrc32.h:88
-namespace f4m_140063490 {
-template <unsigned int N>
-struct BSIntToType
-{
-    enum
-    {
-        value = N
-    };
-};
-
-namespace BSCRC32
-{
-
-void GenerateCRC(unsigned int& result, unsigned int data, unsigned int initialValue);
-
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<sizeof(T)>);
-
-// src: PC_PDB_2019 0x140063490
-template <typename T>
-unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<sizeof(T)>)
-{
-    unsigned int result;
-    GenerateCRC(result, aData, aInitialValue);
-    return result;
-}
-
-template unsigned int CRC<int>(const int& aData, unsigned int aInitialValue, BSIntToType<4>);
-
-}
-}   // namespace f4m_140063490
-
 // @f4 0x140064450
 // hkAllocateStack<hkcdVertex>   hkmemoryrouter.h:372
 namespace f4m_140064450 {

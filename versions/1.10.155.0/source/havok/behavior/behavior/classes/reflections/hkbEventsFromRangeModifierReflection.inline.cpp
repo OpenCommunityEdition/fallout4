@@ -12,6 +12,6 @@ class __declspec(dllexport) hkbEventsFromRangeModifier;
 
 template hkArray<hkbEventRangeData, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbEventRangeData>::hkArrayBase(hkFinishLoadedObjectFlag);
-template hkEnum<hkbEventRangeData::EventRangeMode, signed char>::hkEnum<hkbEventRangeData::EventRangeMode, signed char>();
-template hkArrayBase<hkbEventRangeData>::~hkArrayBase<hkbEventRangeData>();
+template hkEnum<hkbEventRangeData::EventRangeMode, signed char>::hkEnum();
+template hkArrayBase<hkbEventRangeData>::~hkArrayBase();
 template int hkArrayBase<hkbEventRangeData>::getCapacity() const;

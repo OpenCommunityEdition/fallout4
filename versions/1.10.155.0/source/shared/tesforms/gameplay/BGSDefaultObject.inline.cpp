@@ -10,7 +10,7 @@ template void BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::ConstructItem
 template unsigned int Find<BGSDefaultObject *, ArrayEqualFunctor<BGSDefaultObject *, BGSDefaultObject *>, BSTArrayHeapAllocator, BGSDefaultObject *>(BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator> const &, BGSDefaultObject *const &, unsigned int, ArrayEqualFunctor<BGSDefaultObject *, BGSDefaultObject *> const &);
 template bool RemoveFirstEqual<BGSDefaultObject *, ArrayEqualFunctor<BGSDefaultObject *, BGSDefaultObject *>, BSTArrayHeapAllocator, BGSDefaultObject *>(BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator> &, BGSDefaultObject *const &, ArrayEqualFunctor<BGSDefaultObject *, BGSDefaultObject *> const &);
 template bool RemoveFirstEqual<BGSDefaultObject *, BSTArrayHeapAllocator, BGSDefaultObject *>(BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator> &, BGSDefaultObject *const &);
-template BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>();
+template BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::BSTArray();
 template BGSDefaultObject *const & BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<BGSDefaultObject *, BGSDefaultObject *>::operator()(BGSDefaultObject *const &, BGSDefaultObject *const &) const;
 template unsigned int BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::Add(BGSDefaultObject *const &);

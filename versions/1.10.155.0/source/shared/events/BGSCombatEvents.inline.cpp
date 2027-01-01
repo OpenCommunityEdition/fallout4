@@ -14,8 +14,8 @@ template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::ConstructIte
 template BGSStoryEventAutoRegister<BGSAssualtActorEvent>::BGSStoryEventAutoRegister(char const *, char const *, bool);
 template BGSStoryEventAutoRegister<BGSKillActorEvent>::BGSStoryEventAutoRegister(char const *, char const *, bool);
 template BGSStoryEventAutoRegister<BGSTriggerMineExplosionEvent>::BGSStoryEventAutoRegister(char const *, char const *, bool);
-template BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>();
-template BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::~BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>();
+template BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::BSTArray();
+template BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::~BSTArray();
 template unsigned int BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

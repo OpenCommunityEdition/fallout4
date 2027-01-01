@@ -12,14 +12,14 @@
 #endif
 
 #ifdef BETAVERSION
-template hkArray<hclBufferDefinition *, hkContainerHeapAllocator>::hkArray<hclBufferDefinition *, hkContainerHeapAllocator>();
-template hkArray<hclOperator *, hkContainerHeapAllocator>::hkArray<hclOperator *, hkContainerHeapAllocator>();
-template hkArrayBase<hclBufferDefinition *>::hkArrayBase<hclBufferDefinition *>();
-template hkArrayBase<hclOperator *>::hkArrayBase<hclOperator *>();
-template hkArray<hclBufferDefinition *, hkContainerHeapAllocator>::~hkArray<hclBufferDefinition *, hkContainerHeapAllocator>();
-template hkArray<hclOperator *, hkContainerHeapAllocator>::~hkArray<hclOperator *, hkContainerHeapAllocator>();
-template hkArrayBase<hclBufferDefinition *>::~hkArrayBase<hclBufferDefinition *>();
-template hkArrayBase<hclOperator *>::~hkArrayBase<hclOperator *>();
+template hkArray<hclBufferDefinition *, hkContainerHeapAllocator>::hkArray();
+template hkArray<hclOperator *, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hclBufferDefinition *>::hkArrayBase();
+template hkArrayBase<hclOperator *>::hkArrayBase();
+template hkArray<hclBufferDefinition *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hclOperator *, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hclBufferDefinition *>::~hkArrayBase();
+template hkArrayBase<hclOperator *>::~hkArrayBase();
 template hclBufferDefinition *& hkArrayBase<hclBufferDefinition *>::operator[](int);
 template hclOperator *& hkArrayBase<hclOperator *>::operator[](int);
 template void hkArrayBase<hclBufferDefinition *>::_clearAndDeallocate(hkMemoryAllocator &);

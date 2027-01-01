@@ -24,19 +24,19 @@ template void hkArrayUtil::destruct<hknpShapeKeyMask *>(hknpShapeKeyMask **, int
 template void hkArrayUtil::destruct<unsigned __int64>(unsigned __int64 *, int, hkTrait::TraitBool<1>);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<27>();
 template void hkMath::swap<unsigned __int64>(unsigned __int64 &, unsigned __int64 &);
-template hkArray<unsigned int, hkContainerHeapAllocator>::hkArray<unsigned int, hkContainerHeapAllocator>();
-template hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>();
+template hkArray<unsigned int, hkContainerHeapAllocator>::hkArray();
+template hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::hkArray();
 template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray(unsigned __int64 *, int, int);
-template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray<unsigned __int64, hkContainerHeapAllocator>();
-template hkArrayBase<hknpShapeKeyMask *>::hkArrayBase<hknpShapeKeyMask *>();
+template hkArray<unsigned __int64, hkContainerHeapAllocator>::hkArray();
+template hkArrayBase<hknpShapeKeyMask *>::hkArrayBase();
 template hkArrayBase<unsigned __int64>::hkArrayBase(unsigned __int64 *, int, int);
-template hkArrayBase<unsigned __int64>::hkArrayBase<unsigned __int64>();
+template hkArrayBase<unsigned __int64>::hkArrayBase();
 template hkInplaceArray<unsigned __int64, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
-template hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::~hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>();
-template hkArray<unsigned __int64, hkContainerHeapAllocator>::~hkArray<unsigned __int64, hkContainerHeapAllocator>();
-template hkArrayBase<hknpShapeKeyMask *>::~hkArrayBase<hknpShapeKeyMask *>();
-template hkArrayBase<unsigned __int64>::~hkArrayBase<unsigned __int64>();
-template hkInplaceArray<unsigned __int64, 64, hkContainerHeapAllocator>::~hkInplaceArray<unsigned __int64, 64, hkContainerHeapAllocator>();
+template hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::~hkArray();
+template hkArray<unsigned __int64, hkContainerHeapAllocator>::~hkArray();
+template hkArrayBase<hknpShapeKeyMask *>::~hkArrayBase();
+template hkArrayBase<unsigned __int64>::~hkArrayBase();
+template hkInplaceArray<unsigned __int64, 64, hkContainerHeapAllocator>::~hkInplaceArray();
 template hkArray<unsigned __int64, hkContainerHeapAllocator> & hkArray<unsigned __int64, hkContainerHeapAllocator>::operator=(hkArray<unsigned __int64, hkContainerHeapAllocator> const &);
 template hknpShapeKeyMask *& hkArrayBase<hknpShapeKeyMask *>::operator[](int);
 template unsigned __int64 & hkArrayBase<unsigned __int64>::operator[](int);
@@ -73,6 +73,6 @@ template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int, 
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::swap(hkArray<unsigned __int64, hkContainerHeapAllocator> &);
 
 #ifdef BETAVERSION
-template hkPadSpu<int>::hkPadSpu<int>();
+template hkPadSpu<int>::hkPadSpu();
 template void hkPadSpu<int>::operator=(int);
 #endif

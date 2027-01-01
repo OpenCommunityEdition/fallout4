@@ -10,6 +10,7 @@
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementavoidboxmanager.h"
+#include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bspathfinding/movementpathmanageragentavoidbox.h"
 #include "bssystem/bsfixedstring.h"
@@ -17,20 +18,21 @@
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 
+template BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::operator!=<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSPathingLockData> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSPathingLockData> const *&) const;
 template bool BSPathingStreamRead::ReadEnum<MovementPathManagerAgentAvoidBox::STATE>(MovementPathManagerAgentAvoidBox::STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementPathManagerAgentAvoidBox::STATE>(MovementPathManagerAgentAvoidBox::STATE);
-template AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
-template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>(BSFixedString const &);
 template AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
-template BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>();
+template BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::BSTDerivedCreator();
 template BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageActivateDoor *);
 template AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
-template AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::~AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>();
-template BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::~BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>();
-template BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>();
+template AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::~AutoRegisterMovementAgentCreator();
+template BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::~BSTDerivedCreator();
+template BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingLockData *);
 template BSPathingLockData * BSTCreateFactoryManager<unsigned int, BSPathingLockData, 64>::Create(unsigned int const &);
 template MovementAgent * BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::Create() const;

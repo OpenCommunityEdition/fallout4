@@ -24,8 +24,6 @@
 "?ToggleQuestActiveStatusCommand_DoValidate@ToggleQuestActiveStatusCommand@f4m_1409fb790@@QEAAPEAVPipboyCommandResult@2@XZ": "?DoValidate@ToggleQuestActiveStatusCommand@@UEBAPEBVPipboyCommandResult@@XZ",
 "?ToggleQuestActiveStatusCommand_Init@f4m_1409fb720@@YAXPEAUObject@1@_K@Z": "?Init@ToggleQuestActiveStatusCommand@@UEAAXAEAVValue@Json@@@Z",
 "?ToggleQuestActiveStatusCommand_ctor@f4m_1409fb6f0@@YAPEAUObject@1@PEAU21@@Z": "??0ToggleQuestActiveStatusCommand@@QEAA@I@Z",
-"?ToggleQuestActiveStatusCommand_scalar_deleting_destructor@f4m_1409fb8d0@@YAPEAXPEAXH@Z": "??_EToggleQuestActiveStatusCommand@@UEAAPEAXI@Z",
-"?lambda_81e2778a@f4m_1409fb6c0@@YAIPEAVSlotSixObject@1@@Z": "<lambda_81e2778acc5753dd2f02d72bb3893c63>::<helper_func_cdecl>",
-"?lambda_81e2778a_op_call@SlotSixVisitor@f4m_1409fb690@@QEBAIPEAVSlotSixObject@2@@Z": "<lambda_81e2778acc5753dd2f02d72bb3893c63>::operator()"
+"?ToggleQuestActiveStatusCommand_scalar_deleting_destructor@f4m_1409fb8d0@@YAPEAXPEAXH@Z": "??_EToggleQuestActiveStatusCommand@@UEAAPEAXI@Z"
 }
 }

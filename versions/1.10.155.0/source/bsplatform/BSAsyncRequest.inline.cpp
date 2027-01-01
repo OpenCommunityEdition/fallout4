@@ -13,7 +13,7 @@ template BSPlatform::BSDownloadRequest && std::move<BSPlatform::BSDownloadReques
 template BSPlatform::BSUploadRequest && std::move<BSPlatform::BSUploadRequest &>(BSPlatform::BSUploadRequest &);
 template std::_Unique_ptr_base<unsigned char, std::default_delete<unsigned char[]>, 1>::_Unique_ptr_base(unsigned char *, std::default_delete<unsigned char[]>);
 template std::_Unique_ptr_base<BSStorage, std::default_delete<BSStorage>, 1>::_Unique_ptr_base(BSStorage *);
-template std::default_delete<BSStorage>::default_delete<BSStorage>();
+template std::default_delete<BSStorage>::default_delete();
 template std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>>::unique_ptr(std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>> &&);
 template std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>>::unique_ptr(std::nullptr_t);
 template std::unique_ptr<BSStorage, std::default_delete<BSStorage>>::unique_ptr(std::nullptr_t);

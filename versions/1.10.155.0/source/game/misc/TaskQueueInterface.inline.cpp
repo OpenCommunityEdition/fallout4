@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TaskQueueInterface.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) AddRagdollToWorldFunctor; }
+class __declspec(dllexport) BSPackedTaskQueue;
 class __declspec(dllexport) TaskQueueInterface;
 class __declspec(dllexport) NiSwitchNode;
 
@@ -18,7 +19,7 @@ class __declspec(dllexport) NiSwitchNode;
 #include "shared/misc/vatseffectcontrol.h"
 
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>();
-template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::BSTSetKeyValuePolicy(NiPointer<NiNode> const &, NiPointer<NiNode> const &);
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>(NiPointer<NiNode> const &, NiPointer<NiNode> const &);
 template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>::~BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>();
 template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>();

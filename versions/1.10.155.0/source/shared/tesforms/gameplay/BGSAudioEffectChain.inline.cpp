@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAudioEffectChain.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMemStorageScrapAllocator;
 class __declspec(dllexport) BSMemStorage;
 
 #include "bsaudio/bsiaudioeffect.h"
@@ -21,7 +22,8 @@ template void BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::Const
 template BSContainer::ForEachResult BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::ForEach<BSIAudioEffectVisitorBase>(BSIAudioEffectVisitorBase const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IBSTCreator<BSIAudioEffectParameters> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSIAudioEffectParameters> const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, IBSTCreator<BSIAudioEffectParameters> const *const &)>(void (&)(unsigned int const &, IBSTCreator<BSIAudioEffectParameters> const *const &), bool);
-template BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>();
+template BSMemStorageAllocated<BSMemStorageScrapAllocator>::BSMemStorageAllocated(unsigned __int64);
+template BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSIAudioEffectParameters *>::BSTArrayConstIterator(BSIAudioEffectParameters *const *);
 template BSTArrayIterator<BSIAudioEffectParameters *>::BSTArrayIterator(BSIAudioEffectParameters **);
 template BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>::BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>();
@@ -34,10 +36,11 @@ template BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSIAud
 template BSTStaticHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::BSTStaticHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>();
 template ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSAudioEffectChain, 149, 117, 8>::ConcreteObjectFormFactory(char const *);
-template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>();
-template BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::~BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSIAudioEffectParameters *>::~BSTArrayConstIterator<BSIAudioEffectParameters *>();
-template BSTArrayIterator<BSIAudioEffectParameters *>::~BSTArrayIterator<BSIAudioEffectParameters *>();
+template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>::ScatterTableType();
+template BSMemStorageAllocated<BSMemStorageScrapAllocator>::~BSMemStorageAllocated();
+template BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::~BSTArray();
+template BSTArrayConstIterator<BSIAudioEffectParameters *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSIAudioEffectParameters *>::~BSTArrayIterator();
 template BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>::~BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>();
 template BSTHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType>::~BSTHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType>();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>>>();
@@ -47,14 +50,10 @@ template BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>>::~BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit>>();
 template BSTStaticHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>();
-template ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory<BGSAudioEffectChain, 149>();
-template ConcreteObjectFormFactory<BGSAudioEffectChain, 149, 117, 8>::~ConcreteObjectFormFactory<BGSAudioEffectChain, 149, 117, 8>();
-template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>::~ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>();
+template ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory();
+template ConcreteObjectFormFactory<BGSAudioEffectChain, 149, 117, 8>::~ConcreteObjectFormFactory();
+template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *>::~ScatterTableType();
 template bool BSTArrayConstIterator<BSIAudioEffectParameters *>::operator!=(BSTArrayConstIterator<BSIAudioEffectParameters *> const &) const;
-template BSIAudioEffectParameters *const & BSTArrayConstIterator<BSIAudioEffectParameters *>::operator*() const;
-template BSIAudioEffectParameters *& BSTArrayIterator<BSIAudioEffectParameters *>::operator*() const;
-template BSTArrayConstIterator<BSIAudioEffectParameters *> & BSTArrayConstIterator<BSIAudioEffectParameters *>::operator++();
-template BSTArrayIterator<BSIAudioEffectParameters *> & BSTArrayIterator<BSIAudioEffectParameters *>::operator++();
 template unsigned int BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::Add(BSIAudioEffectParameters *const &);
 template unsigned int BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::Clear(bool);

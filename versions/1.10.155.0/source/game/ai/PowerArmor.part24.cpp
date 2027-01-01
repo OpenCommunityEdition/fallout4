@@ -12921,15 +12921,6 @@ extern "C" uint64_t* BSTArray_end_3(SourceStruct* self, uint64_t* dest) {
 }
 }   // namespace f4m_1409dd130
 
-// @f4 0x1409dd150
-// std::numeric_limits<unsigned char>::max   limits:437
-namespace f4m_1409dd160 {
-char std_numeric_limits_max()
-{
-    return -1;
-}
-}   // namespace f4m_1409dd160
-
 // @f4 0x142a74230
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a74240 {
